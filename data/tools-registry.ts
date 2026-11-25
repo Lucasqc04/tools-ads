@@ -172,6 +172,7 @@ import {
   qrCodeGeneratorFaq,
   qrCodeGeneratorIntro,
 } from '@/data/content/qr-code-generator';
+import { getWebhookInspectorContent } from '@/data/content/webhook-inspector';
 import {
   authenticatorCodeGeneratorContentBlocks,
   authenticatorCodeGeneratorFaq,
@@ -1275,6 +1276,14 @@ export const toolsRegistry: ToolDefinition[] = [
     contentBlocks: authenticatorCodeGeneratorContentBlocks,
     relatedToolIds: ['qr-code-scanner', 'password-generator', 'jwt-decoder', 'email-temporario'],
   },
+  {
+    id: 'webhook-inspector',
+    slug: 'testador-de-webhook',
+    ...getWebhookInspectorContent('pt-br'),
+    category: 'dev',
+    canonicalPath: '/tools/testador-de-webhook',
+    relatedToolIds: ['json-formatter', 'jwt-decoder', 'regex-tester', 'url-encoder-decoder'],
+  },
   ...frontOnlyToolDefinitions,
   {
     id: 'transfer',
@@ -2218,6 +2227,14 @@ const isLocalizableToolId = (toolId: string): toolId is LocalizableToolId =>
   localizableToolIds.has(toolId as LocalizableToolId);
 
 const localizeTool = (tool: ToolDefinition, locale: AppLocale): ToolDefinition => {
+  if (tool.id === 'webhook-inspector') {
+    return {
+      ...tool,
+      ...getWebhookInspectorContent(locale),
+      canonicalPath: getToolCanonicalPathByLocale(tool, locale),
+    };
+  }
+
   if (tool.id === 'share-screen') {
     return {
       ...tool,

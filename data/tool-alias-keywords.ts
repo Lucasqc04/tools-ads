@@ -4,6 +4,12 @@ type LocaleKeywordMap = Partial<Record<AppLocale, string[]>>;
 type ToolKeywordMap = Record<string, LocaleKeywordMap>;
 
 const baseKeywordsByTool: ToolKeywordMap = {
+  'testador-de-webhook': {
+    'pt-br': ['capturar webhook de teste', 'testar endpoint de webhook'],
+    en: ['webhook request inspector', 'test a webhook endpoint'],
+    es: ['capturar webhook de prueba', 'probar endpoint webhook'],
+    zh: ['捕获 webhook 测试请求', '测试 webhook 端点'],
+  },
   'transcricao-de-audio-e-video': {
     'pt-br': ['legendar video online'],
     en: ['add subtitles to video'],

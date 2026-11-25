@@ -52,6 +52,10 @@ const toolComponents: Record<string, PlatformAliasToolComponent> = {
     () => import('@/components/tools/open-graph-preview-tool').then((mod) => mod.OpenGraphPreviewTool),
     { ssr: false },
   ),
+  'testador-de-webhook': dynamic(
+    () => import('@/components/tools/webhook-inspector-tool').then((mod) => mod.WebhookInspectorTool),
+    { ssr: false },
+  ),
   'cpf-generator': dynamic(
     () => import('@/components/tools/cpf-generator-tool').then((mod) => mod.CpfGeneratorTool),
     { ssr: false },

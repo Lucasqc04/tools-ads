@@ -38,6 +38,7 @@ export const TOOL_ID = {
   audioBlaster: 'audio_blaster',
   audioVideoTranscription: 'transcricao_de_audio_e_video',
   qrCodeGenerator: 'qr_code_generator',
+  webhookInspector: 'webhook_inspector',
   transfer: 'transfer',
   shareScreen: 'share_screen',
   celularComoWebcam: 'celular_como_webcam',

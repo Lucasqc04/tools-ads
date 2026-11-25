@@ -743,6 +743,7 @@ const simpleAliasToolSlugs = new Set([
   'data-converter',
   'text-diff',
   'open-graph-preview',
+  'testador-de-webhook',
   'cpf-generator',
   'gerador-pessoa-fake',
   credentialGeneratorToolSlug,

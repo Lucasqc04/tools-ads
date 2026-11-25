@@ -213,6 +213,24 @@ export function ToolPageShell({
         text: '临时邮箱地址和邮件在服务器上处理,并保存至设定的过期时间或手动删除。访问令牌保存在此浏览器中。请勿用此邮箱接收机密邮件、密码或账户恢复信息。',
       },
     },
+    'webhook-inspector': {
+      'pt-br': {
+        title: 'Privacidade das chamadas capturadas',
+        text: 'As requisições e seus bodies são enviados ao servidor e ficam no Redis até a expiração escolhida (1, 3 ou 6 horas) ou a exclusão manual. Headers sensíveis e parâmetros de query com nomes típicos de credenciais são mascarados por padrão; cookies e headers de IP são omitidos. O endpoint é público para receber chamadas. Não envie dados de produção ou credenciais.',
+      },
+      en: {
+        title: 'Privacy of captured requests',
+        text: 'Requests and their bodies are sent to the server and stored in Redis until the selected expiry (1, 3, or 6 hours) or manual deletion. Sensitive headers and query parameters with credential-like names are masked by default; cookies and IP headers are omitted. The receiver endpoint is public. Do not send production data or credentials.',
+      },
+      es: {
+        title: 'Privacidad de las llamadas capturadas',
+        text: 'Las solicitudes y sus bodies se envían al servidor y se guardan en Redis hasta el vencimiento elegido (1, 3 o 6 horas) o el borrado manual. Los headers sensibles y los parámetros query con nombres de credenciales se ocultan por defecto; se omiten cookies y headers de IP. El endpoint es público para recibir llamadas. No envíes datos de producción ni credenciales.',
+      },
+      zh: {
+        title: '捕获请求的隐私',
+        text: '请求及其 body 会发送到服务器，并保存在 Redis 中，直至所选保留期（1、3 或 6 小时）结束或手动删除。敏感 headers 和名称类似凭据的 query 参数默认隐藏；cookie 和 IP headers 会省略。接收端点是公开的，请勿发送生产数据或凭据。',
+      },
+    },
   };
   const trustNote = trustNoteByToolId[tool.id]?.[locale] ?? {
     title: dictionary.toolShell.trustTitle,
