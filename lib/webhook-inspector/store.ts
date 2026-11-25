@@ -35,6 +35,9 @@ const requestKey = (id: string, requestId: string) => `${prefix(id)}:request:${r
 const summaryKey = (id: string, requestId: string) => `${prefix(id)}:summary:${requestId}`;
 const captureRateKey = (id: string) => `${prefix(id)}:capture-rate`;
 
+const parseScriptJson = <T,>(value: unknown): T =>
+  typeof value === 'string' ? JSON.parse(value) as T : value as T;
+
 const CREATE_RATE_SCRIPT = `
 local count = redis.call('INCR', KEYS[1])
 if count == 1 then redis.call('EXPIRE', KEYS[1], tonumber(ARGV[1])) end
@@ -152,7 +155,7 @@ export const saveWebhookCapture = async ({
     [webhookSessionKey(sessionId), requestIndexKey(sessionId), requestKey(sessionId, requestId), summaryKey(sessionId, requestId), captureRateKey(sessionId)],
     [now, Date.parse(summary.receivedAt), JSON.stringify(record), JSON.stringify(summary), 60, WEBHOOK_CAPTURE_RATE_LIMIT, WEBHOOK_MAX_REQUESTS, record.bodyBytes, WEBHOOK_MAX_STORAGE_BYTES, requestId],
   );
-  return JSON.parse(String(result)) as SaveCaptureResult;
+  return parseScriptJson<SaveCaptureResult>(result);
 };
 
 export const listWebhookRequests = async (id: string): Promise<WebhookRequestSummary[]> => {
@@ -161,7 +164,7 @@ export const listWebhookRequests = async (id: string): Promise<WebhookRequestSum
     [requestIndexKey(id)],
     [50, summaryKey(id, '')],
   );
-  return JSON.parse(String(raw)) as WebhookRequestSummary[];
+  return parseScriptJson<WebhookRequestSummary[]>(raw);
 };
 
 export const getWebhookRequest = async (id: string, requestId: string): Promise<WebhookRequestRecord | null> => {
