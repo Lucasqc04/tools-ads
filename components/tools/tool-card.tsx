@@ -2,10 +2,10 @@ import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import type { AppLocale } from '@/lib/i18n/config';
 import { getDictionary } from '@/lib/i18n/dictionary';
-import type { ToolDefinition } from '@/types/tool';
+import type { ToolCatalogEntry } from '@/types/tool';
 
 type ToolCardProps = {
-  tool: ToolDefinition;
+  tool: ToolCatalogEntry;
   locale?: AppLocale;
   headingLevel: 3 | 4 | 5;
 };

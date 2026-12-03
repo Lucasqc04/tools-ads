@@ -78,5 +78,17 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/((?!api|_next|.*\\..*).*)'],
+  matcher: [
+    // Already-localized routes never need locale negotiation in middleware.
+    '/((?!api|_next|.*\\..*|pt-br(?:/|$)|en(?:/|$)|es(?:/|$)|zh(?:/|$)).*)',
+    // Preserve canonical-host redirects for the two legacy domains.
+    {
+      source: '/((?!api|_next|.*\\..*).*)',
+      has: [{ type: 'host', value: 'lucasqc.com' }],
+    },
+    {
+      source: '/((?!api|_next|.*\\..*).*)',
+      has: [{ type: 'host', value: 'www.lucasqc.com' }],
+    },
+  ],
 };

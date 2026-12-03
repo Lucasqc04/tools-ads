@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Container } from '@/components/layout/container';
 import { ToolCatalogExplorer } from '@/components/tools/tool-catalog-explorer';
-import { getLocalizedToolsRegistry } from '@/data/tools-registry';
+import { getLocalizedToolsCatalog } from '@/data/tools-registry';
 import { getVercelToolPopularity } from '@/lib/analytics/vercel-tool-popularity';
 import { buildLocalePathMap, localizePath } from '@/lib/i18n/config';
 import { getDictionary } from '@/lib/i18n/dictionary';
@@ -140,7 +140,7 @@ export default async function HomePage({
   const locale = resolveLocale(localeParam);
   const dictionary = getDictionary(locale);
 
-  const tools = getLocalizedToolsRegistry(locale);
+  const tools = getLocalizedToolsCatalog(locale);
   const popularity = await getVercelToolPopularity(locale);
 
   const labelsCategory = categoryLabels[locale];

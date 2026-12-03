@@ -48,6 +48,8 @@ const categoryOrder: GtaCheatCategory[] = [
   'episodes',
 ];
 
+const cheatPageSize = 24;
+
 const platformOrder: GtaPlatformFilter[] = [
   'all',
   'pc',
@@ -105,6 +107,7 @@ export function GtaCheatCodesTool({
   const [category, setCategory] = useState<GtaCheatCategory | 'all'>(initialCategory ?? 'all');
   const [platform, setPlatform] = useState<GtaPlatformFilter>('all');
   const [query, setQuery] = useState('');
+  const [visibleCount, setVisibleCount] = useState(cheatPageSize);
   const [copiedKey, setCopiedKey] = useState('');
   const hasStartedRef = useRef(false);
 
@@ -131,6 +134,9 @@ export function GtaCheatCodesTool({
       }),
     [game, category, platform, query],
   );
+  const visibleCheats = filtered.slice(0, visibleCount);
+
+  const resetVisibleCount = () => setVisibleCount(cheatPageSize);
 
   const copyValue = async (key: string, value: string) => {
     try {
@@ -158,14 +164,25 @@ export function GtaCheatCodesTool({
           <span className="text-sm font-semibold text-slate-800">{content.ui.searchLabel}</span>
           <Input
             value={query}
-            onChange={(event) => { markStarted(); setQuery(event.target.value); }}
+            onChange={(event) => {
+              markStarted();
+              resetVisibleCount();
+              setQuery(event.target.value);
+            }}
             placeholder={content.ui.searchPlaceholder}
           />
         </label>
 
         <label className="space-y-2">
           <span className="text-sm font-semibold text-slate-800">{content.ui.gameLabel}</span>
-          <Select value={game} onChange={(event) => { markStarted(); setGame(event.target.value as GtaGameId | 'all'); }}>
+          <Select
+            value={game}
+            onChange={(event) => {
+              markStarted();
+              resetVisibleCount();
+              setGame(event.target.value as GtaGameId | 'all');
+            }}
+          >
             <option value="all">{content.ui.gameAll}</option>
             {games.map((item) => (
               <option key={item} value={item}>
@@ -179,7 +196,11 @@ export function GtaCheatCodesTool({
           <span className="text-sm font-semibold text-slate-800">{content.ui.categoryLabel}</span>
           <Select
             value={category}
-            onChange={(event) => { markStarted(); setCategory(event.target.value as GtaCheatCategory | 'all'); }}
+            onChange={(event) => {
+              markStarted();
+              resetVisibleCount();
+              setCategory(event.target.value as GtaCheatCategory | 'all');
+            }}
           >
             <option value="all">{content.ui.categoryAll}</option>
             {categories.map((item) => (
@@ -194,7 +215,11 @@ export function GtaCheatCodesTool({
           <span className="text-sm font-semibold text-slate-800">{content.ui.platformLabel}</span>
           <Select
             value={platform}
-            onChange={(event) => { markStarted(); setPlatform(event.target.value as GtaPlatformFilter); }}
+            onChange={(event) => {
+              markStarted();
+              resetVisibleCount();
+              setPlatform(event.target.value as GtaPlatformFilter);
+            }}
           >
             {platformOrder.map((item) => (
               <option key={item} value={item}>
@@ -216,7 +241,7 @@ export function GtaCheatCodesTool({
       ) : null}
 
       <div className="space-y-4 md:hidden" aria-live="polite">
-        {filtered.map((entry) => {
+        {visibleCheats.map((entry) => {
           const codes = buildCodeFields(entry);
 
           return (
@@ -275,7 +300,7 @@ export function GtaCheatCodesTool({
               </tr>
             </thead>
             <tbody>
-              {filtered.map((entry) => {
+              {visibleCheats.map((entry) => {
                 const codes = buildCodeFields(entry);
 
                 return (
@@ -325,6 +350,17 @@ export function GtaCheatCodesTool({
           </table>
         </div>
       </div>
+
+      {visibleCheats.length < filtered.length ? (
+        <div className="flex justify-center">
+          <Button
+            variant="secondary"
+            onClick={() => setVisibleCount((current) => current + cheatPageSize)}
+          >
+            {content.ui.showMoreButton}
+          </Button>
+        </div>
+      ) : null}
     </Card>
   );
 }

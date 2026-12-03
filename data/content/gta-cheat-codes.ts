@@ -12,6 +12,7 @@ export type GtaCheatsUiCopy = {
   platformAll: string;
   copyButton: string;
   copiedButton: string;
+  showMoreButton: string;
   resultCount: string;
   noResults: string;
   warningTitle: string;
@@ -50,6 +51,7 @@ const uiByLocale: Record<AppLocale, GtaCheatsUiCopy> = {
     platformAll: 'Todas as plataformas',
     copyButton: 'Copiar código',
     copiedButton: 'Copiado',
+    showMoreButton: 'Carregar mais códigos',
     resultCount: 'resultado(s)',
     noResults: 'Nenhum código encontrado com esses filtros.',
     warningTitle: 'Aviso de uso',
@@ -104,6 +106,7 @@ const uiByLocale: Record<AppLocale, GtaCheatsUiCopy> = {
     platformAll: 'All platforms',
     copyButton: 'Copy code',
     copiedButton: 'Copied',
+    showMoreButton: 'Load more codes',
     resultCount: 'result(s)',
     noResults: 'No cheat codes found for the selected filters.',
     warningTitle: 'Usage warning',
@@ -158,6 +161,7 @@ const uiByLocale: Record<AppLocale, GtaCheatsUiCopy> = {
     platformAll: 'Todas las plataformas',
     copyButton: 'Copiar codigo',
     copiedButton: 'Copiado',
+    showMoreButton: 'Cargar más códigos',
     resultCount: 'resultado(s)',
     noResults: 'No se encontraron codigos con esos filtros.',
     warningTitle: 'Aviso de uso',
@@ -212,6 +216,7 @@ const uiByLocale: Record<AppLocale, GtaCheatsUiCopy> = {
     platformAll: 'All platforms',
     copyButton: 'Copy code',
     copiedButton: 'Copied',
+    showMoreButton: 'Load more codes',
     resultCount: 'result(s)',
     noResults: 'No cheat codes found for the selected filters.',
     warningTitle: 'Usage warning',

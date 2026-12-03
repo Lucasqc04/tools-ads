@@ -17,10 +17,10 @@ import {
   type ToolCategoryFilter,
   type ToolGameFilter,
 } from '@/lib/tools/catalog';
-import type { ToolDefinition } from '@/types/tool';
+import type { ToolCatalogEntry } from '@/types/tool';
 
 type ToolCatalogExplorerProps = Readonly<{
-  tools: ToolDefinition[];
+  tools: ToolCatalogEntry[];
   locale: AppLocale;
   initialQuery: string;
   initialCategory: ToolCategoryFilter;

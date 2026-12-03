@@ -1,4 +1,4 @@
-import type { ToolCategory, ToolDefinition } from '@/types/tool';
+import type { ToolCatalogEntry, ToolCategory } from '@/types/tool';
 
 export type ToolCategoryFilter =
   | 'all'
@@ -75,7 +75,7 @@ const editDistance = (left: string, right: string, limit: number): number => {
   return rows[left.length][right.length];
 };
 
-const getSearchFields = (tool: ToolDefinition): Array<{ value: string; weight: number }> => [
+const getSearchFields = (tool: ToolCatalogEntry): Array<{ value: string; weight: number }> => [
   { value: tool.name, weight: 32 },
   { value: tool.primaryKeyword, weight: 24 },
   { value: tool.slug, weight: 10 },
@@ -84,7 +84,7 @@ const getSearchFields = (tool: ToolDefinition): Array<{ value: string; weight: n
   { value: tool.shortDescription, weight: 7 },
 ];
 
-export const getToolSearchScore = (tool: ToolDefinition, query: string): number => {
+export const getToolSearchScore = (tool: ToolCatalogEntry, query: string): number => {
   const normalizedQuery = normalize(query);
   if (!normalizedQuery) {
     return 0;
@@ -140,7 +140,7 @@ export const getToolSearchScore = (tool: ToolDefinition, query: string): number 
   return score;
 };
 
-export const getToolGameGroup = (tool: ToolDefinition): ToolGameFilter | null => {
+export const getToolGameGroup = (tool: ToolCatalogEntry): ToolGameFilter | null => {
   if (tool.category !== 'gaming') {
     return null;
   }
@@ -156,7 +156,7 @@ export const getToolGameGroup = (tool: ToolDefinition): ToolGameFilter | null =>
   return 'other';
 };
 
-const matchesCategory = (tool: ToolDefinition, category: ToolCategoryFilter): boolean => {
+const matchesCategory = (tool: ToolCatalogEntry, category: ToolCategoryFilter): boolean => {
   if (category === 'all') {
     return true;
   }
@@ -168,13 +168,13 @@ const matchesCategory = (tool: ToolDefinition, category: ToolCategoryFilter): bo
   return tool.category === category;
 };
 
-const matchesGame = (tool: ToolDefinition, game: ToolGameFilter): boolean =>
+const matchesGame = (tool: ToolCatalogEntry, game: ToolGameFilter): boolean =>
   game === 'all' || getToolGameGroup(tool) === game;
 
 export const filterToolsCatalog = (
-  tools: ToolDefinition[],
+  tools: ToolCatalogEntry[],
   filters: ToolCatalogFilters,
-): ToolDefinition[] =>
+): ToolCatalogEntry[] =>
   tools.filter((tool) => {
     if (filters.query && getToolSearchScore(tool, filters.query) === 0) {
       return false;
@@ -184,10 +184,10 @@ export const filterToolsCatalog = (
   });
 
 export const sortToolsCatalog = (
-  tools: ToolDefinition[],
+  tools: ToolCatalogEntry[],
   query: string,
   popularity: Readonly<Record<string, number>> = {},
-): ToolDefinition[] =>
+): ToolCatalogEntry[] =>
   [...tools].sort((left, right) => {
     const searchDifference =
       (query ? getToolSearchScore(right, query) : 0) -

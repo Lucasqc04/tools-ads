@@ -1,10 +1,10 @@
 import { ToolCard } from '@/components/tools/tool-card';
 import type { AppLocale } from '@/lib/i18n/config';
 import { getToolGameGroup, isTechnicalToolCategory } from '@/lib/tools/catalog';
-import type { ToolDefinition } from '@/types/tool';
+import type { ToolCatalogEntry } from '@/types/tool';
 
 type ToolCatalogSectionsProps = {
-  tools: ToolDefinition[];
+  tools: ToolCatalogEntry[];
   locale: AppLocale;
   headingLevel: 2 | 3;
   labelsCategory: {

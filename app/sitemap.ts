@@ -40,45 +40,13 @@ import {
 import { getToolAliasLocalePathMap, toolAliasPages } from '@/data/tool-alias-pages';
 import { getToolLocalePathMap, toolsRegistry } from '@/data/tools-registry';
 import {
-  defaultLocale,
-  localeMetadata,
   locales,
   localizePath,
-  type AppLocale,
 } from '@/lib/i18n/config';
 import { makeAbsoluteUrl } from '@/lib/site-config';
 
-const buildAlternates = (paths: Record<AppLocale, string>) => {
-  const languages: Record<string, string> = {};
-
-  locales.forEach((locale) => {
-    languages[localeMetadata[locale].hreflang] = makeAbsoluteUrl(paths[locale]);
-  });
-
-  languages['x-default'] = makeAbsoluteUrl(paths[defaultLocale]);
-
-  return { languages };
-};
-
-const buildPartialAlternates = (paths: Partial<Record<AppLocale, string>>) => {
-  const languages: Record<string, string> = {};
-
-  locales.forEach((locale) => {
-    const path = paths[locale];
-    if (path) {
-      languages[localeMetadata[locale].hreflang] = makeAbsoluteUrl(path);
-    }
-  });
-
-  const defaultPath = paths[defaultLocale] ?? Object.values(paths)[0];
-  if (defaultPath) {
-    languages['x-default'] = makeAbsoluteUrl(defaultPath);
-  }
-
-  return { languages };
-};
-
-const buildLocalePathMap = (path: string): Record<AppLocale, string> => ({
+// Every localized URL is listed separately; hreflang remains in page metadata.
+const buildLocalePathMap = (path: string) => ({
   'pt-br': localizePath('pt-br', path),
   en: localizePath('en', path),
   es: localizePath('es', path),
@@ -100,7 +68,6 @@ const createLocalizedEntries = (
     lastModified: options.lastModified,
     changeFrequency: options.changeFrequency,
     priority: options.priority,
-    alternates: buildAlternates(pathMap),
   }));
 };
 
@@ -146,7 +113,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: contentLastModified,
       changeFrequency: 'weekly',
       priority: 0.8,
-      alternates: buildAlternates(pathMap),
     }));
   });
 
@@ -158,7 +124,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: contentLastModified,
       changeFrequency: 'weekly' as const,
       priority: 0.72,
-      alternates: buildAlternates(pathMap),
     }));
   });
 
@@ -172,7 +137,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
         lastModified: contentLastModified,
         changeFrequency: 'weekly' as const,
         priority: 0.72,
-        alternates: buildAlternates(pathMap),
       }));
     });
 
@@ -184,7 +148,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: contentLastModified,
       changeFrequency: 'weekly' as const,
       priority: 0.74,
-      alternates: buildAlternates(pathMap),
     }));
   });
 
@@ -197,7 +160,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
         lastModified: contentLastModified,
         changeFrequency: 'weekly' as const,
         priority: 0.76,
-        alternates: buildAlternates(pathMap),
       }));
     });
 
@@ -209,7 +171,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: contentLastModified,
       changeFrequency: 'weekly' as const,
       priority: 0.7,
-      alternates: buildAlternates(pathMap),
     }));
   });
 
@@ -221,7 +182,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: contentLastModified,
       changeFrequency: 'weekly' as const,
       priority: 0.7,
-      alternates: buildAlternates(pathMap),
     }));
   });
 
@@ -233,7 +193,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: contentLastModified,
       changeFrequency: 'weekly' as const,
       priority: 0.7,
-      alternates: buildAlternates(pathMap),
     }));
   });
 
@@ -245,7 +204,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: contentLastModified,
       changeFrequency: 'weekly' as const,
       priority: 0.74,
-      alternates: buildAlternates(pathMap),
     }));
   });
 
@@ -257,7 +215,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: contentLastModified,
       changeFrequency: 'weekly' as const,
       priority: 0.74,
-      alternates: buildAlternates(pathMap),
     }));
   });
 
@@ -275,7 +232,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
         lastModified: contentLastModified,
         changeFrequency: 'weekly' as const,
         priority: 0.7,
-        alternates: buildPartialAlternates(pathMap),
       }];
     });
   });
@@ -288,7 +244,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: contentLastModified,
       changeFrequency: 'weekly' as const,
       priority: 0.76,
-      alternates: buildAlternates(pathMap),
     }));
   });
 

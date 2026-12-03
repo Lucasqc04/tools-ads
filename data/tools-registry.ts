@@ -291,7 +291,7 @@ import {
 } from '@/data/content/front-only-tool-suite';
 import { getToolTranslation } from '@/data/i18n/tool-translations';
 import { localizePath, type AppLocale } from '@/lib/i18n/config';
-import type { ToolDefinition } from '@/types/tool';
+import type { ToolCatalogEntry, ToolDefinition } from '@/types/tool';
 
 const cs2ToolIds: Cs2ToolId[] = [
   'cs2-practice-commands',
@@ -2574,6 +2574,22 @@ const localizeTool = (tool: ToolDefinition, locale: AppLocale): ToolDefinition =
 
 export const getLocalizedToolsRegistry = (locale: AppLocale): ToolDefinition[] =>
   toolsRegistry.map((tool) => localizeTool(tool, locale));
+
+export const getLocalizedToolsCatalog = (locale: AppLocale): ToolCatalogEntry[] =>
+  toolsRegistry.map((tool) => {
+    const localized = localizeTool(tool, locale);
+
+    return {
+      id: localized.id,
+      slug: localized.slug,
+      name: localized.name,
+      shortDescription: localized.shortDescription,
+      category: localized.category,
+      primaryKeyword: localized.primaryKeyword,
+      secondaryKeywords: localized.secondaryKeywords,
+      canonicalPath: localized.canonicalPath,
+    };
+  });
 
 export const getLocalizedToolBySlug = (
   locale: AppLocale,

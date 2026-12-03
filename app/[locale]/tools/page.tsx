@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { Container } from '@/components/layout/container';
 import { Breadcrumbs } from '@/components/shared/breadcrumbs';
 import { ToolCatalogExplorer } from '@/components/tools/tool-catalog-explorer';
-import { getLocalizedToolsRegistry } from '@/data/tools-registry';
+import { getLocalizedToolsCatalog } from '@/data/tools-registry';
 import {
   type ToolCategoryFilter,
   type ToolGameFilter,
@@ -139,7 +139,7 @@ export default async function ToolsIndexPage({
   const locale = resolveLocale(localeParam);
   const dictionary = getDictionary(locale);
 
-  const tools = getLocalizedToolsRegistry(locale);
+  const tools = getLocalizedToolsCatalog(locale);
   const popularity = await getVercelToolPopularity(locale);
 
   const labelsCategory = categoryLabels[locale];

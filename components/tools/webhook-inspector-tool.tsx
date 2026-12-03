@@ -86,9 +86,13 @@ export function WebhookInspectorTool({ locale }: { locale: AppLocale }) {
   const [confirmStop, setConfirmStop] = useState(false);
   const [confirmClear, setConfirmClear] = useState(false);
   const [remainingMs, setRemainingMs] = useState(0);
+  const [refreshCooldownMs, setRefreshCooldownMs] = useState(0);
+  const [refreshing, setRefreshing] = useState(false);
   const activeSessionId = session?.id;
   const activeExpiresAt = session?.expiresAt;
   const completedSessionIdRef = useRef<string | null>(null);
+  const refreshInProgressRef = useRef(false);
+  const nextRefreshAtRef = useRef(0);
   const readSession = useCallback(async (id: string): Promise<SessionView | null> => {
     const response = await fetch(`/api/webhook-inspector/sessions/${id}`, { cache: 'no-store' });
     if (response.status === 404 || response.status === 410) return null;
@@ -145,47 +149,51 @@ export function WebhookInspectorTool({ locale }: { locale: AppLocale }) {
 
   useEffect(() => {
     if (!activeExpiresAt) return;
-    const tick = () => setRemainingMs(Math.max(0, new Date(activeExpiresAt).getTime() - Date.now()));
+    const tick = () => {
+      const now = Date.now();
+      setRemainingMs(Math.max(0, new Date(activeExpiresAt).getTime() - now));
+      setRefreshCooldownMs(Math.max(0, nextRefreshAtRef.current - now));
+    };
     tick();
     const timer = window.setInterval(tick, 1000);
     return () => window.clearInterval(timer);
   }, [activeExpiresAt]);
 
-  useEffect(() => {
-    if (!activeSessionId) return;
-    let cancelled = false;
-    const refresh = async () => {
-      if (document.visibilityState === 'hidden') return;
-      try {
-        const [list, currentSession] = await Promise.all([
-          readRequests(activeSessionId),
-          readSession(activeSessionId),
-        ]);
-        if (cancelled) return;
-        setRequests(list);
-        setSelectedId((current) => current && list.some((item) => item.id === current) ? current : list[0]?.id ?? null);
-        if (list.length && completedSessionIdRef.current !== activeSessionId) {
-          completedSessionIdRef.current = activeSessionId;
-          trackEvent('tool_completed', { tool: TOOL_ID.webhookInspector, locale });
-        }
-        if (currentSession) setSession(currentSession);
-        else {
-          window.sessionStorage.removeItem(SESSION_STORAGE_KEY);
-          setSession(null);
-          setRequests([]);
-          setSelectedId(null);
-          setError(ui.expired);
-        }
-      } catch {
-        // Polling failures do not interrupt the current inspection view.
+  const refreshSession = useCallback(async () => {
+    if (!activeSessionId || refreshInProgressRef.current || Date.now() < nextRefreshAtRef.current) return;
+
+    refreshInProgressRef.current = true;
+    nextRefreshAtRef.current = Date.now() + 10_000;
+    setRefreshCooldownMs(10_000);
+    setRefreshing(true);
+    setError('');
+
+    try {
+      const [list, currentSession] = await Promise.all([
+        readRequests(activeSessionId),
+        readSession(activeSessionId),
+      ]);
+      setRequests(list);
+      setSelectedId((current) => current && list.some((item) => item.id === current) ? current : list[0]?.id ?? null);
+      if (list.length && completedSessionIdRef.current !== activeSessionId) {
+        completedSessionIdRef.current = activeSessionId;
+        trackEvent('tool_completed', { tool: TOOL_ID.webhookInspector, locale });
       }
-    };
-    const timer = window.setInterval(() => { void refresh(); }, 3000);
-    return () => {
-      cancelled = true;
-      window.clearInterval(timer);
-    };
-  }, [activeSessionId, locale, readRequests, readSession, ui.expired]);
+      if (currentSession) setSession(currentSession);
+      else {
+        window.sessionStorage.removeItem(SESSION_STORAGE_KEY);
+        setSession(null);
+        setRequests([]);
+        setSelectedId(null);
+        setError(ui.expired);
+      }
+    } catch {
+      setError(ui.connectionError);
+    } finally {
+      refreshInProgressRef.current = false;
+      setRefreshing(false);
+    }
+  }, [activeSessionId, locale, readRequests, readSession, ui.connectionError, ui.expired]);
 
   useEffect(() => {
     if (!activeSessionId || !selectedId) {
@@ -440,15 +448,21 @@ export function WebhookInspectorTool({ locale }: { locale: AppLocale }) {
           <div className="grid min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-card lg:grid-cols-[minmax(250px,0.38fr)_minmax(0,0.62fr)]">
             <section aria-labelledby="webhook-requests-title" className="min-w-0 border-b border-slate-200 lg:border-b-0 lg:border-r">
               <div className="border-b border-slate-200 p-4">
-                <div className="flex items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <h2 id="webhook-requests-title" className="text-sm font-semibold text-slate-900">{ui.listTitle}</h2>
-                  {confirmClear ? <div className="flex items-center gap-1"><Button variant="ghost" onClick={() => setConfirmClear(false)} className="h-8 px-2 text-xs">{ui.cancel}</Button><Button variant="ghost" onClick={() => void clearRequests()} disabled={saving} className="h-8 px-2 text-xs text-rose-700">{ui.confirm}</Button></div> : <Button variant="ghost" onClick={() => setConfirmClear(true)} disabled={!requests.length} className="h-8 px-2 text-xs"><Trash2 size={13} className="mr-1" aria-hidden="true" />{ui.clear}</Button>}
+                  <div className="flex items-center gap-1">
+                    <Button variant="secondary" onClick={() => void refreshSession()} disabled={refreshing || refreshCooldownMs > 0} className="h-8 px-2 text-xs">
+                      <RefreshCw size={13} className={`mr-1 ${refreshing ? 'animate-spin' : ''}`} aria-hidden="true" />
+                      {refreshing ? ui.refreshing : refreshCooldownMs > 0 ? `${ui.refreshIn} ${Math.ceil(refreshCooldownMs / 1000)}s` : ui.refreshButton}
+                    </Button>
+                    {confirmClear ? <><Button variant="ghost" onClick={() => setConfirmClear(false)} className="h-8 px-2 text-xs">{ui.cancel}</Button><Button variant="ghost" onClick={() => void clearRequests()} disabled={saving} className="h-8 px-2 text-xs text-rose-700">{ui.confirm}</Button></> : <Button variant="ghost" onClick={() => setConfirmClear(true)} disabled={!requests.length} className="h-8 px-2 text-xs"><Trash2 size={13} className="mr-1" aria-hidden="true" />{ui.clear}</Button>}
+                  </div>
                 </div>
                 <label className="relative mt-3 block">
                   <Search size={15} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" aria-hidden="true" />
                   <Input value={search} onChange={(event) => setSearch(event.target.value)} placeholder={ui.search} className="h-10 pl-9" aria-label={ui.search} />
                 </label>
-                <p className="mt-2 text-[11px] text-slate-500">{ui.refresh}</p>
+                <p className="mt-2 text-[11px] text-slate-500">{ui.refreshHint}</p>
               </div>
               <div className="max-h-[460px] overflow-y-auto p-2 lg:max-h-[600px]">
                 {filteredRequests.length ? <ul className="space-y-1">{filteredRequests.map((item) => (

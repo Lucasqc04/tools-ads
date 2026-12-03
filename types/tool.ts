@@ -22,3 +22,15 @@ export type ToolDefinition = {
   contentBlocks: ContentBlock[];
   relatedToolIds: string[];
 };
+
+export type ToolCatalogEntry = Pick<
+  ToolDefinition,
+  | 'id'
+  | 'slug'
+  | 'name'
+  | 'shortDescription'
+  | 'category'
+  | 'primaryKeyword'
+  | 'secondaryKeywords'
+  | 'canonicalPath'
+>;
