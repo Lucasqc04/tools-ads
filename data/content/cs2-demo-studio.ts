@@ -352,8 +352,46 @@ const es: Cs2DemoStudioContent = {
 };
 
 const zh: Cs2DemoStudioContent = {
-  ...en,
   name: 'CS2 Demo Studio',
+  shortDescription: '在浏览器中读取 Counter-Strike 2 demo，查看事件和位置并比较回合；比赛文件不会上传。',
+  primaryKeyword: 'CS2 demo 查看器',
+  secondaryKeywords: ['免费 CS2 demo 分析器', '在线分析 CS2 demo', '浏览器版 CS2 回放查看器', 'CS2 demo 统计'],
+  searchIntent: '希望在本地复盘 CS2 比赛、查看事件并比较各回合站位的玩家和教练。',
+  seoTitle: '免费 CS2 Demo 查看器与分析器 | CS2 Demo Studio',
+  seoDescription: '在浏览器中打开 CS2 .dem 文件，查看回合、击杀、事件、统计和位置。文件仅在你的设备上处理。',
+  h1: '在浏览器中分析 CS2 Demo',
+  intro: '复盘 .dem 文件中的回合、事件、统计和位置。比赛在本机处理，不会离开你的设备。',
+  contentBlocks: [
+    {
+      title: 'CS2 demo 可以显示哪些内容',
+      paragraphs: [
+        'Demo 是比赛结束后可供复盘的记录文件。它可能包含地图、玩家、tick、击杀、下包以及服务器记录的其他事件。CS2 Demo Studio 在浏览器中读取这些数据，并按回合整理，方便查找比赛过程。',
+        '你可以打开多场比赛、浏览事件并比较回合。在支持雷达图的地图上叠加移动轨迹，并将绘图保存到地图坐标。训练播放列表可收集多场 demo 的精彩片段；战术板可安排五名队员和计划路线。记分板根据文件记录计算 K/D、ADR、HS%、每回合击杀和首杀，不会虚构 KAST。',
+      ],
+    },
+    {
+      title: '获取并打开 demo',
+      paragraphs: [
+        '在 Premier 和竞技模式中，通常可以在 CS2 比赛记录里下载比赛结束后的录像。FACEIT 比赛请使用其比赛页面提供的 demo。赛事 demo 可能由赛事组织方或转播平台发布。只下载你有权访问的比赛；如需重新分析，请保留原始文件。',
+        '将一个或多个 .dem、.dem.gz、.gz 或 .zip 文件拖入导入区域。解压和解析都在本机进行，每次处理一场比赛，结果保存在当前浏览器。完成后，在比赛库中选择回合，即可查看 2D 回放、事件和地图位置。',
+        '支持最大 512 MiB 的 Source 2 demo，包括含有效 demo 的 GZIP 和 ZIP 文件。暂不支持 BZIP2 和 Zstandard。ZIP 解压后的总数据也不得超过 512 MiB。',
+      ],
+    },
+    {
+      title: '隐私、地图与数据限制',
+      paragraphs: [
+        'Demo 由此设备上的 Web Worker 读取。文件、文件名、Steam ID、聊天、位置和笔记不会发送到服务器。如果使用可选搜索，搜索词会经过 Tools 服务器并发送到 FACEIT 官方 Data API，以查找公开元数据；系统还会使用临时连接标识限制过量请求。事件和位置样本保存在本浏览器的 IndexedDB 中。浏览器可能清理本地数据，请导出重要的 workspace。',
+        '2D 雷达使用已授权的矢量地图绘图，并针对 Mirage、Dust II、Anubis、Inferno、Ancient、Nuke、Cache 和 Cobblestone 单独校准。Nuke 仅显示上层；下层位置会隐藏。其他地图以 X/Y 坐标显示，不会套用未经确认的校准。坐标变换依据 CS2 build 26879581（2026 年 11 月 23 日）的 overview 数据，但仍需使用近期且获授权的 demo 进行视觉验证。工具不会自动识别地图报点名称。',
+      ],
+    },
+  ],
+  faq: [
+    { question: 'CS2 Demo Studio 会上传我的 demo 吗？', answer: '不会。Web Worker 在本机处理文件。网站不会上传 demo 或比赛数据。' },
+    { question: '可以打开哪些文件？', answer: '支持 Source 2 .dem、.dem.gz、.gz，以及包含 demo 的 .zip，最大 512 MiB。暂不支持 BZIP2 和 Zstandard。' },
+    { question: '哪些地图有 2D 雷达？', answer: 'Mirage、Dust II、Anubis、Inferno、Ancient、Nuke、Cache 和 Cobblestone。Nuke 仅显示上层。校准依据 CS2 build 26879581 的 overview 数据，仍待近期且获授权的 demo 验证。' },
+    { question: '之后回来还能看到我的比赛吗？', answer: '处理后的数据保存在此浏览器的 IndexedDB 中，浏览器可能会清理这些数据。导出 .cs2studio workspace 可保留笔记和比较设置。' },
+    { question: '搜索比赛时会发送什么信息？', answer: '使用可选搜索时，搜索词会发送到 Tools 服务器和 FACEIT 官方 Data API，以查询元数据。系统还会使用临时连接标识限制过量请求。Demo 文件不会上传。' },
+  ],
 };
 
 const contentByLocale: Record<AppLocale, Cs2DemoStudioContent> = { 'pt-br': ptBr, en, es, zh };
@@ -509,7 +547,7 @@ const esCopy: Cs2DemoStudioCopy = {
   replayTitle: 'Replay de la partida', round: 'Ronda', previousRound: 'Ronda anterior', nextRound: 'Siguiente ronda', play: 'Reproducir', pause: 'Pausar',
   rewind: 'Retroceder 5 s', forward: 'Avanzar 5 s', restart: 'Reiniciar', playbackSpeed: 'Velocidad', activePhase: 'Fase activa', timelineTitle: 'Eventos de la ronda',
   noEvents: 'No se registraron eventos en esta ronda.',
-  eventLabels: { round_start: 'Inicio de ronda', round_live: 'Fin del freeze time', round_end: 'Fin de ronda', player_death: 'Baja', player_hurt: 'Daño', weapon_fire: 'Disparo', bomb_planted: 'Bomba plantada', bomb_defused: 'Bomba desactivada', bomb_exploded: 'Bomba explotó', grenade_thrown: 'Granada lanzada', grenade_detonated: 'Granada detonada' },
+  eventLabels: { round_start: 'Início do round', round_live: 'Fim do freeze time', round_end: 'Fim do round', player_death: 'Abate', player_hurt: 'Dano', weapon_fire: 'Disparo', bomb_planted: 'Bomba plantada', bomb_defused: 'Bomba desarmada', bomb_exploded: 'Bomba explodiu', grenade_thrown: 'Granada lançada', grenade_detonated: 'Granada detonada' },
   compareTitle: 'MultiView', compareHint: 'Arrastra rondas de la biblioteca a los paneles. Cada demo conserva su propia escala de coordenadas.', syncLabel: 'Sincronizar por',
   syncOptions: { live_start: 'Inicio de fase activa', first_kill: 'Primera baja', bomb_plant: 'Plant de bomba', first_utility: 'Primera granada', independent: 'Reproducción independiente' },
   syncFallback: 'Este marcador no existe en la ronda; se usó el inicio de la fase activa.', panelEmpty: 'Suelta una ronda aquí', placeRound: 'Añadir ronda', panel: 'Panel',
@@ -534,6 +572,56 @@ const esCopy: Cs2DemoStudioCopy = {
   storageUsed: 'Almacenamiento usado', close: 'Cerrar',
 };
 
-const copyByLocale: Record<AppLocale, Cs2DemoStudioCopy> = { 'pt-br': ptBrCopy, en: enCopy, es: esCopy, zh: enCopy };
+const zhCopy: Cs2DemoStudioCopy = {
+  tabs: { library: '比赛库', explore: '探索比赛', replay: '回放', compare: '多视图', statistics: '统计', playlists: '播放列表', strategy: '战术板' },
+  roundFinderTitle: '查找回合', roundFinderHint: '按时间线文字或事件类型筛选回合。',
+  playlistsTitle: '训练播放列表', playlistNamePlaceholder: '播放列表名称', createPlaylist: '创建播放列表', selectPlaylist: '选择播放列表', addClip: '添加片段',
+  clipLength: '片段时长', clipComment: '教练备注', playClip: '播放片段', playPlaylist: '播放序列', moveClipUp: '上移片段', moveClipDown: '下移片段',
+  removeClip: '移除片段', deletePlaylist: '删除播放列表', exportPlaylist: '导出播放列表', playlistEmpty: '创建播放列表，收集多场 demo 中的片段。', playlistNoClips: '此播放列表还没有片段。', playlistSaved: '播放列表已保存。', clipAdded: '片段已加入播放列表。', playlistError: '无法保存播放列表。', clipDemoMissing: '导入此播放列表引用的 demo 后即可播放片段。',
+  strategyNew: '新建战术', strategyName: '战术名称', strategyMap: '地图', strategySide: '阵营', strategyCT: 'CT 方', strategyT: 'T 方', strategyPlayer: '队员', strategyRole: '职责',
+  strategyRoles: { entry: '突破手', support: '支援', lurk: '绕后', awper: '狙击手', caller: '指挥' }, strategyPlaceHint: '选择队员并点击地图放置标记。启用路线后，点击地图规划移动路径。',
+  strategyRouteMode: '绘制路线', strategyFinishRoute: '保存路线', strategyCancelRoute: '取消路线', strategyClear: '清空战术板', strategySave: '保存战术', strategyDelete: '删除战术', strategyNotes: '备注',
+  strategyDisclaimer: '此战术板用于制定计划，不会模拟 CS2 的物理效果或比赛结果。', strategyExport: '导出战术', strategySaved: '战术已保存在此浏览器。', strategyError: '无法保存战术。', strategyEmpty: '创建战术以开始规划。',
+  roundSearchLabel: '搜索事件、玩家或回合', eventFilterLabel: '事件类型', allEvents: '所有事件',
+  noMatchingRounds: '没有符合筛选条件的回合。', matchingRounds: '个回合符合条件',
+  shortcutsTitle: '键盘快捷键', shortcutsHint: '空格：播放/暂停 · ←/→：前后移动 5 秒 · J/K：切换回合 · +/-：调整速度 · R：重置 · Esc：暂停 · M：打开比赛库 · N：聚焦笔记。',
+  uploadTitle: '添加 demo', uploadHint: '拖入 .dem、.dem.gz、.gz 或 .zip 文件，也可以从设备中选择', chooseFiles: '打开 demo',
+  supportedFormats: '.dem、GZIP 或 ZIP · 最大 512 MiB · 本机解压', localProcessing: '本机处理',
+  storageNote: 'Demo 和笔记保存在此浏览器。可选搜索会查询 FACEIT 公开元数据。', libraryTitle: '本地比赛',
+  searchMatches: '搜索比赛', emptyLibrary: '比赛库为空', emptyLibraryHint: '添加 .dem、.dem.gz、.gz 或 .zip 文件以开始复盘。',
+  queueTitle: '导入队列', queuePaused: '当前比赛处理完成后会继续队列。', pauseQueue: '当前 demo 完成后暂停',
+  resumeQueue: '继续队列', cancelActive: '取消当前 demo', removeFromQueue: '从队列移除', moveUp: '上移', moveDown: '下移', retry: '重试',
+  statusQueued: '排队中', statusValidating: '正在验证', statusDecompressing: '正在解压', statusProcessing: '正在处理', statusReady: '已就绪', statusError: '出错', statusCancelled: '已取消',
+  errorUnsupportedFormat: '请使用 .dem、.dem.gz、.gz 或 .zip。暂不支持 BZIP2 和 Zstandard。', errorTooLarge: '文件超过此版本的 512 MiB 限制。', errorInvalidFile: '此文件似乎不是有效的 Source 2 demo。',
+  errorInvalidArchive: '无法从此压缩文件中提取有效 demo。', errorEmptyArchive: '此 ZIP 文件中没有 .dem 文件。', errorArchiveTooLarge: '解压后的数据将超过安全限制。', errorDecompressionUnavailable: '此浏览器无法解压 GZIP。请先在设备上解压 .dem，然后重试。',
+  errorProcessing: '无法解析此 demo。文件可能不完整，或包含解析器尚不支持的数据。', alreadyImported: '此 demo 已在比赛库中。', deleteCache: '删除缓存', confirmDelete: '删除此比赛的已处理数据吗？已保存的笔记会保留。',
+  importedOn: '导入时间', rounds: '回合', players: '玩家', duration: '时长', sampleCount: '样本',
+  samplesTruncated: '为安全起见，位置样本数量受到限制；移动轨迹可能会在回合结束前停止。', eventsTruncated: '为控制内存使用，部分事件已省略。', incompleteParse: 'Demo 仅完成部分解析；部分数据可能缺失。',
+  openReplay: '打开回放', openCompare: '比较回合', backToLibrary: '比赛库', replayTitle: '比赛回放', round: '回合', previousRound: '上一回合', nextRound: '下一回合', play: '播放', pause: '暂停',
+  rewind: '后退 5 秒', forward: '前进 5 秒', restart: '重新开始', playbackSpeed: '速度', activePhase: '活跃阶段', timelineTitle: '回合事件', noEvents: '此回合没有记录的事件。',
+  eventLabels: { round_start: '回合开始', round_live: '冻结时间结束', round_end: '回合结束', player_death: '击杀', player_hurt: '伤害', weapon_fire: '开火', bomb_planted: '已下包', bomb_defused: '已拆包', bomb_exploded: '炸弹爆炸', grenade_thrown: '投掷物已投出', grenade_detonated: '投掷物已引爆' },
+  compareTitle: '多视图', compareHint: '将比赛库中的回合拖入面板。每场 demo 使用各自的坐标比例。', syncLabel: '同步方式',
+  syncOptions: { live_start: '活跃阶段开始', first_kill: '首杀', bomb_plant: '下包', first_utility: '首个投掷物', independent: '独立播放' },
+  syncFallback: '此回合没有选定的同步事件，已改用活跃阶段开始。', panelEmpty: '将回合拖到这里', placeRound: '添加回合', panel: '面板',
+  coordinatesTitle: '2D 地图雷达', coordinatesNotice: '有校准数据时，demo 位置会显示在地图上。未支持的地图仍显示 X/Y 坐标平面；选择玩家可查看 Z 坐标。',
+  radarTitle: '2D 雷达', resetMapView: '居中地图', mapUnsupportedNotice: '{map} 暂无已校准的雷达图，位置仍会显示在 X/Y 坐标平面上。',
+  mapAssetLoading: '正在加载地图…', mapAssetFailed: '无法加载此地图图纸。', mapCalibrationNotice: '校准依据 CS2 build 26879581（2026 年 11 月 23 日）的 overview 数据；近期 demo 验证尚未完成。',
+  mapAttribution: '地图图纸：setpos.gg · CC BY 4.0', mapFloorNotice: 'Nuke：此图纸仅覆盖上层；Z 坐标低于 -495 的位置会隐藏。',
+  xAxis: 'X（游戏单位）', yAxis: 'Y（游戏单位）', positionLayer: '位置', trailLayer: '近期轨迹', heatmapLayer: '密度图', roundOverlay: '叠加其他回合',
+  drawPath: '画笔', drawArrow: '箭头', drawingColor: '线条颜色', drawingWidth: '线条宽度', undoDrawing: '撤销上一个绘图', drawingHint: '在地图上绘制并保存本回合路线。缩放或平移地图时，线条会保持在对应位置。', drawingColorBrand: '蓝色', drawingColorAccent: '橙色',
+  exportPng: '导出 PNG', imageExportComplete: '雷达图片已下载。', imageExportFailed: '无法创建图片。', exportWebm: '导出 WebM', cancelVideoExport: '取消导出', videoExportNote: '视频仅显示 2D 雷达，并在此浏览器中生成。导出会从当前播放位置录制到回合结束。',
+  videoExporting: '正在录制回放…', videoExportComplete: 'WebM 视频已下载。', videoExportCancelled: '已取消导出。', videoExportUnsupported: '此浏览器不支持将画布录制为 WebM。', videoExportFailed: '无法录制视频。', videoExportRestart: '请将播放位置移到回合结束之前再导出。',
+  heatmapSamples: '本回合的位置样本', teamPalette: '队伍颜色', paletteDefault: '蓝色和橙色', paletteMonochrome: '单色和形状',
+  ct: 'CT 方', t: 'T 方', alive: '存活', dead: '已淘汰', scoreboardTitle: '已记录的统计', player: '玩家', kills: '击杀', deaths: '死亡',
+  assists: '助攻', damage: '伤害', headshots: '爆头', kdRatio: 'K/D', adr: 'ADR', hsPercent: 'HS%', killsPerRound: '每回合击杀', openingKills: '首杀', utilityDamage: '投掷物伤害', flashed: '致盲敌人数', teamScore: '队伍比分',
+  statsMethodology: 'K/D、ADR、HS% 和每回合击杀根据已记录的总数计算；首杀依据每回合的首个死亡事件。由于缺少逐回合的补枪和助攻数据，因此不计算 KAST。',
+  noteTitle: '复盘笔记', notePlaceholder: '笔记标题', noteBodyPlaceholder: '这里需要复盘什么？', noteCategory: '类别', addNote: '保存笔记',
+  noNotes: '此比赛没有笔记。', deleteNote: '删除笔记', noteCategories: { positioning: '站位', utility: '投掷物', trade: '补枪', decision: '决策', positive: '精彩操作' },
+  theme: '工作区主题', themeOptions: { light: '浅色', dark: '深色', system: '跟随系统' }, exportWorkspace: '导出工作区', importWorkspace: '导入工作区',
+  workspaceImported: '工作区已导入。', workspaceExported: '工作区已下载。', workspaceInvalid: '工作区文件无效或不兼容。', workspaceTooLarge: '工作区文件超过大小限制。', noLocalDemos: '请导入此面板引用的 demo。', unknown: '未提供',
+  storageUsed: '已使用的存储空间', close: '关闭',
+};
+
+const copyByLocale: Record<AppLocale, Cs2DemoStudioCopy> = { 'pt-br': ptBrCopy, en: enCopy, es: esCopy, zh: zhCopy };
 
 export const getCs2DemoStudioCopy = (locale: AppLocale): Cs2DemoStudioCopy => copyByLocale[locale];

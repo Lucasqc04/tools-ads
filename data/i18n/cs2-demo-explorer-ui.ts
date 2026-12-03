@@ -288,6 +288,28 @@ const es: Cs2DemoExplorerCopy = {
   providerName: 'Fuente de metadatos',
 };
 
-const byLocale: Record<AppLocale, Cs2DemoExplorerCopy> = { 'pt-br': ptBr, en, es, zh: en };
+const zh: Cs2DemoExplorerCopy = {
+  title: '探索比赛',
+  intro: '搜索 FACEIT 玩家、队伍和赛事，并查看平台公开的比赛数据。',
+  searchPrivacy: '可选搜索会将输入的关键词发送给 FACEIT，以查找公开元数据。临时连接标识用于限制过量请求。Demo 和分析数据保留在你的设备上。',
+  queryLabel: '玩家、队伍、赛事或比赛链接',
+  queryPlaceholder: '例如：FalleN、FURIA 或 FACEIT 比赛链接',
+  searchKindLabel: '搜索类型', kinds: { player: '玩家', team: '队伍', tournament: '赛事' },
+  searchButton: '搜索', searching: '正在搜索…', minChars: '请输入至少 2 个字符。', queryTooLong: '搜索名称最多可输入 80 个字符。',
+  faceitReady: 'FACEIT 官方搜索可用。下载 demo 仍需单独授权。', faceitUnavailable: 'FACEIT 搜索暂不可用。你仍可从设备导入 demo。',
+  noResults: '此来源没有返回匹配结果。', searchError: '搜索失败。请重试或导入本地文件。', rateLimited: '已达到临时搜索限制，请稍后重试。',
+  noMatches: '此列表中没有比赛。', noTournaments: 'FACEIT 未列出此队伍的赛事。', loadMatches: '查看比赛', loadTournaments: '查看赛事', loading: '正在加载…',
+  matchesHeading: 'FACEIT 比赛', tournamentsHeading: '队伍赛事', matchDetails: '查看比赛详情', event: '赛事', score: '比分', region: '地区', played: '日期', demos: 'Demo',
+  demosAvailable: '来源显示此比赛有 demo', demosUnavailable: '来源显示此比赛没有 demo', demosUnknown: '来源未提供 demo 可用性信息', openSource: '在 FACEIT 打开比赛',
+  favorite: '加入收藏', unfavorite: '取消收藏', favoritesHeading: '收藏的比赛', emptyFavorites: '收藏的比赛会保存在此浏览器并显示在这里。',
+  collectionsHeading: '本地合集', collectionNameLabel: '合集名称', collectionNamePlaceholder: '例如：Mirage 复盘', createCollection: '创建合集', renameCollection: '重命名', selectCollection: '当前合集',
+  noCollections: '创建合集以整理需要复盘的比赛。', addToCollection: '添加到合集', removeFromCollection: '从合集移除', deleteCollection: '删除合集', confirmDeleteCollection: '要删除此本地合集吗？',
+  exportCollections: '导出', importCollections: '导入', collectionCreated: '合集已保存在此浏览器。', collectionUpdated: '合集已更新。', collectionDeleted: '合集已删除。', collectionImported: '合集已导入此浏览器。', collectionImportError: '无法导入此合集文件。', emptyCollection: '从搜索结果向此合集添加比赛。',
+  localImportTitle: '导入 demo', localImportHint: '如果无法直接下载，请从原始来源下载文件，再在此打开 .dem。', importFile: '选择 .dem 文件',
+  manualDownload: '如果有可用 demo，请从官方比赛页面下载。文件不会经过 Tools。', hltvManual: 'HLTV 链接需手动打开；此来源的自动查询已关闭。', unsupportedUrl: '服务器不会获取此链接。请按名称搜索，或手动打开原始来源。',
+  openFaceitProfile: '打开 FACEIT 个人资料', sourceFaceit: 'FACEIT', sourceHltv: 'HLTV', nextPage: '下一页', previousPage: '上一页', pageNumber: '页码', providerName: '元数据来源',
+};
+
+const byLocale: Record<AppLocale, Cs2DemoExplorerCopy> = { 'pt-br': ptBr, en, es, zh };
 
 export const getCs2DemoExplorerCopy = (locale: AppLocale): Cs2DemoExplorerCopy => byLocale[locale];

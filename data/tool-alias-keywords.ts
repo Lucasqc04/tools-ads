@@ -8,6 +8,7 @@ const baseKeywordsByTool: ToolKeywordMap = {
     'pt-br': ['revisar demo cs2', 'replay cs2 online'],
     en: ['review cs2 demo', 'analyze counter strike 2 demo'],
     es: ['revisar demo cs2', 'analizar partida cs2'],
+    zh: ['CS2 demo 查看器', 'CS2 demo 分析工具', 'CS2 比赛回放'],
   },
   'testador-de-webhook': {
     'pt-br': ['capturar webhook de teste', 'testar endpoint de webhook'],
