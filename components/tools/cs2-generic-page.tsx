@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import dynamic from 'next/dynamic';
 import { notFound } from 'next/navigation';
 import { JsonLd } from '@/components/shared/json-ld';
 import { Cs2ToolSuite } from '@/components/tools/cs2-tool-suite';
@@ -20,6 +21,10 @@ import { getDictionary } from '@/lib/i18n/dictionary';
 import { buildLocalizedMetadata } from '@/lib/seo';
 import { getCs2ToolConfigById } from '@/data/cs2/tools';
 import type { ToolDefinition } from '@/types/tool';
+
+const Cs2DemoStudioTool = dynamic(() =>
+  import('@/components/tools/cs2-demo-studio/cs2-demo-studio-tool').then((module) => module.Cs2DemoStudioTool),
+);
 
 export const buildCs2ToolMetadata = (locale: AppLocale, toolId: Cs2ToolId): Metadata => {
   const content = getCs2ToolContent(toolId, locale);
@@ -86,7 +91,9 @@ export function Cs2GenericToolPage({ locale, toolId }: Readonly<{ locale: AppLoc
         locale={locale}
         tool={localizedTool}
         relatedTools={relatedTools}
-        toolUi={<Cs2ToolSuite locale={locale} toolId={toolId} />}
+        toolUi={toolId === 'cs2-demo-studio'
+          ? <Cs2DemoStudioTool locale={locale} />
+          : <Cs2ToolSuite locale={locale} toolId={toolId} />}
       />
     </>
   );

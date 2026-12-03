@@ -133,6 +133,7 @@ import {
   type ToolAliasPage,
 } from '@/data/tool-alias-pages';
 import { getAudioVideoTranscriptionAliasContent } from '@/data/content/audio-video-transcription-aliases';
+import { getCs2DemoStudioAliasContent } from '@/data/content/cs2-demo-studio-aliases';
 import {
   getLocalizedUniversalConversionLandingContent,
   getUniversalConversionLandingBySlug,
@@ -153,6 +154,9 @@ import type { ToolDefinition } from '@/types/tool';
 
 const ImageConverterTool = dynamic(() =>
   import('@/components/tools/image-converter-tool').then((module) => module.ImageConverterTool),
+);
+const Cs2DemoStudioTool = dynamic(() =>
+  import('@/components/tools/cs2-demo-studio/cs2-demo-studio-tool').then((module) => module.Cs2DemoStudioTool),
 );
 const UniversalConverterTool = dynamic(() =>
   import('@/components/tools/universal-converter-tool').then((module) => module.UniversalConverterTool),
@@ -499,6 +503,7 @@ type ContextualLandingContent = {
   intro: string;
   seoTitle: string;
   seoDescription: string;
+  searchIntent?: string;
   keywords: string[];
   contentBlocks: ToolDefinition['contentBlocks'];
   faq: ToolDefinition['faq'];
@@ -713,6 +718,11 @@ const getContextualLandingContent = (
   page: ToolAliasPage,
   locale: AppLocale,
 ): ContextualLandingContent | undefined => {
+  if (page.toolSlug === 'cs2-demo-viewer') {
+    const content = getCs2DemoStudioAliasContent(page.slug, locale, page.keywordByLocale[locale]);
+    if (content) return content;
+  }
+
   const resolvers = [
     getAudioVideoTranscriptionAliasContext,
     getImageAliasContext,
@@ -878,6 +888,13 @@ const resolveSpecialAliasUi = (
   aliasPage: ToolAliasPage,
   context: RenderContext,
 ): AliasUiResolution | undefined => {
+  if (aliasPage.toolSlug === 'cs2-demo-viewer') {
+    return {
+      toolUi: <Cs2DemoStudioTool locale={context.locale} />,
+      focusedSection: null,
+    };
+  }
+
   if (aliasPage.toolSlug === 'crypto-unit-converter') {
     return resolveCryptoAliasUi(aliasPage, context);
   }
@@ -1640,7 +1657,7 @@ const renderToolAliasLandingPage = (
     canonicalPath,
     primaryKeyword,
     secondaryKeywords,
-    searchIntent: aliasContent.searchIntent,
+    searchIntent: contextualContent?.searchIntent ?? aliasContent.searchIntent,
     contentBlocks: contextualContent?.contentBlocks ?? baseTool.contentBlocks,
     faq: contextualContent?.faq ?? baseTool.faq,
   };

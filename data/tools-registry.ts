@@ -308,6 +308,7 @@ const cs2ToolIds: Cs2ToolId[] = [
   'cs2-competitive-config',
   'cs2-tournament-safe-config',
   'cs2-fun-commands',
+  'cs2-demo-studio',
 ];
 
 const cs2ToolRelatedById: Record<Cs2ToolId, string[]> = {
@@ -394,6 +395,10 @@ const cs2ToolRelatedById: Record<Cs2ToolId, string[]> = {
     'cs2-bot-commands',
     'cs2-practice-config',
     'cs2-autoexec-generator',
+  ],
+  'cs2-demo-studio': [
+    'cs2-crosshair-codes',
+    'cs2-practice-commands',
   ],
 };
 

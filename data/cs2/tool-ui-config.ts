@@ -237,6 +237,21 @@ export const cs2ToolUiConfigs: Record<Cs2ToolId, Cs2ToolUiConfig> = {
     showFpsGenerator: false,
     showVolumeGenerator: false,
   },
+  'cs2-demo-studio': {
+    toolId: 'cs2-demo-studio',
+    commandCategories: [],
+    presetCategories: [],
+    showOnlySafeByDefault: false,
+    showOnlyLocalByDefault: false,
+    showOnlyRecommendedByDefault: false,
+    showAutoexecGenerator: false,
+    showRadarGenerator: false,
+    showHudColorGenerator: false,
+    showViewmodelGenerator: false,
+    showFpsGenerator: false,
+    showVolumeGenerator: false,
+    showBindGenerator: false,
+  },
 };
 
 export const getCs2ToolUiConfig = (toolId: Cs2ToolId): Cs2ToolUiConfig =>

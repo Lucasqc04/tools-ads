@@ -1,6 +1,9 @@
 import type { AppLocale } from '@/lib/i18n/config';
 import type { ContentBlock, FaqItem } from '@/types/content';
 import type { Cs2ToolId } from '@/data/cs2/tools';
+import { getCs2DemoStudioContent } from '@/data/content/cs2-demo-studio';
+
+type ExistingCs2ToolId = Exclude<Cs2ToolId, 'cs2-demo-studio'>;
 
 export type Cs2ToolLocaleContent = {
   name: string;
@@ -875,7 +878,7 @@ const buildFaq = (locale: AppLocale, mode: ToolContentMode): FaqItem[] => {
   return base.slice(0, 5);
 };
 
-const seedByToolId: Record<Cs2ToolId, ToolSeed> = {
+const seedByToolId: Record<ExistingCs2ToolId, ToolSeed> = {
   'cs2-practice-commands': {
     mode: 'practice_commands',
     localized: {
@@ -2001,7 +2004,7 @@ type Cs2PtBrToolContent = {
  * configuração de cada página (data/cs2/tool-ui-config.ts) e dos geradores
  * em components/tools/cs2-shared-ui.tsx.
  */
-const ptBrContentByToolId: Record<Cs2ToolId, Cs2PtBrToolContent> = {
+const ptBrContentByToolId: Record<ExistingCs2ToolId, Cs2PtBrToolContent> = {
   'cs2-practice-commands': {
     contentBlocks: [
       {
@@ -2728,7 +2731,7 @@ const ptBrContentByToolId: Record<Cs2ToolId, Cs2PtBrToolContent> = {
   },
 };
 
-const buildContent = (toolId: Cs2ToolId, locale: AppLocale): Cs2ToolLocaleContent => {
+const buildContent = (toolId: ExistingCs2ToolId, locale: AppLocale): Cs2ToolLocaleContent => {
   const seed = seedByToolId[toolId];
   const entry = seed.localized[locale];
 
@@ -2751,4 +2754,4 @@ const buildContent = (toolId: Cs2ToolId, locale: AppLocale): Cs2ToolLocaleConten
 };
 
 export const getCs2ToolContent = (toolId: Cs2ToolId, locale: AppLocale): Cs2ToolLocaleContent =>
-  buildContent(toolId, locale);
+  toolId === 'cs2-demo-studio' ? getCs2DemoStudioContent(locale) : buildContent(toolId, locale);

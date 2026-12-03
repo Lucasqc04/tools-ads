@@ -4,6 +4,11 @@ type LocaleKeywordMap = Partial<Record<AppLocale, string[]>>;
 type ToolKeywordMap = Record<string, LocaleKeywordMap>;
 
 const baseKeywordsByTool: ToolKeywordMap = {
+  'cs2-demo-viewer': {
+    'pt-br': ['revisar demo cs2', 'replay cs2 online'],
+    en: ['review cs2 demo', 'analyze counter strike 2 demo'],
+    es: ['revisar demo cs2', 'analizar partida cs2'],
+  },
   'testador-de-webhook': {
     'pt-br': ['capturar webhook de teste', 'testar endpoint de webhook'],
     en: ['webhook request inspector', 'test a webhook endpoint'],

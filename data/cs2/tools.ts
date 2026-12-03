@@ -14,7 +14,8 @@ export type Cs2ToolId =
   | 'cs2-autoexec-generator'
   | 'cs2-competitive-config'
   | 'cs2-tournament-safe-config'
-  | 'cs2-fun-commands';
+  | 'cs2-fun-commands'
+  | 'cs2-demo-studio';
 
 export type Cs2ToolConfig = {
   id: Cs2ToolId;
@@ -172,6 +173,16 @@ export const cs2ToolConfigs: Cs2ToolConfig[] = [
     },
     softwareCategory: 'UtilitiesApplication',
   },
+  {
+    id: 'cs2-demo-studio',
+    slugByLocale: {
+      'pt-br': 'analisador-de-demo-cs2',
+      en: 'cs2-demo-viewer',
+      es: 'visor-de-demos-cs2',
+      zh: 'cs2-demo-viewer',
+    },
+    softwareCategory: 'SportsApplication',
+  },
 ];
 
 export const cs2ToolNavigationItems: Cs2ToolNavItem[] = [
@@ -299,6 +310,15 @@ export const cs2ToolNavigationItems: Cs2ToolNavItem[] = [
       en: 'Fun',
       es: 'Fun',
       zh: 'Fun',
+    },
+  },
+  {
+    id: 'cs2-demo-studio',
+    labelByLocale: {
+      'pt-br': 'Demo Studio',
+      en: 'Demo Studio',
+      es: 'Demo Studio',
+      zh: 'Demo Studio',
     },
   },
 ];

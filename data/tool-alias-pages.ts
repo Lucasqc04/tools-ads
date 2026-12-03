@@ -64,6 +64,7 @@ const ROOT_RESERVED_SLUGS = new Set<string>([
 
 const DEFAULT_MAX_ALIASES_PER_LOCALE = 4;
 const MAX_ALIASES_BY_TOOL: Record<string, number> = {
+  'cs2-demo-viewer': 3,
   'criador-de-timelapse': 7,
   'estourador-de-audio': 7,
   'transcricao-de-audio-e-video': 5,

@@ -9,6 +9,7 @@
     "lint": "eslint . --ext .ts,.tsx",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "cs2:parser:update": "node scripts/update-cs2-parser.mjs",
     "code-converter:college-suite": "sucrase-node scripts/code-converter-college-suite.ts",
     "code-converter:college-suite:update": "sucrase-node scripts/code-converter-college-suite.ts --update"
   },
@@ -42,6 +43,7 @@
     "canvas-confetti": "^1.9.4",
     "cron-parser": "^5.5.0",
     "cronstrue": "^3.14.0",
+    "cs2parser": "3.0.0",
     "docx": "^9.6.1",
     "ecpair": "^3.0.1",
     "exifr": "^7.1.3",

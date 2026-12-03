@@ -61,6 +61,7 @@ export const TOOL_ID = {
   keyboardShortcuts: 'keyboard_shortcuts',
   gamerUsernameGenerator: 'gamer_username_generator',
   cs2CrosshairCodes: 'cs2_crosshair_codes',
+  cs2DemoStudio: 'cs2_demo_studio',
   gtaCheatCodes: 'gta_cheat_codes',
   ipDiscovery: 'descobrir_ip_publico',
   tempEmail: 'email_temporario',
