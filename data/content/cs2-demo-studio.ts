@@ -547,7 +547,7 @@ const esCopy: Cs2DemoStudioCopy = {
   replayTitle: 'Replay de la partida', round: 'Ronda', previousRound: 'Ronda anterior', nextRound: 'Siguiente ronda', play: 'Reproducir', pause: 'Pausar',
   rewind: 'Retroceder 5 s', forward: 'Avanzar 5 s', restart: 'Reiniciar', playbackSpeed: 'Velocidad', activePhase: 'Fase activa', timelineTitle: 'Eventos de la ronda',
   noEvents: 'No se registraron eventos en esta ronda.',
-  eventLabels: { round_start: 'Início do round', round_live: 'Fim do freeze time', round_end: 'Fim do round', player_death: 'Abate', player_hurt: 'Dano', weapon_fire: 'Disparo', bomb_planted: 'Bomba plantada', bomb_defused: 'Bomba desarmada', bomb_exploded: 'Bomba explodiu', grenade_thrown: 'Granada lançada', grenade_detonated: 'Granada detonada' },
+  eventLabels: { round_start: 'Inicio de ronda', round_live: 'Fin del freeze time', round_end: 'Fin de ronda', player_death: 'Baja', player_hurt: 'Daño', weapon_fire: 'Disparo', bomb_planted: 'Bomba plantada', bomb_defused: 'Bomba desactivada', bomb_exploded: 'Bomba explotó', grenade_thrown: 'Granada lanzada', grenade_detonated: 'Granada detonada' },
   compareTitle: 'MultiView', compareHint: 'Arrastra rondas de la biblioteca a los paneles. Cada demo conserva su propia escala de coordenadas.', syncLabel: 'Sincronizar por',
   syncOptions: { live_start: 'Inicio de fase activa', first_kill: 'Primera baja', bomb_plant: 'Plant de bomba', first_utility: 'Primera granada', independent: 'Reproducción independiente' },
   syncFallback: 'Este marcador no existe en la ronda; se usó el inicio de la fase activa.', panelEmpty: 'Suelta una ronda aquí', placeRound: 'Añadir ronda', panel: 'Panel',
