@@ -1069,25 +1069,27 @@ export const toolsRegistry: ToolDefinition[] = [
   {
     id: 'video-downloader',
     slug: 'video-downloader',
-    name: 'Baixar Vídeos do X e Mídia do Pinterest',
+    name: 'Baixar Vídeos do X, Pinterest e Links Diretos',
     shortDescription:
-      'Cole um link público do X ou um pin do Pinterest para abrir e salvar vídeos e imagens no celular ou computador, sem cadastro.',
+      'Cole um link público do X ou Pinterest, ou o endereço direto de um arquivo de vídeo, para salvar no celular ou computador.',
     category: 'utility',
     primaryKeyword: 'baixar vídeo online grátis',
     secondaryKeywords: [
       'baixar vídeo pelo link',
       'baixador de vídeos online',
       'salvar vídeo do twitter e pinterest',
+      'baixar vídeo de link direto',
+      'baixar arquivo mp4 por url',
       'baixar vídeo sem aplicativo',
       'extrair áudio mp3 de vídeo',
       'baixar imagem do pinterest',
     ],
     searchIntent:
-      'Pessoas que querem salvar um vídeo público do X ou uma imagem ou vídeo de um pin público do Pinterest.',
-    seoTitle: 'Baixar Vídeos do X e Pinterest e Imagens de Pins',
+      'Pessoas que querem salvar um vídeo público do X, um pin público do Pinterest ou um arquivo de vídeo por seu link direto.',
+    seoTitle: 'Baixar Vídeos do X, Pinterest e Links Diretos',
     seoDescription:
-      'Cole um link público do X ou Pinterest para abrir vídeos e imagens no navegador. Grátis, sem cadastro e sem instalar nada.',
-    h1: 'Baixar Vídeos do X e Pinterest e Imagens de Pins',
+      'Baixe vídeos públicos do X, vídeos e imagens do Pinterest e arquivos MP4, WebM, MOV e mais por link direto. Grátis e sem cadastro.',
+    h1: 'Baixar Vídeos do X, Pinterest e Links Diretos',
     intro: videoDownloaderIntro,
     canonicalPath: '/tools/video-downloader',
     faq: videoDownloaderFaq,

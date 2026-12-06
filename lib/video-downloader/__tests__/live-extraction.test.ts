@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { probeContentLength } from '../client';
 import { extractVideo } from '../extract';
 
 /**
@@ -17,22 +18,39 @@ const probeMedia = async (url: string) => {
     status: response.status,
     contentType: response.headers.get('content-type'),
     allowOrigin: response.headers.get('access-control-allow-origin'),
+    contentRange: response.headers.get('content-range'),
   };
 };
 
 live('live extraction', () => {
+  it('Direct link: public MP4 can be read by the browser when the source allows CORS', async () => {
+    const result = await extractVideo('https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4');
+    const probe = await probeMedia(result.formats[0].url);
+    console.log('Direct', { title: result.title, format: result.formats[0].container, probe });
+
+    expect(result.platform).toBe('direct');
+    expect(result.browserDownload).toBe('fetch');
+    expect([200, 206]).toContain(probe.status);
+    expect(probe.contentType).toContain('video/mp4');
+    expect(probe.allowOrigin).toBeTruthy();
+  }, 30000);
+
   it('X: public video post returns playable MP4s readable by the browser (CORS)', async () => {
     const result = await extractVideo('https://x.com/NASA/status/2042756933686337713');
     const mp4s = result.formats.filter((format) => format.kind === 'progressive');
 
     expect(mp4s.length).toBeGreaterThanOrEqual(3);
     const best = mp4s[0];
+    const exactSize = await probeContentLength(best);
     const probe = await probeMedia(best.url);
-    console.log('X', { title: result.title, durationSeconds: result.durationSeconds, qualities: mp4s.map((f) => f.quality), probe });
+    console.log('X', { title: result.title, durationSeconds: result.durationSeconds, qualities: mp4s.map((f) => f.quality), exactSize, probe });
 
     expect([200, 206]).toContain(probe.status);
     expect(probe.contentType).toContain('video/mp4');
     expect(probe.allowOrigin).toBe('https://tools.lucasqc.com');
+    const rangeTotal = Number(probe.contentRange?.split('/')[1]);
+    expect(exactSize).toBeGreaterThan(0);
+    expect(exactSize).toBe(rangeTotal);
   }, 30000);
 
   it('X: legacy twitter.com link with /video/1 suffix works', async () => {

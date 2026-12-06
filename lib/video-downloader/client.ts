@@ -1,14 +1,16 @@
-import type { ExtractionErrorCode, ExtractionResponse, ExtractionSuccess, VideoFormat } from './types';
+import type { DownloadableVideoContainer, ExtractionErrorCode, ExtractionResponse, ExtractionSuccess, VideoFormat } from './types';
 
 /** Browser-side helpers: analyse a link through the API, then fetch the media straight from its CDN. */
 
 export class DownloadError extends Error {
   readonly kind: 'cancelled' | 'blocked' | 'http' | 'too_large' | 'empty';
+  readonly status?: number;
 
-  constructor(kind: DownloadError['kind'], message?: string) {
+  constructor(kind: DownloadError['kind'], message?: string, status?: number) {
     super(message ?? kind);
     this.name = 'DownloadError';
     this.kind = kind;
+    this.status = status;
   }
 }
 
@@ -82,7 +84,7 @@ export const downloadMedia = async (
   }
 
   if (!response.ok || !response.body) {
-    throw new DownloadError('http');
+    throw new DownloadError('http', undefined, response.status);
   }
 
   const declared = Number(response.headers.get('content-length'));
@@ -129,6 +131,38 @@ export const downloadMedia = async (
   return new Blob(chunks as BlobPart[], { type: format.mimeType });
 };
 
+/**
+ * Reads the exact object length from X's public media CDN without transferring the video.
+ * Other providers are omitted because their media hosts do not expose a usable CORS HEAD response.
+ */
+export const probeContentLength = async (
+  format: Pick<VideoFormat, 'url'>,
+  signal?: AbortSignal,
+): Promise<number | null> => {
+  let url: URL;
+  try {
+    url = new URL(format.url);
+  } catch {
+    return null;
+  }
+  if (url.protocol !== 'https:' || url.hostname !== 'video.twimg.com') return null;
+
+  try {
+    const response = await fetch(url, {
+      method: 'HEAD',
+      signal,
+      credentials: 'omit',
+      referrerPolicy: 'no-referrer',
+      cache: 'no-store',
+    });
+    if (!response.ok) return null;
+    const value = Number(response.headers.get('content-length'));
+    return Number.isSafeInteger(value) && value > 0 ? value : null;
+  } catch {
+    return null;
+  }
+};
+
 const slugify = (value: string, maxLength: number): string =>
   value
     .normalize('NFD')
@@ -141,7 +175,7 @@ const slugify = (value: string, maxLength: number): string =>
 
 export const buildDownloadFileName = (
   parts: { platform: string; title: string; quality?: string },
-  extension: 'mp4' | 'mp3' | 'm4a',
+  extension: DownloadableVideoContainer | 'mp3' | 'm4a',
 ): string => {
   const base = [parts.platform, slugify(parts.title, 40) || 'video', parts.quality ? slugify(parts.quality, 10) : '']
     .filter(Boolean)

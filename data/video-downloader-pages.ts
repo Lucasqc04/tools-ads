@@ -1,11 +1,11 @@
 import { videoDownloaderPlatformContent, type VideoDownloaderPlatformContent } from '@/data/content/video-downloader-platforms';
 import { buildLocalePathMap, localizePath, type AppLocale } from '@/lib/i18n/config';
-import { platformDisplayNames } from '@/lib/video-downloader/platforms';
+import { getPlatformDisplayName, platformDisplayNames } from '@/lib/video-downloader/platforms';
 import type { VideoPlatformId } from '@/lib/video-downloader/types';
 
 /**
- * Child pages of the video downloader. A platform is listed here only when its
- * extractor is implemented and was verified against real public posts
+ * Child pages of the video downloader. A platform or direct-file type is listed
+ * here only when its extractor is implemented and verified against public media
  * (see lib/video-downloader/__tests__/live-extraction.test.ts).
  */
 export type VideoDownloaderPlatformPage = {
@@ -17,7 +17,7 @@ export type VideoDownloaderPlatformPage = {
 export const VIDEO_DOWNLOADER_BASE_PATH = '/tools/video-downloader';
 
 export const videoDownloaderPlatformPages: VideoDownloaderPlatformPage[] = (
-  ['twitter', 'pinterest'] as const
+  ['twitter', 'pinterest', 'direct'] as const
 ).map((id) => ({ slug: id, platformId: id, name: platformDisplayNames[id] }));
 
 export const getVideoDownloaderPlatformPage = (slug: string): VideoDownloaderPlatformPage | undefined =>
@@ -50,6 +50,6 @@ export const getVideoDownloaderPlatformLinks = (
     .map((page) => ({
       slug: page.slug,
       path: getVideoDownloaderPlatformPath(page, locale),
-      name: page.name,
+      name: getPlatformDisplayName(page.platformId, locale),
       description: getLocalizedVideoDownloaderPlatformContent(page, locale).title,
     }));

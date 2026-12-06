@@ -73,6 +73,29 @@ describe('extractVideo orchestration', () => {
     expect(result.thumbnail).toBeUndefined();
   });
 
+  it('sanitizes every URL in a multi-media result before it reaches the browser', async () => {
+    const mediaItems = [
+      {
+        id: 'media-1',
+        mediaType: 'video' as const,
+        thumbnail: 'https://pbs.twimg.com/good.jpg',
+        formats: [format('https://video.twimg.com/first.mp4')],
+      },
+      {
+        id: 'media-2',
+        mediaType: 'video' as const,
+        thumbnail: 'https://evil.example/tracker.jpg',
+        formats: [format('https://evil.example/steal.mp4')],
+      },
+    ];
+    const extractor = makeExtractor(async () => ({ ...good, mediaItems }));
+    const result = await extractVideo('https://x.com/a/status/1', { extractors: () => extractor });
+
+    expect(result.mediaItems).toHaveLength(1);
+    expect(result.mediaItems?.[0]).toMatchObject({ id: 'media-1', thumbnail: 'https://pbs.twimg.com/good.jpg' });
+    expect(result.mediaItems?.[0].formats[0].url).toBe('https://video.twimg.com/first.mp4');
+  });
+
   it('propagates typed provider errors', async () => {
     const extractor = makeExtractor(async () => {
       throw new ExtractionError('media_unavailable');

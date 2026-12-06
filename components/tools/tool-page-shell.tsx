@@ -72,19 +72,19 @@ export function ToolPageShell({
     'video-downloader': {
       'pt-br': {
         title: 'Privacidade da mídia',
-        text: 'O link é enviado ao servidor para localizar a mídia pública. O vídeo ou a imagem abre direto da plataforma no seu navegador e não é incluído nos eventos de análise.',
+        text: 'O link é enviado ao servidor para localizar ou identificar a mídia. O arquivo é obtido diretamente da plataforma ou do endereço de origem, não é armazenado pelo site e não é incluído nos eventos de análise.',
       },
       en: {
         title: 'Media privacy',
-        text: 'The link is sent to the server to locate public media. The video or image opens directly from the platform in your browser and is not included in analytics events.',
+        text: 'The link is sent to the server to locate or identify media. The file is retrieved directly from the platform or source address, is not stored by the site and is not included in analytics events.',
       },
       es: {
         title: 'Privacidad del contenido',
-        text: 'El enlace se envía al servidor para localizar contenido público. El video o la imagen se abre directamente desde la plataforma en tu navegador y no se incluye en los eventos de análisis.',
+        text: 'El enlace se envía al servidor para localizar o identificar el contenido. El archivo se obtiene directamente de la plataforma o dirección de origen, el sitio no lo almacena ni lo incluye en los eventos de análisis.',
       },
       zh: {
         title: 'Media privacy',
-        text: 'The link is sent to the server to locate public media. The video or image opens directly from the platform in your browser and is not included in analytics events.',
+        text: 'The link is sent to the server to locate or identify media. The file is retrieved directly from the platform or source address, is not stored by the site and is not included in analytics events.',
       },
     },
     'celular-como-webcam': {

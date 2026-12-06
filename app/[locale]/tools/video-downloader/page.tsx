@@ -21,16 +21,16 @@ const toolSlug = 'video-downloader';
 
 const platformsSectionCopy: Record<AppLocale, { title: string; description: string }> = {
   'pt-br': {
-    title: 'Baixar vídeo por plataforma',
-    description: 'Instruções e limitações específicas de cada serviço, usando a mesma ferramenta.',
+    title: 'Baixar vídeo por plataforma ou link direto',
+    description: 'Instruções e limites de cada tipo de link, usando a mesma ferramenta.',
   },
   en: {
-    title: 'Download videos by platform',
-    description: 'Instructions and limits specific to each service, using the same tool.',
+    title: 'Download by platform or direct link',
+    description: 'Instructions and limits for each link type, using the same tool.',
   },
   es: {
-    title: 'Descargar videos por plataforma',
-    description: 'Instrucciones y límites específicos de cada servicio, con la misma herramienta.',
+    title: 'Descargar por plataforma o enlace directo',
+    description: 'Instrucciones y límites de cada tipo de enlace con la misma herramienta.',
   },
   zh: {
     title: 'Download videos by platform',

@@ -1,7 +1,7 @@
 import { ExtractionError } from '../errors';
 import { platformHostMatchers } from '../platforms';
 import { safeFetchText } from '../safe-fetch';
-import type { ProviderExtraction, VideoExtractor, VideoFormat } from '../types';
+import type { ExtractedMediaItem, ProviderExtraction, VideoExtractor, VideoFormat } from '../types';
 
 const SYNDICATION_HOST = 'cdn.syndication.twimg.com';
 const MAX_JSON_BYTES = 512 * 1024;
@@ -15,8 +15,9 @@ type SyndicationVariant = {
 };
 
 type SyndicationMedia = {
-  type?: string;
+  type?: 'photo' | 'video' | 'animated_gif' | string;
   media_url_https?: string;
+  original_info?: { width?: number; height?: number };
   video_info?: {
     duration_millis?: number;
     variants?: SyndicationVariant[];
@@ -48,13 +49,17 @@ const cleanTweetText = (text: string | undefined): string => {
   return collapsed.length > 140 ? `${collapsed.slice(0, 137)}...` : collapsed;
 };
 
-const toVideoFormats = (variants: SyndicationVariant[], isGif: boolean): VideoFormat[] => {
+const toVideoFormats = (variants: SyndicationVariant[], isGif: boolean, mediaId: string): VideoFormat[] => {
   const formats: VideoFormat[] = [];
+  const seenUrls = new Set<string>();
 
   variants.forEach((variant) => {
     if (!variant.url) {
       return;
     }
+
+    if (seenUrls.has(variant.url)) return;
+    seenUrls.add(variant.url);
 
     if (variant.content_type === 'video/mp4') {
       const size = variant.url.match(/\/(\d{2,5})x(\d{2,5})\//);
@@ -63,7 +68,7 @@ const toVideoFormats = (variants: SyndicationVariant[], isGif: boolean): VideoFo
       const quality = height ? `${Math.min(width ?? height, height)}p` : undefined;
 
       formats.push({
-        id: `mp4-${height ?? variant.bitrate ?? formats.length}`,
+        id: `${mediaId}-mp4-${height ?? variant.bitrate ?? formats.length}`,
         kind: 'progressive',
         quality,
         container: 'mp4',
@@ -80,7 +85,7 @@ const toVideoFormats = (variants: SyndicationVariant[], isGif: boolean): VideoFo
 
     if (variant.content_type === 'application/x-mpegURL') {
       formats.push({
-        id: 'hls',
+        id: `${mediaId}-hls`,
         kind: 'hls',
         container: 'm3u8',
         mimeType: 'application/x-mpegURL',
@@ -94,44 +99,100 @@ const toVideoFormats = (variants: SyndicationVariant[], isGif: boolean): VideoFo
   return formats.sort((a, b) => (b.height ?? 0) - (a.height ?? 0));
 };
 
+const mediaKey = (media: SyndicationMedia): string | null => {
+  const candidate = media.media_url_https ?? media.video_info?.variants?.find((variant) => variant.content_type === 'video/mp4')?.url;
+  if (!candidate) return null;
+  try {
+    const url = new URL(candidate);
+    return `${url.hostname}${url.pathname}`;
+  } catch {
+    return candidate;
+  }
+};
+
+const toMediaItem = (media: SyndicationMedia, index: number): ExtractedMediaItem | null => {
+  const id = `media-${index + 1}`;
+  if (media.type === 'photo') {
+    if (!media.media_url_https) return null;
+    const width = media.original_info?.width;
+    const height = media.original_info?.height;
+    return {
+      id,
+      mediaType: 'image',
+      thumbnail: media.media_url_https,
+      formats: [
+        {
+          id: `${id}-image`,
+          kind: 'progressive',
+          quality: width && height ? `${width}×${height}` : undefined,
+          container: 'jpg',
+          mimeType: 'image/jpeg',
+          width,
+          height,
+          hasVideo: false,
+          hasAudio: false,
+          url: media.media_url_https,
+        },
+      ],
+    };
+  }
+
+  if ((media.type !== 'video' && media.type !== 'animated_gif') || !media.video_info?.variants?.length) return null;
+
+  const isGif = media.type === 'animated_gif';
+  const durationMillis = media.video_info.duration_millis;
+  return {
+    id,
+    mediaType: 'video',
+    thumbnail: media.media_url_https,
+    durationSeconds: durationMillis ? Math.round(durationMillis / 100) / 10 : undefined,
+    formats: toVideoFormats(media.video_info.variants, isGif, id),
+  };
+};
+
 export const parseTweetMedia = (tweet: SyndicationTweet): ProviderExtraction => {
   if (tweet.__typename === 'TweetTombstone') {
     throw new ExtractionError('media_unavailable');
   }
 
-  const videos = (tweet.mediaDetails ?? []).filter(
-    (media) =>
-      (media.type === 'video' || media.type === 'animated_gif') &&
-      (media.video_info?.variants?.length ?? 0) > 0,
-  );
+  const seenMedia = new Set<string>();
+  const mediaItems = (tweet.mediaDetails ?? []).flatMap((media, index) => {
+    const key = mediaKey(media);
+    if (key && seenMedia.has(key)) return [];
+    if (key) seenMedia.add(key);
+    const item = toMediaItem(media, index);
+    return item ? [item] : [];
+  });
+  const videos = mediaItems.filter((item) => item.mediaType === 'video' && item.formats.length > 0);
 
   if (!videos.length) {
     throw new ExtractionError('no_video_found');
   }
 
-  const media = videos[0];
-  const isGif = media.type === 'animated_gif';
-  const formats = toVideoFormats(media.video_info?.variants ?? [], isGif);
+  const primary = videos[0];
+  const formats = primary.formats;
 
   if (!formats.length) {
     throw new ExtractionError('no_video_found');
   }
 
   const screenName = tweet.user?.screen_name;
-  const durationMillis = media.video_info?.duration_millis;
 
   return {
     mediaType: 'video',
     sourceUrl: '',
     title: cleanTweetText(tweet.text) || (screenName ? `@${screenName}` : 'X video'),
     author: tweet.user?.name || (screenName ? `@${screenName}` : undefined),
-    thumbnail: media.media_url_https,
-    durationSeconds: durationMillis ? Math.round(durationMillis / 100) / 10 : undefined,
+    thumbnail: primary.thumbnail,
+    durationSeconds: primary.durationSeconds,
     formats,
+    mediaItems: mediaItems.length > 1 ? mediaItems : undefined,
     browserDownload: 'fetch',
     notes: [
-      ...(videos.length > 1 ? (['multiple_media_only_first'] as const) : []),
-      ...(isGif ? (['gif_without_audio'] as const) : []),
+      ...(videos.some((item) => {
+        const sourceIndex = Number(item.id.replace('media-', '')) - 1;
+        return tweet.mediaDetails?.[sourceIndex]?.type === 'animated_gif';
+      }) ? (['gif_without_audio'] as const) : []),
     ],
   };
 };

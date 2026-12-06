@@ -58,6 +58,8 @@ describe('detectPlatform', () => {
     ['https://www.pinterest.com/pin/123456789/', 'pinterest'],
     ['https://br.pinterest.com/pin/123456789/', 'pinterest'],
     ['https://pin.it/abc123', 'pinterest'],
+    ['https://media.example.com/video.mp4?download=1', 'direct'],
+    ['https://cdn.example.net/clip.WEBM', 'direct'],
   ])('maps %s to %s', (input, expected) => {
     expect(detectPlatform(parseUserUrl(input)).id).toBe(expected);
   });
@@ -67,7 +69,7 @@ describe('detectPlatform', () => {
     'https://x.com.evil.com/a/status/1',
     'https://notx.com/a/status/1',
     'https://pinterest.com.evil.io/pin/1',
-    'https://example.com/video.mp4',
+    'https://example.com/watch/123',
     'https://www.tiktok.com/@a/video/1',
     'https://www.instagram.com/reel/abc/',
   ])('rejects unsupported or look-alike host %s', (input) => {

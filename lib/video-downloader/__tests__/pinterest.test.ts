@@ -56,6 +56,44 @@ describe('pinterest provider', () => {
     });
   });
 
+  it('keeps ordered videos and images when public JSON-LD exposes multiple media objects', () => {
+    const secondVideo = {
+      '@type': 'VideoObject',
+      name: 'Second clip',
+      thumbnailUrl: 'https://i.pinimg.com/videos/thumbnails/originals/aa/bb/cc/second.jpg',
+      duration: 'PT8S',
+      contentUrl: 'https://v1.pinimg.com/videos/1080p/aa/bb/cc/second.mp4',
+    };
+    const image = {
+      '@type': 'ImageObject',
+      name: 'Cover image',
+      contentUrl: 'https://i.pinimg.com/originals/11/22/33/cover.jpg',
+      width: 1200,
+      height: 800,
+    };
+    const bundle = `<html><script type="application/ld+json">${JSON.stringify([
+      JSON.parse(snippet), image, secondVideo,
+    ])}</script></html>`;
+    const result = parsePinMedia(bundle);
+
+    expect(result.mediaItems?.map((item) => item.mediaType)).toEqual(['video', 'image', 'video']);
+    expect(result.mediaItems?.map((item) => item.id)).toEqual(['media-1', 'media-2', 'media-3']);
+    expect(result.mediaItems?.filter((item) => item.mediaType === 'video').map((item) => item.durationSeconds)).toEqual([23, 8]);
+    expect(result.mediaItems?.[2].formats[0].quality).toBe('1080p');
+    expect(result.browserDownload).toBe('open');
+  });
+
+  it('deduplicates repeated size variants for the same video asset', () => {
+    const original = JSON.parse(snippet) as Record<string, unknown>;
+    const secondSize = {
+      ...original,
+      contentUrl: 'https://v1.pinimg.com/videos/1080p/da/d6/ca/x.mp4',
+    };
+    const result = parsePinMedia(html(JSON.stringify([original, secondSize])));
+
+    expect(result.mediaItems ?? [{ id: 'primary', formats: result.formats }]).toHaveLength(1);
+  });
+
   it('rejects pins without supported media or with a foreign media URL', () => {
     expect(() => parsePinMedia('<html></html>')).toThrowError(expect.objectContaining({ code: 'no_media_found' }));
     expect(() =>

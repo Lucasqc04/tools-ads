@@ -20,42 +20,43 @@ import {
   buildToolWebPageJsonLd,
 } from '@/lib/json-ld';
 import { localizePath, locales, type AppLocale } from '@/lib/i18n/config';
+import { getPlatformDisplayName } from '@/lib/video-downloader/platforms';
 import { getDictionary } from '@/lib/i18n/dictionary';
 import { resolveLocale } from '@/lib/i18n/resolve-locale';
 import { buildLocalizedMetadata } from '@/lib/seo';
 import type { ToolDefinition } from '@/types/tool';
 
-// Only platforms with a verified extractor are listed; anything else is a real 404.
+// Only platform pages and direct-file pages with a working extractor are listed.
 export const dynamicParams = false;
 
 const toolSlug = 'video-downloader';
 
 const localizedSearchIntent: Record<AppLocale, string> = {
-  'pt-br': 'Pessoas que têm o link de um vídeo público desta plataforma e querem salvar o arquivo no aparelho.',
-  en: 'People who have the link to a public video from this platform and want to save the file on their device.',
-  es: 'Personas que tienen el enlace de un video público de esta plataforma y quieren guardar el archivo en su dispositivo.',
-  zh: 'People who have the link to a public video from this platform and want to save the file on their device.',
+  'pt-br': 'Pessoas que têm um link público de vídeo ou o endereço direto de um arquivo e querem salvá-lo no aparelho.',
+  en: 'People with a public video link or a direct file address who want to save it on their device.',
+  es: 'Personas con un enlace público de video o la dirección directa de un archivo que quieren guardar en su dispositivo.',
+  zh: 'People with a public video link or a direct file address who want to save it on their device.',
 };
 
 const linksSectionCopy: Record<AppLocale, { title: string; description: string; general: string }> = {
   'pt-br': {
-    title: 'Outras plataformas',
-    description: 'A mesma ferramenta, com instruções específicas para cada serviço.',
+    title: 'Outros tipos de link',
+    description: 'A mesma ferramenta, com instruções para cada tipo de link.',
     general: 'Ferramenta geral de download de vídeo',
   },
   en: {
-    title: 'Other platforms',
-    description: 'The same tool, with instructions specific to each service.',
+    title: 'Other link types',
+    description: 'The same tool, with instructions for each link type.',
     general: 'General video downloader',
   },
   es: {
-    title: 'Otras plataformas',
-    description: 'La misma herramienta, con instrucciones específicas para cada servicio.',
+    title: 'Otros tipos de enlace',
+    description: 'La misma herramienta, con instrucciones para cada tipo de enlace.',
     general: 'Descargador de videos general',
   },
   zh: {
-    title: 'Other platforms',
-    description: 'The same tool, with instructions specific to each service.',
+    title: 'Other link types',
+    description: 'The same tool, with instructions for each link type.',
     general: 'General video downloader',
   },
 };
@@ -155,7 +156,7 @@ export default async function VideoDownloaderPlatformPage({ params }: VideoDownl
           { name: dictionary.common.home, path: localizePath(locale, '/') },
           { name: dictionary.common.tools, path: localizePath(locale, '/tools') },
           { name: baseTool.name, path: generalPath },
-          { name: page.name, path: canonicalPath },
+          { name: getPlatformDisplayName(page.platformId, locale), path: canonicalPath },
         ])}
       />
       <JsonLd data={buildFaqJsonLd(landingTool.faq)} />

@@ -8,6 +8,7 @@ import {
   estimateSizeBytes,
   formatDuration,
   MAX_BROWSER_DOWNLOAD_BYTES,
+  probeContentLength,
 } from '../client';
 import { guessPlatformFromText } from '../platforms';
 import type { ExtractionSuccess, VideoFormat } from '../types';
@@ -71,7 +72,7 @@ describe('downloadMedia', () => {
 
   it('maps HTTP errors and empty bodies', async () => {
     stubFetch(new Response('nope', { status: 403 }));
-    await expect(downloadMedia(format)).rejects.toMatchObject({ kind: 'http' });
+    await expect(downloadMedia(format)).rejects.toMatchObject({ kind: 'http', status: 403 });
 
     stubFetch(new Response(streamOf([])));
     await expect(downloadMedia(format)).rejects.toMatchObject({ kind: 'empty' });
@@ -113,6 +114,34 @@ describe('downloadMedia', () => {
     const pending = downloadMedia(format, { signal: controller.signal });
     controller.abort();
     await expect(pending).rejects.toMatchObject({ kind: 'cancelled' });
+  });
+});
+
+describe('file size metadata', () => {
+  it('reads an exact X CDN size with a HEAD request and transfers no body', async () => {
+    stubFetch(new Response(null, { status: 200, headers: { 'content-length': '1234567' } }));
+    await expect(probeContentLength({ url: 'https://video.twimg.com/media/clip.mp4' })).resolves.toBe(1_234_567);
+    const [url, init] = vi.mocked(fetch).mock.calls[0];
+    expect(String(url)).toBe('https://video.twimg.com/media/clip.mp4');
+    expect(init).toMatchObject({
+      method: 'HEAD',
+      credentials: 'omit',
+      referrerPolicy: 'no-referrer',
+    });
+  });
+
+  it('does not probe arbitrary or unsupported media hosts', async () => {
+    stubFetch(new Response(null, { status: 200, headers: { 'content-length': '123' } }));
+    await expect(probeContentLength({ url: 'https://media.example.com/clip.mp4' })).resolves.toBeNull();
+    await expect(probeContentLength({ url: 'http://video.twimg.com/clip.mp4' })).resolves.toBeNull();
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it('omits the size when HEAD fails or has no trustworthy length', async () => {
+    stubFetch(new Response(null, { status: 200 }));
+    await expect(probeContentLength({ url: 'https://video.twimg.com/clip.mp4' })).resolves.toBeNull();
+    stubFetch(() => Promise.reject(new TypeError('CORS blocked')));
+    await expect(probeContentLength({ url: 'https://video.twimg.com/clip.mp4' })).resolves.toBeNull();
   });
 });
 

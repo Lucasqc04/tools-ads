@@ -38,6 +38,15 @@ export const extractVideo = async (
   try {
     const result = await extractor.extract(normalized, controller.signal);
     const formats = sanitizeFormats(result.formats, extractor);
+    const mediaItems = result.mediaItems?.flatMap((item) => {
+      const itemFormats = sanitizeFormats(item.formats, extractor);
+      if (!itemFormats.length) return [];
+      return [{
+        ...item,
+        thumbnail: isHttpsOnHost(item.thumbnail, extractor) ? item.thumbnail : undefined,
+        formats: itemFormats,
+      }];
+    });
 
     if (!formats.length) {
       throw new ExtractionError('no_media_found');
@@ -49,6 +58,7 @@ export const extractVideo = async (
       ...result,
       thumbnail: isHttpsOnHost(result.thumbnail, extractor) ? result.thumbnail : undefined,
       formats,
+      mediaItems,
       browserDownload: extractor.browserDownload,
     };
   } finally {

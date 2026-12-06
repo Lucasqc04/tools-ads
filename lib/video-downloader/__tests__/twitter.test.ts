@@ -80,12 +80,33 @@ describe('twitter provider', () => {
     expect(result.formats[0].hasAudio).toBe(false);
   });
 
-  it('reports only the first video when a post has several', () => {
+  it('keeps ordered video items from mixed-media posts and removes duplicate attachments', () => {
+    const first = videoTweet.mediaDetails[0];
+    const second = {
+      ...videoTweet.mediaDetails[0],
+      media_url_https: 'https://pbs.twimg.com/ext_tw_video_thumb/2/img/b.jpg',
+      video_info: {
+        duration_millis: 12_000,
+        variants: [
+          { content_type: 'video/mp4', bitrate: 700_000, url: 'https://video.twimg.com/ext_tw_video/2/vid/avc1/640x360/b.mp4' },
+        ],
+      },
+    };
+    const photo = {
+      type: 'photo',
+      media_url_https: 'https://pbs.twimg.com/media/photo.jpg',
+      original_info: { width: 1200, height: 800 },
+    };
     const result = parseTweetMedia({
       ...videoTweet,
-      mediaDetails: [videoTweet.mediaDetails[0], videoTweet.mediaDetails[0]],
+      mediaDetails: [first, { ...first }, photo, second],
     });
-    expect(result.notes).toContain('multiple_media_only_first');
+
+    expect(result.mediaItems?.map((item) => item.mediaType)).toEqual(['video', 'image', 'video']);
+    expect(result.mediaItems?.map((item) => item.id)).toEqual(['media-1', 'media-3', 'media-4']);
+    expect(result.mediaItems?.filter((item) => item.mediaType === 'video').map((item) => item.durationSeconds)).toEqual([32.4, 12]);
+    expect(result.mediaItems?.[2].formats[0].id).toBe('media-4-mp4-360');
+    expect(result.notes).not.toContain('multiple_media_only_first');
   });
 
   it('maps tombstones to media_unavailable and photo-only posts to no_video_found', () => {

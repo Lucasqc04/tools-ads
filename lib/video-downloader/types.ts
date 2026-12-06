@@ -1,5 +1,7 @@
-export type VideoPlatformId = 'twitter' | 'pinterest';
+export type VideoPlatformId = 'twitter' | 'pinterest' | 'direct';
 export type MediaType = 'video' | 'image';
+export type DownloadableVideoContainer = 'mp4' | 'webm' | 'mov' | 'm4v' | 'mkv' | 'avi' | 'ogv' | '3gp';
+export type VideoContainer = DownloadableVideoContainer | 'm3u8' | 'jpg' | 'jpeg' | 'png' | 'webp';
 
 /**
  * progressive: single file with a plain HTTP URL (downloadable with fetch/Range).
@@ -12,7 +14,7 @@ export type VideoFormat = {
   kind: VideoFormatKind;
   /** Human label such as "720p". Only present when it was read from the source. */
   quality?: string;
-  container: 'mp4' | 'm3u8' | 'jpg' | 'jpeg' | 'png' | 'webp';
+  container: VideoContainer;
   mimeType: string;
   width?: number;
   height?: number;
@@ -21,6 +23,15 @@ export type VideoFormat = {
   /** null = the source does not say whether an audio track exists. */
   hasAudio: boolean | null;
   url: string;
+};
+
+export type ExtractedMediaItem = {
+  /** Stable within one extraction; preserves the source publication order. */
+  id: string;
+  mediaType: MediaType;
+  thumbnail?: string;
+  durationSeconds?: number;
+  formats: VideoFormat[];
 };
 
 /**
@@ -39,12 +50,14 @@ export type ExtractionSuccess = {
   thumbnail?: string;
   durationSeconds?: number;
   formats: VideoFormat[];
+  /** Optional ordered gallery for posts containing more than one media attachment. */
+  mediaItems?: ExtractedMediaItem[];
   browserDownload: BrowserDownloadSupport;
   /** Limitations the UI should surface for this particular result. */
   notes: ExtractionNote[];
 };
 
-export type ExtractionNote = 'multiple_media_only_first' | 'no_cors_open_only' | 'gif_without_audio';
+export type ExtractionNote = 'no_cors_open_only' | 'gif_without_audio';
 
 export type ExtractionErrorCode =
   | 'invalid_url'
@@ -76,6 +89,8 @@ export interface VideoExtractor {
   name: string;
   /** Exact hostnames (without "www.") whose links this extractor understands. */
   matchesHost(hostname: string): boolean;
+  /** Optional full-URL matcher for providers such as direct media files. */
+  matchesUrl?(url: URL): boolean;
   /**
    * Hostnames the media/thumbnail URLs returned by this extractor must belong to.
    * Anything else is dropped before reaching the browser.

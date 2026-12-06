@@ -1,7 +1,7 @@
 import { ExtractionError } from '../errors';
 import { PINTEREST_SHORT_HOST as SHORT_HOST, platformHostMatchers } from '../platforms';
 import { safeFetchText } from '../safe-fetch';
-import type { ProviderExtraction, VideoExtractor } from '../types';
+import type { ExtractedMediaItem, ProviderExtraction, VideoExtractor } from '../types';
 
 const MAX_HTML_BYTES = 3 * 1024 * 1024;
 const PIN_PATH = /^\/pin\/(?:[^/]*--)?(\d{6,25})(?:\/|$)/;
@@ -26,8 +26,8 @@ type VideoObject = {
   name?: string;
   thumbnailUrl?: string;
   duration?: string;
-  width?: string;
-  height?: string;
+  width?: string | number;
+  height?: string | number;
   contentUrl?: string;
   creator?: { name?: string };
 };
@@ -83,14 +83,14 @@ const readJsonLd = (html: string): JsonLdRecord[] => {
 const asObject = (value: unknown): Record<string, unknown> | null =>
   value && typeof value === 'object' && !Array.isArray(value) ? (value as Record<string, unknown>) : null;
 
-const readVideoObject = (records: JsonLdRecord[]): VideoObject | null => {
-  const record = records.find(({ id, value }) => {
-    const object = asObject(value);
-    const type = object?.['@type'];
-    return (id === 'video-snippet' || type === 'VideoObject' || (Array.isArray(type) && type.includes('VideoObject'))) &&
-      typeof object?.contentUrl === 'string';
-  });
-  return (record && asObject(record.value) as VideoObject | null) ?? null;
+const hasSchemaType = (object: Record<string, unknown> | null, expected: string): boolean => {
+  const type = object?.['@type'];
+  return type === expected || (Array.isArray(type) && type.includes(expected));
+};
+
+const isVideoRecord = ({ id, value }: JsonLdRecord): boolean => {
+  const object = asObject(value);
+  return (id === 'video-snippet' || hasSchemaType(object, 'VideoObject')) && typeof object?.contentUrl === 'string';
 };
 
 const isAllowedVideoUrl = (value: string): boolean => {
@@ -108,14 +108,9 @@ const imageCandidateFrom = (value: unknown): string | undefined => {
   return typeof object?.url === 'string' ? object.url : undefined;
 };
 
-const readImageObject = (records: JsonLdRecord[]): ImageObject | null => {
-  const record = records.find(({ id, value }) => {
-    const object = asObject(value);
-    const type = object?.['@type'];
-    return (id === 'pin-json-schema' || type === 'ImageObject' || (Array.isArray(type) && type.includes('ImageObject'))) &&
-      Boolean(object?.contentUrl || object?.url || object?.image);
-  });
-  return (record && asObject(record.value) as ImageObject | null) ?? null;
+const isImageRecord = ({ id, value }: JsonLdRecord): boolean => {
+  const object = asObject(value);
+  return (id === 'pin-json-schema' || hasSchemaType(object, 'ImageObject')) && Boolean(object?.contentUrl || object?.url || object?.image);
 };
 
 const readMetaValue = (html: string, property: string): string | undefined => {
@@ -137,8 +132,7 @@ const readPreloadedPinImage = (html: string): string | undefined => {
   return undefined;
 };
 
-const parseImage = (html: string, records: JsonLdRecord[]): ProviderExtraction | null => {
-  const image = readImageObject(records);
+const parseImageItem = (html: string, image: ImageObject | null, id: string): ExtractedMediaItem | null => {
   const imageUrl =
     imageCandidateFrom(image?.contentUrl) ??
     imageCandidateFrom(image?.url) ??
@@ -162,17 +156,14 @@ const parseImage = (html: string, records: JsonLdRecord[]): ProviderExtraction |
   const container = extension as 'jpg' | 'jpeg' | 'png' | 'webp';
   const width = Number.parseInt(String(image?.width ?? ''), 10) || undefined;
   const height = Number.parseInt(String(image?.height ?? ''), 10) || undefined;
-  const title = (image?.name ?? image?.caption ?? readMetaValue(html, 'og:title'))?.trim().slice(0, 240);
 
   return {
+    id,
     mediaType: 'image',
-    sourceUrl: '',
-    title: title || 'Pinterest image',
-    author: image?.creator?.name,
     thumbnail: url.toString(),
     formats: [
       {
-        id: `image-${container}`,
+        id: `${id}-image-${container}`,
         kind: 'progressive',
         quality: width && height ? `${width}×${height}` : undefined,
         container,
@@ -184,49 +175,114 @@ const parseImage = (html: string, records: JsonLdRecord[]): ProviderExtraction |
         url: url.toString(),
       },
     ],
-    browserDownload: 'open',
-    notes: ['no_cors_open_only'],
   };
+};
+
+const parseVideoItem = (video: VideoObject, id: string): ExtractedMediaItem | null => {
+  const contentUrl = video.contentUrl;
+  if (!contentUrl || !isAllowedVideoUrl(contentUrl)) return null;
+
+  const quality = contentUrl.match(/\/(\d{3,4})p\//)?.[1];
+  const width = Number.parseInt(String(video.width ?? ''), 10) || undefined;
+  const height = Number.parseInt(String(video.height ?? ''), 10) || undefined;
+  return {
+    id,
+    mediaType: 'video',
+    thumbnail: video.thumbnailUrl,
+    durationSeconds: parseIsoDuration(video.duration),
+    formats: [
+      {
+        id: `${id}-${quality ? `mp4-${quality}p` : 'mp4'}`,
+        kind: 'progressive',
+        quality: quality ? `${quality}p` : undefined,
+        container: 'mp4',
+        mimeType: 'video/mp4',
+        width,
+        height,
+        hasVideo: true,
+        hasAudio: null,
+        url: contentUrl,
+      },
+    ],
+  };
+};
+
+const getRecordObject = ({ value }: JsonLdRecord): Record<string, unknown> | null => asObject(value);
+
+const imageFromRecord = (record: JsonLdRecord): ImageObject | null => {
+  const object = getRecordObject(record);
+  return object as ImageObject | null;
+};
+
+const uniqueMediaItems = (items: ExtractedMediaItem[]): ExtractedMediaItem[] => {
+  const seen = new Set<string>();
+  return items.filter((item) => {
+    const url = item.formats[0]?.url ?? item.thumbnail;
+    if (!url) return false;
+    try {
+      const parsed = new URL(url);
+      const key = `${parsed.hostname}${parsed.pathname.replace(/\/\d{3,4}p\//, '/')}`;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    } catch {
+      return false;
+    }
+  });
 };
 
 export const parsePinMedia = (html: string): ProviderExtraction => {
   const records = readJsonLd(html);
-  const video = readVideoObject(records);
-  const contentUrl = video?.contentUrl;
+  const mediaItems = uniqueMediaItems(records.flatMap((record, index) => {
+    if (isVideoRecord(record)) {
+      const item = parseVideoItem(getRecordObject(record) as VideoObject, `media-${index + 1}`);
+      return item ? [item] : [];
+    }
+    if (isImageRecord(record)) {
+      const item = parseImageItem(html, imageFromRecord(record), `media-${index + 1}`);
+      return item ? [item] : [];
+    }
+    return [];
+  }));
 
-  if (video && contentUrl && isAllowedVideoUrl(contentUrl)) {
-    const quality = contentUrl.match(/\/(\d{3,4})p\//)?.[1];
-    const width = Number.parseInt(video.width ?? '', 10) || undefined;
-    const height = Number.parseInt(video.height ?? '', 10) || undefined;
+  if (mediaItems.length) {
+    const firstVideo = mediaItems.find((item) => item.mediaType === 'video');
+    const primary = firstVideo ?? mediaItems[0];
+    const primaryRecordIndex = Number(primary.id.replace('media-', '')) - 1;
+    const primaryRecord = records[primaryRecordIndex];
+    const recordObject = primaryRecord ? getRecordObject(primaryRecord) : null;
+    const isVideo = primary.mediaType === 'video';
+    const title = isVideo
+      ? String(recordObject?.name ?? '').trim().slice(0, 240) || 'Pinterest video'
+      : String(recordObject?.name ?? recordObject?.caption ?? readMetaValue(html, 'og:title') ?? '').trim().slice(0, 240) || 'Pinterest image';
+    const author = asObject(recordObject?.creator)?.name;
 
     return {
-      mediaType: 'video',
+      mediaType: primary.mediaType,
       sourceUrl: '',
-      title: video.name?.trim().slice(0, 240) || 'Pinterest video',
-      author: video.creator?.name,
-      thumbnail: video.thumbnailUrl,
-      durationSeconds: parseIsoDuration(video.duration),
-      formats: [
-        {
-          id: quality ? `mp4-${quality}p` : 'mp4',
-          kind: 'progressive',
-          quality: quality ? `${quality}p` : undefined,
-          container: 'mp4',
-          mimeType: 'video/mp4',
-          width,
-          height,
-          hasVideo: true,
-          hasAudio: null,
-          url: contentUrl,
-        },
-      ],
+      title,
+      author: typeof author === 'string' ? author : undefined,
+      thumbnail: primary.thumbnail,
+      durationSeconds: primary.durationSeconds,
+      formats: primary.formats,
+      mediaItems: mediaItems.length > 1 ? mediaItems : undefined,
       browserDownload: 'open',
       notes: ['no_cors_open_only'],
     };
   }
 
-  const image = parseImage(html, records);
-  if (image) return image;
+  const image = parseImageItem(html, null, 'media-1');
+  if (image) {
+    return {
+      mediaType: 'image',
+      sourceUrl: '',
+      title: readMetaValue(html, 'og:title')?.trim().slice(0, 240) || 'Pinterest image',
+      thumbnail: image.thumbnail,
+      formats: image.formats,
+      browserDownload: 'open',
+      notes: ['no_cors_open_only'],
+    };
+  }
   throw new ExtractionError('no_media_found');
 };
 
