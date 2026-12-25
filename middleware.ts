@@ -6,10 +6,16 @@ import {
   getLocaleFromPathname,
   isValidLocale,
   localizePath,
+  locales,
   localeCookieName,
   localeRedirectCookieName,
   type AppLocale,
 } from '@/lib/i18n/config';
+import {
+  getCs2ToolIdBySlug,
+  getCs2ToolPathForLocale,
+  getCs2ToolSlugForLocale,
+} from '@/data/cs2/tools';
 import { siteConfig } from '@/lib/site-config';
 
 const ONE_YEAR_IN_SECONDS = 60 * 60 * 24 * 365;
@@ -67,6 +73,26 @@ export function middleware(request: NextRequest) {
 
     return detectLocaleFromAcceptLanguage(request.headers.get('accept-language'));
   })();
+
+  // Legacy CS2 URLs used localized slugs without a locale prefix. Resolve the
+  // tool before adding the visitor's preferred locale so an old slug in one
+  // language does not become a 404 under another language's route.
+  const legacyCs2ToolSlug = pathname.match(/^\/tools\/([^/]+)\/?$/)?.[1];
+  const legacyCs2ToolId = legacyCs2ToolSlug
+    ? getCs2ToolIdBySlug(legacyCs2ToolSlug)
+    : undefined;
+
+  if (legacyCs2ToolId) {
+    const matchingLocales = locales.filter(
+      (locale) => getCs2ToolSlugForLocale(legacyCs2ToolId, locale) === legacyCs2ToolSlug,
+    );
+    const canonicalLocale = matchingLocales.includes(preferredLocale)
+      ? preferredLocale
+      : matchingLocales[0] ?? preferredLocale;
+    const redirectUrl = request.nextUrl.clone();
+    redirectUrl.pathname = getCs2ToolPathForLocale(legacyCs2ToolId, canonicalLocale);
+    return NextResponse.redirect(redirectUrl, 308);
+  }
 
   const redirectUrl = request.nextUrl.clone();
   redirectUrl.pathname = localizePath(preferredLocale, pathname);

@@ -22,6 +22,7 @@ export function ToolCard({ tool, locale = 'pt-br', headingLevel }: ToolCardProps
       <p className="mt-2 flex-1 text-sm leading-6 text-slate-700">{tool.shortDescription}</p>
       <Link
         href={tool.canonicalPath}
+        prefetch={false}
         className="mt-3 inline-flex w-fit items-center gap-1 text-sm font-semibold text-brand-700 transition-colors group-hover:text-brand-900 focus-visible:outline-none"
         aria-label={`${dictionary.toolCard.openToolAriaPrefix} ${tool.name}`}
       >

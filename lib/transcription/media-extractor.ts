@@ -10,10 +10,6 @@ const CORE_VERSION = '0.12.10';
 const CORE_FILES = { core: 'ffmpeg-core.js', wasm: 'ffmpeg-core.wasm' } as const;
 const CORE_SOURCES = [
   {
-    label: 'api-local',
-    getAssetUrl: (fileName: string) => `/api/ffmpeg?asset=${encodeURIComponent(fileName)}`,
-  },
-  {
     label: 'unpkg',
     getAssetUrl: (fileName: string) =>
       `https://unpkg.com/@ffmpeg/core@${CORE_VERSION}/dist/umd/${fileName}`,
@@ -22,6 +18,10 @@ const CORE_SOURCES = [
     label: 'jsdelivr',
     getAssetUrl: (fileName: string) =>
       `https://cdn.jsdelivr.net/npm/@ffmpeg/core@${CORE_VERSION}/dist/umd/${fileName}`,
+  },
+  {
+    label: 'api-local',
+    getAssetUrl: (fileName: string) => `/api/ffmpeg?asset=${encodeURIComponent(fileName)}`,
   },
 ] as const;
 

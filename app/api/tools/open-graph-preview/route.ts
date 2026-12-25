@@ -79,6 +79,9 @@ const isValidPublicUrl = (value: string): boolean => {
 };
 
 export async function GET(request: Request) {
+  if (process.env.DISABLE_EXTERNAL_URL_FETCH === '1') {
+    return NextResponse.json({ error: 'Serviço temporariamente indisponível.' }, { status: 503, headers: defaultHeaders });
+  }
   const requestUrl = new URL(request.url);
   const targetUrl = requestUrl.searchParams.get('url')?.trim() ?? '';
 

@@ -47,6 +47,9 @@ const isSameOrigin = (request: Request): boolean => {
 };
 
 export async function POST(request: Request) {
+  if (process.env.DISABLE_EXTERNAL_URL_FETCH === '1') {
+    return failure('upstream_error');
+  }
   if (!isSameOrigin(request)) {
     return failure('access_blocked');
   }

@@ -11,3 +11,7 @@ pnpm-debug.log*
 .DS_Store
 *.tsbuildinfo
 .playwright-cli/
+/dist/
+.vinext/
+.cloudflare/
+.wrangler/

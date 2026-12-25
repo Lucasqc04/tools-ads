@@ -28,6 +28,7 @@ export function RelatedTools({ tools, locale = 'pt-br' }: RelatedToolsProps) {
           <Link
             key={tool.id}
             href={tool.canonicalPath}
+            prefetch={false}
             className="rounded-xl border border-slate-200 bg-white p-4 transition hover:border-brand-300 hover:shadow-card"
           >
             <p className="text-base font-semibold text-slate-900">{tool.name}</p>
