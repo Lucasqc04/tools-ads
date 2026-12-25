@@ -1,4 +1,4 @@
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import type { ContentBlock, FaqItem } from '@/types/content';
 
 export type ShareScreenContent = {
@@ -15,7 +15,7 @@ export type ShareScreenContent = {
   faq: FaqItem[];
 };
 
-const contentByLocale: Record<AppLocale, ShareScreenContent> = {
+const contentByLocale: Localized< ShareScreenContent> = {
   'pt-br': {
     name: 'Chamada com Compartilhamento de Tela',
     shortDescription: 'Faça uma chamada pelo navegador com voz, câmera e compartilhamento de tela P2P por link, sem conta ou instalação.',
@@ -183,7 +183,7 @@ const contentByLocale: Record<AppLocale, ShareScreenContent> = {
         title: 'Cómo funciona compartir pantalla por enlace',
         paragraphs: [
           'Al iniciar una llamada, la herramienta crea una sala temporal y un enlace para los participantes. Dentro de la sala, cada persona puede activar cámara y micrófono; quien quiera compartir pantalla elige una pantalla, ventana o pestaña en el selector del navegador. Todos abren el enlace en su navegador y negocian conexiones WebRTC independientes.',
-          'Redis solo guarda el estado temporal de la sala e intercambia ofertas, respuestas y candidatos de conexión durante el inicio. El vídeo y el audio compatible viajan entre los navegadores por WebRTC P2P; no pasan por Redis, la aplicación Next.js ni un servidor multimedia.',
+          'Redis solo guarda el estado temporal de la sala e intercambia ofertas, respuestas y candidatos de conexión durante el inicio. El video y el audio compatible viajan entre los navegadores por WebRTC P2P; no pasan por Redis, la aplicación Next.js ni un servidor multimedia.',
         ],
       },
       {
@@ -209,7 +209,7 @@ const contentByLocale: Record<AppLocale, ShareScreenContent> = {
         title: 'Calidad, audio y diagnóstico de conexión',
         paragraphs: [
           'El modo automático empieza con un objetivo equilibrado y ajusta la resolución de captura después de observar la conexión durante un tiempo. Cuando el navegador lo permite, el límite de bitrate se ajusta por separado para cada espectador. Como cambiar la captura compartida afecta a todos, la herramienta observa la tendencia de la mayoría antes de modificarla.',
-          'Los perfiles económico, equilibrado, alta calidad, fluidez y máxima calidad son objetivos, no garantías. El diagnóstico muestra solo datos disponibles en el navegador, como RTT, pérdida de paquetes, bitrate calculado a partir de bytes WebRTC y resolución recibida. RTT es una ida y vuelta de la conexión, no el retraso exacto del vídeo de extremo a extremo.',
+          'Los perfiles económico, equilibrado, alta calidad, fluidez y máxima calidad son objetivos, no garantías. El diagnóstico muestra solo datos disponibles en el navegador, como RTT, pérdida de paquetes, bitrate calculado a partir de bytes WebRTC y resolución recibida. RTT es una ida y vuelta de la conexión, no el retraso exacto del video de extremo a extremo.',
         ],
       },
       {
@@ -231,7 +231,7 @@ const contentByLocale: Record<AppLocale, ShareScreenContent> = {
       { question: '¿Hace falta una cuenta o instalar algo?', answer: 'No. Cada persona abre el enlace en el navegador y elige un nombre temporal. El navegador pide acceso a cámara, micrófono o pantalla solo al activar el control correspondiente.' },
       { question: '¿Puedo controlar quién entra en la llamada?', answer: 'Sí. Elige una sala pública por enlace o una sala privada en la que el anfitrión aprueba cada solicitud.' },
       { question: '¿Cuántas personas pueden compartir pantalla?', answer: 'Solo una persona a la vez. Cuando la pantalla queda libre, cualquier participante puede iniciar el selector del navegador. Quien comparte puede detener su propia transmisión; el anfitrión puede finalizar la llamada.' },
-      { question: '¿Se sube mi vídeo o captura al servidor?', answer: 'No. Redis solo guarda datos temporales de sala y señalización. El vídeo y el audio viajan directamente entre navegadores cuando la red lo permite.' },
+      { question: '¿Se sube mi video o captura al servidor?', answer: 'No. Redis solo guarda datos temporales de sala y señalización. El video y el audio viajan directamente entre navegadores cuando la red lo permite.' },
       { question: '¿Se guardan los mensajes del chat?', answer: 'No. Los mensajes viajan directamente entre participantes y solo aparecen en pantalla durante la llamada. El servidor no almacena el historial del chat.' },
     ],
   },
@@ -260,4 +260,4 @@ const contentByLocale: Record<AppLocale, ShareScreenContent> = {
   },
 };
 
-export const getShareScreenContent = (locale: AppLocale): ShareScreenContent => contentByLocale[locale];
+export const getShareScreenContent = (locale: AppLocale): ShareScreenContent => pickLocale(contentByLocale, locale);

@@ -1,4 +1,4 @@
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import type { ContentBlock, FaqItem } from '@/types/content';
 
 export type DataConverterLocaleContent = {
@@ -15,7 +15,7 @@ export type DataConverterLocaleContent = {
   faq: FaqItem[];
 };
 
-const contentByLocale: Record<AppLocale, DataConverterLocaleContent> = {
+const contentByLocale: Localized< DataConverterLocaleContent> = {
   'pt-br': {
     name: 'Conversor de JSON, SQL, XLSX, CSV e TSV',
     shortDescription:
@@ -175,7 +175,7 @@ const contentByLocale: Record<AppLocale, DataConverterLocaleContent> = {
   es: {
     name: 'Conversor de JSON, SQL, XLSX, CSV y TSV',
     shortDescription:
-      'Convierte datos tabulares entre JSON, SQL INSERT, XLSX, CSV y TSV con pegado, carga de archivo, deteccion automatica y procesamiento local.',
+      'Convierte datos tabulares entre JSON, SQL INSERT, XLSX, CSV y TSV con pegado, carga de archivo, detección automática y procesamiento local.',
     primaryKeyword: 'conversor json csv xlsx online',
     secondaryKeywords: [
       'convertir json a csv',
@@ -189,22 +189,22 @@ const contentByLocale: Record<AppLocale, DataConverterLocaleContent> = {
       'Usuarios, analistas y desarrolladores que necesitan transformar datos tabulares entre planillas, APIs y bases de datos sin instalar software.',
     seoTitle: 'Conversor JSON, CSV, XLSX, TSV y SQL Online',
     seoDescription:
-      'Pega o sube datos para convertir JSON, SQL INSERT, XLSX, CSV y TSV en el navegador con deteccion automatica, vista previa y descarga.',
+      'Pega o sube datos para convertir JSON, SQL INSERT, XLSX, CSV y TSV en el navegador con detección automática, vista previa y descarga.',
     h1: 'Conversor de JSON, SQL, XLSX, CSV y TSV Online',
     intro:
       'Pega datos del clipboard o sube un archivo para convertir tablas entre JSON, SQL INSERT, XLSX, CSV y TSV directamente en el navegador.',
     contentBlocks: [
       {
-        title: 'Conversion tabular en un solo flujo',
+        title: 'Conversión tabular en un solo flujo',
         paragraphs: [
-          'Esta herramienta cubre formatos usados en APIs, planillas, exportaciones, logs y datos de prueba de bases. Acepta texto pegado y archivos, incluyendo TXT con deteccion por contenido.',
-          'La entrada se normaliza como tabla antes de exportar. Asi puedes revisar filas y columnas antes de copiar el resultado o descargar el archivo convertido.',
+          'Esta herramienta cubre formatos usados en APIs, planillas, exportaciones, logs y datos de prueba de bases. Acepta texto pegado y archivos, incluyendo TXT con detección por contenido.',
+          'La entrada se normaliza como tabla antes de exportar. Así puedes revisar filas y columnas antes de copiar el resultado o descargar el archivo convertido.',
         ],
       },
       {
         title: 'Cuando usar cada formato',
         paragraphs: [
-          'JSON es util para APIs y scripts. CSV y TSV son formatos livianos para intercambio de tablas. XLSX sirve para Excel y flujos administrativos. SQL INSERT ayuda a crear fixtures, seeds y pruebas pequenas de base de datos.',
+          'JSON es útil para APIs y scripts. CSV y TSV son formatos livianos para intercambio de tablas. XLSX sirve para Excel y flujos administrativos. SQL INSERT ayuda a crear fixtures, seeds y pruebas pequeñas de base de datos.',
           'Arrays de objetos se convierten en columnas, sentencias INSERT se convierten en filas, y XLSX toma la primera hoja para mantener un resultado predecible.',
         ],
         list: [
@@ -212,42 +212,42 @@ const contentByLocale: Record<AppLocale, DataConverterLocaleContent> = {
           'CSV a JSON para scripts, pruebas e importadores.',
           'XLSX a TSV para pegar datos en sistemas internos.',
           'SQL INSERT a CSV para revisar cargas como tabla.',
-          'CSV o TSV a SQL INSERT para fixtures rapidos.',
+          'CSV o TSV a SQL INSERT para fixtures rápidos.',
         ],
       },
       {
-        title: 'Privacidad, deteccion y limites',
+        title: 'Privacidad, detección y limites',
         paragraphs: [
           'El procesamiento principal ocurre localmente en el navegador. El contenido pegado y los archivos seleccionados no necesitan subirse a backend para detectar, previsualizar o exportar texto.',
-          'La deteccion automatica reconoce JSON valido, SQL INSERT, CSV y TSV. Archivos XLSX muy grandes pueden consumir memoria, por eso en movil conviene dividir datasets enormes.',
+          'La detección automática reconoce JSON válido, SQL INSERT, CSV y TSV. Archivos XLSX muy grandes pueden consumir memoria, por eso en móvil conviene dividir datasets enormes.',
         ],
       },
     ],
     faq: [
       {
-        question: 'Que formatos puedo convertir?',
+        question: '¿Qué formatos puedo convertir?',
         answer:
-          'Puedes convertir entre JSON, SQL INSERT, XLSX, CSV y TSV. Tambien se acepta TXT como entrada de texto con deteccion automatica.',
+          'Puedes convertir entre JSON, SQL INSERT, XLSX, CSV y TSV. También se acepta TXT como entrada de texto con detección automática.',
       },
       {
-        question: 'Puedo pegar desde el clipboard?',
+        question: '¿Puedo pegar desde el clipboard?',
         answer:
-          'Si. Puedes pegar manualmente en el campo de texto o usar el boton de pegar cuando el navegador permita acceso al clipboard.',
+          'Sí. Puedes pegar manualmente en el campo de texto o usar el botón de pegar cuando el navegador permita acceso al clipboard.',
       },
       {
-        question: 'Los archivos XLSX se suben al servidor?',
+        question: '¿Los archivos XLSX se suben al servidor?',
         answer:
-          'No por defecto. La lectura de la primera hoja y la exportacion XLSX ocurren localmente en el navegador.',
+          'No por defecto. La lectura de la primera hoja y la exportación XLSX ocurren localmente en el navegador.',
       },
       {
-        question: 'Como funciona la salida SQL?',
+        question: '¿Cómo funciona la salida SQL?',
         answer:
-          'El conversor genera sentencias INSERT INTO. Si la opcion de cabecera esta activa, la primera fila se usa como nombres de columna.',
+          'El conversor genera sentencias INSERT INTO. Si la opción de cabecera está activa, la primera fila se usa como nombres de columna.',
       },
       {
-        question: 'Funciona en celular?',
+        question: '¿Funciona en celular?',
         answer:
-          'Si. Las vistas previas anchas usan desplazamiento interno para evitar scroll horizontal en la pagina.',
+          'Sí. Las vistas previas anchas usan desplazamiento interno para evitar scroll horizontal en la página.',
       },
     ],
   },
@@ -337,4 +337,4 @@ export const dataConverterContentBlocks = contentByLocale['pt-br'].contentBlocks
 export const dataConverterFaq = contentByLocale['pt-br'].faq;
 
 export const getDataConverterContent = (locale: AppLocale): DataConverterLocaleContent =>
-  contentByLocale[locale];
+  pickLocale(contentByLocale, locale);

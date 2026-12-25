@@ -15,7 +15,7 @@ import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, usesEnglishCopy } from '@/lib/i18n/config';
 import {
   buildPixPayload,
   fixCrc,
@@ -47,7 +47,7 @@ type PixDecoderToolProps = Readonly<{
 
 // ---------- LABELS ----------
 
-const ui: Record<string, Record<AppLocale, string>> = {
+const ui: Record<string, Localized< string>> = {
   tabGenerate: { 'pt-br': 'Gerar Pix', en: 'Generate Pix', es: 'Generar Pix', zh: '生成 Pix' },
   tabValidate: { 'pt-br': 'Validar', en: 'Validate', es: 'Validar', zh: '校验' },
   tabDecoder: { 'pt-br': 'Decoder', en: 'Decoder', es: 'Decoder', zh: '解析器' },
@@ -740,12 +740,12 @@ function GenerateTab({
     {
       value: 'static',
       label: t('staticMode', locale),
-      description: locale === 'zh' ? '可重复使用，载荷中包含 Pix 密钥。' : locale === 'en' ? 'Reusable payload with Pix key.' : locale === 'es' ? 'Payload reutilizable con clave Pix.' : 'Payload reutilizável com chave Pix.',
+      description: locale === 'zh' ? '可重复使用，载荷中包含 Pix 密钥。' : usesEnglishCopy(locale) ? 'Reusable payload with Pix key.' : locale === 'es' ? 'Payload reutilizable con clave Pix.' : 'Payload reutilizável com chave Pix.',
     },
     {
       value: 'dynamic',
       label: t('dynamicMode', locale),
-      description: locale === 'zh' ? '通常用于单笔付款，地址由 PSP 提供。' : locale === 'en' ? 'Single-use payload with PSP location.' : locale === 'es' ? 'Payload de uso único con location del PSP.' : 'Payload de uso único com location do PSP.',
+      description: locale === 'zh' ? '通常用于单笔付款，地址由 PSP 提供。' : usesEnglishCopy(locale) ? 'Single-use payload with PSP location.' : locale === 'es' ? 'Payload de uso único con location del PSP.' : 'Payload de uso único com location do PSP.',
     },
   ];
 
@@ -900,7 +900,7 @@ function GenerateTab({
           </section>
         ) : (
           <div className="flex h-40 items-center justify-center rounded-xl border border-dashed border-slate-200 text-sm text-slate-400">
-            {locale === 'zh' ? '填写表单并点击“生成 Pix”' : locale === 'en' ? 'Fill the form and click Generate' : locale === 'es' ? 'Complete el formulario y haga clic en Generar' : 'Preencha o formulário e clique em Gerar'}
+            {locale === 'zh' ? '填写表单并点击“生成 Pix”' : usesEnglishCopy(locale) ? 'Fill the form and click Generate' : locale === 'es' ? 'Complete el formulario y haga clic en Generar' : 'Preencha o formulário e clique em Gerar'}
           </div>
         )}
       </div>
@@ -1061,7 +1061,7 @@ function DecoderTab({ locale, payload, validation, copyToClipboard, copiedKey }:
   if (!payload.trim()) {
     return (
       <div className="flex h-32 items-center justify-center rounded-xl border border-dashed border-slate-200 text-sm text-slate-400">
-        {locale === 'zh' ? '请先在“校验”标签页中输入付款码文本' : locale === 'en' ? 'Enter a payload in the Validate tab first' : locale === 'es' ? 'Ingrese un payload en la pestaña Validar primero' : 'Insira um payload na aba Validar primeiro'}
+        {locale === 'zh' ? '请先在“校验”标签页中输入付款码文本' : usesEnglishCopy(locale) ? 'Enter a payload in the Validate tab first' : locale === 'es' ? 'Ingrese un payload en la pestaña Validar primero' : 'Insira um payload na aba Validar primeiro'}
       </div>
     );
   }
@@ -1154,7 +1154,7 @@ function TreeTab({ locale, validation, copyToClipboard, copiedKey }: Readonly<{
   if (fields.length === 0) {
     return (
       <div className="flex h-32 items-center justify-center rounded-xl border border-dashed border-slate-200 text-sm text-slate-400">
-        {locale === 'zh' ? '没有可显示的字段' : locale === 'en' ? 'No fields to display' : locale === 'es' ? 'Sin campos para mostrar' : 'Nenhum campo para exibir'}
+        {locale === 'zh' ? '没有可显示的字段' : usesEnglishCopy(locale) ? 'No fields to display' : locale === 'es' ? 'Sin campos para mostrar' : 'Nenhum campo para exibir'}
       </div>
     );
   }
@@ -1275,7 +1275,7 @@ function QrCodeTab({ locale, payload, qrSize, setQrSize, qrColor, setQrColor, qr
   if (!payload.trim()) {
     return (
       <div className="flex h-32 items-center justify-center rounded-xl border border-dashed border-slate-200 text-sm text-slate-400">
-        {locale === 'zh' ? '请先生成或校验付款码文本' : locale === 'en' ? 'Generate or validate a payload first' : locale === 'es' ? 'Genere o valide un payload primero' : 'Gere ou valide um payload primeiro'}
+        {locale === 'zh' ? '请先生成或校验付款码文本' : usesEnglishCopy(locale) ? 'Generate or validate a payload first' : locale === 'es' ? 'Genere o valide un payload primero' : 'Gere ou valide um payload primeiro'}
       </div>
     );
   }
@@ -1344,7 +1344,7 @@ function CrcTab({ locale, payload, setInputPayload, copyToClipboard, copiedKey }
   if (!payload.trim()) {
     return (
       <div className="flex h-32 items-center justify-center rounded-xl border border-dashed border-slate-200 text-sm text-slate-400">
-        {locale === 'zh' ? '请先输入付款码文本' : locale === 'en' ? 'Enter a payload first' : locale === 'es' ? 'Ingrese un payload primero' : 'Insira um payload primeiro'}
+        {locale === 'zh' ? '请先输入付款码文本' : usesEnglishCopy(locale) ? 'Enter a payload first' : locale === 'es' ? 'Ingrese un payload primero' : 'Insira um payload primeiro'}
       </div>
     );
   }
@@ -1380,7 +1380,7 @@ function CrcTab({ locale, payload, setInputPayload, copyToClipboard, copiedKey }
               {copiedKey === 'fixed-payload' ? t('copied', locale) : t('copy', locale)}
             </Button>
             <Button className="h-8 px-3 text-xs" variant="ghost" onClick={() => setInputPayload(fixedPayload)}>
-              {locale === 'zh' ? '使用修复结果' : locale === 'en' ? 'Use fixed' : locale === 'es' ? 'Usar corregido' : 'Usar corrigido'}
+              {locale === 'zh' ? '使用修复结果' : usesEnglishCopy(locale) ? 'Use fixed' : locale === 'es' ? 'Usar corregido' : 'Usar corrigido'}
             </Button>
           </div>
         </section>
@@ -1422,7 +1422,7 @@ function ExportTab({ locale, payload, validation, copyToClipboard, copiedKey, do
   if (!payload.trim()) {
     return (
       <div className="flex h-32 items-center justify-center rounded-xl border border-dashed border-slate-200 text-sm text-slate-400">
-        {locale === 'zh' ? '没有可导出的数据' : locale === 'en' ? 'No data to export' : locale === 'es' ? 'Sin datos para exportar' : 'Nenhum dado para exportar'}
+        {locale === 'zh' ? '没有可导出的数据' : usesEnglishCopy(locale) ? 'No data to export' : locale === 'es' ? 'Sin datos para exportar' : 'Nenhum dado para exportar'}
       </div>
     );
   }
@@ -1460,14 +1460,14 @@ function PixDataSummary({ pixData, locale }: Readonly<{ pixData: PixData; locale
     const typeLabel = pixData.type === 'static' ? t('static', locale) :
                       pixData.type === 'dynamic' ? t('dynamic', locale) : t('unknown', locale);
     const items: Array<{ label: string; value: string | null }> = [
-      { label: locale === 'zh' ? '类型' : locale === 'en' ? 'Type' : locale === 'es' ? 'Tipo' : 'Tipo', value: typeLabel },
+      { label: locale === 'zh' ? '类型' : usesEnglishCopy(locale) ? 'Type' : locale === 'es' ? 'Tipo' : 'Tipo', value: typeLabel },
       { label: t('key', locale), value: pixData.key },
       { label: t('keyType', locale), value: pixData.keyType ? t(pixData.keyType, locale) : null },
       { label: t('amount', locale), value: pixData.amount ? `R$ ${pixData.amount}` : null },
       { label: t('name', locale), value: pixData.merchantName },
       { label: t('city', locale), value: pixData.merchantCity },
-      { label: locale === 'zh' ? '国家/地区' : locale === 'en' ? 'Country' : locale === 'es' ? 'País' : 'País', value: pixData.countryCode },
-      { label: locale === 'zh' ? '货币代码' : locale === 'en' ? 'Currency' : locale === 'es' ? 'Moneda' : 'Moeda', value: pixData.currency },
+      { label: locale === 'zh' ? '国家/地区' : usesEnglishCopy(locale) ? 'Country' : locale === 'es' ? 'País' : 'País', value: pixData.countryCode },
+      { label: locale === 'zh' ? '货币代码' : usesEnglishCopy(locale) ? 'Currency' : locale === 'es' ? 'Moneda' : 'Moeda', value: pixData.currency },
       { label: 'TXID', value: pixData.txid },
       { label: t('additionalInfo', locale), value: pixData.additionalInfo },
       { label: 'URL', value: pixData.url },

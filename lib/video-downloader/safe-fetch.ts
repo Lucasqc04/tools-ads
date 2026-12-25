@@ -172,6 +172,68 @@ const requestOnce = (url: URL, options: SafeFetchOptions): Promise<SafeFetchResu
     request.end();
   });
 
+/** Workers have no `dns.lookup` and no private network behind `fetch`, so the host allowlist is the guard there. */
+export const isWorkersRuntime = (): boolean =>
+  typeof navigator !== 'undefined' && navigator.userAgent === 'Cloudflare-Workers';
+
+const readLimitedText = async (response: Response, maxBytes: number): Promise<string> => {
+  if (!response.body) return '';
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let received = 0;
+  let text = '';
+
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) return text + decoder.decode();
+    received += value.byteLength;
+    if (received > maxBytes) {
+      await reader.cancel().catch(() => undefined);
+      throw new ExtractionError('upstream_error', 'Response too large.');
+    }
+    text += decoder.decode(value, { stream: true });
+  }
+};
+
+/**
+ * Same contract as `requestOnce` for the Workers runtime. Redirects are never followed here:
+ * `safeFetchText` re-checks every hop against the allowlist before asking for the next one.
+ */
+export const requestOnceWithFetch = async (
+  url: URL,
+  options: SafeFetchOptions,
+  fetchImpl: typeof fetch = fetch,
+): Promise<SafeFetchResult> => {
+  if (options.signal.aborted) throw new ExtractionError('timeout');
+
+  try {
+    const response = await fetchImpl(url.toString(), {
+      method: 'GET',
+      redirect: 'manual',
+      signal: options.signal,
+      headers: {
+        'User-Agent': USER_AGENT,
+        Accept: options.accept ?? '*/*',
+        'Accept-Language': 'en-US,en;q=0.9',
+      },
+    });
+    const headers: IncomingHttpHeaders = Object.fromEntries(response.headers.entries());
+
+    if (isRedirectStatus(response.status)) {
+      await response.body?.cancel().catch(() => undefined);
+      return { status: response.status, url, headers, body: '' };
+    }
+    if (!response.ok) {
+      await response.body?.cancel().catch(() => undefined);
+      throw statusToError(response.status);
+    }
+    return { status: response.status, url, headers, body: await readLimitedText(response, options.maxBytes) };
+  } catch (error) {
+    if (error instanceof ExtractionError) throw error;
+    throw new ExtractionError(options.signal.aborted ? 'timeout' : 'upstream_error');
+  }
+};
+
 /**
  * GET over HTTPS to an allowlisted host only. Every hop (initial URL and each
  * redirect) is checked against `isAllowedHost` and resolved through `guardedLookup`.
@@ -195,7 +257,9 @@ export const safeFetchText = async (
       throw new ExtractionError('unsupported_platform');
     }
 
-    const result = await requestOnce(current, options);
+    const result = await (isWorkersRuntime()
+      ? requestOnceWithFetch(current, options)
+      : requestOnce(current, options));
 
     if (!isRedirectStatus(result.status) || options.redirect === 'manual') {
       return result;

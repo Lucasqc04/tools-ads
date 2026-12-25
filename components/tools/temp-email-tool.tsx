@@ -27,7 +27,7 @@ import {
   getTempEmailPreview,
 } from '@/lib/temp-email-content';
 import { cn } from '@/lib/cn';
-import { type AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import { trackEvent, TOOL_ID } from '@/lib/analytics';
 import type {
   TempEmailInboxPayload,
@@ -123,14 +123,14 @@ const localStorageKeys = {
 
 const customLocalPartPattern = /^[a-z0-9](?:[a-z0-9._-]*[a-z0-9])?$/;
 
-const localeTagByLocale: Record<AppLocale, string> = {
+const localeTagByLocale: Localized< string> = {
   'pt-br': 'pt-BR',
   en: 'en-US',
   es: 'es-ES',
   zh: 'en-US',
 };
 
-const uiByLocale: Record<AppLocale, TempEmailUi> = {
+const uiByLocale: Localized< TempEmailUi> = {
   'pt-br': {
     title: 'Inbox temporária',
     intro: 'Receba mensagens em um endereço descartável, com expiração automática e leitura isolada.',
@@ -265,18 +265,18 @@ const uiByLocale: Record<AppLocale, TempEmailUi> = {
   },
   es: {
     title: 'Inbox temporal',
-    intro: 'Recibe mensajes en una direccion desechable con expiracion automatica y lectura aislada.',
+    intro: 'Recibe mensajes en una dirección desechable con expiración automática y lectura aislada.',
     createTitle: 'Crea una inbox en segundos',
     createDescription: 'Usa un nombre aleatorio o elige el prefijo antes de la @.',
     customLabel: 'Prefijo del correo',
-    customHint: 'Opcional. Usa de 3 a 40 letras, numeros, puntos, guiones o _.',
+    customHint: 'Opcional. Usa de 3 a 40 letras, números, puntos, guiones o _.',
     customPlaceholder: 'mi-prueba',
     randomPreview: 'aleatorio',
     customInvalid: 'Usa de 3 a 40 caracteres, sin espacios ni separadores repetidos.',
-    customUnavailable: 'Esta direccion ya esta en uso. Prueba otro prefijo.',
-    generate: 'Generar direccion aleatoria',
-    createCustom: 'Crear esta direccion',
-    generateNew: 'Nueva direccion',
+    customUnavailable: 'Esta dirección ya está en uso. Prueba otro prefijo.',
+    generate: 'Generar dirección aleatoria',
+    createCustom: 'Crear esta dirección',
+    generateNew: 'Nueva dirección',
     generating: 'Creando...',
     loadingInitial: 'Recuperando tu inbox guardada...',
     inboxTitle: 'Inbox activa',
@@ -286,18 +286,18 @@ const uiByLocale: Record<AppLocale, TempEmailUi> = {
     expiredBadge: 'Expirada',
     copy: 'Copiar',
     copied: 'Copiado',
-    copyAddress: 'Copiar direccion',
+    copyAddress: 'Copiar dirección',
     refresh: 'Actualizar',
     refreshing: 'Actualizando...',
     refreshCooldown: (seconds) => `Actualizar en ${seconds}s`,
     deleteEmail: 'Eliminar inbox',
     deleting: 'Eliminando...',
-    deleteConfirm: 'Eliminar esta inbox y todos los mensajes ahora?',
+    deleteConfirm: '¿Eliminar esta inbox y todos los mensajes ahora?',
     messagesTitle: 'Mensajes',
     message: 'mensaje',
     messagesCount: 'mensajes',
     emptyInbox: 'Tu inbox esta esperando el primer mensaje.',
-    emptyInboxHint: 'La direccion ya puede recibir. Haz clic en Actualizar para buscar mensajes nuevos.',
+    emptyInboxHint: 'La dirección ya puede recibir. Haz clic en Actualizar para buscar mensajes nuevos.',
     from: 'De',
     to: 'Para',
     replyTo: 'Responder a',
@@ -309,12 +309,12 @@ const uiByLocale: Record<AppLocale, TempEmailUi> = {
     metadata: 'Detalles del mensaje',
     stylesProtected: 'Los estilos del correo se conservan en una vista aislada.',
     javascriptBlocked: 'JavaScript y formularios permanecen bloqueados por seguridad.',
-    loadImages: 'Cargar imagenes',
-    hideImages: 'Bloquear imagenes',
-    remoteImagesHint: 'Las imagenes externas pueden avisar al remitente de que abriste el mensaje.',
-    noTextContent: 'Este mensaje no tiene version de texto.',
-    noHtmlContent: 'Este mensaje no tiene version HTML.',
-    codeSnippets: 'Codigo detectado',
+    loadImages: 'Cargar imágenes',
+    hideImages: 'Bloquear imágenes',
+    remoteImagesHint: 'Las imágenes externas pueden avisar al remitente de que abriste el mensaje.',
+    noTextContent: 'Este mensaje no tiene versión de texto.',
+    noHtmlContent: 'Este mensaje no tiene versión HTML.',
+    codeSnippets: 'Código detectado',
     detectedCode: 'Fragmentos encontrados en este correo',
     backToInbox: 'Volver a mensajes',
     selectedEmpty: 'Selecciona un mensaje para leer sus detalles.',
@@ -324,7 +324,7 @@ const uiByLocale: Record<AppLocale, TempEmailUi> = {
     expiredMessage: 'Esta inbox expiro. Genera un nuevo correo temporal.',
     restoreInfo: 'Inbox recuperada en este navegador.',
     privacyTitle: 'Privacidad y seguridad',
-    privacyNote: 'Los mensajes expiran automaticamente. No uses esta inbox para bancos, cuentas importantes ni recuperacion de contrasena. Las imagenes externas quedan bloqueadas hasta que decidas cargarlas.',
+    privacyNote: 'Los mensajes expiran automáticamente. No uses esta inbox para bancos, cuentas importantes ni recuperación de contraseña. Las imágenes externas quedan bloqueadas hasta que decidas cargarlas.',
     fetchError: 'No fue posible actualizar la inbox ahora.',
     createError: 'No fue posible generar un correo temporal ahora.',
     copyError: 'No fue posible copiar ahora. Intentalo nuevamente.',
@@ -514,7 +514,7 @@ const formatReceivedAt = (value: string, locale: AppLocale): string => {
     return value;
   }
 
-  return new Intl.DateTimeFormat(localeTagByLocale[locale], {
+  return new Intl.DateTimeFormat(pickLocale(localeTagByLocale, locale), {
     dateStyle: 'medium',
     timeStyle: 'short',
   }).format(date);
@@ -529,7 +529,7 @@ const isValidCustomLocalPart = (value: string): boolean =>
   !/[._-]{2,}/.test(value);
 
 export function TempEmailTool({ locale = 'pt-br', domain = 'mail.lucasqc.com' }: TempEmailToolProps) {
-  const ui = uiByLocale[locale];
+  const ui = pickLocale(uiByLocale, locale);
   const normalizedDomain = domain.trim().toLowerCase() || 'mail.lucasqc.com';
 
   const [inbox, setInbox] = useState<InboxSession | null>(null);

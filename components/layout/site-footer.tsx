@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { BrandLogo } from '@/components/layout/brand-logo';
 import { Container } from '@/components/layout/container';
-import { localizePath, type AppLocale } from '@/lib/i18n/config';
+import { localizePath, type AppLocale, pickLocale } from '@/lib/i18n/config';
 import { getDictionary } from '@/lib/i18n/dictionary';
 import { siteConfig } from '@/lib/site-config';
 
@@ -12,12 +12,13 @@ type SiteFooterProps = {
 export function SiteFooter({ locale = 'pt-br' }: Readonly<SiteFooterProps>) {
   const year = new Date().getFullYear();
   const dictionary = getDictionary(locale);
-  const telegramSuggestionCopy = {
+  const telegramSuggestionCopy = pickLocale({
     'pt-br': 'Sugestões e melhorias',
     en: 'Suggestions and improvements',
     es: 'Sugerencias y mejoras',
     zh: '建议与反馈',
-  }[locale];
+    fr: 'Suggestions et améliorations',
+  }, locale);
 
   return (
     <footer className="mt-12 border-t border-slate-200 bg-white md:mt-16">

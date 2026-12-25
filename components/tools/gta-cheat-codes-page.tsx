@@ -21,14 +21,14 @@ import {
   buildSoftwareApplicationJsonLd,
   buildToolWebPageJsonLd,
 } from '@/lib/json-ld';
-import { localizePath, type AppLocale } from '@/lib/i18n/config';
+import { localizePath, type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import { getDictionary } from '@/lib/i18n/dictionary';
 import { buildLocalizedMetadata } from '@/lib/seo';
 import type { ToolDefinition } from '@/types/tool';
 
 const toolSlug = 'gta-cheat-codes';
 
-const relatedGtaCopy: Record<AppLocale, { title: string; description: string }> = {
+const relatedGtaCopy: Localized< { title: string; description: string }> = {
   'pt-br': {
     title: 'Páginas GTA por jogo e intenção',
     description:
@@ -40,9 +40,9 @@ const relatedGtaCopy: Record<AppLocale, { title: string; description: string }> 
       'Open shortcuts by game and popular intents like weapons, police, tank, and weather.',
   },
   es: {
-    title: 'Paginas GTA por juego e intencion',
+    title: 'Páginas GTA por juego e intención',
     description:
-      'Accede a atajos por juego e intenciones populares como armas, policia, tanque y clima.',
+      'Accede a atajos por juego e intenciones populares como armas, policía, tanque y clima.',
   },
   zh: {
     title: 'GTA pages by game and intent',
@@ -74,7 +74,7 @@ export function GtaCheatCodesPage({ locale }: Readonly<{ locale: AppLocale }>) {
 
   const relatedTools = getLocalizedRelatedTools(locale, tool.id);
   const relatedGtaLinks = getRelatedGtaSeoPages('gta-cheat-codes-root', 4).map((page) => ({
-    slug: page.slugs[locale],
+    slug: pickLocale(page.slugs, locale),
     path: getGtaSeoPathByLocale(page, locale),
     label: getLocalizedGtaSeoLabel(page, locale),
   }));
@@ -82,7 +82,7 @@ export function GtaCheatCodesPage({ locale }: Readonly<{ locale: AppLocale }>) {
   const localizedTool: ToolDefinition = {
     ...tool,
     ...content,
-    canonicalPath: getGtaToolLocalePathMap()[locale],
+    canonicalPath: pickLocale(getGtaToolLocalePathMap(), locale),
   };
 
   return (
@@ -120,8 +120,8 @@ export function GtaCheatCodesPage({ locale }: Readonly<{ locale: AppLocale }>) {
         toolUi={<GtaCheatCodesTool locale={locale} />}
         afterToolSection={
           <ToolAliasLinks
-            title={relatedGtaCopy[locale].title}
-            description={relatedGtaCopy[locale].description}
+            title={pickLocale(relatedGtaCopy, locale).title}
+            description={pickLocale(relatedGtaCopy, locale).description}
             links={relatedGtaLinks}
           />
         }

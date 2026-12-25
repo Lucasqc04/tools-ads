@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import { generateMessageLinks } from '@/lib/message-link-generator';
 import { trackEvent, TOOL_ID } from '@/lib/analytics';
 
@@ -31,7 +31,7 @@ type ToolUiCopy = {
   parsedAsUsername: string;
 };
 
-const uiByLocale: Record<AppLocale, ToolUiCopy> = {
+const uiByLocale: Localized< ToolUiCopy> = {
   'pt-br': {
     localNote: 'Os links são gerados no navegador, sem cadastro e sem enviar sua mensagem ao servidor.',
     targetLabel: 'Número ou @nick',
@@ -71,11 +71,11 @@ const uiByLocale: Record<AppLocale, ToolUiCopy> = {
     parsedAsUsername: 'Detected as @username.',
   },
   es: {
-    localNote: 'Generacion local en el navegador. Sin registro y sin envio obligatorio al servidor.',
-    targetLabel: 'Numero o @usuario',
+    localNote: 'Generación local en el navegador. Sin registro y sin envío obligatorio al servidor.',
+    targetLabel: 'Número o @usuario',
     targetPlaceholder: 'Ej.: 5491112345678 o @miperfil',
     messageLabel: 'Mensaje listo',
-    messagePlaceholder: 'Hola! Quiero saber mas sobre... ',
+    messagePlaceholder: 'Hola! Quiero saber más sobre... ',
     generate: 'Generar enlaces',
     clear: 'Limpiar',
     copied: 'Copiado',
@@ -84,9 +84,9 @@ const uiByLocale: Record<AppLocale, ToolUiCopy> = {
     whatsappTitle: 'Enlace de WhatsApp',
     telegramTitle: 'Enlace de Telegram',
     resultEmpty: 'Completa los campos y haz clic en generar.',
-    invalidTarget: 'Ingresa un numero valido o @usuario con al menos 3 caracteres.',
-    whatsappNeedsPhone: 'WhatsApp requiere numero con codigo de pais. @usuario solo funciona en Telegram.',
-    parsedAsPhone: 'Detectado como numero internacional.',
+    invalidTarget: 'Ingresa un número válido o @usuario con al menos 3 caracteres.',
+    whatsappNeedsPhone: 'WhatsApp requiere número con código de país. @usuario solo funciona en Telegram.',
+    parsedAsPhone: 'Detectado como número internacional.',
     parsedAsUsername: 'Detectado como @usuario.',
   },
   zh: {
@@ -150,7 +150,7 @@ function LinkResultCard({ title, link, openLabel, copyLabel, onCopy }: LinkResul
 }
 
 export function WhatsAppTelegramLinkGeneratorTool({ locale = 'pt-br' }: WhatsAppTelegramLinkGeneratorToolProps) {
-  const ui = uiByLocale[locale];
+  const ui = pickLocale(uiByLocale, locale);
 
   const [target, setTarget] = useState('');
   const [message, setMessage] = useState('');

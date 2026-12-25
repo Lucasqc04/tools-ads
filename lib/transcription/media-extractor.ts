@@ -1,4 +1,5 @@
 import { FFmpeg } from '@ffmpeg/ffmpeg';
+import { FFMPEG_CORE_SOURCES } from '@/lib/ffmpeg-core-sources';
 import { fetchFile } from '@ffmpeg/util';
 import { WHISPER_SAMPLE_RATE } from './model-config';
 
@@ -6,25 +7,7 @@ import { WHISPER_SAMPLE_RATE } from './model-config';
 // lib/audio-editor.ts and lib/video-compression.ts: ffmpeg.wasm is only
 // loaded lazily, as a fallback, when the native Web Audio API cannot
 // decode a file directly (e.g. MKV/AVI containers or uncommon codecs).
-const CORE_VERSION = '0.12.10';
 const CORE_FILES = { core: 'ffmpeg-core.js', wasm: 'ffmpeg-core.wasm' } as const;
-const CORE_SOURCES = [
-  {
-    label: 'unpkg',
-    getAssetUrl: (fileName: string) =>
-      `https://unpkg.com/@ffmpeg/core@${CORE_VERSION}/dist/umd/${fileName}`,
-  },
-  {
-    label: 'jsdelivr',
-    getAssetUrl: (fileName: string) =>
-      `https://cdn.jsdelivr.net/npm/@ffmpeg/core@${CORE_VERSION}/dist/umd/${fileName}`,
-  },
-  {
-    label: 'api-local',
-    getAssetUrl: (fileName: string) => `/api/ffmpeg?asset=${encodeURIComponent(fileName)}`,
-  },
-] as const;
-
 let ffmpegInstance: FFmpeg | null = null;
 let ffmpegLoadPromise: Promise<FFmpeg> | null = null;
 
@@ -49,7 +32,7 @@ const ensureFfmpeg = async (): Promise<FFmpeg> => {
     ffmpegLoadPromise = (async () => {
       const loadFailures: string[] = [];
 
-      for (const source of CORE_SOURCES) {
+      for (const source of FFMPEG_CORE_SOURCES) {
         try {
           const ffmpeg = new FFmpeg();
           await ffmpeg.load({
@@ -65,7 +48,7 @@ const ensureFfmpeg = async (): Promise<FFmpeg> => {
       }
 
       throw new Error(
-        `Nao foi possivel iniciar o mecanismo de extracao de audio (${loadFailures.join(' | ')}).`,
+        `Não foi possível iniciar o mecanismo de extração de áudio (${loadFailures.join(' | ')}).`,
       );
     })().catch((error) => {
       ffmpegLoadPromise = null;

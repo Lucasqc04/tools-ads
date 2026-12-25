@@ -1,6 +1,6 @@
 'use client';
 
-import { type AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import { FileAudio, FileText, Image as ImageIcon, Upload, Video, X } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { useDropzone, type Accept, type FileRejection } from 'react-dropzone';
@@ -41,7 +41,7 @@ type DropzoneUi = {
   removeFile: (name: string) => string;
 };
 
-const uiByLocale: Record<AppLocale, DropzoneUi> = {
+const uiByLocale: Localized< DropzoneUi> = {
   'pt-br': {
     dropFilesHere: (target) => `Solte ${target} aqui...`,
     dragFilesHere: (target) => `Arraste e solte ${target} aqui`,
@@ -85,23 +85,23 @@ const uiByLocale: Record<AppLocale, DropzoneUi> = {
     removeFile: (name) => `Remove ${name}`,
   },
   es: {
-    dropFilesHere: (target) => `Suelta ${target} aqui...`,
-    dragFilesHere: (target) => `Arrastra y suelta ${target} aqui`,
+    dropFilesHere: (target) => `Suelta ${target} aquí...`,
+    dragFilesHere: (target) => `Arrastra y suelta ${target} aquí`,
     tapToSelect: 'o haz clic para seleccionar archivos',
     acceptedPrefix: 'Aceptados:',
     selectedFilesTitle: (count) => `Archivos seleccionados (${count})`,
     rejectedFilesTitle: 'Archivos rechazados:',
     singleFile: 'Un archivo',
-    multipleFiles: 'Multiples archivos',
-    maxPrefix: 'Maximo',
+    multipleFiles: 'Varios archivos',
+    maxPrefix: 'Máximo',
     anyFiles: 'archivos',
-    images: 'imagenes',
+    images: 'imágenes',
     videos: 'videos',
     documents: 'documentos',
     compactOpenLabel: 'Mostrar carga completa',
     compactCloseLabel: 'Ocultar carga completa',
-    compactHint: 'Haz clic para abrir el area de arrastrar y soltar',
-    addMoreHint: 'Haz clic o arrastra para agregar mas',
+    compactHint: 'Haz clic para abrir el área de arrastrar y soltar',
+    addMoreHint: 'Haz clic o arrastra para agregar más',
     dropMoreHere: 'Suelta para agregar',
     removeFile: (name) => `Quitar ${name}`,
   },
@@ -125,6 +125,27 @@ const uiByLocale: Record<AppLocale, DropzoneUi> = {
     addMoreHint: '点击或拖拽以添加更多文件',
     dropMoreHere: '拖放以添加',
     removeFile: (name) => `移除 ${name}`,
+  },
+  fr: {
+    dropFilesHere: (target) => `Déposez ici : ${target}`,
+    dragFilesHere: (target) => `Glissez-déposez ici : ${target}`,
+    tapToSelect: 'ou touchez pour choisir des fichiers',
+    acceptedPrefix: 'Acceptés :',
+    selectedFilesTitle: (count) => `Fichiers sélectionnés (${count})`,
+    rejectedFilesTitle: 'Fichiers refusés :',
+    singleFile: 'Un fichier',
+    multipleFiles: 'Plusieurs fichiers',
+    maxPrefix: 'Max.',
+    anyFiles: 'fichiers',
+    images: 'images',
+    videos: 'vidéos',
+    documents: 'documents',
+    compactOpenLabel: 'Afficher la zone d’envoi complète',
+    compactCloseLabel: 'Masquer la zone d’envoi complète',
+    compactHint: 'Touchez pour ouvrir la zone de glisser-déposer',
+    addMoreHint: 'Touchez ou glissez pour en ajouter',
+    dropMoreHere: 'Déposez pour ajouter',
+    removeFile: (name) => `Retirer ${name}`,
   },
 };
 
@@ -306,7 +327,7 @@ export function FileUploadDropzone({
   compact = false,
   locale = 'pt-br',
 }: FileUploadDropzoneProps) {
-  const ui = uiByLocale[locale];
+  const ui = pickLocale(uiByLocale, locale);
   const [isExpanded, setIsExpanded] = useState(!compact);
   const [recentFiles, setRecentFiles] = useState<File[]>([]);
   const [previewUrls, setPreviewUrls] = useState<Record<string, string>>({});

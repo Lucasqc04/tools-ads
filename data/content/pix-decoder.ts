@@ -1,4 +1,4 @@
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import type { ContentBlock, FaqItem } from '@/types/content';
 
 export const pixDecoderIntro =
@@ -94,7 +94,7 @@ type PixDecoderLocaleContent = {
   faq: FaqItem[];
 };
 
-const contentByLocale: Record<AppLocale, PixDecoderLocaleContent> = {
+const contentByLocale: Localized< PixDecoderLocaleContent> = {
   'pt-br': {
     name: 'Validador e Gerador de Pix',
     shortDescription: pixDecoderIntro,
@@ -361,5 +361,5 @@ const contentByLocale: Record<AppLocale, PixDecoderLocaleContent> = {
 };
 
 export function getPixDecoderContent(locale: AppLocale): PixDecoderLocaleContent {
-  return contentByLocale[locale];
+  return pickLocale(contentByLocale, locale);
 }

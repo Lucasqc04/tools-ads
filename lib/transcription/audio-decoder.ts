@@ -12,7 +12,7 @@ const getAudioContextCtor = (): typeof AudioContext => {
   const ctor = window.AudioContext || window.webkitAudioContext;
 
   if (!ctor) {
-    throw new TranscriptionError('decode_failed', 'Este navegador não suporta a Web Audio API.');
+    throw new TranscriptionError('decode_failed', 'Este navegador não suporta a Web Áudio API.');
   }
 
   return ctor;

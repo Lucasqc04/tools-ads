@@ -1,4 +1,4 @@
-import type { AppLocale } from '@/lib/i18n/config';
+import type { Localized } from '@/lib/i18n/config';
 
 export type InvisibleCharacterGroup = 'true-invisible' | 'special-space' | 'semi-invisible';
 
@@ -52,7 +52,7 @@ export const invisibleCharacterDefinitions: InvisibleCharacterDefinition[] = [
 export type InvisibleCombinationDefinition = {
   id: string;
   label: string;
-  descriptionByLocale: Record<AppLocale, string>;
+  descriptionByLocale: Localized< string>;
   value: string;
   characterIds: string[];
 };
@@ -68,7 +68,7 @@ const buildCombinationValue = (characterIds: string[]): string =>
 const buildCombination = (
   id: string,
   label: string,
-  descriptionByLocale: Record<AppLocale, string>,
+  descriptionByLocale: Localized< string>,
   characterIds: string[],
 ): InvisibleCombinationDefinition => ({
   id,
@@ -85,7 +85,7 @@ export const invisibleCombinationDefinitions: InvisibleCombinationDefinition[] =
     {
       'pt-br': 'Boa escolha quando o jogo bloqueia apenas 1 caractere invisível.',
       en: 'A useful first option when a game blocks a single invisible character.',
-      es: 'Una buena primera opcion cuando el juego bloquea un solo caracter invisible.',
+      es: 'Una buena primera opción cuando el juego bloquea un solo carácter invisible.',
       zh: '当游戏只屏蔽单个隐藏字符时,这是一个不错的首选方案。',
     },
     ['hangul-filler', 'hangul-filler'],
@@ -96,7 +96,7 @@ export const invisibleCombinationDefinitions: InvisibleCombinationDefinition[] =
     {
       'pt-br': 'Combinação para validações mais restritivas.',
       en: 'An alternative pattern for stricter nickname validation.',
-      es: 'Un patron alternativo para validaciones de nickname mas estrictas.',
+      es: 'Un patrón alternativo para validaciones de nickname más estrictas.',
       zh: '适用于验证规则更严格场景的备选组合。',
     },
     ['braille-blank', 'hangul-filler', 'braille-blank'],
@@ -107,7 +107,7 @@ export const invisibleCombinationDefinitions: InvisibleCombinationDefinition[] =
     {
       'pt-br': 'Boa para plataformas que aceitam sequências zero-width.',
       en: 'Useful on platforms that accept zero-width sequences.',
-      es: 'Util en plataformas que aceptan secuencias zero-width.',
+      es: 'Útil en plataformas que aceptan secuencias zero-width.',
       zh: '适用于支持零宽度字符序列的平台。',
     },
     ['zero-width-space', 'zero-width-non-joiner', 'zero-width-joiner'],
@@ -118,7 +118,7 @@ export const invisibleCombinationDefinitions: InvisibleCombinationDefinition[] =
     {
       'pt-br': 'Alternativa para nicks quando o primeiro padrão falha.',
       en: 'A fallback for nicknames when the first pattern fails.',
-      es: 'Una alternativa para nicknames cuando falla el primer patron.',
+      es: 'Una alternativa para nicknames cuando falla el primer patrón.',
       zh: '当第一种组合方式失败时的备选昵称方案。',
     },
     ['hangul-filler', 'zero-width-space', 'hangul-filler'],
@@ -129,7 +129,7 @@ export const invisibleCombinationDefinitions: InvisibleCombinationDefinition[] =
     {
       'pt-br': 'Opção híbrida para testar em validações de espaço.',
       en: 'A mixed pattern to test against space validation rules.',
-      es: 'Un patron mixto para probar reglas de validacion de espacios.',
+      es: 'Un patrón mixto para probar reglas de validación de espacios.',
       zh: '用于测试空格验证规则的混合组合。',
     },
     ['braille-blank', 'zero-width-space', 'braille-blank'],
@@ -140,7 +140,7 @@ export const invisibleCombinationDefinitions: InvisibleCombinationDefinition[] =
     {
       'pt-br': 'Semi-invisível para plataformas que pedem tamanho mínimo maior.',
       en: 'A longer invisible sequence for platforms with minimum-length rules.',
-      es: 'Una secuencia invisible mas larga para plataformas con longitud minima.',
+      es: 'Una secuencia invisible más larga para plataformas con longitud mínima.',
       zh: '适用于要求更长最小长度平台的隐藏字符序列。',
     },
     ['hangul-filler', 'hangul-filler', 'hangul-filler'],
@@ -151,7 +151,7 @@ export const invisibleCombinationDefinitions: InvisibleCombinationDefinition[] =
     {
       'pt-br': 'Semi-invisível para testes em validadores rígidos.',
       en: 'A longer Braille pattern to test in strict validators.',
-      es: 'Un patron Braille mas largo para probar en validadores estrictos.',
+      es: 'Un patrón Braille más largo para probar en validadores estrictos.',
       zh: '用于严格验证场景的较长 Braille 字符组合。',
     },
     ['braille-blank', 'braille-blank', 'braille-blank', 'braille-blank'],
@@ -170,8 +170,8 @@ export type InvisiblePlatform = {
   featured: boolean;
   compatibility: InvisibleCompatibilityLevel;
   recommendedCombinationId: string;
-  validationHint: Record<AppLocale, string>;
-  seoKeywordHints?: Partial<Record<AppLocale, string[]>>;
+  validationHint: Localized< string>;
+  seoKeywordHints?: Partial<Localized< string[]>>;
 };
 
 type PlatformSeed = Omit<InvisiblePlatform, 'validationHint'> & {
@@ -250,7 +250,7 @@ const platformSeeds: PlatformSeed[] = [
     recommendedCombinationId: 'hangul-zero-hangul',
     hintPtBr: 'Pode rejeitar 1 único caractere invisível em algumas contas.',
     hintEn: 'Some accounts may reject a single invisible character.',
-    hintEs: 'Algunas cuentas pueden rechazar un unico caracter invisible.',
+    hintEs: 'Algunas cuentas pueden rechazar un único carácter invisible.',
     hintZh: '部分账号可能会拒绝单个隐藏字符。',
   },
   {
@@ -263,7 +263,7 @@ const platformSeeds: PlatformSeed[] = [
     recommendedCombinationId: 'zero-width-triple',
     hintPtBr: 'Validação muda por região; teste 2 a 4 caracteres invisíveis.',
     hintEn: 'Validation can vary by region; test 2 to 4 invisible characters.',
-    hintEs: 'La validacion puede variar por region; prueba 2 a 4 caracteres invisibles.',
+    hintEs: 'La validación puede variar por región; prueba 2 a 4 caracteres invisibles.',
     hintZh: '验证规则因地区而异,建议测试2到4个隐藏字符。',
   },
   {
@@ -315,7 +315,7 @@ const platformSeeds: PlatformSeed[] = [
     recommendedCombinationId: 'zero-width-triple',
     hintPtBr: 'Depende da versão e do servidor; plugins podem bloquear totalmente.',
     hintEn: 'Depends on version and server; plugins may fully block it.',
-    hintEs: 'Depende de la version y del servidor; plugins pueden bloquearlo por completo.',
+    hintEs: 'Depende de la versión y del servidor; plugins pueden bloquearlo por completo.',
     hintZh: '取决于游戏版本和服务器,插件可能会完全屏蔽该字符。',
   },
   {
@@ -328,7 +328,7 @@ const platformSeeds: PlatformSeed[] = [
     recommendedCombinationId: 'hangul-double',
     hintPtBr: 'Filtro de chat e nome é dinâmico; combine chars para maior chance.',
     hintEn: 'Chat and name filters are dynamic; combine chars for better odds.',
-    hintEs: 'Los filtros de chat y nombre son dinamicos; combina caracteres para mejorar resultados.',
+    hintEs: 'Los filtros de chat y nombre son dinámicos; combina caracteres para mejorar resultados.',
     hintZh: '聊天和名称过滤规则会动态调整,组合多个字符可提高成功率。',
   },
   {
@@ -341,7 +341,7 @@ const platformSeeds: PlatformSeed[] = [
     recommendedCombinationId: 'hangul-zero-hangul',
     hintPtBr: 'Alguns clãs e crews aceitam, mas pode variar por plataforma.',
     hintEn: 'Some clans and crews accept it, but behavior changes by platform.',
-    hintEs: 'Algunos clanes y crews lo aceptan, pero cambia segun la plataforma.',
+    hintEs: 'Algunos clanes y crews lo aceptan, pero cambia según la plataforma.',
     hintZh: '部分战队和帮会可以接受,但在不同平台上表现不同。',
   },
   {
@@ -367,7 +367,7 @@ const platformSeeds: PlatformSeed[] = [
     recommendedCombinationId: 'zero-width-triple',
     hintPtBr: 'Testar sequências diferentes aumenta chance de passar no validador.',
     hintEn: 'Testing different sequences improves validation success.',
-    hintEs: 'Probar secuencias distintas mejora la probabilidad de pasar la validacion.',
+    hintEs: 'Probar secuencias distintas mejora la probabilidad de pasar la validación.',
     hintZh: '尝试不同的字符组合可以提高通过验证的几率。',
   },
   {
@@ -419,7 +419,7 @@ const platformSeeds: PlatformSeed[] = [
     recommendedCombinationId: 'hangul-triple',
     hintPtBr: 'Validador de nome é severo em contas novas.',
     hintEn: 'Name validator is stricter on newer accounts.',
-    hintEs: 'El validador de nombre es mas estricto en cuentas nuevas.',
+    hintEs: 'El validador de nombre es más estricto en cuentas nuevas.',
     hintZh: '新账号的名称验证通常更加严格。',
   },
   {
@@ -432,7 +432,7 @@ const platformSeeds: PlatformSeed[] = [
     recommendedCombinationId: 'hangul-double',
     hintPtBr: 'Atualizações podem alterar regras de nickname rapidamente.',
     hintEn: 'Updates can quickly change nickname rules.',
-    hintEs: 'Las actualizaciones pueden cambiar rapido las reglas de nickname.',
+    hintEs: 'Las actualizaciones pueden cambiar rápido las reglas de nickname.',
     hintZh: '游戏更新可能迅速改变昵称规则。',
   },
   {
@@ -471,7 +471,7 @@ const platformSeeds: PlatformSeed[] = [
     recommendedCombinationId: 'braille-zero-braille',
     hintPtBr: 'EA pode restringir caracteres conforme políticas de segurança.',
     hintEn: 'EA may restrict characters according to safety policies.',
-    hintEs: 'EA puede restringir caracteres segun politicas de seguridad.',
+    hintEs: 'EA puede restringir caracteres según politicas de seguridad.',
     hintZh: 'EA 可能根据安全策略限制某些字符。',
   },
   {
@@ -536,7 +536,7 @@ const platformSeeds: PlatformSeed[] = [
     recommendedCombinationId: 'hangul-zero-hangul',
     hintPtBr: 'Filtro de nickname pode variar entre servidores.',
     hintEn: 'Nickname filtering can vary by region server.',
-    hintEs: 'El filtro de nickname puede variar segun el servidor.',
+    hintEs: 'El filtro de nickname puede variar según el servidor.',
     hintZh: '昵称过滤规则可能因服务器地区而异。',
   },
   {
@@ -549,7 +549,7 @@ const platformSeeds: PlatformSeed[] = [
     recommendedCombinationId: 'hangul-zero-hangul',
     hintPtBr: 'Use 2 ou 3 invisíveis para evitar bloqueio de tamanho mínimo.',
     hintEn: 'Use 2 or 3 invisibles to avoid minimum length rejection.',
-    hintEs: 'Usa 2 o 3 invisibles para evitar rechazo por longitud minima.',
+    hintEs: 'Usa 2 o 3 invisibles para evitar rechazo por longitud mínima.',
     hintZh: '使用2到3个隐藏字符,可避免因长度不足被拒绝。',
   },
   {
@@ -562,7 +562,7 @@ const platformSeeds: PlatformSeed[] = [
     recommendedCombinationId: 'braille-quad',
     hintPtBr: 'Niantic costuma bloquear nomes considerados fora do padrão.',
     hintEn: 'Niantic often blocks names considered out-of-pattern.',
-    hintEs: 'Niantic suele bloquear nombres considerados fuera de patron.',
+    hintEs: 'Niantic suele bloquear nombres considerados fuera de patrón.',
     hintZh: 'Niantic 通常会屏蔽被判定为异常格式的名称。',
   },
   {
@@ -601,7 +601,7 @@ const platformSeeds: PlatformSeed[] = [
     recommendedCombinationId: 'braille-quad',
     hintPtBr: 'Regras de nome de personagem são mais restritivas.',
     hintEn: 'Character naming rules are generally more restrictive.',
-    hintEs: 'Las reglas de nombre de personaje son mas restrictivas.',
+    hintEs: 'Las reglas de nombre de personaje son más restrictivas.',
     hintZh: '角色命名规则通常较为严格。',
   },
   {
@@ -653,7 +653,7 @@ const platformSeeds: PlatformSeed[] = [
     recommendedCombinationId: 'hangul-double',
     hintPtBr: 'Aceitação varia por plataforma e região da conta.',
     hintEn: 'Acceptance varies by platform and account region.',
-    hintEs: 'La aceptacion varia por plataforma y region de la cuenta.',
+    hintEs: 'La aceptación varia por plataforma y región de la cuenta.',
     hintZh: '支持程度因平台和账号地区而异。',
   },
   {
@@ -679,7 +679,7 @@ const platformSeeds: PlatformSeed[] = [
     recommendedCombinationId: 'braille-quad',
     hintPtBr: 'Moderação de comunidade pode remover nicks vazios.',
     hintEn: 'Community moderation can remove blank nicknames.',
-    hintEs: 'La moderacion de comunidad puede eliminar nicks vacios.',
+    hintEs: 'La moderación de comunidad puede eliminar nicks vacios.',
     hintZh: '社区管理可能会移除空白昵称。',
   },
   {
@@ -731,7 +731,7 @@ const platformSeeds: PlatformSeed[] = [
     recommendedCombinationId: 'hangul-zero-hangul',
     hintPtBr: 'Pode exigir mais de 1 caractere para salvar nickname.',
     hintEn: 'May require more than one character to save nickname.',
-    hintEs: 'Puede requerir mas de un caracter para guardar nickname.',
+    hintEs: 'Puede requerir más de un carácter para guardar nickname.',
     hintZh: '保存昵称可能需要不止一个字符。',
   },
   {
@@ -744,7 +744,7 @@ const platformSeeds: PlatformSeed[] = [
     recommendedCombinationId: 'hangul-double',
     hintPtBr: 'A compatibilidade pode variar por região e atualização; teste no perfil antes de salvar.',
     hintEn: 'Compatibility may vary by region and update; test it in your profile before saving.',
-    hintEs: 'La compatibilidad puede variar por region y actualizacion; prueba en tu perfil antes de guardar.',
+    hintEs: 'La compatibilidad puede variar por región y actualización; prueba en tu perfil antes de guardar.',
     hintZh: '兼容性可能因地区和版本更新而变化;保存前请先在个人资料中测试。',
     seoKeywordHints: {
       'pt-br': ['caractere invisivel honor of kings', 'nome invisivel honor of kings'],
@@ -762,7 +762,7 @@ const platformSeeds: PlatformSeed[] = [
     recommendedCombinationId: 'zero-width-triple',
     hintPtBr: 'As versões para PC e mobile podem validar o nome de formas diferentes; teste na sua versão.',
     hintEn: 'PC and mobile versions may validate names differently; test in the version you use.',
-    hintEs: 'Las versiones para PC y movil pueden validar los nombres de forma distinta; prueba la tuya.',
+    hintEs: 'Las versiones para PC y móvil pueden validar los nombres de forma distinta; prueba la tuya.',
     hintZh: 'PC 版和手机版的名称验证可能不同;请在你使用的版本中测试。',
     seoKeywordHints: {
       'pt-br': ['caractere invisivel delta force', 'nome invisivel delta force'],
@@ -798,7 +798,7 @@ const platformSeeds: PlatformSeed[] = [
     recommendedCombinationId: 'zero-width-triple',
     hintPtBr: 'A validação pode mudar entre atualizações; teste no perfil e mantenha uma versão legível do nick.',
     hintEn: 'Validation may change between updates; test in your profile and keep a readable version of your nickname.',
-    hintEs: 'La validacion puede cambiar entre actualizaciones; prueba en tu perfil y conserva una version legible del nickname.',
+    hintEs: 'La validación puede cambiar entre actualizaciones; prueba en tu perfil y conserva una versión legible del nickname.',
     hintZh: '验证规则可能随版本更新而变化;请在个人资料中测试,并保留清晰易读的昵称版本。',
     seoKeywordHints: {
       'pt-br': ['caractere invisivel blood strike', 'nome invisivel blood strike'],
@@ -816,7 +816,7 @@ const platformSeeds: PlatformSeed[] = [
     recommendedCombinationId: 'zero-width-triple',
     hintPtBr: 'Os filtros podem variar por região e versão; valide no campo de perfil antes de salvar.',
     hintEn: 'Filters may vary by region and version; validate in the profile field before saving.',
-    hintEs: 'Los filtros pueden variar por region y version; valida el perfil antes de guardar.',
+    hintEs: 'Los filtros pueden variar por región y versión; valida el perfil antes de guardar.',
     hintZh: '过滤规则可能因地区和版本而异;保存前请在个人资料栏中验证。',
     seoKeywordHints: {
       'pt-br': ['caractere invisivel arena breakout', 'nome invisivel arena breakout'],
@@ -870,7 +870,7 @@ const platformSeeds: PlatformSeed[] = [
     recommendedCombinationId: 'zero-width-triple',
     hintPtBr: 'Filtros de nickname podem mudar por versão; teste no perfil sem usar o caractere para fingir outra identidade.',
     hintEn: 'Nickname filters may change by version; test in your profile and do not use the character to impersonate someone.',
-    hintEs: 'Los filtros de nickname pueden cambiar por version; prueba en tu perfil y no lo uses para suplantar a otra persona.',
+    hintEs: 'Los filtros de nickname pueden cambiar por versión; prueba en tu perfil y no lo uses para suplantar a otra persona.',
     hintZh: '昵称过滤规则可能随版本变化;请在个人资料中测试,不要用隐藏字符冒充他人。',
     seoKeywordHints: {
       'pt-br': ['caractere invisivel war robots', 'nome invisivel war robots'],
@@ -888,7 +888,7 @@ const platformSeeds: PlatformSeed[] = [
     recommendedCombinationId: 'zero-width-triple',
     hintPtBr: 'O suporte pode variar por região e atualização; confirme a exibição no perfil e no lobby.',
     hintEn: 'Support may vary by region and update; confirm the display in your profile and lobby.',
-    hintEs: 'El soporte puede variar por region y actualizacion; confirma la visualizacion en el perfil y la sala.',
+    hintEs: 'El soporte puede variar por región y actualización; confirma la visualización en el perfil y la sala.',
     hintZh: '支持情况可能因地区和版本更新而异;请在个人资料和大厅中确认显示效果。',
     seoKeywordHints: {
       'pt-br': ['caractere invisivel identity v', 'nome invisivel identity v'],
@@ -924,7 +924,7 @@ const platformSeeds: PlatformSeed[] = [
     recommendedCombinationId: 'zero-width-triple',
     hintPtBr: 'A compatibilidade pode variar entre servidor e atualização; teste no perfil antes de usar em uma aliança.',
     hintEn: 'Compatibility may vary by server and update; test in your profile before using it in an alliance.',
-    hintEs: 'La compatibilidad puede variar segun el servidor y la actualizacion; prueba en tu perfil antes de usarlo en una alianza.',
+    hintEs: 'La compatibilidad puede variar según el servidor y la actualización; prueba en tu perfil antes de usarlo en una alianza.',
     hintZh: '兼容性可能因服务器和版本更新而异;在联盟中使用前请先在个人资料中测试。',
     seoKeywordHints: {
       'pt-br': ['caractere invisivel whiteout survival', 'nome invisivel whiteout survival'],
@@ -942,7 +942,7 @@ const platformSeeds: PlatformSeed[] = [
     recommendedCombinationId: 'zero-width-triple',
     hintPtBr: 'Alguns campos aceitam invisível, outros normalizam automaticamente.',
     hintEn: 'Some fields accept invisibles, others normalize automatically.',
-    hintEs: 'Algunos campos aceptan invisibles, otros normalizan automaticamente.',
+    hintEs: 'Algunos campos aceptan invisibles, otros normalizan automáticamente.',
     hintZh: '部分输入框支持隐藏字符,其他则会自动规范化。',
   },
   {
@@ -1007,7 +1007,7 @@ const platformSeeds: PlatformSeed[] = [
     recommendedCombinationId: 'braille-hangul-braille',
     hintPtBr: 'Username e nome de exibição possuem regras separadas.',
     hintEn: 'Username and display name have different rules.',
-    hintEs: 'El usuario y el nombre de visualizacion tienen reglas diferentes.',
+    hintEs: 'El usuario y el nombre de visualización tienen reglas diferentes.',
     hintZh: '用户名和显示名称的规则不同。',
   },
   {
@@ -1046,7 +1046,7 @@ const platformSeeds: PlatformSeed[] = [
     recommendedCombinationId: 'hangul-double',
     hintPtBr: 'Nome do perfil pode variar por versão do app e sistema.',
     hintEn: 'Profile name behavior may vary by app and OS version.',
-    hintEs: 'El comportamiento del nombre de perfil puede variar por version y sistema.',
+    hintEs: 'El comportamiento del nombre de perfil puede variar por versión y sistema.',
     hintZh: '个人资料名称的表现可能因应用和系统版本而异。',
   },
 ];
@@ -1058,17 +1058,19 @@ export const invisiblePlatforms: InvisiblePlatform[] = platformSeeds.map((platfo
     en: platform.hintEn,
     es: platform.hintEs,
     zh: platform.hintZh,
+    fr: platform.category === 'game'
+      ? 'Collez-le dans le champ du pseudo. S’il est refusé, essayez un autre caractère de la liste.'
+      : 'Collez-le dans le nom, la bio ou un message. S’il est retiré, essayez un autre caractère de la liste.',
   },
 }));
 
-export const compatibilityLabelByLocale: Record<
-  AppLocale,
+export const compatibilityLabelByLocale: Localized<
   Record<InvisibleCompatibilityLevel, string>
 > = {
   'pt-br': {
     high: 'Alta chance de funcionar',
     medium: 'Funciona em parte dos casos',
-    unstable: 'Instavel, depende da validacao',
+    unstable: 'Instável, depende da validação',
   },
   en: {
     high: 'High chance to work',
@@ -1078,12 +1080,17 @@ export const compatibilityLabelByLocale: Record<
   es: {
     high: 'Alta probabilidad de funcionar',
     medium: 'Funciona en parte de los casos',
-    unstable: 'Inestable, depende de la validacion',
+    unstable: 'Inestable, depende de la validación',
   },
   zh: {
     high: '成功率较高',
     medium: '部分情况下有效',
     unstable: '不稳定,取决于验证规则',
+  },
+  fr: {
+    high: 'Fonctionne presque toujours',
+    medium: 'Fonctionne dans certains cas',
+    unstable: 'Résultat variable, à tester',
   },
 };
 

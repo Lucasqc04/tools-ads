@@ -1,4 +1,4 @@
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import type { ContentBlock, FaqItem } from '@/types/content';
 
 export const cssGeneratorIntro =
@@ -80,7 +80,7 @@ type CssGeneratorLocaleContent = {
   faq: FaqItem[];
 };
 
-const contentByLocale: Record<AppLocale, CssGeneratorLocaleContent> = {
+const contentByLocale: Localized< CssGeneratorLocaleContent> = {
   'pt-br': {
     name: 'Gerador Visual de CSS',
     shortDescription:
@@ -391,5 +391,5 @@ const contentByLocale: Record<AppLocale, CssGeneratorLocaleContent> = {
 };
 
 export function getCssGeneratorContent(locale: AppLocale): CssGeneratorLocaleContent {
-  return contentByLocale[locale];
+  return pickLocale(contentByLocale, locale);
 }

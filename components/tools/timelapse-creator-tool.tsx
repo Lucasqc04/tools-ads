@@ -20,7 +20,7 @@ import {
 } from '@/lib/timelapse';
 import { formatBytes } from '@/lib/file-size';
 import { downloadBlob } from '@/lib/download';
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import { ShareResultButton } from '@/components/tools/share-result-button';
 
 type TimelapseCreatorToolProps = Readonly<{ locale?: AppLocale }>;
@@ -199,7 +199,7 @@ const copy = {
     splitHint: '暂停到所需位置，然后分割选中片段以设置不同速度。',
     removeFile: '更换视频',
   },
-} satisfies Record<AppLocale, Record<string, string | ((value: number) => string)>>;
+} satisfies Localized< Record<string, string | ((value: number) => string)>>;
 
 const speedOptions = [0.25, 0.5, 1, 2, 4, 8, 16];
 
@@ -217,7 +217,7 @@ const formatDuration = (seconds: number): string => {
 const makeId = () => `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 
 export function TimelapseCreatorTool({ locale = 'pt-br' }: TimelapseCreatorToolProps) {
-  const ui = copy[locale];
+  const ui = pickLocale(copy, locale);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [file, setFile] = useState<File | null>(null);
   const [metadata, setMetadata] = useState<TimelapseMetadata | null>(null);

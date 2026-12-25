@@ -1,4 +1,4 @@
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import type { ContentBlock, FaqItem } from '@/types/content';
 
 export const lightningDecoderIntro =
@@ -83,7 +83,7 @@ type LightningDecoderLocaleContent = {
   faq: FaqItem[];
 };
 
-const contentByLocale: Record<AppLocale, LightningDecoderLocaleContent> = {
+const contentByLocale: Localized< LightningDecoderLocaleContent> = {
   'pt-br': {
     name: 'Lightning Decoder',
     shortDescription: lightningDecoderIntro,
@@ -217,47 +217,47 @@ const contentByLocale: Record<AppLocale, LightningDecoderLocaleContent> = {
       {
         title: 'Que hace esta herramienta',
         paragraphs: [
-          'Analiza cadenas de Lightning Network y muestra detalles tecnicos estructurados para inspeccion y debugging.',
+          'Analiza cadenas de Lightning Network y muestra detalles técnicos estructurados para inspección y debugging.',
           'Puedes pegar BOLT11, BOLT12, LNURL o Lightning Address en una sola interfaz.',
         ],
       },
       {
         title: 'Formatos soportados',
         paragraphs: [
-          'BOLT11: red, monto, timestamp, expiracion, tags y firma.',
+          'BOLT11: red, monto, timestamp, expiración, tags y firma.',
           'BOLT12: decode estructural bech32 con salida local en texto/hex.',
-          'LNURL: conversion de bech32 a URL/payload.',
+          'LNURL: conversión de bech32 a URL/payload.',
           'Lightning Address: usuario@dominio con endpoint LNURLp calculado.',
         ],
       },
       {
         title: 'Privacidad y seguridad',
         paragraphs: [
-          'El procesamiento ocurre localmente en el navegador y no envia payloads al servidor por defecto.',
+          'El procesamiento ocurre localmente en el navegador y no envía payloads al servidor por defecto.',
           'Siempre valida destinatario y monto en tu wallet antes de confirmar pagos.',
         ],
       },
     ],
     faq: [
       {
-        question: 'Que formatos puedo decodificar?',
+        question: '¿Qué formatos puedo decodificar?',
         answer: 'Lightning Address, LNURL, BOLT11 y BOLT12.',
       },
       {
-        question: 'Puedo generar QR Code del resultado?',
-        answer: 'Si. Puedes descargar el QR en PNG o SVG.',
+        question: '¿Puedo generar QR Code del resultado?',
+        answer: 'Sí. Puedes descargar el QR en PNG o SVG.',
       },
       {
-        question: 'Los datos se envian al servidor?',
+        question: '¿Los datos se envían al servidor?',
         answer: 'No. El procesamiento es local en el navegador.',
       },
       {
-        question: 'Valida firmas criptograficas?',
-        answer: 'Hace decode estructural. Para validacion criptografica completa usa tu backend/wallet.',
+        question: '¿Valida firmas criptograficas?',
+        answer: 'Hace decode estructural. Para validación criptográfica completa usa tu backend/wallet.',
       },
       {
-        question: 'Puedo exportar los detalles?',
-        answer: 'Si. Exporta en TXT y JSON.',
+        question: '¿Puedo exportar los detalles?',
+        answer: 'Sí. Exporta en TXT y JSON.',
       },
     ],
   },
@@ -342,5 +342,5 @@ const contentByLocale: Record<AppLocale, LightningDecoderLocaleContent> = {
 };
 
 export function getLightningDecoderContent(locale: AppLocale): LightningDecoderLocaleContent {
-  return contentByLocale[locale];
+  return pickLocale(contentByLocale, locale);
 }

@@ -37,7 +37,7 @@ export async function GET(request: Request) {
     });
   } catch {
     return NextResponse.json(
-      { error: `Asset do FFmpeg nao encontrado: ${requestedAsset}` },
+      { error: `Asset do FFmpeg não encontrado: ${requestedAsset}` },
       { status: 404 },
     );
   }

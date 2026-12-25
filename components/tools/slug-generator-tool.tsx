@@ -6,7 +6,7 @@ import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Select } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import { buildSlug, createSlugSuggestions, type SlugOptions } from '@/lib/slug-generator';
 import { trackEvent, TOOL_ID } from '@/lib/analytics';
 
@@ -28,7 +28,7 @@ type SlugUi = {
   localHistoryTitle: string;
 };
 
-const uiByLocale: Record<AppLocale, SlugUi> = {
+const uiByLocale: Localized< SlugUi> = {
   'pt-br': {
     localNote: 'O slug é gerado no navegador. Útil para CMS, blog, e-commerce e rotas web.',
     originalTextLabel: 'Texto original',
@@ -60,7 +60,7 @@ const uiByLocale: Record<AppLocale, SlugUi> = {
     localHistoryTitle: 'Local history',
   },
   es: {
-    localNote: 'Generacion local en el navegador. Ideal para CMS, blog, e-commerce y rutas web.',
+    localNote: 'Generación local en el navegador. Ideal para CMS, blog, e-commerce y rutas web.',
     originalTextLabel: 'Texto original',
     urlPrefixLabel: 'Prefijo de URL',
     emptySlugWarning: 'Slug vacio: ajusta texto o configuraciones.',
@@ -101,7 +101,7 @@ const exampleTexts = [
 ];
 
 export function SlugGeneratorTool({ locale = 'pt-br' }: SlugGeneratorToolProps) {
-  const ui = uiByLocale[locale];
+  const ui = pickLocale(uiByLocale, locale);
 
   const [text, setText] = useState('');
   const [prefix, setPrefix] = useState('https://site.com/blog');

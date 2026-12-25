@@ -12,7 +12,7 @@ import {
   buildSoftwareApplicationJsonLd,
   buildToolWebPageJsonLd,
 } from '@/lib/json-ld';
-import { buildLocalePathMap, localizePath, type AppLocale } from '@/lib/i18n/config';
+import { buildLocalePathMap, localizePath, type Localized, pickLocale } from '@/lib/i18n/config';
 import { getDictionary } from '@/lib/i18n/dictionary';
 import { resolveLocale } from '@/lib/i18n/resolve-locale';
 import { buildLocalizedMetadata } from '@/lib/seo';
@@ -23,17 +23,17 @@ type PageProps = Readonly<{
   params: Promise<{ locale: string }>;
 }>;
 
-const aliasSectionByLocale: Record<AppLocale, { title: string; description: string }> = {
+const aliasSectionByLocale: Localized< { title: string; description: string }> = {
   'pt-br': {
-    title: 'Recomendacoes de buscas relacionadas',
-    description: 'Atalhos para variacoes como preview de WhatsApp, Twitter Card e gerador de meta tags.',
+    title: 'Recomendações de buscas relacionadas',
+    description: 'Atalhos para variações como preview de WhatsApp, Twitter Card e gerador de meta tags.',
   },
   en: {
     title: 'Related search recommendations',
     description: 'Shortcuts for WhatsApp preview, Twitter Card preview, and meta tag generator intents.',
   },
   es: {
-    title: 'Recomendaciones de busqueda relacionadas',
+    title: 'Recomendaciones de búsqueda relacionadas',
     description: 'Atajos para preview de WhatsApp, Twitter Card y generador de meta tags.',
   },
   zh: {
@@ -107,8 +107,8 @@ export default async function OpenGraphPreviewPage({ params }: PageProps) {
         toolUi={<OpenGraphPreviewTool locale={locale} />}
         afterContentSection={
           <ToolAliasLinks
-            title={aliasSectionByLocale[locale].title}
-            description={aliasSectionByLocale[locale].description}
+            title={pickLocale(aliasSectionByLocale, locale).title}
+            description={pickLocale(aliasSectionByLocale, locale).description}
             links={aliasLinks}
           />
         }

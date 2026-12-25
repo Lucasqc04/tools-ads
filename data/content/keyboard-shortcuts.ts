@@ -1,4 +1,4 @@
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import type { ContentBlock, FaqItem } from '@/types/content';
 
 export type KeyboardShortcutsContent = {
@@ -15,7 +15,7 @@ export type KeyboardShortcutsContent = {
   faq: FaqItem[];
 };
 
-const contentByLocale: Record<AppLocale, KeyboardShortcutsContent> = {
+const contentByLocale: Localized< KeyboardShortcutsContent> = {
   'pt-br': {
     name: 'Central de Atalhos de Teclado',
     shortDescription:
@@ -30,7 +30,7 @@ const contentByLocale: Record<AppLocale, KeyboardShortcutsContent> = {
       'atalhos de teclado google sheets',
     ],
     searchIntent:
-      'Usuarios que querem consultar rapidamente os atalhos de teclado de um app ou sistema especifico, com equivalente Windows/Mac quando aplicavel.',
+      'Usuários que querem consultar rapidamente os atalhos de teclado de um app ou sistema específico, com equivalente Windows/Mac quando aplicável.',
     seoTitle: 'Central de Atalhos de Teclado | Windows, Mac, VS Code, Excel e Mais',
     seoDescription:
       'Consulte atalhos de teclado do Windows, macOS, VS Code, Excel, Google Sheets, Chrome, GitHub e Figma organizados por categoria, com busca e alternância Windows/Mac.',
@@ -327,4 +327,4 @@ const contentByLocale: Record<AppLocale, KeyboardShortcutsContent> = {
 };
 
 export const getKeyboardShortcutsContent = (locale: AppLocale): KeyboardShortcutsContent =>
-  contentByLocale[locale];
+  pickLocale(contentByLocale, locale);

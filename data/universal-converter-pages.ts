@@ -1,4 +1,4 @@
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale, fallsBackToEnglish } from '@/lib/i18n/config';
 import { localizePath } from '@/lib/i18n/config';
 import type { ContentBlock, FaqItem } from '@/types/content';
 import {
@@ -9,16 +9,16 @@ import {
 export type UniversalConversionLandingPage = {
   slug: string;
   conversionId: UniversalConversionId;
-  h1ByLocale: Record<AppLocale, string>;
-  introByLocale: Record<AppLocale, string>;
-  seoTitleByLocale: Record<AppLocale, string>;
-  seoDescriptionByLocale: Record<AppLocale, string>;
-  primaryKeywordByLocale: Record<AppLocale, string>;
-  secondaryKeywordsByLocale: Record<AppLocale, string[]>;
-  searchIntentByLocale: Record<AppLocale, string>;
+  h1ByLocale: Localized< string>;
+  introByLocale: Localized< string>;
+  seoTitleByLocale: Localized< string>;
+  seoDescriptionByLocale: Localized< string>;
+  primaryKeywordByLocale: Localized< string>;
+  secondaryKeywordsByLocale: Localized< string[]>;
+  searchIntentByLocale: Localized< string>;
   exampleInput: string;
-  contentBlocksByLocale: Record<AppLocale, ContentBlock[]>;
-  faqByLocale: Record<AppLocale, FaqItem[]>;
+  contentBlocksByLocale: Localized< ContentBlock[]>;
+  faqByLocale: Localized< FaqItem[]>;
 };
 
 const buildBlocks = (
@@ -27,7 +27,7 @@ const buildBlocks = (
   toLabel: string,
   dedicatedToolSlug?: string,
 ): ContentBlock[] => {
-  if (locale === 'en') {
+  if (fallsBackToEnglish(locale)) {
     return [
       {
         title: `How ${fromLabel} to ${toLabel} conversion works`,
@@ -60,15 +60,15 @@ const buildBlocks = (
       {
         title: `Como funciona ${fromLabel} para ${toLabel}`,
         paragraphs: [
-          `Esta pagina abre el conversor universal ya configurado para ${fromLabel} a ${toLabel}. Pega la entrada, convierte y copia el resultado rapido.`,
-          'La validacion ocurre antes de generar salida, mostrando errores claros cuando el formato es invalido.',
+          `Esta página abre el conversor universal ya configurado para ${fromLabel} a ${toLabel}. Pega la entrada, convierte y copia el resultado rápido.`,
+          'La validación ocurre antes de generar salida, mostrando errores claros cuando el formato es inválido.',
         ],
       },
       {
-        title: 'Cuando usar esta conversion',
+        title: 'Cuando usar esta conversión',
         paragraphs: [
           `Usa esta ruta cuando necesitas un flujo directo de ${fromLabel} a ${toLabel}, con soporte para lote y multiples salidas cuando aplica.`,
-          'La misma logica existe en la pagina principal del conversor universal, pero aqui el foco es una intencion especifica.',
+          'La misma lógica existe en la página principal del conversor universal, pero aquí el foco es una intención específica.',
         ],
       },
       {
@@ -76,8 +76,8 @@ const buildBlocks = (
         paragraphs: [
           'El procesamiento ocurre localmente en el navegador cuando el algoritmo lo permite. Hashes son de una sola via y no se revierten a texto original.',
           dedicatedToolSlug
-            ? `Tambien existe herramienta dedicada en /tools/${dedicatedToolSlug} para controles avanzados.`
-            : 'Cifras clasicas son educativas y no equivalen a seguridad moderna.',
+            ? `También existe herramienta dedicada en /tools/${dedicatedToolSlug} para controles avanzados.`
+            : 'Cifras clásicas son educativas y no equivalen a seguridad moderna.',
         ],
       },
     ];
@@ -111,7 +111,7 @@ const buildBlocks = (
 };
 
 const buildFaq = (locale: AppLocale): FaqItem[] => {
-  if (locale === 'en') {
+  if (fallsBackToEnglish(locale)) {
     return [
       { question: 'Is this conversion local?', answer: 'Yes. Processing runs in-browser whenever the algorithm supports it.' },
       { question: 'Can I reverse any output?', answer: 'No. Hash outputs are one-way and cannot be reversed.' },
@@ -122,10 +122,10 @@ const buildFaq = (locale: AppLocale): FaqItem[] => {
 
   if (locale === 'es') {
     return [
-      { question: 'Esta conversion es local?', answer: 'Si. El procesamiento corre en navegador cuando el algoritmo lo permite.' },
-      { question: 'Puedo revertir cualquier salida?', answer: 'No. Los hashes son de una sola via.' },
-      { question: 'Se puede convertir por lote?', answer: 'Si. El conversor universal permite modo lote para conversiones compatibles.' },
-      { question: 'Hay herramientas dedicadas para algunos formatos?', answer: 'Si. Algunas conversiones tambien tienen pagina dedicada.' },
+      { question: '¿Esta conversión es local?', answer: 'Sí. El procesamiento corre en navegador cuando el algoritmo lo permite.' },
+      { question: '¿Puedo revertir cualquier salida?', answer: 'No. Los hashes son de una sola via.' },
+      { question: '¿Se puede convertir por lote?', answer: 'Sí. El conversor universal permite modo lote para conversiones compatibles.' },
+      { question: '¿Hay herramientas dedicadas para algunos formatos?', answer: 'Sí. Algunas conversiones también tienen página dedicada.' },
     ];
   }
 
@@ -171,7 +171,7 @@ const landing = (
     introByLocale: {
       'pt-br': `Converta ${ptFrom} para ${ptTo} no conversor universal, com validação da entrada e cópia rápida do resultado.`,
       en: `Convert ${fromLabel} to ${toLabel} using the universal conversion engine with clear validation and quick copy output.`,
-      es: `Convierte ${fromLabel} a ${toLabel} usando el motor universal con validacion clara y copia rapida.`,
+      es: `Convierte ${fromLabel} a ${toLabel} usando el motor universal con validación clara y copia rápida.`,
       zh: `Convert ${fromLabel} to ${toLabel} using the universal conversion engine with clear validation and quick copy output.`,
     },
     seoTitleByLocale: {
@@ -183,7 +183,7 @@ const landing = (
     seoDescriptionByLocale: {
       'pt-br': `Converta ${ptFrom} para ${ptTo} no navegador, com validação da entrada, cópia do resultado e modo lote nas conversões compatíveis.`,
       en: `Tool for ${fromLabel} to ${toLabel} with local conversion, input validation, and batch mode when available.`,
-      es: `Herramienta para ${fromLabel} a ${toLabel} con conversion local, validacion y modo lote cuando aplica.`,
+      es: `Herramienta para ${fromLabel} a ${toLabel} con conversión local, validación y modo lote cuando aplica.`,
       zh: `Tool for ${fromLabel} to ${toLabel} with local conversion, input validation, and batch mode when available.`,
     },
     primaryKeywordByLocale: {
@@ -217,7 +217,7 @@ const landing = (
     searchIntentByLocale: {
       'pt-br': `Usuários que precisam converter ${ptFrom} para ${ptTo} rapidamente, sem instalar nada.`,
       en: `Users looking to convert ${fromLabel} to ${toLabel} quickly without installing software.`,
-      es: `Usuarios que necesitan convertir ${fromLabel} a ${toLabel} rapidamente sin instalar software.`,
+      es: `Usuarios que necesitan convertir ${fromLabel} a ${toLabel} rápidamente sin instalar software.`,
       zh: `Users looking to convert ${fromLabel} to ${toLabel} quickly without installing software.`,
     },
     exampleInput,
@@ -294,16 +294,16 @@ export const getLocalizedUniversalConversionLandingContent = (
   page: UniversalConversionLandingPage,
   locale: AppLocale,
 ) => ({
-  h1: page.h1ByLocale[locale],
-  intro: page.introByLocale[locale],
-  seoTitle: page.seoTitleByLocale[locale],
-  seoDescription: page.seoDescriptionByLocale[locale],
-  primaryKeyword: page.primaryKeywordByLocale[locale],
-  secondaryKeywords: page.secondaryKeywordsByLocale[locale],
-  searchIntent: page.searchIntentByLocale[locale],
+  h1: pickLocale(page.h1ByLocale, locale),
+  intro: pickLocale(page.introByLocale, locale),
+  seoTitle: pickLocale(page.seoTitleByLocale, locale),
+  seoDescription: pickLocale(page.seoDescriptionByLocale, locale),
+  primaryKeyword: pickLocale(page.primaryKeywordByLocale, locale),
+  secondaryKeywords: pickLocale(page.secondaryKeywordsByLocale, locale),
+  searchIntent: pickLocale(page.searchIntentByLocale, locale),
   exampleInput: page.exampleInput,
-  contentBlocks: page.contentBlocksByLocale[locale],
-  faq: page.faqByLocale[locale],
+  contentBlocks: pickLocale(page.contentBlocksByLocale, locale),
+  faq: pickLocale(page.faqByLocale, locale),
 });
 
 export const universalConversionAliasSlugs: string[] = universalConversionLandingPages.map(
@@ -322,13 +322,13 @@ export const toLocalizedUniversalConversionLink = (
   locale: AppLocale,
 ): UniversalConversionLinkItem => {
   const conversion = getUniversalConversionById(page.conversionId);
-  const label = conversion?.labelByLocale[locale] ?? page.h1ByLocale[locale];
+  const label = pickLocale(conversion?.labelByLocale, locale) ?? pickLocale(page.h1ByLocale, locale);
 
   return {
     slug: page.slug,
     path: localizePath(locale, `/${page.slug}`),
     label,
-    context: page.introByLocale[locale],
+    context: pickLocale(page.introByLocale, locale),
   };
 };
 

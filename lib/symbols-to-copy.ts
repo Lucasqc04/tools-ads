@@ -1,4 +1,4 @@
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 
 export type SymbolCategoryId =
   | 'arrows'
@@ -16,9 +16,9 @@ export type SymbolCategoryId =
 
 export type SymbolCategory = {
   id: SymbolCategoryId;
-  slugWordByLocale: Record<AppLocale, string>;
-  labelByLocale: Record<AppLocale, string>;
-  searchTermsByLocale: Record<AppLocale, string[]>;
+  slugWordByLocale: Localized< string>;
+  labelByLocale: Localized< string>;
+  searchTermsByLocale: Localized< string[]>;
   symbols: string[];
 };
 
@@ -281,9 +281,9 @@ export const searchSymbolCategories = (
 
   return symbolCategories.filter((category) => {
     const haystack = [
-      category.labelByLocale[locale],
-      category.slugWordByLocale[locale],
-      ...category.searchTermsByLocale[locale],
+      pickLocale(category.labelByLocale, locale),
+      pickLocale(category.slugWordByLocale, locale),
+      ...pickLocale(category.searchTermsByLocale, locale),
     ]
       .map(normalize)
       .join(' ');

@@ -13,7 +13,7 @@ import { TranscriptSegments } from '@/components/tools/transcript-segments';
 import { VideoSubtitleEditor } from '@/components/tools/video-subtitle-editor';
 import { useTranscription } from '@/hooks/use-transcription';
 import { TOOL_ID, trackEvent } from '@/lib/analytics';
-import { type AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import { formatBytes } from '@/lib/file-size';
 import { LANGUAGE_OPTION_LABELS, SUPPORTED_LANGUAGE_CODES } from '@/lib/transcription/languages';
 import { formatClockTime } from '@/lib/transcription/timestamps';
@@ -57,7 +57,7 @@ type ToolUi = {
   subtitleEditorClose: string;
 };
 
-const uiByLocale: Record<AppLocale, ToolUi> = {
+const uiByLocale: Localized< ToolUi> = {
   'pt-br': {
     privacyNote:
       'Seu arquivo é processado no próprio dispositivo e não é enviado aos nossos servidores. Apenas os arquivos do modelo de IA são baixados (uma vez, com cache) para executar a transcrição no navegador.',
@@ -117,28 +117,28 @@ const uiByLocale: Record<AppLocale, ToolUi> = {
   },
   es: {
     privacyNote:
-      'Tu archivo se procesa localmente en tu dispositivo y no se envia a nuestros servidores. Solo los archivos del modelo de IA se descargan (una vez, con cache) para ejecutar la transcripcion en el navegador.',
+      'Tu archivo se procesa localmente en tu dispositivo y no se envía a nuestros servidores. Solo los archivos del modelo de IA se descargan (una vez, con cache) para ejecutar la transcripción en el navegador.',
     filesLabel: 'Audio o video para transcribir',
-    filesHint: 'Acepta MP3, WAV, M4A, AAC, OGG, OPUS, FLAC, MP4, MOV, WEBM, MKV y mas.',
+    filesHint: 'Acepta MP3, WAV, M4A, AAC, OGG, OPUS, FLAC, MP4, MOV, WEBM, MKV y más.',
     fileInfo: (type, size, duration) => `${type} - ${size} - ${duration}`,
     qualityLabel: 'Calidad',
-    qualityFast: 'Rapido',
+    qualityFast: 'Rápido',
     qualityBalanced: 'Equilibrado (recomendado)',
     qualityHigh: 'Alta calidad',
     languageLabel: 'Idioma del audio',
     taskLabel: 'Modo',
     taskTranscribe: 'Transcribir',
-    taskTranslate: 'Traducir al ingles',
+    taskTranslate: 'Traducir al inglés',
     startButton: 'Transcribir',
     cancelButton: 'Cancelar',
     removeFileButton: 'Quitar archivo',
-    webgpuOn: 'Aceleracion por GPU (WebGPU) disponible en este dispositivo.',
+    webgpuOn: 'Aceleración por GPU (WebGPU) disponible en este dispositivo.',
     webgpuOff: 'WebGPU no está disponible. La transcripción se ejecuta en la CPU; en móviles usamos un modelo más ligero. Los archivos largos pueden tardar más.',
     webgpuFallback: 'Se detectó WebGPU, pero el modelo no pudo iniciarse en la GPU. La transcripción usó la CPU.',
     detectedLanguage: (language) => `Idioma: ${language}`,
     textTab: 'Texto',
     segmentsTab: 'Segmentos',
-    cancelledNote: 'Transcripcion cancelada.',
+    cancelledNote: 'Transcripción cancelada.',
     errorRetry: 'Intentar de nuevo',
     subtitleEditorButton: 'Subtitular video',
     subtitleEditorClose: 'Cerrar editor de subtítulos',
@@ -173,7 +173,7 @@ const uiByLocale: Record<AppLocale, ToolUi> = {
   },
 };
 
-const ERROR_MESSAGES: Record<AppLocale, Partial<Record<TranscriptionErrorType, string>> & { default: string }> = {
+const ERROR_MESSAGES: Localized< Partial<Record<TranscriptionErrorType, string>> & { default: string }> = {
   'pt-br': {
     default: 'Não foi possível concluir a transcrição. Tente novamente.',
     no_audio_track: 'Não encontramos uma faixa de áudio válida neste arquivo.',
@@ -203,18 +203,18 @@ const ERROR_MESSAGES: Record<AppLocale, Partial<Record<TranscriptionErrorType, s
     worker_error: 'The transcription process failed unexpectedly.',
   },
   es: {
-    default: 'No fue posible completar la transcripcion. Intenta de nuevo.',
+    default: 'No fue posible completar la transcripción. Intenta de nuevo.',
     no_audio_track: 'No encontramos una pista de audio valida en este archivo.',
     unsupported_format: 'Este formato de archivo no es compatible.',
     corrupted_file: 'El archivo parece estar corrupto o ilegible.',
     decode_failed: 'No fue posible decodificar el audio de este archivo.',
-    empty_file: 'El archivo esta vacio.',
-    zero_duration: 'El archivo no tiene una duracion de audio valida.',
+    empty_file: 'El archivo está vacio.',
+    zero_duration: 'El archivo no tiene una duración de audio valida.',
     file_too_long: 'Este archivo es demasiado largo para procesar localmente en el navegador.',
-    webgpu_unavailable: 'La aceleracion por GPU fallo; usando modo compatible (CPU).',
-    model_load_failed: 'No fue posible cargar el modelo de transcripcion.',
-    out_of_memory: 'El dispositivo se quedo sin memoria disponible para completar la transcripcion.',
-    worker_error: 'El proceso de transcripcion fallo inesperadamente.',
+    webgpu_unavailable: 'La aceleración por GPU fallo; usando modo compatible (CPU).',
+    model_load_failed: 'No fue posible cargar el modelo de transcripción.',
+    out_of_memory: 'El dispositivo se quedo sin memoria disponible para completar la transcripción.',
+    worker_error: 'El proceso de transcripción fallo inesperadamente.',
   },
   zh: {
     default: 'We could not finish the transcription. Please try again.',
@@ -233,7 +233,7 @@ const ERROR_MESSAGES: Record<AppLocale, Partial<Record<TranscriptionErrorType, s
 };
 
 const getErrorMessage = (locale: AppLocale, errorType: TranscriptionErrorType): string =>
-  ERROR_MESSAGES[locale][errorType] ?? ERROR_MESSAGES[locale].default;
+  pickLocale(ERROR_MESSAGES, locale)[errorType] ?? pickLocale(ERROR_MESSAGES, locale).default;
 
 const acceptedMediaTypes =
   'audio/*,video/*,.mp3,.wav,.m4a,.aac,.ogg,.opus,.flac,.webm,.mp4,.mov,.mkv,.m4v,.avi';
@@ -249,8 +249,8 @@ const getFileTypeLabel = (file: File): string => {
 };
 
 export function AudioVideoTranscriptionTool({ locale = 'pt-br' }: AudioVideoTranscriptionToolProps) {
-  const ui = uiByLocale[locale];
-  const languageLabels = LANGUAGE_OPTION_LABELS[locale];
+  const ui = pickLocale(uiByLocale, locale);
+  const languageLabels = pickLocale(LANGUAGE_OPTION_LABELS, locale);
   const t = useTranscription();
   const mediaRef = useRef<HTMLVideoElement | HTMLAudioElement>(null);
   const [currentTime, setCurrentTime] = useState<number | null>(null);

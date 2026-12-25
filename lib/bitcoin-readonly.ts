@@ -1,3 +1,4 @@
+import { Buffer } from 'buffer';
 import { address, networks, script, Transaction } from 'bitcoinjs-lib';
 
 export type BitcoinReadonlyNetwork = 'mainnet' | 'testnet';

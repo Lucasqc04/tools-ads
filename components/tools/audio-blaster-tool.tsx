@@ -18,7 +18,7 @@ import {
 } from '@/lib/audio-blaster';
 import { downloadBlob } from '@/lib/download';
 import { formatBytes } from '@/lib/file-size';
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 
 type AudioBlasterToolProps = Readonly<{ locale?: AppLocale }>;
 type Settings = Omit<AudioBlasterOptions, 'onProgress'>;
@@ -236,7 +236,7 @@ const copy = {
     bits: '位',
     times: '×',
   },
-} satisfies Record<AppLocale, Record<string, string | ((value: number) => string)>>;
+} satisfies Localized< Record<string, string | ((value: number) => string)>>;
 
 const presets: Record<string, Settings> = {
   classic: { mode: 'hard-clip', gainDb: 18, drive: 4, mix: 100, bitDepth: 8, sampleHold: 1 },
@@ -255,7 +255,7 @@ const formatDuration = (seconds: number): string => {
 const cleanName = (name: string) => name.replace(/\.[^.]+$/, '').replace(/[^a-zA-Z0-9-_]+/g, '-') || 'audio';
 
 export function AudioBlasterTool({ locale = 'pt-br' }: AudioBlasterToolProps) {
-  const ui = copy[locale];
+  const ui = pickLocale(copy, locale);
   const [file, setFile] = useState<File | null>(null);
   const [sourceUrl, setSourceUrl] = useState<string | null>(null);
   const [resultFile, setResultFile] = useState<File | null>(null);
@@ -369,7 +369,7 @@ export function AudioBlasterTool({ locale = 'pt-br' }: AudioBlasterToolProps) {
         }
 
         const extension = mimeType.includes('mp4') ? 'm4a' : mimeType.includes('ogg') ? 'ogg' : 'webm';
-        const fileName = `gravacao-${new Date().toISOString().replace(/[:.]/g, '-')}.${extension}`;
+        const fileName = `gravação-${new Date().toISOString().replace(/[:.]/g, '-')}.${extension}`;
         handleFiles([new File([recordedBlob], fileName, { type: mimeType })], 'recording');
         recordingChunksRef.current = [];
       };

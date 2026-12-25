@@ -18,7 +18,7 @@ import { toolAliasPages } from '@/data/tool-alias-pages';
 import { toolPopularitySnapshot } from '@/data/tool-popularity-snapshot';
 import { getLocalizedToolsRegistry } from '@/data/tools-registry';
 import { getSymbolCategoryStaticParamsByLocale } from '@/data/symbol-category-pages';
-import { localizePath, type AppLocale } from '@/lib/i18n/config';
+import { localizePath, type AppLocale, pickLocale } from '@/lib/i18n/config';
 
 const analyticsProjectId = 'prj_cLHpV2QQeulVG666wOeZWL078EFK';
 const analyticsTeamSlug = 'lucas-quinteiro-campos-projects';
@@ -81,7 +81,7 @@ export const getVercelToolPopularity = async (
 ): Promise<Readonly<Record<string, number>>> => {
   const token = process.env.VERCEL_ANALYTICS_READ_TOKEN;
   if (!token) {
-    return toolPopularitySnapshot[locale];
+    return pickLocale(toolPopularitySnapshot, locale);
   }
 
   const params = new URLSearchParams({
@@ -103,7 +103,7 @@ export const getVercelToolPopularity = async (
     );
 
     if (!response.ok) {
-      return toolPopularitySnapshot[locale];
+      return pickLocale(toolPopularitySnapshot, locale);
     }
 
     const payload = (await response.json()) as PageviewResponse;
@@ -120,8 +120,8 @@ export const getVercelToolPopularity = async (
       }
     }
 
-    return Object.keys(totals).length > 0 ? totals : toolPopularitySnapshot[locale];
+    return Object.keys(totals).length > 0 ? totals : pickLocale(toolPopularitySnapshot, locale);
   } catch {
-    return toolPopularitySnapshot[locale];
+    return pickLocale(toolPopularitySnapshot, locale);
   }
 };

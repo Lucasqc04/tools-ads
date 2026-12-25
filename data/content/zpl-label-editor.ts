@@ -1,5 +1,5 @@
 import type { ContentBlock, FaqItem } from '@/types/content';
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 
 export type ZplLabelEditorContent = {
   name: string;
@@ -15,7 +15,7 @@ export type ZplLabelEditorContent = {
   faq: FaqItem[];
 };
 
-const contentByLocale: Record<AppLocale, ZplLabelEditorContent> = {
+const contentByLocale: Localized< ZplLabelEditorContent> = {
   'pt-br': {
     name: 'Editor de Etiquetas ZPL',
     shortDescription:
@@ -190,11 +190,11 @@ const contentByLocale: Record<AppLocale, ZplLabelEditorContent> = {
       },
     ],
     faq: [
-      { question: 'Puedo editar muchas etiquetas ZPL a la vez?', answer: 'Sí. Las etiquetas se detectan automáticamente, cada una recibe su propia descripción y el estilo se puede compartir con todo el lote.' },
-      { question: 'Necesito conocer ZPL?', answer: 'No. El modo normal usa campos simples y vista previa. La edición de código está solo en modo avanzado.' },
-      { question: 'El PDF incluye todas las etiquetas?', answer: 'Sí. La exportación principal crea un PDF con una página por etiqueta modificada.' },
-      { question: 'Se modifica el ZPL original?', answer: 'No. Se conserva el origen y se crea una versión generada separada para exportar.' },
-      { question: 'Se guarda mi trabajo al actualizar?', answer: 'Sí, por tiempo limitado. El borrador local se puede continuar o descartar al volver.' },
+      { question: '¿Puedo editar muchas etiquetas ZPL a la vez?', answer: 'Sí. Las etiquetas se detectan automáticamente, cada una recibe su propia descripción y el estilo se puede compartir con todo el lote.' },
+      { question: '¿Necesito conocer ZPL?', answer: 'No. El modo normal usa campos simples y vista previa. La edición de código está solo en modo avanzado.' },
+      { question: '¿El PDF incluye todas las etiquetas?', answer: 'Sí. La exportación principal crea un PDF con una página por etiqueta modificada.' },
+      { question: '¿Se modifica el ZPL original?', answer: 'No. Se conserva el origen y se crea una versión generada separada para exportar.' },
+      { question: '¿Se guarda mi trabajo al actualizar?', answer: 'Sí, por tiempo limitado. El borrador local se puede continuar o descartar al volver.' },
     ],
   },
   zh: {
@@ -223,4 +223,4 @@ const contentByLocale: Record<AppLocale, ZplLabelEditorContent> = {
 };
 
 export const getZplLabelEditorContent = (locale: AppLocale): ZplLabelEditorContent =>
-  contentByLocale[locale];
+  pickLocale(contentByLocale, locale);

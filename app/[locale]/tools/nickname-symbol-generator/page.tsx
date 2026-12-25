@@ -18,7 +18,7 @@ import {
   buildSoftwareApplicationJsonLd,
   buildToolWebPageJsonLd,
 } from '@/lib/json-ld';
-import { buildLocalePathMap, localizePath, type AppLocale } from '@/lib/i18n/config';
+import { buildLocalePathMap, localizePath, type Localized, pickLocale } from '@/lib/i18n/config';
 import { getDictionary } from '@/lib/i18n/dictionary';
 import { resolveLocale } from '@/lib/i18n/resolve-locale';
 import { buildLocalizedMetadata } from '@/lib/seo';
@@ -31,11 +31,11 @@ type NicknameSymbolGeneratorPageProps = {
   }>;
 };
 
-const platformSectionCopy: Record<AppLocale, { title: string; description: string }> = {
+const platformSectionCopy: Localized< { title: string; description: string }> = {
   'pt-br': {
-    title: 'Simbolos e presets por jogo',
+    title: 'Símbolos e presets por jogo',
     description:
-      'Abra a versao dedicada para iniciar com o jogo, as molduras e as orientacoes mais relevantes.',
+      'Abra a versão dedicada para iniciar com o jogo, as molduras e as orientações mais relevantes.',
   },
   en: {
     title: 'Game-specific symbols and presets',
@@ -43,13 +43,17 @@ const platformSectionCopy: Record<AppLocale, { title: string; description: strin
       'Open a dedicated version with the game, recommended frames, and practical guidance ready.',
   },
   es: {
-    title: 'Simbolos y presets por juego',
+    title: 'Símbolos y presets por juego',
     description:
-      'Abre una version dedicada con el juego, los marcos y las recomendaciones preparados.',
+      'Abre una versión dedicada con el juego, los marcos y las recomendaciones preparados.',
   },
   zh: {
     title: '按游戏分类的符号与预设',
     description: '打开专属版本,已为你准备好对应游戏、推荐边框和实用建议。',
+  },
+  fr: {
+    title: 'Symboles et préréglages par jeu',
+    description: 'Ouvrez la page d’un jeu avec les cadres et les conseils qui lui conviennent.',
   },
 };
 
@@ -127,8 +131,8 @@ export default async function NicknameSymbolGeneratorPage({
         toolUi={<NicknameSymbolGeneratorTool locale={locale} />}
         afterToolSection={
           <NicknameSymbolPlatformLinks
-            title={platformSectionCopy[locale].title}
-            description={platformSectionCopy[locale].description}
+            title={pickLocale(platformSectionCopy, locale).title}
+            description={pickLocale(platformSectionCopy, locale).description}
             links={platformLinks}
           />
         }

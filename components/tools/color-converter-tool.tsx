@@ -5,7 +5,7 @@ import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { trackEvent, TOOL_ID } from '@/lib/analytics';
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, fallsBackToEnglish } from '@/lib/i18n/config';
 import {
   checkContrast,
   formatCmyk,
@@ -30,7 +30,7 @@ type ColorConverterToolProps = Readonly<{
 
 const FAVORITES_KEY = 'color-converter-favorites-v1';
 
-const labels: Record<string, Record<AppLocale, string>> = {
+const labels: Record<string, Localized< string>> = {
   inputPlaceholder: { 'pt-br': 'Digite uma cor (ex: #7c3aed, rgb(124,58,237), hsl(262,83%,58%), tomato)', en: 'Enter a color (e.g. #7c3aed, rgb(124,58,237), hsl(262,83%,58%), tomato)', es: 'Ingresa un color (ej: #7c3aed, rgb(124,58,237), hsl(262,83%,58%), tomato)',
   zh: 'Enter a color (e.g. #7c3aed, rgb(124,58,237), hsl(262,83%,58%), tomato)', },
   preview: { 'pt-br': 'Preview', en: 'Preview', es: 'Vista previa',
@@ -316,7 +316,7 @@ export function ColorConverterTool({ locale = 'pt-br' }: ColorConverterToolProps
                 style={{ backgroundColor: bgParsed.hex, color: parsed.hex }}
               >
                 <span className="text-lg font-semibold">
-                  {locale === 'en' ? 'Sample text' : locale === 'es' ? 'Texto de ejemplo' : 'Texto de exemplo'}
+                  {fallsBackToEnglish(locale) ? 'Sample text' : locale === 'es' ? 'Texto de ejemplo' : 'Texto de exemplo'}
                 </span>
               </div>
             )}
@@ -389,7 +389,7 @@ export function ColorConverterTool({ locale = 'pt-br' }: ColorConverterToolProps
             <h3 className="mb-3 text-sm font-semibold text-gray-700 dark:text-gray-300">{l('favorites', locale)}</h3>
             <div className="flex flex-wrap gap-1">
               {favorites.length === 0 && (
-                <p className="text-xs text-gray-400">{locale === 'en' ? 'No favorites yet' : locale === 'es' ? 'Sin favoritos' : 'Nenhum favorito'}</p>
+                <p className="text-xs text-gray-400">{fallsBackToEnglish(locale) ? 'No favorites yet' : locale === 'es' ? 'Sin favoritos' : 'Nenhum favorito'}</p>
               )}
               {favorites.map((hex) => (
                 <button

@@ -1,4 +1,4 @@
-import { localizePath, type AppLocale } from '@/lib/i18n/config';
+import { localizePath, type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 
 export type Cs2ToolId =
   | 'cs2-practice-commands'
@@ -19,7 +19,7 @@ export type Cs2ToolId =
 
 export type Cs2ToolConfig = {
   id: Cs2ToolId;
-  slugByLocale: Record<AppLocale, string>;
+  slugByLocale: Localized< string>;
   softwareCategory:
     | 'UtilitiesApplication'
     | 'DeveloperApplication'
@@ -29,7 +29,7 @@ export type Cs2ToolConfig = {
 
   export type Cs2ToolNavItem = {
     id: Cs2ToolId;
-    labelByLocale: Record<AppLocale, string>;
+    labelByLocale: Localized< string>;
   };
 
 export const cs2ToolConfigs: Cs2ToolConfig[] = [
@@ -350,7 +350,7 @@ export const getCs2ToolIdBySlug = (slug: string): Cs2ToolId | undefined =>
   cs2ToolByAnySlug.get(slug);
 
 export const getCs2ToolSlugForLocale = (id: Cs2ToolId, locale: AppLocale): string =>
-  getCs2ToolConfigById(id).slugByLocale[locale];
+  pickLocale(getCs2ToolConfigById(id).slugByLocale, locale);
 
 export const getCs2ToolBasePathForLocale = (id: Cs2ToolId, locale: AppLocale): string =>
   `/tools/${getCs2ToolSlugForLocale(id, locale)}`;
@@ -358,18 +358,20 @@ export const getCs2ToolBasePathForLocale = (id: Cs2ToolId, locale: AppLocale): s
 export const getCs2ToolPathForLocale = (id: Cs2ToolId, locale: AppLocale): string =>
   localizePath(locale, getCs2ToolBasePathForLocale(id, locale));
 
-export const getCs2ToolLocalePathMap = (id: Cs2ToolId): Record<AppLocale, string> => ({
+export const getCs2ToolLocalePathMap = (id: Cs2ToolId): Localized< string> => ({
   'pt-br': getCs2ToolPathForLocale(id, 'pt-br'),
   en: getCs2ToolPathForLocale(id, 'en'),
   es: getCs2ToolPathForLocale(id, 'es'),
   zh: getCs2ToolPathForLocale(id, 'zh'),
+  fr: getCs2ToolPathForLocale(id, 'fr'),
 });
 
 export const getCs2ToolCanonicalBasePathByLocale = (
   id: Cs2ToolId,
-): Record<AppLocale, string> => ({
+): Localized< string> => ({
   'pt-br': getCs2ToolBasePathForLocale(id, 'pt-br'),
   en: getCs2ToolBasePathForLocale(id, 'en'),
   es: getCs2ToolBasePathForLocale(id, 'es'),
   zh: getCs2ToolBasePathForLocale(id, 'zh'),
+  fr: getCs2ToolBasePathForLocale(id, 'fr'),
 });

@@ -16,7 +16,7 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
 import { trackEvent, TOOL_ID } from '@/lib/analytics';
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import {
   decodeLightningInput,
   lightningRawToJson,
@@ -76,7 +76,7 @@ type LightningDecoderToolProps = Readonly<{
   locale?: AppLocale;
 }>;
 
-const ui: Record<string, Record<AppLocale, string>> = {
+const ui: Record<string, Localized< string>> = {
   title: {
     'pt-br': 'Cole BOLT11, BOLT12, LNURL ou Lightning Address',
     en: 'Paste BOLT11, BOLT12, LNURL, or Lightning Address',
@@ -116,7 +116,7 @@ const ui: Record<string, Record<AppLocale, string>> = {
   privacy: {
     'pt-br': 'Processamento 100% local no navegador. Nenhum payload é enviado ao servidor.',
     en: '100% local browser processing. No payload is sent to any server.',
-    es: 'Procesamiento 100% local en el navegador. Ningun payload se envia al servidor.',
+    es: 'Procesamiento 100% local en el navegador. Ningún payload se envía al servidor.',
     zh: '100% local browser processing. No payload is sent to any server.',
   },
   warning: {
@@ -141,7 +141,7 @@ const ui: Record<string, Record<AppLocale, string>> = {
     es: 'URL segmentada (clic para entender cada parte)',
     zh: 'Segmented URL (click each part)',
   },
-  qrSize: { 'pt-br': 'Tamanho do QR', en: 'QR size', es: 'Tamano del QR',
+  qrSize: { 'pt-br': 'Tamanho do QR', en: 'QR size', es: 'Tamaño del QR',
   zh: 'QR size', },
   qrColor: { 'pt-br': 'Cor do QR', en: 'QR color', es: 'Color del QR',
   zh: 'QR color', },
@@ -201,11 +201,11 @@ const ui: Record<string, Record<AppLocale, string>> = {
   },
   details: { 'pt-br': 'Detalhes', en: 'Details', es: 'Detalles',
   zh: 'Details', },
-  explanationTitle: { 'pt-br': 'Explicação do campo', en: 'Field explanation', es: 'Explicacion del campo',
+  explanationTitle: { 'pt-br': 'Explicação do campo', en: 'Field explanation', es: 'Explicación del campo',
   zh: 'Field explanation', },
 };
 
-const typeLabelByLocale: Record<AppLocale, Record<LightningInputType, string>> = {
+const typeLabelByLocale: Localized< Record<LightningInputType, string>> = {
   'pt-br': {
     bolt11: 'BOLT11',
     bolt12: 'BOLT12',
@@ -792,7 +792,7 @@ export function LightningDecoderTool({ locale = 'pt-br' }: LightningDecoderToolP
               {result.isValid ? t('statusOk', locale) : t('statusFail', locale)}
             </span>
             <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-700">
-              {t('typeLabel', locale)}: {typeLabelByLocale[locale][result.type]}
+              {t('typeLabel', locale)}: {pickLocale(typeLabelByLocale, locale)[result.type]}
             </span>
           </div>
           <div className="mt-3 divide-y divide-slate-200/80 rounded-lg border border-slate-200/70 bg-white/60">

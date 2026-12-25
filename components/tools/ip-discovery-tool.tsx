@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { parseUserAgent, formatIpNoDots, type DeviceInfo } from '@/lib/device-info';
-import { type AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import { trackEvent, TOOL_ID } from '@/lib/analytics';
 
 type Ui = {
@@ -30,7 +30,7 @@ type Ui = {
   processingNote: string;
 };
 
-const uiByLocale: Record<AppLocale, Ui> = {
+const uiByLocale: Localized< Ui> = {
   'pt-br': {
     title: 'Descobrir IP Público',
     intro: 'Veja seu IP público, provedor estimado e informações básicas do dispositivo.',
@@ -223,7 +223,7 @@ async function fetchIpOnlyFallback(): Promise<IpInfo> {
 }
 
 export function IpDiscoveryTool({ locale = 'pt-br' }: IpDiscoveryToolProps) {
-  const ui = uiByLocale[locale];
+  const ui = pickLocale(uiByLocale, locale);
 
   const [loading, setLoading] = useState(true);
   const [ipInfo, setIpInfo] = useState<IpInfo | null>(null);

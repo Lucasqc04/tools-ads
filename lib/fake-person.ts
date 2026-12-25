@@ -1,5 +1,5 @@
 import { generateValidCpf } from '@/lib/cpf';
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 
 export type FakeGender = 'male' | 'female';
 export type FakeGenderMode = FakeGender | 'random';
@@ -1316,7 +1316,7 @@ const outputFieldsByPreset: Record<FakeOutputPreset, PersonFieldId[]> = {
   phones: ['fullName', 'mobilePhone', 'landlinePhone'],
 };
 
-const genderLabelsByLocale: Record<AppLocale, Record<FakeGender, string>> = {
+const genderLabelsByLocale: Localized< Record<FakeGender, string>> = {
   'pt-br': {
     male: 'Masculino',
     female: 'Feminino',
@@ -1335,7 +1335,7 @@ const genderLabelsByLocale: Record<AppLocale, Record<FakeGender, string>> = {
   },
 };
 
-const zodiacByLocale: Record<AppLocale, Record<string, string>> = {
+const zodiacByLocale: Localized< Record<string, string>> = {
   'pt-br': {
     Aries: 'Áries',
     Touro: 'Touro',
@@ -1394,7 +1394,7 @@ const zodiacByLocale: Record<AppLocale, Record<string, string>> = {
   },
 };
 
-const favoriteColorByLocale: Record<AppLocale, Record<string, string>> = {
+const favoriteColorByLocale: Localized< Record<string, string>> = {
   'pt-br': {
     Azul: 'Azul',
     Verde: 'Verde',
@@ -1453,7 +1453,7 @@ const favoriteColorByLocale: Record<AppLocale, Record<string, string>> = {
   },
 };
 
-const fieldLabelMapByLocale: Record<AppLocale, Record<LocalizedFieldId, string>> = {
+const fieldLabelMapByLocale: Localized< Record<LocalizedFieldId, string>> = {
   'pt-br': {
     fullName: 'Nome',
     gender: 'Sexo',
@@ -1549,10 +1549,10 @@ const fieldLabelMapByLocale: Record<AppLocale, Record<LocalizedFieldId, string>>
 };
 
 const localizeFavoriteColor = (value: string, locale: AppLocale): string =>
-  favoriteColorByLocale[locale][value] ?? value;
+  pickLocale(favoriteColorByLocale, locale)[value] ?? value;
 
 const localizeZodiac = (value: string, locale: AppLocale): string =>
-  zodiacByLocale[locale][value] ?? value;
+  pickLocale(zodiacByLocale, locale)[value] ?? value;
 
 const getFieldValue = (person: FakePerson, field: PersonFieldId, locale: AppLocale): string => {
   if (field === 'address') {
@@ -1566,7 +1566,7 @@ const getFieldValue = (person: FakePerson, field: PersonFieldId, locale: AppLoca
   const raw = person[field];
 
   if (field === 'gender') {
-    return raw === 'male' ? genderLabelsByLocale[locale].male : genderLabelsByLocale[locale].female;
+    return raw === 'male' ? pickLocale(genderLabelsByLocale, locale).male : pickLocale(genderLabelsByLocale, locale).female;
   }
 
   if (field === 'zodiacSign' && typeof raw === 'string') {
@@ -1586,7 +1586,7 @@ export const getFakePersonFields = (
   locale: AppLocale = 'pt-br',
 ): FakePersonField[] => {
   const fields = outputFieldsByPreset[preset] ?? outputFieldsByPreset.complete;
-  const labels = fieldLabelMapByLocale[locale];
+  const labels = pickLocale(fieldLabelMapByLocale, locale);
   const rows: FakePersonField[] = [];
 
   for (const field of fields) {
@@ -1645,7 +1645,7 @@ export const buildFakePeopleOutput = (
     }, {});
   });
 
-  const personLabelByLocale: Record<AppLocale, string> = {
+  const personLabelByLocale: Localized< string> = {
     'pt-br': 'Pessoa',
     en: 'Person',
     es: 'Persona',
@@ -1655,7 +1655,7 @@ export const buildFakePeopleOutput = (
   const text = normalized
     .map((person, index) => {
       const lines = Object.entries(person).map(([key, value]) => `${key}: ${value}`);
-      return [`${personLabelByLocale[locale]} ${index + 1}`, ...lines].join('\n');
+      return [`${pickLocale(personLabelByLocale, locale)} ${index + 1}`, ...lines].join('\n');
     })
     .join('\n\n');
 

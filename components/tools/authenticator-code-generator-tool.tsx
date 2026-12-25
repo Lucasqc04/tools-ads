@@ -18,7 +18,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import {
   generateTotpCode,
   getTotpTiming,
@@ -95,7 +95,7 @@ type UiCopy = {
   parseErrors: Record<string, string>;
 };
 
-const uiByLocale: Record<AppLocale, UiCopy> = {
+const uiByLocale: Localized< UiCopy> = {
   'pt-br': {
     sourceTitle: 'Adicionar um autenticador temporário',
     sourceDescription: 'Leia a configuração pelo QR Code ou cole a chave secreta para gerar códigos localmente.',
@@ -383,7 +383,7 @@ const createEntryId = () => globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-
 export function AuthenticatorCodeGeneratorTool({
   locale = 'pt-br',
 }: Readonly<{ locale?: AppLocale }>) {
-  const ui = uiByLocale[locale];
+  const ui = pickLocale(uiByLocale, locale);
   const [rawInput, setRawInput] = useState('');
   const [customLabel, setCustomLabel] = useState('');
   const [showSecret, setShowSecret] = useState(false);

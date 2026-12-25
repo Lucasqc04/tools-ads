@@ -1,4 +1,4 @@
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import type { ContentBlock, FaqItem } from '@/types/content';
 
 export type WhatsAppTelegramLinkLocaleContent = {
@@ -15,7 +15,7 @@ export type WhatsAppTelegramLinkLocaleContent = {
   faq: FaqItem[];
 };
 
-const contentByLocale: Record<AppLocale, WhatsAppTelegramLinkLocaleContent> = {
+const contentByLocale: Localized< WhatsAppTelegramLinkLocaleContent> = {
   'pt-br': {
     name: 'Gerador de Link com Mensagem para WhatsApp e Telegram',
     shortDescription:
@@ -29,7 +29,7 @@ const contentByLocale: Record<AppLocale, WhatsAppTelegramLinkLocaleContent> = {
       'link de contato whatsapp',
     ],
     searchIntent:
-      'Usuarios que querem criar links prontos para iniciar conversa no WhatsApp ou Telegram com texto predefinido.',
+      'Usuários que querem criar links prontos para iniciar conversa no WhatsApp ou Telegram com texto predefinido.',
     seoTitle: 'Gerador de Link WhatsApp e Telegram com Mensagem Pronta',
     seoDescription:
       'Crie links wa.me e t.me com mensagem pronta a partir de um número com código do país ou de um @nick. Gere no navegador, copie e use em botões, bio e anúncios.',
@@ -160,7 +160,7 @@ const contentByLocale: Record<AppLocale, WhatsAppTelegramLinkLocaleContent> = {
   es: {
     name: 'Generador de Enlace para WhatsApp y Telegram con Mensaje',
     shortDescription:
-      'Genera enlaces de WhatsApp y Telegram con mensaje listo usando numero o @usuario, gratis y sin registro.',
+      'Genera enlaces de WhatsApp y Telegram con mensaje listo usando número o @usuario, gratis y sin registro.',
     primaryKeyword: 'generador de enlace whatsapp con mensaje',
     secondaryKeywords: [
       'crear enlace wa.me con texto',
@@ -170,29 +170,29 @@ const contentByLocale: Record<AppLocale, WhatsAppTelegramLinkLocaleContent> = {
       'enlace de contacto whatsapp',
     ],
     searchIntent:
-      'Usuarios que quieren crear enlaces de chat para WhatsApp y Telegram con texto predefinido para contacto rapido.',
+      'Usuarios que quieren crear enlaces de chat para WhatsApp y Telegram con texto predefinido para contacto rápido.',
     seoTitle: 'Generador de Enlace WhatsApp y Telegram con Mensaje Listo',
     seoDescription:
-      'Crea enlaces de WhatsApp y Telegram con mensaje listo. Ingresa numero o @usuario, personaliza el texto y copia al instante.',
+      'Crea enlaces de WhatsApp y Telegram con mensaje listo. Ingresa número o @usuario, personaliza el texto y copia al instante.',
     h1: 'Generador de Enlace para WhatsApp y Telegram con Mensaje Listo',
     intro:
-      'Ingresa numero o @usuario, escribe tu mensaje y genera enlaces para abrir chat en WhatsApp y Telegram con texto preparado.',
+      'Ingresa número o @usuario, escribe tu mensaje y genera enlaces para abrir chat en WhatsApp y Telegram con texto preparado.',
     contentBlocks: [
       {
-        title: 'Como funciona el enlace con mensaje',
+        title: 'Cómo funciona el enlace con mensaje',
         paragraphs: [
-          'La herramienta crea URLs de chat con texto codificado para que la conversacion se abra con el mensaje ya escrito.',
-          'En WhatsApp se usa numero internacional. En Telegram puedes usar @usuario o numero.',
+          'La herramienta crea URLs de chat con texto codificado para que la conversación se abra con el mensaje ya escrito.',
+          'En WhatsApp se usa número internacional. En Telegram puedes usar @usuario o número.',
         ],
       },
       {
         title: 'Casos reales de uso',
         paragraphs: [
           'Coloca estos enlaces en botones de sitio, perfiles sociales, campañas pagadas, firmas de correo y flujos de soporte.',
-          'El mensaje listo reduce friccion y mejora la calidad del primer contacto.',
+          'El mensaje listo reduce fricción y mejora la calidad del primer contacto.',
         ],
         list: [
-          'Boton de contacto en landing page.',
+          'Botón de contacto en landing page.',
           'Atajo de soporte en Telegram.',
           'Link de campana con mensaje de contexto.',
           'Filtro inicial para leads comerciales.',
@@ -201,27 +201,27 @@ const contentByLocale: Record<AppLocale, WhatsAppTelegramLinkLocaleContent> = {
       {
         title: 'Limites y recomendaciones',
         paragraphs: [
-          'WhatsApp no acepta @usuario en el formato wa.me. Debes usar numero con codigo de pais.',
-          'En Telegram, cuando existe @usuario publico suele ser la opcion mas confiable.',
+          'WhatsApp no acepta @usuario en el formato wa.me. Debes usar número con código de país.',
+          'En Telegram, cuando existe @usuario público suele ser la opción más confiable.',
         ],
       },
     ],
     faq: [
       {
-        question: 'Puedo usar @usuario en WhatsApp?',
-        answer: 'No. WhatsApp solo acepta numero en enlaces wa.me.',
+        question: '¿Puedo usar @usuario en WhatsApp?',
+        answer: 'No. WhatsApp solo acepta número en enlaces wa.me.',
       },
       {
-        question: 'Telegram funciona con numero y @usuario?',
-        answer: 'Si. Puedes generar enlace con ambos formatos.',
+        question: '¿Telegram funciona con número y @usuario?',
+        answer: 'Sí. Puedes generar enlace con ambos formatos.',
       },
       {
-        question: 'Necesito registro para usar la herramienta?',
+        question: '¿Necesito registro para usar la herramienta?',
         answer: 'No. Es gratis y no requiere registro.',
       },
       {
-        question: 'El texto se envia al servidor?',
-        answer: 'No por defecto. La generacion del enlace ocurre en el navegador.',
+        question: '¿El texto se envía al servidor?',
+        answer: 'No por defecto. La generación del enlace ocurre en el navegador.',
       },
     ],
   },
@@ -299,7 +299,7 @@ const contentByLocale: Record<AppLocale, WhatsAppTelegramLinkLocaleContent> = {
 
 export const getWhatsAppTelegramLinkContent = (
   locale: AppLocale,
-): WhatsAppTelegramLinkLocaleContent => contentByLocale[locale] ?? contentByLocale['pt-br'];
+): WhatsAppTelegramLinkLocaleContent => pickLocale(contentByLocale, locale) ?? contentByLocale['pt-br'];
 
 export const whatsappTelegramLinkIntro = contentByLocale['pt-br'].intro;
 export const whatsappTelegramLinkContentBlocks = contentByLocale['pt-br'].contentBlocks;

@@ -1,4 +1,4 @@
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import type { ContentBlock, FaqItem } from '@/types/content';
 
 export type RegexTesterLocaleContent = {
@@ -15,7 +15,7 @@ export type RegexTesterLocaleContent = {
   faq: FaqItem[];
 };
 
-const contentByLocale: Record<AppLocale, RegexTesterLocaleContent> = {
+const contentByLocale: Localized< RegexTesterLocaleContent> = {
   'pt-br': {
     name: 'Regex Studio: Testador, Gerador e Explicador',
     shortDescription: 'Teste, gere, explique, valide, extraia e substitua com regex. Biblioteca de padrões, construtor visual, diagnóstico e snippets em 7 linguagens.',
@@ -34,7 +34,7 @@ const contentByLocale: Record<AppLocale, RegexTesterLocaleContent> = {
       'regex para python java php',
       'testador de expressao regular',
     ],
-    searchIntent: 'Devs e estudantes que querem testar, gerar, explicar, validar e extrair dados com expressoes regulares de forma visual e didatica.',
+    searchIntent: 'Devs e estudantes que querem testar, gerar, explicar, validar e extrair dados com expressões regulares de forma visual e didática.',
     seoTitle: 'Regex Studio Online | Testador, Gerador e Explicador de Regex',
     seoDescription: 'Teste, gere, explique e valide regex online. Biblioteca de padrões, construtor visual, extração de dados, substituição, diagnóstico e código para JS, Python, PHP, Java, C# e Go.',
     h1: 'Regex Studio: Testador, Gerador e Explicador de Expressões Regulares',
@@ -309,7 +309,7 @@ const contentByLocale: Record<AppLocale, RegexTesterLocaleContent> = {
 };
 
 export const getRegexTesterContent = (locale: AppLocale): RegexTesterLocaleContent =>
-  contentByLocale[locale] ?? contentByLocale['pt-br'];
+  pickLocale(contentByLocale, locale) ?? contentByLocale['pt-br'];
 
 export const regexTesterIntro = contentByLocale['pt-br'].intro;
 export const regexTesterContentBlocks = contentByLocale['pt-br'].contentBlocks;

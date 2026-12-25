@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { SearchableSelect } from '@/components/ui/searchable-select';
 import { trackEvent, TOOL_ID } from '@/lib/analytics';
-import { type AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, pickLocale } from '@/lib/i18n/config';
 import {
   assets,
   convertCryptoAmount,
@@ -124,7 +124,7 @@ export function CryptoUnitConverterTool({
   initialFromUnitId,
   initialToUnitId,
 }: CryptoUnitConverterToolProps) {
-  const ui = cryptoConverterUi[locale];
+  const ui = pickLocale(cryptoConverterUi, locale);
 
   const initialSelection = resolveUnitSelection(
     initialAssetId,

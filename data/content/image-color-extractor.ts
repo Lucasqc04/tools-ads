@@ -1,4 +1,4 @@
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import type { ContentBlock, FaqItem } from '@/types/content';
 
 export const imageColorExtractorIntro =
@@ -84,7 +84,7 @@ type ImageColorExtractorLocaleContent = {
   faq: FaqItem[];
 };
 
-const contentByLocale: Record<AppLocale, ImageColorExtractorLocaleContent> = {
+const contentByLocale: Localized< ImageColorExtractorLocaleContent> = {
   'pt-br': {
     name: 'Extrator de Cores de Imagem',
     shortDescription: imageColorExtractorIntro,
@@ -320,5 +320,5 @@ const contentByLocale: Record<AppLocale, ImageColorExtractorLocaleContent> = {
 };
 
 export function getImageColorExtractorContent(locale: AppLocale): ImageColorExtractorLocaleContent {
-  return contentByLocale[locale];
+  return pickLocale(contentByLocale, locale);
 }

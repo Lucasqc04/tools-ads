@@ -33,7 +33,7 @@ import { Card } from '@/components/ui/card';
 import { FileUploadDropzone } from '@/components/shared/file-upload-dropzone';
 import { Select } from '@/components/ui/select';
 import { cn } from '@/lib/cn';
-import { type AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import { trackEvent, TOOL_ID } from '@/lib/analytics';
 
 const CodeMirror = dynamic<ReactCodeMirrorProps>(
@@ -139,7 +139,7 @@ type HtmlViewerUi = {
   themeDark: string;
 };
 
-const uiByLocale: Record<AppLocale, HtmlViewerUi> = {
+const uiByLocale: Localized< HtmlViewerUi> = {
   'pt-br': {
     title: 'HTML Editor com Preview, CSS, JS e Console',
     intro:
@@ -243,7 +243,7 @@ const uiByLocale: Record<AppLocale, HtmlViewerUi> = {
   es: {
     title: 'Editor HTML con Vista Previa, CSS, JS y Consola',
     intro:
-      'Edita HTML, CSS y JavaScript con resaltado, numeros de linea, preview en sandbox, consola capturada y exportacion .html.',
+      'Edita HTML, CSS y JavaScript con resaltado, números de línea, preview en sandbox, consola capturada y exportación .html.',
     editorTitle: 'Editor',
     htmlLabel: 'HTML',
     cssLabel: 'CSS',
@@ -258,34 +258,34 @@ const uiByLocale: Record<AppLocale, HtmlViewerUi> = {
     copyDocument: 'Copiar HTML final',
     copied: 'Copiado',
     download: 'Descargar .html',
-    templatesLabel: 'Template rapido',
-    templatesHint: 'Usa una base y ajusta el codigo en el editor.',
+    templatesLabel: 'Template rápido',
+    templatesHint: 'Usa una base y ajusta el código en el editor.',
     filesLabel: 'Importar archivos',
     filesHint: 'Carga .html, .css y .js para poblar el editor.',
     htmlEntryLabel: 'HTML principal',
     unsupportedFilesWarning:
-      'Algunos archivos fueron ignorados por extension no soportada. Usa solo .html, .css o .js.',
+      'Algunos archivos fueron ignorados por extensión no soportada. Usa solo .html, .css o .js.',
     noHtmlFileWarning:
       'No se encontro archivo HTML. Incluye al menos un .html para montar el preview.',
-    fileReadError: 'No fue posible leer uno o mas archivos seleccionados. Intentalo de nuevo.',
+    fileReadError: 'No fue posible leer uno o más archivos seleccionados. Intentalo de nuevo.',
     loadedFilesTitle: 'Archivos cargados',
     previewTitle: 'Vista previa',
-    previewHint: 'El iframe ejecuta CSS y JS en sandbox y envia logs a la consola abajo.',
+    previewHint: 'El iframe ejecuta CSS y JS en sandbox y envía logs a la consola abajo.',
     desktop: 'Desktop',
     tablet: 'Tablet',
     mobile: 'Mobile',
     fullscreen: 'Pantalla completa',
     editorFullscreen: 'Editor pantalla completa',
     exitFullscreen: 'Salir de pantalla completa',
-    openNewTab: 'Nueva pestana',
+    openNewTab: 'Nueva pestaña',
     consoleTitle: 'Consola',
-    consoleHint: 'Logs, warnings, errors y promises rechazadas aparecen aqui.',
+    consoleHint: 'Logs, warnings, errors y promises rechazadas aparecen aquí.',
     clearConsole: 'Limpiar consola',
     emptyConsole: 'Sin logs aun. Ejecuta el preview o usa console.log en JS.',
     issuesTitle: 'Chequeos',
     noIssues: 'No se encontraron problemas simples.',
     securityHint:
-      'Consejo de seguridad: ejecuta solo codigo confiable. Los scripts corren dentro del preview sandboxed.',
+      'Consejo de seguridad: ejecuta solo código confiable. Los scripts corren dentro del preview sandboxed.',
     emptyPreviewHint: 'Agrega HTML para renderizar la vista previa.',
     themeLight: 'Claro',
     themeDark: 'Oscuro',
@@ -342,12 +342,12 @@ const uiByLocale: Record<AppLocale, HtmlViewerUi> = {
   },
 };
 
-const templateLabels: Record<AppLocale, Record<TemplateId, Pick<HtmlTemplate, 'label' | 'description'>>> = {
+const templateLabels: Localized< Record<TemplateId, Pick<HtmlTemplate, 'label' | 'description'>>> = {
   'pt-br': {
     starter: { label: 'Componente inicial', description: 'Página simples com botão e interação.' },
-    landing: { label: 'Secao de landing', description: 'Hero com CTA, lista de beneficios e prova.' },
+    landing: { label: 'Seção de landing', description: 'Hero com CTA, lista de benefícios e prova.' },
     email: { label: 'Email HTML', description: 'Estrutura compatível com emails e tabela.' },
-    form: { label: 'Formulario', description: 'Formulario com validação JavaScript simples.' },
+    form: { label: 'Formulário', description: 'Formulário com validação JavaScript simples.' },
     table: { label: 'Tabela responsiva', description: 'Tabela com estilos e ordenação básica.' },
     blank: { label: 'Em branco', description: 'Comece do zero.' },
   },
@@ -360,11 +360,11 @@ const templateLabels: Record<AppLocale, Record<TemplateId, Pick<HtmlTemplate, 'l
     blank: { label: 'Blank', description: 'Start from zero.' },
   },
   es: {
-    starter: { label: 'Componente inicial', description: 'Pagina simple con boton e interaccion.' },
-    landing: { label: 'Seccion landing', description: 'Hero con CTA, beneficios y prueba.' },
+    starter: { label: 'Componente inicial', description: 'Página simple con botón e interacción.' },
+    landing: { label: 'Sección landing', description: 'Hero con CTA, beneficios y prueba.' },
     email: { label: 'Email HTML', description: 'Estructura de tabla compatible con emails.' },
-    form: { label: 'Formulario', description: 'Formulario con validacion JavaScript simple.' },
-    table: { label: 'Tabla responsiva', description: 'Tabla con estilos y ordenacion basica.' },
+    form: { label: 'Formulario', description: 'Formulario con validación JavaScript simple.' },
+    table: { label: 'Tabla responsiva', description: 'Tabla con estilos y ordenación básica.' },
     blank: { label: 'En blanco', description: 'Empieza desde cero.' },
   },
   zh: {
@@ -733,7 +733,7 @@ const templateCode: Record<TemplateId, Pick<HtmlTemplate, 'html' | 'css' | 'js'>
   blank: { html: '', css: '', js: '' },
 };
 
-const templateCodeByLocale: Record<AppLocale, Record<TemplateId, Pick<HtmlTemplate, 'html' | 'css' | 'js'>>> = {
+const templateCodeByLocale: Localized< Record<TemplateId, Pick<HtmlTemplate, 'html' | 'css' | 'js'>>> = {
   en: templateCode,
   'pt-br': {
     ...templateCode,
@@ -787,7 +787,7 @@ button?.addEventListener('click', () => {
   <tr>
     <td class="header">
       <h1>Relatório semanal</h1>
-      <p>Resumo, métricas e próximas acoes.</p>
+      <p>Resumo, métricas e próximas ações.</p>
     </td>
   </tr>
   <tr>
@@ -852,13 +852,13 @@ form?.addEventListener('submit', (event) => {
   <p class="eyebrow">HTML Viewer</p>
   <h1>Vista previa en tiempo real</h1>
   <p>Edita HTML, CSS y JS y revisa mensajes de consola desde el sandbox.</p>
-  <button id="cta">Ejecutar interaccion</button>
+  <button id="cta">Ejecutar interacción</button>
 </main>`,
       js: `const button = document.getElementById('cta');
 
 button?.addEventListener('click', () => {
-  console.log('Boton clicado desde el preview sandbox');
-  button.textContent = 'Interaccion funcionando';
+  console.log('Botón clicado desde el preview sandbox');
+  button.textContent = 'Interacción funcionando';
   button.style.background = '#0f766e';
 });`,
     },
@@ -874,13 +874,13 @@ button?.addEventListener('click', () => {
     </div>
     <aside class="proof">
       <strong>98%</strong>
-      <span>ciclo de QA mas rapido</span>
+      <span>ciclo de QA más rápido</span>
     </aside>
   </section>
   <section id="features" class="features">
     <article>Preview desktop y mobile.</article>
-    <article>Logs de consola rapidamente.</article>
-    <article>Exportacion de HTML completo.</article>
+    <article>Logs de consola rápidamente.</article>
+    <article>Exportación de HTML completo.</article>
   </section>
 </main>`,
       js: `document.querySelectorAll('.features article').forEach((card, index) => {
@@ -1065,10 +1065,10 @@ form?.addEventListener('submit', (event) => {
 };
 
 const getTemplates = (locale: AppLocale): HtmlTemplate[] =>
-  (Object.keys(templateCodeByLocale[locale]) as TemplateId[]).map((id) => ({
+  (Object.keys(pickLocale(templateCodeByLocale, locale)) as TemplateId[]).map((id) => ({
     id,
-    ...templateLabels[locale][id],
-    ...templateCodeByLocale[locale][id],
+    ...pickLocale(templateLabels, locale)[id],
+    ...pickLocale(templateCodeByLocale, locale)[id],
   }));
 
 const editorTabLabels: Record<EditorTab, keyof Pick<HtmlViewerUi, 'htmlLabel' | 'cssLabel' | 'jsLabel'>> = {
@@ -1358,7 +1358,8 @@ const inspectCss = (value: string): CodeIssue[] => {
 };
 
 const inspectJs = (value: string): CodeIssue[] => {
-  if (!value.trim()) {
+  // Cloudflare Workers forbid `new Function`, which would report a false error in the server HTML.
+  if (!value.trim() || typeof window === 'undefined') {
     return [];
   }
 
@@ -1537,7 +1538,7 @@ const consoleLevelClasses: Record<ConsoleLevel, string> = {
 };
 
 export function HtmlViewerTool({ locale = 'pt-br' }: HtmlViewerToolProps) {
-  const ui = uiByLocale[locale];
+  const ui = pickLocale(uiByLocale, locale);
   const templates = useMemo(() => getTemplates(locale), [locale]);
   const starter = templates[0] ?? getTemplates('en')[0]!;
   const editorPanelRef = useRef<HTMLDivElement | null>(null);

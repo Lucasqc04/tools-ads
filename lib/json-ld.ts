@@ -7,7 +7,7 @@ export const organizationJsonLd = {
   '@type': 'Organization',
   name: siteConfig.siteName,
   url: siteConfig.url,
-  logo: makeAbsoluteUrl('/og-default.svg'),
+  logo: makeAbsoluteUrl('/web-app-manifest-512x512.png'),
   contactPoint: {
     '@type': 'ContactPoint',
     contactType: 'customer support',

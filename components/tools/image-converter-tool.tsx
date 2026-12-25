@@ -20,7 +20,7 @@ import {
   isImageFormatAvailableForOutput,
   UnsupportedHeicInputError,
 } from '@/lib/image-conversion';
-import { type AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import type { ImageFormatId, RasterImageFormatId } from '@/types/image-conversion';
 
 type ImageConverterToolProps = Readonly<{
@@ -190,7 +190,7 @@ type LocaleUi = {
   formatGroupLabels: Record<FormatGroupId, string>;
 };
 
-const uiByLocale: Record<AppLocale, LocaleUi> = {
+const uiByLocale: Localized< LocaleUi> = {
   'pt-br': {
     title: 'Conversor de Imagem e PDF',
     description:
@@ -523,7 +523,7 @@ export function ImageConverterTool({
   initialFromFormat,
   initialToFormat,
 }: ImageConverterToolProps) {
-  const ui = uiByLocale[locale];
+  const ui = pickLocale(uiByLocale, locale);
   const initialFormats = resolveInitialFormats(initialFromFormat, initialToFormat);
   const pdfMetadataRequestRef = useRef(0);
 

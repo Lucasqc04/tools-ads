@@ -22,7 +22,7 @@ import { Select } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { FileUploadDropzone } from '@/components/shared/file-upload-dropzone';
 import { ImageViewer } from '@/components/shared/image-viewer';
-import { type AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import { trackEvent, TOOL_ID } from '@/lib/analytics';
 import {
   blobToDataUrl,
@@ -433,7 +433,7 @@ const presetLabelsByLocale = {
   },
 } as const;
 
-const dotTypeLabelsByLocale: Record<AppLocale, Record<DotType, string>> = {
+const dotTypeLabelsByLocale: Localized< Record<DotType, string>> = {
   'pt-br': {
     square: 'Quadrado',
     rounded: 'Arredondado',
@@ -468,8 +468,7 @@ const dotTypeLabelsByLocale: Record<AppLocale, Record<DotType, string>> = {
   },
 };
 
-const cornerSquareLabelsByLocale: Record<
-  AppLocale,
+const cornerSquareLabelsByLocale: Localized<
   Partial<Record<CornerSquareType, string>>
 > = {
   'pt-br': {
@@ -502,8 +501,7 @@ const cornerSquareLabelsByLocale: Record<
   },
 };
 
-const cornerDotLabelsByLocale: Record<
-  AppLocale,
+const cornerDotLabelsByLocale: Localized<
   Partial<Record<CornerDotType, string>>
 > = {
   'pt-br': {
@@ -532,8 +530,7 @@ const cornerDotLabelsByLocale: Record<
   },
 };
 
-const errorCorrectionLabelsByLocale: Record<
-  AppLocale,
+const errorCorrectionLabelsByLocale: Localized<
   Record<ErrorCorrectionLevel, string>
 > = {
   'pt-br': {
@@ -563,12 +560,12 @@ const errorCorrectionLabelsByLocale: Record<
 };
 
 export function QrCodeGeneratorTool({ locale = 'pt-br' }: QrCodeGeneratorToolProps) {
-  const ui = qrUi[locale];
-  const presetLabels = presetLabelsByLocale[locale];
-  const dotTypeLabels = dotTypeLabelsByLocale[locale];
-  const cornerSquareLabels = cornerSquareLabelsByLocale[locale];
-  const cornerDotLabels = cornerDotLabelsByLocale[locale];
-  const errorCorrectionLabels = errorCorrectionLabelsByLocale[locale];
+  const ui = pickLocale(qrUi, locale);
+  const presetLabels = pickLocale(presetLabelsByLocale, locale);
+  const dotTypeLabels = pickLocale(dotTypeLabelsByLocale, locale);
+  const cornerSquareLabels = pickLocale(cornerSquareLabelsByLocale, locale);
+  const cornerDotLabels = pickLocale(cornerDotLabelsByLocale, locale);
+  const errorCorrectionLabels = pickLocale(errorCorrectionLabelsByLocale, locale);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const qrRef = useRef<QrCodeStylingInstance | null>(null);
   const statusTimerRef = useRef<number | null>(null);

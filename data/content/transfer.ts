@@ -1,4 +1,4 @@
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import type { ContentBlock, FaqItem } from '@/types/content';
 
 export type TransferLocaleContent = {
@@ -15,7 +15,7 @@ export type TransferLocaleContent = {
   faq: FaqItem[];
 };
 
-const contentByLocale: Record<AppLocale, TransferLocaleContent> = {
+const contentByLocale: Localized< TransferLocaleContent> = {
   'pt-br': {
     name: 'Transferência Entre Dispositivos',
     shortDescription:
@@ -202,10 +202,10 @@ const contentByLocale: Record<AppLocale, TransferLocaleContent> = {
       'device to device transfer online',
     ],
     searchIntent:
-      'Usuarios que necesitan una via rapida por QR para contenido corto y una opcion P2P en navegador para archivos o textos mayores.',
+      'Usuarios que necesitan una via rápida por QR para contenido corto y una opción P2P en navegador para archivos o textos mayores.',
     seoTitle: 'Transferir Entre Celular y PC con QR Code y P2P',
     seoDescription:
-      'Envía texto corto por QR Code o conecta dos navegadores con WebRTC P2P para archivos y textos mas grandes. Sin registro y con flujo local.',
+      'Envía texto corto por QR Code o conecta dos navegadores con WebRTC P2P para archivos y textos más grandes. Sin registro y con flujo local.',
     h1: 'Transferir Texto y Archivos Entre Celular y PC con QR Code y P2P',
     intro:
       'Usa QR para contenido corto o crea una sala con enlace para que todos los dispositivos conectados envíen y reciban archivos por WebRTC.',
@@ -220,7 +220,7 @@ const contentByLocale: Record<AppLocale, TransferLocaleContent> = {
       {
         title: 'Cuando conviene usar QR simple',
         paragraphs: [
-          'Si solo necesitas pasar algo pequeno de una pantalla a otra, el QR es la opcion mas rapida. Evita escribir manualmente y no necesita cuenta.',
+          'Si solo necesitas pasar algo pequeño de una pantalla a otra, el QR es la opción más rápida. Evita escribir manualmente y no necesita cuenta.',
           'Si el contenido crece demasiado, la herramienta puede dividirlo en varias partes, pero para cargas grandes conviene pasar al modo P2P.',
         ],
       },
@@ -228,37 +228,37 @@ const contentByLocale: Record<AppLocale, TransferLocaleContent> = {
         title: 'Como funciona la transferencia WebRTC',
         paragraphs: [
           'Una persona crea la sala y comparte la invitación. Todos los dispositivos conectados pueden enviar y recibir archivos directamente por WebRTC DataChannels. Los archivos recibidos aparecen en una lista y solo se descargan cuando alguien lo elige. También se puede usar el emparejamiento manual por QR.',
-          'Esta implementacion puede usar STUN para descubrir la ruta, pero no incluye TURN relay. Eso mantiene el enfoque directo, aunque algunas redes cerradas pueden fallar.',
+          'Esta implementación puede usar STUN para descubrir la ruta, pero no incluye TURN relay. Eso mantiene el enfoque directo, aunque algunas redes cerradas pueden fallar.',
         ],
       },
       {
         title: 'Privacidad y limites reales',
         paragraphs: [
-          'El contenido corto por QR se procesa en el navegador. La sala por enlace coordina la conexion y gestiona temporalmente la senalizacion, pero no guarda los archivos. La red y el firewall pueden afectar la conexion directa.',
+          'El contenido corto por QR se procesa en el navegador. La sala por enlace coordina la conexión y gestiona temporalmente la senalización, pero no guarda los archivos. La red y el firewall pueden afectar la conexión directa.',
           'La capacidad del QR es limitada. Si el contenido se vuelve demasiado grande, la salida correcta es dividirlo o migrar al modo P2P.',
         ],
       },
     ],
     faq: [
       {
-        question: 'Se suben mis datos a un servidor?',
+        question: '¿Se suben mis datos a un servidor?',
         answer:
-          'El contenido corto por QR se procesa localmente. En las transferencias por enlace, el servidor coordina la sala y la conexion, pero no recibe ni guarda el archivo. El contenido viaja por WebRTC entre los navegadores. Puede usarse STUN; esta implementacion no tiene relay TURN.',
+          'El contenido corto por QR se procesa localmente. En las transferencias por enlace, el servidor coordina la sala y la conexión, pero no recibe ni guarda el archivo. El contenido viaja por WebRTC entre los navegadores. Puede usarse STUN; esta implementación no tiene relay TURN.',
       },
       {
-        question: 'Necesito cuenta o app?',
+        question: '¿Necesito cuenta o app?',
         answer:
-          'No. La herramienta esta pensada para funcionar directo en el navegador, sin registro y sin app dedicada.',
+          'No. La herramienta está pensada para funcionar directo en el navegador, sin registro y sin app dedicada.',
       },
       {
-        question: 'Puedo escanear el QR dentro del propio sitio?',
+        question: '¿Puedo escanear el QR dentro del propio sitio?',
         answer:
-          'Si. En navegadores compatibles puedes usar la camara en la propia pagina o cargar una imagen del QR. En muchos moviles el selector de imagen tambien puede abrir la camara del sistema.',
+          'Sí. En navegadores compatibles puedes usar la cámara en la propia página o cargar una imagen del QR. En muchos móviles el selector de imagen también puede abrir la cámara del sistema.',
       },
       {
-        question: 'Por que puede fallar la conexion P2P?',
+        question: '¿Por qué puede fallar la conexión P2P?',
         answer:
-          'Porque esta implementacion depende de conectividad WebRTC directa con STUN opcional y sin TURN relay. Redes corporativas, NAT restrictivo o firewalls fuertes pueden impedir la sesion.',
+          'Porque esta implementación depende de conectividad WebRTC directa con STUN opcional y sin TURN relay. Redes corporativas, NAT restrictivo o firewalls fuertes pueden impedir la sesión.',
       },
     ],
   },
@@ -341,7 +341,7 @@ const contentByLocale: Record<AppLocale, TransferLocaleContent> = {
 };
 
 export const getTransferContent = (locale: AppLocale): TransferLocaleContent =>
-  contentByLocale[locale] ?? contentByLocale['pt-br'];
+  pickLocale(contentByLocale, locale) ?? contentByLocale['pt-br'];
 
 export const transferIntro = contentByLocale['pt-br'].intro;
 export const transferContentBlocks = contentByLocale['pt-br'].contentBlocks;

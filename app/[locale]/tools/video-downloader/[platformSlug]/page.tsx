@@ -19,7 +19,7 @@ import {
   buildSoftwareApplicationJsonLd,
   buildToolWebPageJsonLd,
 } from '@/lib/json-ld';
-import { localizePath, locales, type AppLocale } from '@/lib/i18n/config';
+import { localizePath, locales, type Localized, pickLocale } from '@/lib/i18n/config';
 import { getPlatformDisplayName } from '@/lib/video-downloader/platforms';
 import { getDictionary } from '@/lib/i18n/dictionary';
 import { resolveLocale } from '@/lib/i18n/resolve-locale';
@@ -31,14 +31,14 @@ export const dynamicParams = false;
 
 const toolSlug = 'video-downloader';
 
-const localizedSearchIntent: Record<AppLocale, string> = {
+const localizedSearchIntent: Localized< string> = {
   'pt-br': 'Pessoas que têm um link público de vídeo ou o endereço direto de um arquivo e querem salvá-lo no aparelho.',
   en: 'People with a public video link or a direct file address who want to save it on their device.',
   es: 'Personas con un enlace público de video o la dirección directa de un archivo que quieren guardar en su dispositivo.',
   zh: 'People with a public video link or a direct file address who want to save it on their device.',
 };
 
-const linksSectionCopy: Record<AppLocale, { title: string; description: string; general: string }> = {
+const linksSectionCopy: Localized< { title: string; description: string; general: string }> = {
   'pt-br': {
     title: 'Outros tipos de link',
     description: 'A mesma ferramenta, com instruções para cada tipo de link.',
@@ -55,9 +55,14 @@ const linksSectionCopy: Record<AppLocale, { title: string; description: string; 
     general: 'Descargador de videos general',
   },
   zh: {
-    title: 'Other link types',
-    description: 'The same tool, with instructions for each link type.',
-    general: 'General video downloader',
+    title: '其他链接类型',
+    description: '同一个工具，附各类链接的使用说明。',
+    general: '通用视频下载工具',
+  },
+  fr: {
+    title: 'Autres types de lien',
+    description: 'Le même outil, avec des consignes pour chaque type de lien.',
+    general: 'Téléchargeur de vidéos général',
   },
 };
 
@@ -105,7 +110,7 @@ export default async function VideoDownloaderPlatformPage({ params }: VideoDownl
   const content = getLocalizedVideoDownloaderPlatformContent(page, locale);
   const canonicalPath = getVideoDownloaderPlatformPath(page, locale);
   const generalPath = localizePath(locale, '/tools/video-downloader');
-  const copy = linksSectionCopy[locale];
+  const copy = pickLocale(linksSectionCopy, locale);
 
   const landingTool: ToolDefinition = {
     ...baseTool,
@@ -117,7 +122,7 @@ export default async function VideoDownloaderPlatformPage({ params }: VideoDownl
     canonicalPath,
     primaryKeyword: content.keywords[0] ?? baseTool.primaryKeyword,
     secondaryKeywords: content.keywords.slice(1),
-    searchIntent: localizedSearchIntent[locale],
+    searchIntent: pickLocale(localizedSearchIntent, locale),
     contentBlocks: content.contentBlocks,
     faq: content.faq,
   };

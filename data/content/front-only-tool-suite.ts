@@ -1,4 +1,5 @@
-import type { AppLocale } from '@/lib/i18n/config';
+import { growthToolSeeds, type GrowthToolId } from '@/data/content/growth-tools';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import type { ContentBlock, FaqItem } from '@/types/content';
 import type { ToolCategory } from '@/types/tool';
 
@@ -18,7 +19,8 @@ export type FrontOnlyToolId =
   | 'dns-lookup'
   | 'bitcoin-fee-calculator'
   | 'bitcoin-address-tx-decoder'
-  | 'sql-formatter';
+  | 'sql-formatter'
+  | GrowthToolId;
 
 export type FrontOnlyToolContent = {
   name: string;
@@ -39,7 +41,7 @@ export type FrontOnlyToolSeed = {
   slug: string;
   category: ToolCategory;
   relatedToolIds: string[];
-  content: Record<AppLocale, FrontOnlyToolContent>;
+  content: Localized<FrontOnlyToolContent>;
 };
 
 const localPrivacy = {
@@ -48,9 +50,9 @@ const localPrivacy = {
   en: 'Processing happens in the browser whenever possible. Files and inputs do not need to be uploaded to the site server for the main workflow.',
   es: 'El procesamiento ocurre en el navegador siempre que es posible. Los archivos y entradas no necesitan enviarse al servidor del sitio para ejecutar el flujo principal.',
   zh: 'Processing happens in the browser whenever possible. Files and inputs do not need to be uploaded to the site server for the main workflow.',
-} satisfies Record<AppLocale, string>;
+} satisfies Localized< string>;
 
-const frontOnlyToolSeeds = [
+const baseToolSeeds = [
   {
     id: 'gerador-cnpj',
     slug: 'gerador-cnpj',
@@ -164,7 +166,7 @@ const frontOnlyToolSeeds = [
       es: {
         name: 'Validador y Generador de CNPJ',
         shortDescription:
-          'Valida CNPJ brasilenos, genera numeros validos para pruebas y exporta TXT, CSV o JSON.',
+          'Valida CNPJ brasileños, genera números válidos para pruebas y exporta TXT, CSV o JSON.',
         primaryKeyword: 'generador y validador de cnpj',
         secondaryKeywords: [
           'generador de cnpj valido',
@@ -175,41 +177,41 @@ const frontOnlyToolSeeds = [
           'datos de prueba brasil',
         ],
         searchIntent:
-          'Desarrolladores y QA que necesitan validar CNPJ o crear datos de prueba brasilenos sin registro.',
-        seoTitle: 'Generador y Validador de CNPJ | Con o Sin Puntuacion',
+          'Desarrolladores y QA que necesitan validar CNPJ o crear datos de prueba brasileños sin registro.',
+        seoTitle: 'Generador y Validador de CNPJ | Con o Sin Puntuación',
         seoDescription:
-          'Valida digitos de CNPJ y genera listas validas para pruebas con copia rapida y exportacion TXT, CSV y JSON.',
+          'Valida dígitos de CNPJ y genera listas validas para pruebas con copia rápida y exportación TXT, CSV y JSON.',
         h1: 'Validador y Generador de CNPJ para Pruebas',
         intro:
-          'Pega un CNPJ para validar digitos o genera CNPJ validos en lote con codigo de sucursal y exportacion.',
+          'Pega un CNPJ para validar dígitos o genera CNPJ válidos en lote con código de sucursal y exportación.',
         contentBlocks: [
           {
-            title: 'Validacion real de digitos CNPJ',
+            title: 'Validación real de dígitos CNPJ',
             paragraphs: [
-              'La herramienta quita mascara, calcula los dos digitos verificadores y muestra salida formateada y solo numeros. Asi separas errores de mascara de errores reales del algoritmo.',
-              'Los CNPJ generados sirven para formularios, QA, staging y pruebas automatizadas. No representan empresas reales y no deben usarse para fraude o suplantacion.',
+              'La herramienta quita máscara, calcula los dos dígitos verificadores y muestra salida formateada y solo números. Así separas errores de máscara de errores reales del algoritmo.',
+              'Los CNPJ generados sirven para formularios, QA, staging y pruebas automatizadas. No representan empresas reales y no deben usarse para fraude o suplantación.',
             ],
           },
           {
-            title: 'Exportacion para datos de prueba',
+            title: 'Exportación para datos de prueba',
             paragraphs: [
-              'Puedes generar de 1 a 200 CNPJ, definir sucursal y elegir salida con o sin puntuacion. Copia la lista o descargala para planillas, fixtures y scripts.',
+              'Puedes generar de 1 a 200 CNPJ, definir sucursal y elegir salida con o sin puntuación. Copia la lista o descargala para planillas, fixtures y scripts.',
               localPrivacy.es,
             ],
-            list: ['TXT linea por linea', 'CSV con cabecera', 'JSON para pruebas de API'],
+            list: ['TXT línea por línea', 'CSV con cabecera', 'JSON para pruebas de API'],
           },
           {
             title: 'Limites importantes',
             paragraphs: [
-              'Un CNPJ valido matematicamente no confirma existencia legal, estado fiscal ni datos oficiales. Esta pagina valida solo estructura numerica y digitos.',
+              'Un CNPJ válido matemáticamente no confirma existencia legal, estado fiscal ni datos oficiales. Esta página valida solo estructura numérica y dígitos.',
             ],
           },
         ],
         faq: [
-          { question: 'El CNPJ generado existe oficialmente?', answer: 'No. Solo es valido por algoritmo y no consulta registros oficiales.' },
-          { question: 'Puedo generar CNPJ sin puntuacion?', answer: 'Si. Elige la opcion sin puntuacion para obtener solo 14 digitos.' },
-          { question: 'Sirve para probar formularios?', answer: 'Si. El uso recomendado es QA, homologacion, fixtures y validacion de entrada.' },
-          { question: 'Los CNPJ se envian al servidor?', answer: 'No por defecto. La validacion y generacion ocurren localmente en el navegador.' },
+          { question: '¿El CNPJ generado existe oficialmente?', answer: 'No. Solo es válido por algoritmo y no consulta registros oficiales.' },
+          { question: '¿Puedo generar CNPJ sin puntuación?', answer: 'Sí. Elige la opción sin puntuación para obtener solo 14 dígitos.' },
+          { question: '¿Sirve para probar formularios?', answer: 'Sí. El uso recomendado es QA, homologación, fixtures y validación de entrada.' },
+          { question: '¿Los CNPJ se envían al servidor?', answer: 'No por defecto. La validación y generación ocurren localmente en el navegador.' },
         ],
       },
       zh: {
@@ -382,9 +384,9 @@ const frontOnlyToolSeeds = [
         ],
       },
       es: {
-        name: 'Validador de Boleto y Linea Digitable',
+        name: 'Validador de Boleto y Línea Digitable',
         shortDescription:
-          'Valida linea digitable o codigo de barras, convierte formatos y extrae vencimiento, valor y campo libre.',
+          'Valida línea digitable o código de barras, convierte formatos y extrae vencimiento, valor y campo libre.',
         primaryKeyword: 'validador de boleto linea digitable',
         secondaryKeywords: [
           'validar boleto online',
@@ -395,41 +397,41 @@ const frontOnlyToolSeeds = [
           'parser boleto',
         ],
         searchIntent:
-          'Usuarios y desarrolladores que necesitan revisar boletos brasilenos antes de integrar pagos.',
-        seoTitle: 'Validador de Boleto | Decodificar Linea y Codigo de Barras',
+          'Usuarios y desarrolladores que necesitan revisar boletos brasileños antes de integrar pagos.',
+        seoTitle: 'Validador de Boleto | Decodificar Línea y Código de Barras',
         seoDescription:
-          'Pega linea digitable o codigo de barras de boleto para validar digitos, convertir formatos y ver valor, vencimiento y campo libre.',
-        h1: 'Validador de Boleto y Linea Digitable Online',
+          'Pega línea digitable o código de barras de boleto para validar dígitos, convertir formatos y ver valor, vencimiento y campo libre.',
+        h1: 'Validador de Boleto y Línea Digitable Online',
         intro:
-          'Pega una linea de 47/48 digitos o codigo de barras de 44 digitos para validar, convertir e inspeccionar campos.',
+          'Pega una línea de 47/48 dígitos o código de barras de 44 dígitos para validar, convertir e inspeccionar campos.',
         contentBlocks: [
           {
-            title: 'Validacion de boleto bancario y recaudacion',
+            title: 'Validación de boleto bancario y recaudación',
             paragraphs: [
-              'La herramienta detecta boleto bancario y boleto de recaudacion/servicios, recalcula digitos de los campos y valida el DAC general cuando aplica.',
-              'El resultado muestra codigo de barras, linea formateada, banco, valor, factor de vencimiento y campo libre para debug de integraciones.',
+              'La herramienta detecta boleto bancario y boleto de recaudacion/servicios, recalcula dígitos de los campos y valida el DAC general cuando aplica.',
+              'El resultado muestra código de barras, línea formateada, banco, valor, factor de vencimiento y campo libre para debug de integraciones.',
             ],
           },
           {
-            title: 'Conversion entre linea y codigo de barras',
+            title: 'Conversión entre línea y código de barras',
             paragraphs: [
-              'Cuando pegas una linea, la pagina crea el codigo de barras equivalente. Cuando pegas un codigo de barras, genera la linea correspondiente.',
+              'Cuando pegas una línea, la página crea el código de barras equivalente. Cuando pegas un código de barras, genera la línea correspondiente.',
               localPrivacy.es,
             ],
-            list: ['Validacion modulo 10', 'DAC general modulo 11', 'Exportacion JSON'],
+            list: ['Validación módulo 10', 'DAC general modulo 11', 'Exportación JSON'],
           },
           {
             title: 'Limites operativos',
             paragraphs: [
-              'La validacion matematica no confirma pago, beneficiario, fraude ni registro bancario. Usa el resultado como apoyo tecnico y confirma datos sensibles en canales oficiales.',
+              'La validación matemática no confirma pago, beneficiario, fraude ni registro bancario. Usa el resultado como apoyo técnico y confirma datos sensibles en canales oficiales.',
             ],
           },
         ],
         faq: [
-          { question: 'Consulta el banco?', answer: 'No. Valida estructura, digitos y campos localmente sin consulta bancaria.' },
-          { question: 'Acepta boletos de servicios?', answer: 'Si. Lineas de 48 digitos y codigos iniciados por 8 se tratan separadamente.' },
-          { question: 'Muestra vencimiento?', answer: 'Si para boletos bancarios con factor de vencimiento. Cuando aplica, muestra candidatos.' },
-          { question: 'Puedo exportar el resultado?', answer: 'Si. El diagnostico puede copiarse o descargarse en JSON.' },
+          { question: '¿Consulta el banco?', answer: 'No. Valida estructura, dígitos y campos localmente sin consulta bancaria.' },
+          { question: '¿Acepta boletos de servicios?', answer: 'Sí. Líneas de 48 dígitos y códigos iniciados por 8 se tratan separadamente.' },
+          { question: '¿Muestra vencimiento?', answer: 'Si para boletos bancarios con factor de vencimiento. Cuando aplica, muestra candidatos.' },
+          { question: '¿Puedo exportar el resultado?', answer: 'Sí. El diagnóstico puede copiarse o descargarse en JSON.' },
         ],
       },
       zh: {
@@ -494,7 +496,7 @@ const frontOnlyToolSeeds = [
       'pt-br': {
         name: 'Hash de Arquivo e Checksum',
         shortDescription:
-          'Calcule MD5, SHA-1, SHA-256, SHA-384, SHA-512 e CRC32 de arquivos locais com comparacao e exportacao.',
+          'Calcule MD5, SHA-1, SHA-256, SHA-384, SHA-512 e CRC32 de arquivos locais com comparação e exportação.',
         primaryKeyword: 'hash de arquivo checksum online',
         secondaryKeywords: [
           'sha256 arquivo',
@@ -505,7 +507,7 @@ const frontOnlyToolSeeds = [
           'file hash checker',
         ],
         searchIntent:
-          'Usuarios tecnicos que precisam confirmar integridade de downloads, backups e artefatos de build.',
+          'Usuários técnicos que precisam confirmar integridade de downloads, backups e artefatos de build.',
         seoTitle: 'Hash de Arquivo Online | SHA-256, MD5, SHA-512 e CRC32',
         seoDescription:
           'Calcule checksums de arquivo no navegador, compare com hash esperado e exporte resultados em JSON ou CSV.',
@@ -514,14 +516,14 @@ const frontOnlyToolSeeds = [
           'Selecione um arquivo local, escolha algoritmos de hash, compare com um checksum esperado e exporte o resultado.',
         contentBlocks: [
           {
-            title: 'Verificacao de integridade sem upload',
+            title: 'Verificação de integridade sem upload',
             paragraphs: [
-              'Checksums ajudam a confirmar se um arquivo baixado, copiado ou compactado chegou sem alteracao. A pagina calcula hashes comuns diretamente a partir do arquivo local.',
-              'MD5 e SHA-1 continuam uteis para compatibilidade legada, enquanto SHA-256 e SHA-512 sao escolhas melhores para integridade moderna.',
+              'Checksums ajudam a confirmar se um arquivo baixado, copiado ou compactado chegou sem alteração. A página calcula hashes comuns diretamente a partir do arquivo local.',
+              'MD5 e SHA-1 continuam úteis para compatibilidade legada, enquanto SHA-256 e SHA-512 são escolhas melhores para integridade moderna.',
             ],
           },
           {
-            title: 'Comparacao e exportacao',
+            title: 'Comparação e exportação',
             paragraphs: [
               'Cole um hash esperado para ver se algum algoritmo confere automaticamente. Depois copie todos os resultados ou baixe JSON/CSV para registrar em auditoria ou release notes.',
               localPrivacy['pt-br'],
@@ -529,17 +531,17 @@ const frontOnlyToolSeeds = [
             list: ['MD5 para checksums antigos', 'SHA-256/SHA-512 para releases', 'CRC32 para arquivos compactados'],
           },
           {
-            title: 'Seguranca do checksum',
+            title: 'Segurança do checksum',
             paragraphs: [
-              'Checksum nao prova autoria nem substitui assinatura digital. Para distribuicao sensivel, combine hash com assinatura criptografica, canal confiavel e verificacao de origem.',
+              'Checksum não prova autoria nem substitui assinatura digital. Para distribuição sensível, combine hash com assinatura criptográfica, canal confiável e verificação de origem.',
             ],
           },
         ],
         faq: [
-          { question: 'O arquivo e enviado para servidor?', answer: 'Nao por padrao. O navegador le o arquivo local e calcula os hashes.' },
+          { question: 'O arquivo e enviado para servidor?', answer: 'Não por padrão. O navegador le o arquivo local e calcula os hashes.' },
           { question: 'Qual hash devo usar?', answer: 'Para integridade moderna, prefira SHA-256 ou SHA-512. MD5 e SHA-1 ficam para compatibilidade.' },
           { question: 'Posso comparar um checksum esperado?', answer: 'Sim. Cole o hash esperado e a tabela indica se algum resultado confere.' },
-          { question: 'Funciona com arquivos grandes?', answer: 'Funciona, mas arquivos muito grandes dependem de memoria e desempenho do dispositivo.' },
+          { question: 'Funciona com arquivos grandes?', answer: 'Funciona, mas arquivos muito grandes dependem de memória e desempenho do dispositivo.' },
         ],
       },
       en: {
@@ -596,7 +598,7 @@ const frontOnlyToolSeeds = [
       es: {
         name: 'Hash de Archivo y Checksum',
         shortDescription:
-          'Calcula MD5, SHA-1, SHA-256, SHA-384, SHA-512 y CRC32 de archivos locales con comparacion y exportacion.',
+          'Calcula MD5, SHA-1, SHA-256, SHA-384, SHA-512 y CRC32 de archivos locales con comparación y exportación.',
         primaryKeyword: 'hash de archivo checksum online',
         secondaryKeywords: [
           'sha256 archivo',
@@ -607,7 +609,7 @@ const frontOnlyToolSeeds = [
           'file hash checker',
         ],
         searchIntent:
-          'Usuarios tecnicos que necesitan verificar integridad de descargas, backups y artefactos de build.',
+          'Usuarios técnicos que necesitan verificar integridad de descargas, backups y artefactos de build.',
         seoTitle: 'Hash de Archivo Online | SHA-256, MD5, SHA-512 y CRC32',
         seoDescription:
           'Calcula checksums de archivo en el navegador, compara con un hash esperado y exporta JSON o CSV.',
@@ -616,16 +618,16 @@ const frontOnlyToolSeeds = [
           'Selecciona un archivo local, elige algoritmos, compara con un checksum esperado y exporta el resultado.',
         contentBlocks: [
           {
-            title: 'Verificacion de integridad sin upload',
+            title: 'Verificación de integridad sin upload',
             paragraphs: [
-              'Los checksums ayudan a confirmar si un archivo descargado, copiado o comprimido cambio. La pagina calcula hashes comunes directamente desde el archivo local.',
-              'MD5 y SHA-1 siguen siendo utiles por compatibilidad, mientras SHA-256 y SHA-512 son mejores para integridad moderna.',
+              'Los checksums ayudan a confirmar si un archivo descargado, copiado o comprimido cambio. La página calcula hashes comunes directamente desde el archivo local.',
+              'MD5 y SHA-1 siguen siendo útiles por compatibilidad, mientras SHA-256 y SHA-512 son mejores para integridad moderna.',
             ],
           },
           {
-            title: 'Comparacion y exportacion',
+            title: 'Comparación y exportación',
             paragraphs: [
-              'Pega un hash esperado para ver automaticamente si algun algoritmo coincide. Despues copia todos los resultados o descarga JSON/CSV.',
+              'Pega un hash esperado para ver automáticamente si algún algoritmo coincide. Después copia todos los resultados o descarga JSON/CSV.',
               localPrivacy.es,
             ],
             list: ['MD5 para checksums antiguos', 'SHA-256/SHA-512 para releases', 'CRC32 para archivos comprimidos'],
@@ -633,15 +635,15 @@ const frontOnlyToolSeeds = [
           {
             title: 'Limites de seguridad',
             paragraphs: [
-              'Un checksum no prueba autoria ni reemplaza firma digital. Para distribucion sensible, combina hash con firma criptografica y canal confiable.',
+              'Un checksum no prueba autoría ni reemplaza firma digital. Para distribución sensible, combina hash con firma criptográfica y canal confiable.',
             ],
           },
         ],
         faq: [
-          { question: 'El archivo se sube al servidor?', answer: 'No por defecto. El navegador lee el archivo local y calcula los hashes.' },
-          { question: 'Que hash debo usar?', answer: 'Prefiere SHA-256 o SHA-512 para integridad moderna. MD5 y SHA-1 son principalmente compatibilidad.' },
-          { question: 'Puedo comparar un checksum esperado?', answer: 'Si. Pega el hash esperado y la tabla indica si coincide.' },
-          { question: 'Funciona con archivos grandes?', answer: 'Si, pero depende de memoria y rendimiento del dispositivo.' },
+          { question: '¿El archivo se sube al servidor?', answer: 'No por defecto. El navegador lee el archivo local y calcula los hashes.' },
+          { question: '¿Qué hash debo usar?', answer: 'Prefiere SHA-256 o SHA-512 para integridad moderna. MD5 y SHA-1 son principalmente compatibilidad.' },
+          { question: '¿Puedo comparar un checksum esperado?', answer: 'Sí. Pega el hash esperado y la tabla indica si coincide.' },
+          { question: '¿Funciona con archivos grandes?', answer: 'Sí, pero depende de memoria y rendimiento del dispositivo.' },
         ],
       },
       zh: {
@@ -809,7 +811,7 @@ const frontOnlyToolSeeds = [
       es: {
         name: 'Lector y Removedor de EXIF',
         shortDescription:
-          'Lee metadatos EXIF, GPS, camara y fechas de imagenes, copia JSON y descarga una version limpia.',
+          'Lee metadatos EXIF, GPS, cámara y fechas de imágenes, copia JSON y descarga una versión limpia.',
         primaryKeyword: 'lector removedor exif online',
         secondaryKeywords: [
           'ver exif foto',
@@ -823,7 +825,7 @@ const frontOnlyToolSeeds = [
           'Usuarios que quieren auditar o remover metadatos de fotos antes de publicar, enviar o archivar.',
         seoTitle: 'Lector y Removedor de EXIF Online | Metadatos y GPS',
         seoDescription:
-          'Ve EXIF de imagenes localmente, detecta camara/GPS/fecha y descarga una copia limpia sin metadatos.',
+          'Ve EXIF de imágenes localmente, detecta camara/GPS/fecha y descarga una copia limpia sin metadatos.',
         h1: 'Lector y Removedor de EXIF de Imagen',
         intro:
           'Sube una imagen, lee metadatos EXIF/IPTC/XMP disponibles y genera una copia limpia via canvas.',
@@ -831,7 +833,7 @@ const frontOnlyToolSeeds = [
           {
             title: 'Que pueden revelar los metadatos',
             paragraphs: [
-              'Las fotos pueden incluir camara, lente, horario, orientacion, software de edicion e incluso coordenadas GPS. Revisarlo antes de publicar ayuda a privacidad y auditoria.',
+              'Las fotos pueden incluir cámara, lente, horario, orientación, software de edición e incluso coordenadas GPS. Revisarlo antes de publicar ayuda a privacidad y auditoria.',
               'La lectura depende del formato y de los metadatos realmente incluidos. Algunas redes sociales ya eliminan parte de estos datos.',
             ],
           },
@@ -846,15 +848,15 @@ const frontOnlyToolSeeds = [
           {
             title: 'Limites de limpieza',
             paragraphs: [
-              'La herramienta no quita marcas visuales, watermarks, texto dentro de la imagen ni informacion en pixeles. Actua sobre metadatos embebidos y archivo exportado.',
+              'La herramienta no quita marcas visuales, watermarks, texto dentro de la imagen ni información en pixeles. Actua sobre metadatos embebidos y archivo exportado.',
             ],
           },
         ],
         faq: [
-          { question: 'Puede remover GPS de una foto?', answer: 'Si, al exportar una copia limpia via canvas, los metadatos GPS comunes no van en el nuevo archivo.' },
-          { question: 'Funciona con PNG y WEBP?', answer: 'La lectura varia por formato, pero la exportacion limpia soporta PNG, JPEG y WEBP.' },
-          { question: 'La imagen se sube al servidor?', answer: 'No por defecto. Lectura y limpieza ocurren en el navegador.' },
-          { question: 'Remueve texto visible?', answer: 'No. El texto visible forma parte de los pixeles y requiere edicion visual.' },
+          { question: '¿Puede remover GPS de una foto?', answer: 'Sí, al exportar una copia limpia via canvas, los metadatos GPS comunes no van en el nuevo archivo.' },
+          { question: '¿Funciona con PNG y WEBP?', answer: 'La lectura varia por formato, pero la exportación limpia soporta PNG, JPEG y WEBP.' },
+          { question: '¿La imagen se sube al servidor?', answer: 'No por defecto. Lectura y limpieza ocurren en el navegador.' },
+          { question: '¿Remueve texto visible?', answer: 'No. El texto visible forma parte de los pixeles y requiere edición visual.' },
         ],
       },
       zh: {
@@ -1026,7 +1028,7 @@ const frontOnlyToolSeeds = [
       es: {
         name: 'Redimensionar y Cortar Imagen',
         shortDescription:
-          'Redimensiona imagenes, recorta con proporcion fija, crea cuadrados centrales y exporta PNG, JPEG o WEBP.',
+          'Redimensiona imágenes, recorta con proporción fija, crea cuadrados centrales y exporta PNG, JPEG o WEBP.',
         primaryKeyword: 'redimensionar imagen online',
         secondaryKeywords: [
           'cortar imagen online',
@@ -1037,19 +1039,19 @@ const frontOnlyToolSeeds = [
           'exportar webp imagen',
         ],
         searchIntent:
-          'Usuarios que necesitan adaptar imagenes para redes, sitios, tiendas y documentos sin instalar editor.',
+          'Usuarios que necesitan adaptar imágenes para redes, sitios, tiendas y documentos sin instalar editor.',
         seoTitle: 'Redimensionar y Cortar Imagen Online | PNG, JPEG y WEBP',
         seoDescription:
           'Sube una imagen, ajusta ancho/alto, elige fit, cover o cuadrado central y descarga PNG, JPEG o WEBP.',
         h1: 'Redimensionar y Cortar Imagen Online',
         intro:
-          'Ajusta dimensiones, conserva proporcion cuando quieras, recorta para cubrir o genera un cuadrado central listo para exportar.',
+          'Ajusta dimensiones, conserva proporción cuando quieras, recorta para cubrir o genera un cuadrado central listo para exportar.',
         contentBlocks: [
           {
             title: 'Resize para posts, sitios y uploads',
             paragraphs: [
-              'Muchos sistemas exigen tamanos especificos como 1080x1080, 1200x630 o banners horizontales. La herramienta renderiza el nuevo tamano en canvas con calidad alta.',
-              'Usa ajustar sin cortar para preservar todo, cubrir para evitar bordes y cuadrado central para avatar, catalogo y redes sociales.',
+              'Muchos sistemas exigen tamaños específicos como 1080x1080, 1200x630 o banners horizontales. La herramienta renderiza el nuevo tamaño en canvas con calidad alta.',
+              'Usa ajustar sin cortar para preservar todo, cubrir para evitar bordes y cuadrado central para avatar, catálogo y redes sociales.',
             ],
           },
           {
@@ -1061,17 +1063,17 @@ const frontOnlyToolSeeds = [
             list: ['Control de ancho y alto', 'Modos fit, cover y cuadrado', 'Preview antes de descargar'],
           },
           {
-            title: 'Cuidados con proporcion',
+            title: 'Cuidados con proporción',
             paragraphs: [
-              'Aumentar una imagen muy pequena puede reducir calidad visual. Para mejor resultado, parte de un archivo mayor que el tamano final.',
+              'Aumentar una imagen muy pequeña puede reducir calidad visual. Para mejor resultado, parte de un archivo mayor que el tamaño final.',
             ],
           },
         ],
         faq: [
-          { question: 'Puedo crear una imagen cuadrada?', answer: 'Si. Usa el modo cuadrado central y define ancho y alto iguales.' },
-          { question: 'Remueve metadatos?', answer: 'Como la exportacion crea una nueva imagen en canvas, metadatos comunes no suelen incluirse.' },
-          { question: 'La imagen se sube?', answer: 'No por defecto. El procesamiento usa recursos locales del navegador.' },
-          { question: 'Que formato debo descargar?', answer: 'WEBP para web ligera, JPEG para compatibilidad y PNG para transparencia o graficos nitidos.' },
+          { question: '¿Puedo crear una imagen cuadrada?', answer: 'Sí. Usa el modo cuadrado central y define ancho y alto iguales.' },
+          { question: '¿Remueve metadatos?', answer: 'Como la exportación crea una nueva imagen en canvas, metadatos comunes no suelen incluirse.' },
+          { question: '¿La imagen se sube?', answer: 'No por defecto. El procesamiento usa recursos locales del navegador.' },
+          { question: '¿Qué formato debo descargar?', answer: 'WEBP para web ligera, JPEG para compatibilidad y PNG para transparencia o gráficos nitidos.' },
         ],
       },
       zh: {
@@ -1165,7 +1167,7 @@ const frontOnlyToolSeeds = [
           {
             title: 'Dividir em páginas e proteger com senha',
             paragraphs: [
-              '“Dividir primeiro PDF em ZIP” pega o primeiro PDF da fila e salva cada página como um PDF separado (pagina-1.pdf, pagina-2.pdf e assim por diante) dentro de um ZIP. Se quiser, preencha a senha do ZIP: o pacote sai criptografado (AES-256) e as páginas só abrem com ela.',
+              '“Dividir primeiro PDF em ZIP” pega o primeiro PDF da fila e salva cada página como um PDF separado (página-1.pdf, página-2.pdf e assim por diante) dentro de um ZIP. Se quiser, preencha a senha do ZIP: o pacote sai criptografado (AES-256) e as páginas só abrem com ela.',
               'Também é possível proteger o PDF final com senha de abertura, no PDF juntado ou no primeiro PDF da fila, e informar uma senha de proprietário opcional. A proteção de PDF usa criptografia RC4 de 128 bits, adequada para impedir que alguém abra o arquivo por acaso, mas considerada fraca para segredos importantes; nesses casos, prefira o ZIP com senha.',
             ],
             list: ['Juntar vários PDFs na ordem da fila', 'Dividir o primeiro PDF em páginas (ZIP, com senha opcional)', 'Verificar se um PDF tem senha', 'Remover ou colocar senha em um PDF'],
@@ -1240,7 +1242,7 @@ const frontOnlyToolSeeds = [
       es: {
         name: 'Unir, Dividir y Reordenar PDF',
         shortDescription:
-          'Combina PDFs, reordena archivos, elimina elementos y divide paginas en ZIP opcionalmente protegido.',
+          'Combina PDFs, reordena archivos, elimina elementos y divide páginas en ZIP opcionalmente protegido.',
         primaryKeyword: 'unir dividir reordenar pdf online',
         secondaryKeywords: [
           'unir pdf online',
@@ -1252,40 +1254,40 @@ const frontOnlyToolSeeds = [
         ],
         searchIntent:
           'Usuarios que necesitan montar o separar documentos PDF localmente antes de enviar, archivar o imprimir.',
-        seoTitle: 'Unir, Dividir y Reordenar PDF Online | ZIP de Paginas',
+        seoTitle: 'Unir, Dividir y Reordenar PDF Online | ZIP de Páginas',
         seoDescription:
-          'Selecciona PDFs, reordena la cola, une en un archivo o divide el primer PDF en paginas separadas dentro de ZIP.',
+          'Selecciona PDFs, reordena la cola, une en un archivo o divide el primer PDF en páginas separadas dentro de ZIP.',
         h1: 'Unir, Dividir y Reordenar PDF Online',
         intro:
-          'Sube PDFs, organiza el orden, elimina archivos de la cola y exporta un PDF unido o paginas separadas en ZIP.',
+          'Sube PDFs, organiza el orden, elimina archivos de la cola y exporta un PDF unido o páginas separadas en ZIP.',
         contentBlocks: [
           {
-            title: 'Organizacion practica de documentos',
+            title: 'Organización practica de documentos',
             paragraphs: [
               'La interfaz trabaja con una cola de archivos. Puedes mover PDFs arriba o abajo, eliminar items y crear un documento final en el orden correcto.',
-              'El modo dividir toma el primer PDF de la cola y exporta cada pagina como archivo separado dentro de un ZIP.',
+              'El modo dividir toma el primer PDF de la cola y exporta cada página como archivo separado dentro de un ZIP.',
             ],
           },
           {
-            title: 'ZIP opcional con contrasena',
+            title: 'ZIP opcional con contraseña',
             paragraphs: [
-              'Al dividir paginas, puedes definir contrasena en el ZIP cuando navegador y biblioteca soporten cifrado. La union genera un PDF simple.',
+              'Al dividir páginas, puedes definir contraseña en el ZIP cuando navegador y biblioteca soporten cifrado. La unión genera un PDF simple.',
               localPrivacy.es,
             ],
-            list: ['Unir varios PDFs', 'Reordenar cola', 'Dividir paginas en ZIP'],
+            list: ['Unir varios PDFs', 'Reordenar cola', 'Dividir páginas en ZIP'],
           },
           {
             title: 'Limites de PDF protegido',
             paragraphs: [
-              'PDFs cifrados, corruptos o con protecciones especificas pueden fallar. En documentos sensibles, revisa el archivo generado antes de compartir.',
+              'PDFs cifrados, corruptos o con protecciones específicas pueden fallar. En documentos sensibles, revisa el archivo generado antes de compartir.',
             ],
           },
         ],
         faq: [
-          { question: 'Puedo reordenar PDFs?', answer: 'Si. Usa los botones subir y bajar antes de unir.' },
-          { question: 'Divide todas las paginas?', answer: 'Si. El modo dividir crea un PDF por pagina del primer archivo.' },
-          { question: 'Los PDFs se suben?', answer: 'No por defecto. La organizacion usa procesamiento local.' },
-          { question: 'Acepta ZIP con contrasena?', answer: 'Si para el ZIP, cuando el navegador y la biblioteca lo soportan.' },
+          { question: '¿Puedo reordenar PDFs?', answer: 'Sí. Usa los botones subir y bajar antes de unir.' },
+          { question: '¿Divide todas las páginas?', answer: 'Sí. El modo dividir crea un PDF por página del primer archivo.' },
+          { question: '¿Los PDFs se suben?', answer: 'No por defecto. La organización usa procesamiento local.' },
+          { question: '¿Acepta ZIP con contraseña?', answer: 'Si para el ZIP, cuando el navegador y la biblioteca lo soportan.' },
         ],
       },
       zh: {
@@ -1482,14 +1484,14 @@ const frontOnlyToolSeeds = [
           {
             title: 'Paquete completo para navegador y PWA',
             paragraphs: [
-              'Un favicon moderno no es solo un archivo .ico. Sitios y PWAs usan tamanos distintos para pestanas, accesos, iOS, Android y pantallas iniciales.',
+              'Un favicon moderno no es solo un archivo .ico. Sitios y PWAs usan tamaños distintos para pestanas, accesos, iOS, Android y pantallas iniciales.',
               'La herramienta genera favicon.ico multi-tamano, PNGs, Apple Touch Icon, iconos maskable y site.webmanifest con nombre, color y display.',
             ],
           },
           {
             title: 'Snippet HTML y ZIP listo',
             paragraphs: [
-              'Despues de generar, copia el HTML para el head, copia el manifest o descarga todos los archivos en ZIP para ponerlos en public.',
+              'Después de generar, copia el HTML para el head, copia el manifest o descarga todos los archivos en ZIP para ponerlos en public.',
               localPrivacy.es,
             ],
             list: ['favicon.ico multi-size', 'iconos web app 192/512', 'iconos maskable para PWA'],
@@ -1497,15 +1499,15 @@ const frontOnlyToolSeeds = [
           {
             title: 'Calidad de imagen base',
             paragraphs: [
-              'Usa una imagen cuadrada, simple y con margen visual. Logos complejos pueden perder lectura en 16x16, asi que revisa tamanos pequenos.',
+              'Usa una imagen cuadrada, simple y con margen visual. Logos complejos pueden perder lectura en 16x16, así que revisa tamaños pequeños.',
             ],
           },
         ],
         faq: [
-          { question: 'Genera favicon.ico real?', answer: 'Si. El paquete incluye un ICO con tamanos PNG comunes.' },
-          { question: 'Incluye manifest PWA?', answer: 'Si. Crea site.webmanifest con nombre, colores, display e iconos.' },
-          { question: 'Puedo copiar las tags HTML?', answer: 'Si. El snippet HTML queda disponible tras generar.' },
-          { question: 'La imagen se sube?', answer: 'No por defecto. Los iconos se renderizan localmente.' },
+          { question: 'Genera favicon.ico real?', answer: 'Sí. El paquete incluye un ICO con tamaños PNG comunes.' },
+          { question: '¿Incluye manifest PWA?', answer: 'Sí. Crea site.webmanifest con nombre, colores, display e iconos.' },
+          { question: '¿Puedo copiar las tags HTML?', answer: 'Sí. El snippet HTML queda disponible tras generar.' },
+          { question: '¿La imagen se sube?', answer: 'No por defecto. Los iconos se renderizan localmente.' },
         ],
       },
       zh: {
@@ -1570,7 +1572,7 @@ const frontOnlyToolSeeds = [
       'pt-br': {
         name: 'QR Code Scanner e Decoder',
         shortDescription:
-          'Leia QR Code por imagem ou camera, copie o conteudo decodificado e exporte TXT ou JSON.',
+          'Leia QR Code por imagem ou câmera, copie o conteúdo decodificado e exporte TXT ou JSON.',
         primaryKeyword: 'qr code scanner decoder online',
         secondaryKeywords: [
           'leitor qr code online',
@@ -1581,41 +1583,41 @@ const frontOnlyToolSeeds = [
           'qr code reader browser',
         ],
         searchIntent:
-          'Usuarios que precisam ler QR Code de imagem, print ou camera sem instalar aplicativo.',
-        seoTitle: 'QR Code Scanner Online | Ler QR por Camera ou Imagem',
+          'Usuários que precisam ler QR Code de imagem, print ou câmera sem instalar aplicativo.',
+        seoTitle: 'QR Code Scanner Online | Ler QR por Câmera ou Imagem',
         seoDescription:
-          'Leia QR Code no navegador usando camera ou upload de imagem, copie o conteudo e exporte TXT ou JSON.',
+          'Leia QR Code no navegador usando câmera ou upload de imagem, copie o conteúdo e exporte TXT ou JSON.',
         h1: 'QR Code Scanner e Decoder Online',
         intro:
-          'Use camera ou envie imagem com QR Code para decodificar texto, URL, Wi-Fi, Pix, vCard ou qualquer payload.',
+          'Use câmera ou envie imagem com QR Code para decodificar texto, URL, Wi-Fi, Pix, vCard ou qualquer payload.',
         contentBlocks: [
           {
-            title: 'Leitura por camera ou arquivo',
+            title: 'Leitura por câmera ou arquivo',
             paragraphs: [
-              'A ferramenta pode abrir a camera do dispositivo para leitura em tempo real ou analisar uma imagem enviada, como print, foto ou arquivo baixado.',
-              'O resultado aparece como texto bruto para voce copiar, revisar, salvar em TXT ou exportar em JSON.',
+              'A ferramenta pode abrir a câmera do dispositivo para leitura em tempo real ou analisar uma imagem enviada, como print, foto ou arquivo baixado.',
+              'O resultado aparece como texto bruto para você copiar, revisar, salvar em TXT ou exportar em JSON.',
             ],
           },
           {
             title: 'Privacidade na leitura',
             paragraphs: [
-              'A camera precisa de permissao do navegador e pode ser parada a qualquer momento. Arquivos de imagem sao processados localmente pela biblioteca de leitura.',
+              'A câmera precisa de permissão do navegador e pode ser parada a qualquer momento. Arquivos de imagem são processados localmente pela biblioteca de leitura.',
               localPrivacy['pt-br'],
             ],
-            list: ['Camera com stop manual', 'Upload de imagem', 'Exportacao TXT/JSON'],
+            list: ['Câmera com stop manual', 'Upload de imagem', 'Exportação TXT/JSON'],
           },
           {
-            title: 'Conteudos suportados',
+            title: 'Conteúdos suportados',
             paragraphs: [
-              'QR Code pode carregar links, texto, dados Wi-Fi, vCard, calendario, Pix e outros formatos. A ferramenta mostra o payload bruto para voce decidir o proximo passo.',
+              'QR Code pode carregar links, texto, dados Wi-Fi, vCard, calendario, Pix e outros formatos. A ferramenta mostra o payload bruto para você decidir o próximo passo.',
             ],
           },
         ],
         faq: [
-          { question: 'Precisa instalar app?', answer: 'Nao. Funciona no navegador com camera ou upload de imagem.' },
-          { question: 'A camera fica ligada?', answer: 'Somente quando voce abre a camera. Use parar camera para encerrar a leitura.' },
-          { question: 'Le imagens de print?', answer: 'Sim. Envie uma imagem com QR Code visivel e use ler imagem.' },
-          { question: 'O resultado pode ser copiado?', answer: 'Sim. Voce pode copiar, baixar TXT ou exportar JSON.' },
+          { question: 'Precisa instalar app?', answer: 'Não. Funciona no navegador com câmera ou upload de imagem.' },
+          { question: 'A câmera fica ligada?', answer: 'Somente quando você abre a câmera. Use parar câmera para encerrar a leitura.' },
+          { question: 'Le imagens de print?', answer: 'Sim. Envie uma imagem com QR Code visível e use ler imagem.' },
+          { question: 'O resultado pode ser copiado?', answer: 'Sim. Você pode copiar, baixar TXT ou exportar JSON.' },
         ],
       },
       en: {
@@ -1672,7 +1674,7 @@ const frontOnlyToolSeeds = [
       es: {
         name: 'QR Code Scanner y Decoder',
         shortDescription:
-          'Lee QR Code por imagen o camara, copia contenido decodificado y exporta TXT o JSON.',
+          'Lee QR Code por imagen o cámara, copia contenido decodificado y exporta TXT o JSON.',
         primaryKeyword: 'qr code scanner decoder online',
         secondaryKeywords: [
           'lector qr code online',
@@ -1683,28 +1685,28 @@ const frontOnlyToolSeeds = [
           'qr code reader browser',
         ],
         searchIntent:
-          'Usuarios que necesitan leer QR Code desde imagen, captura o camara sin instalar aplicacion.',
-        seoTitle: 'QR Code Scanner Online | Leer QR por Camara o Imagen',
+          'Usuarios que necesitan leer QR Code desde imagen, captura o cámara sin instalar aplicación.',
+        seoTitle: 'QR Code Scanner Online | Leer QR por Cámara o Imagen',
         seoDescription:
-          'Lee QR Code en el navegador usando camara o upload de imagen, copia contenido y exporta TXT o JSON.',
+          'Lee QR Code en el navegador usando cámara o upload de imagen, copia contenido y exporta TXT o JSON.',
         h1: 'QR Code Scanner y Decoder Online',
         intro:
-          'Usa camara o sube una imagen con QR Code para decodificar texto, URL, Wi-Fi, Pix, vCard o cualquier payload.',
+          'Usa cámara o sube una imagen con QR Code para decodificar texto, URL, Wi-Fi, Pix, vCard o cualquier payload.',
         contentBlocks: [
           {
-            title: 'Lectura por camara o archivo',
+            title: 'Lectura por cámara o archivo',
             paragraphs: [
-              'La herramienta puede abrir la camara del dispositivo para lectura en tiempo real o analizar una imagen enviada como captura, foto o archivo.',
+              'La herramienta puede abrir la cámara del dispositivo para lectura en tiempo real o analizar una imagen enviada como captura, foto o archivo.',
               'El resultado aparece como texto bruto para copiar, revisar, guardar en TXT o exportar JSON.',
             ],
           },
           {
             title: 'Privacidad en la lectura',
             paragraphs: [
-              'La camara necesita permiso del navegador y puede detenerse en cualquier momento. Las imagenes se procesan localmente.',
+              'La cámara necesita permiso del navegador y puede detenerse en cualquier momento. Las imágenes se procesan localmente.',
               localPrivacy.es,
             ],
-            list: ['Camara con stop manual', 'Upload de imagen', 'Exportacion TXT/JSON'],
+            list: ['Cámara con stop manual', 'Upload de imagen', 'Exportación TXT/JSON'],
           },
           {
             title: 'Contenidos soportados',
@@ -1714,10 +1716,10 @@ const frontOnlyToolSeeds = [
           },
         ],
         faq: [
-          { question: 'Necesita instalar app?', answer: 'No. Funciona en el navegador con camara o upload de imagen.' },
-          { question: 'La camara queda encendida?', answer: 'Solo cuando la abres. Usa parar camara para finalizar.' },
-          { question: 'Lee imagenes de captura?', answer: 'Si. Sube una imagen con QR Code visible y leela.' },
-          { question: 'El resultado puede copiarse?', answer: 'Si. Puedes copiar, descargar TXT o exportar JSON.' },
+          { question: '¿Necesita instalar app?', answer: 'No. Funciona en el navegador con cámara o upload de imagen.' },
+          { question: '¿La cámara queda encendida?', answer: 'Solo cuando la abres. Usa parar cámara para finalizar.' },
+          { question: '¿Lee imágenes de captura?', answer: 'Sí. Sube una imagen con QR Code visible y leela.' },
+          { question: '¿El resultado puede copiarse?', answer: 'Sí. Puedes copiar, descargar TXT o exportar JSON.' },
         ],
       },
       zh: {
@@ -1793,7 +1795,7 @@ const frontOnlyToolSeeds = [
           'ics qr code',
         ],
         searchIntent:
-          'Usuarios que querem gerar QR Codes utilitarios prontos para compartilhar rede, contato ou evento.',
+          'Usuários que querem gerar QR Codes utilitários prontos para compartilhar rede, contato ou evento.',
         seoTitle: 'Gerador de QR Wi-Fi, vCard e Evento | PNG e SVG',
         seoDescription:
           'Monte QR Code para rede Wi-Fi, contato vCard ou evento de calendario, copie payload e baixe PNG ou SVG.',
@@ -1802,16 +1804,16 @@ const frontOnlyToolSeeds = [
           'Preencha dados de Wi-Fi, contato ou calendario, gere o QR Code e exporte imagem ou payload padronizado.',
         contentBlocks: [
           {
-            title: 'QR utilitario com payload padronizado',
+            title: 'QR utilitário com payload padronizado',
             paragraphs: [
-              'Wi-Fi QR permite compartilhar SSID e senha de forma rapida. vCard facilita salvar contato, e evento cria payload de calendario para convites simples.',
-              'A ferramenta mostra o payload bruto para auditoria antes de gerar o QR, evitando caixa-preta em dados sensiveis.',
+              'Wi-Fi QR permite compartilhar SSID e senha de forma rápida. vCard facilita salvar contato, e evento cria payload de calendario para convites simples.',
+              'A ferramenta mostra o payload bruto para auditoria antes de gerar o QR, evitando caixa-preta em dados sensíveis.',
             ],
           },
           {
-            title: 'Exportacao para impressao e web',
+            title: 'Exportação para impressão e web',
             paragraphs: [
-              'Baixe PNG para uso direto ou SVG para materiais que precisam escalar melhor. O payload tambem pode ser copiado para documentacao ou testes.',
+              'Baixe PNG para uso direto ou SVG para materiais que precisam escalar melhor. O payload também pode ser copiado para documentação ou testes.',
               localPrivacy['pt-br'],
             ],
             list: ['Wi-Fi WPA/WEP/sem senha', 'Contato vCard 3.0', 'Evento em formato ICS'],
@@ -1819,15 +1821,15 @@ const frontOnlyToolSeeds = [
           {
             title: 'Revisao antes de compartilhar',
             paragraphs: [
-              'Revise senhas, telefones, emails e horarios antes de publicar. QR Codes impressos sao faceis de copiar, entao evite dados que nao devem circular.',
+              'Revise senhas, telefones, emails e horários antes de publicar. QR Codes impressos são fáceis de copiar, então evite dados que não devem circular.',
             ],
           },
         ],
         faq: [
-          { question: 'Gera QR de Wi-Fi com senha?', answer: 'Sim. Informe SSID, tipo de seguranca, senha e se a rede e oculta.' },
+          { question: 'Gera QR de Wi-Fi com senha?', answer: 'Sim. Informe SSID, tipo de segurança, senha e se a rede e oculta.' },
           { question: 'Posso baixar SVG?', answer: 'Sim. Depois de gerar, baixe PNG ou SVG.' },
-          { question: 'O payload fica visivel?', answer: 'Sim. A pagina mostra o payload bruto para revisao e copia.' },
-          { question: 'Os dados sao enviados?', answer: 'Nao por padrao. O QR e gerado localmente no navegador.' },
+          { question: 'O payload fica visível?', answer: 'Sim. A página mostra o payload bruto para revisão e copia.' },
+          { question: 'Os dados são enviados?', answer: 'Não por padrão. O QR e gerado localmente no navegador.' },
         ],
       },
       en: {
@@ -1895,7 +1897,7 @@ const frontOnlyToolSeeds = [
           'ics qr code',
         ],
         searchIntent:
-          'Usuarios que quieren generar QR Codes utiles para compartir red, contacto o evento.',
+          'Usuarios que quieren generar QR Codes útiles para compartir red, contacto o evento.',
         seoTitle: 'Generador de QR Wi-Fi, vCard y Evento | PNG y SVG',
         seoDescription:
           'Crea QR Code para red Wi-Fi, contacto vCard o evento de calendario, copia payload y descarga PNG o SVG.',
@@ -1906,30 +1908,30 @@ const frontOnlyToolSeeds = [
           {
             title: 'QR utilitario con payload estandar',
             paragraphs: [
-              'Wi-Fi QR permite compartir SSID y contrasena rapidamente. vCard facilita guardar contacto y evento crea payload de calendario.',
-              'La herramienta muestra el payload bruto antes de generar el QR, util para revisar datos sensibles.',
+              'Wi-Fi QR permite compartir SSID y contraseña rápidamente. vCard facilita guardar contacto y evento crea payload de calendario.',
+              'La herramienta muestra el payload bruto antes de generar el QR, útil para revisar datos sensibles.',
             ],
           },
           {
-            title: 'Exportacion para impresion y web',
+            title: 'Exportación para impresión y web',
             paragraphs: [
-              'Descarga PNG para uso directo o SVG para materiales que necesitan escalar mejor. El payload tambien puede copiarse para docs o pruebas.',
+              'Descarga PNG para uso directo o SVG para materiales que necesitan escalar mejor. El payload también puede copiarse para docs o pruebas.',
               localPrivacy.es,
             ],
-            list: ['Wi-Fi WPA/WEP/sin contrasena', 'Contacto vCard 3.0', 'Evento calendario ICS'],
+            list: ['Wi-Fi WPA/WEP/sin contraseña', 'Contacto vCard 3.0', 'Evento calendario ICS'],
           },
           {
-            title: 'Revision antes de compartir',
+            title: 'Revisión antes de compartir',
             paragraphs: [
-              'Revisa contrasenas, telefonos, emails y horarios antes de publicar. QR Codes impresos son faciles de copiar.',
+              'Revisa contraseñas, teléfonos, emails y horarios antes de publicar. QR Codes impresos son fáciles de copiar.',
             ],
           },
         ],
         faq: [
-          { question: 'Genera QR de Wi-Fi con contrasena?', answer: 'Si. Informa SSID, seguridad, contrasena y si la red es oculta.' },
-          { question: 'Puedo descargar SVG?', answer: 'Si. Despues de generar, descarga PNG o SVG.' },
-          { question: 'El payload queda visible?', answer: 'Si. La pagina muestra el payload bruto para revisar y copiar.' },
-          { question: 'Los datos se envian?', answer: 'No por defecto. El QR se genera localmente.' },
+          { question: '¿Genera QR de Wi-Fi con contraseña?', answer: 'Sí. Informa SSID, seguridad, contraseña y si la red es oculta.' },
+          { question: '¿Puedo descargar SVG?', answer: 'Sí. Después de generar, descarga PNG o SVG.' },
+          { question: '¿El payload queda visible?', answer: 'Sí. La página muestra el payload bruto para revisar y copiar.' },
+          { question: '¿Los datos se envían?', answer: 'No por defecto. El QR se genera localmente.' },
         ],
       },
       zh: {
@@ -2101,7 +2103,7 @@ const frontOnlyToolSeeds = [
       es: {
         name: 'JSON a TypeScript, Zod y Schema',
         shortDescription:
-          'Pega JSON real y genera interfaz TypeScript, schema Zod y JSON Schema con exportacion ZIP.',
+          'Pega JSON real y genera interfaz TypeScript, schema Zod y JSON Schema con exportación ZIP.',
         primaryKeyword: 'json a typescript zod schema',
         secondaryKeywords: [
           'json to typescript',
@@ -2115,22 +2117,22 @@ const frontOnlyToolSeeds = [
           'Desarrolladores que necesitan transformar payloads reales en tipos, validadores y schemas.',
         seoTitle: 'JSON a TypeScript, Zod y JSON Schema | Generador Online',
         seoDescription:
-          'Pega JSON y genera interfaz TypeScript, schema Zod y JSON Schema con copia por pestana y ZIP.',
+          'Pega JSON y genera interfaz TypeScript, schema Zod y JSON Schema con copia por pestaña y ZIP.',
         h1: 'JSON a TypeScript, Zod y JSON Schema',
         intro:
-          'Transforma un ejemplo JSON en codigo reutilizable para tipado, validacion runtime y documentacion de APIs.',
+          'Transforma un ejemplo JSON en código reutilizable para tipado, validación runtime y documentación de APIs.',
         contentBlocks: [
           {
             title: 'Inferencia desde ejemplo real',
             paragraphs: [
-              'La herramienta analiza objetos, arrays, strings, numeros, booleanos y null para crear un modelo inicial. Tambien detecta email, URL, UUID y fechas.',
-              'Arrays con objetos diferentes se combinan cuando es posible. El resultado es un punto de partida para revisar antes de produccion.',
+              'La herramienta analiza objetos, arrays, strings, números, booleanos y null para crear un modelo inicial. También detecta email, URL, UUID y fechas.',
+              'Arrays con objetos diferentes se combinan cuando es posible. El resultado es un punto de partida para revisar antes de producción.',
             ],
           },
           {
             title: 'Tres salidas para el mismo payload',
             paragraphs: [
-              'TypeScript ayuda con autocomplete y contratos. Zod agrega validacion runtime, y JSON Schema sirve para documentacion y herramientas externas.',
+              'TypeScript ayuda con autocomplete y contratos. Zod agrega validación runtime, y JSON Schema sirve para documentación y herramientas externas.',
               localPrivacy.es,
             ],
             list: ['Interfaz TypeScript', 'Schema Zod', 'JSON Schema draft 2020-12'],
@@ -2138,15 +2140,15 @@ const frontOnlyToolSeeds = [
           {
             title: 'Cuando revisar manualmente',
             paragraphs: [
-              'Un JSON de ejemplo no revela campos opcionales ausentes, reglas de negocio, enums cerrados ni limites numericos. Ajusta el codigo segun la API real.',
+              'Un JSON de ejemplo no revela campos opcionales ausentes, reglas de negocio, enums cerrados ni limites numéricos. Ajusta el código según la API real.',
             ],
           },
         ],
         faq: [
-          { question: 'Genera Zod?', answer: 'Si. Crea schema Zod y tipo inferido.' },
-          { question: 'Soporta array en la raiz?', answer: 'Si. Genera tipo de item y alias de lista cuando la raiz es array.' },
-          { question: 'Puedo exportar todo?', answer: 'Si. Descarga ZIP con TypeScript, Zod y JSON Schema.' },
-          { question: 'El JSON se envia?', answer: 'No por defecto. La inferencia ocurre en el navegador.' },
+          { question: '¿Genera Zod?', answer: 'Sí. Crea schema Zod y tipo inferido.' },
+          { question: '¿Soporta array en la raíz?', answer: 'Sí. Genera tipo de item y alias de lista cuando la raíz es array.' },
+          { question: '¿Puedo exportar todo?', answer: 'Sí. Descarga ZIP con TypeScript, Zod y JSON Schema.' },
+          { question: '¿El JSON se envía?', answer: 'No por defecto. La inferencia ocurre en el navegador.' },
         ],
       },
       zh: {
@@ -2314,7 +2316,7 @@ const frontOnlyToolSeeds = [
       es: {
         name: 'Generador y Explicador de Cron',
         shortDescription:
-          'Crea expresiones cron, lee descripcion humana y mira proximas ejecuciones por timezone.',
+          'Crea expresiones cron, lee descripción humana y mira proximas ejecuciones por timezone.',
         primaryKeyword: 'generador explicador cron online',
         secondaryKeywords: [
           'cron expression generator',
@@ -2328,16 +2330,16 @@ const frontOnlyToolSeeds = [
           'Desarrolladores y operadores que necesitan crear o revisar cron sin errores de horario.',
         seoTitle: 'Generador y Explicador de Cron Online | Proximas Ejecuciones',
         seoDescription:
-          'Crea expresiones cron, ve descripcion humana, elige timezone y lista proximas ejecuciones.',
+          'Crea expresiones cron, ve descripción humana, elige timezone y lista proximas ejecuciones.',
         h1: 'Generador y Explicador de Cron Online',
         intro:
-          'Escribe o elige un preset cron, genera explicacion humana y revisa proximas ejecuciones.',
+          'Escribe o elige un preset cron, genera explicación humana y revisa proximas ejecuciones.',
         contentBlocks: [
           {
             title: 'Menos errores en agendamientos',
             paragraphs: [
-              'Cron es compacto, pero facil de leer mal. La herramienta traduce la expresion y muestra fechas futuras para validar el horario.',
-              'Usa presets para patrones comunes como cada 5 minutos, dias laborales, primer dia del mes o domingo de madrugada.',
+              'Cron es compacto, pero fácil de leer mal. La herramienta traduce la expresión y muestra fechas futuras para validar el horario.',
+              'Usa presets para patrones comunes como cada 5 minutos, días laborales, primer día del mes o domingo de madrugada.',
             ],
           },
           {
@@ -2346,20 +2348,20 @@ const frontOnlyToolSeeds = [
               'El campo timezone ayuda a simular ejecuciones en el fuso correcto, importante para servidores UTC, jobs cloud y equipos distribuidos.',
               localPrivacy.es,
             ],
-            list: ['Descripcion humana', 'Lista de proximas ejecuciones', 'Copia de expresion cron'],
+            list: ['Descripción humana', 'Lista de proximas ejecuciones', 'Copia de expresión cron'],
           },
           {
             title: 'Compatibilidad',
             paragraphs: [
-              'Entornos distintos pueden aceptar variaciones con segundos, ano o aliases especiales. Confirma la sintaxis del scheduler antes de publicar.',
+              'Entornos distintos pueden aceptar variaciones con segundos, año o aliases especiales. Confirma la sintaxis del scheduler antes de publicar.',
             ],
           },
         ],
         faq: [
-          { question: 'Muestra proximas ejecuciones?', answer: 'Si. Lista proximas fechas desde el horario actual.' },
-          { question: 'Puedo cambiar timezone?', answer: 'Si. Edita el campo timezone para simular otro fuso.' },
-          { question: 'Sirve para crontab Linux?', answer: 'Sirve de apoyo para expresiones de 5 campos, pero confirma detalles del ambiente.' },
-          { question: 'La expresion se envia?', answer: 'No por defecto. El analisis ocurre en el navegador.' },
+          { question: '¿Muestra proximas ejecuciones?', answer: 'Sí. Lista proximas fechas desde el horario actual.' },
+          { question: '¿Puedo cambiar timezone?', answer: 'Sí. Edita el campo timezone para simular otro fuso.' },
+          { question: '¿Sirve para crontab Linux?', answer: 'Sirve de apoyo para expresiones de 5 campos, pero confirma detalles del ambiente.' },
+          { question: '¿La expresión se envía?', answer: 'No por defecto. El análisis ocurre en el navegador.' },
         ],
       },
       zh: {
@@ -2528,7 +2530,7 @@ const frontOnlyToolSeeds = [
         ],
       },
       es: {
-        name: 'Gzip, Deflate y ZIP con Contrasena',
+        name: 'Gzip, Deflate y ZIP con Contraseña',
         shortDescription:
           'Comprime/descomprime gzip/deflate, empaqueta archivos o carpetas en ZIP y extrae ZIP localmente.',
         primaryKeyword: 'gzip deflate zip online',
@@ -2541,25 +2543,25 @@ const frontOnlyToolSeeds = [
           'extraer zip en navegador',
         ],
         searchIntent:
-          'Desarrolladores y usuarios tecnicos que necesitan transformar archivos compactados sin instalar utilidades.',
-        seoTitle: 'Gzip, Deflate y ZIP Online | Compactar, Extraer y Contrasena',
+          'Desarrolladores y usuarios técnicos que necesitan transformar archivos compactados sin instalar utilidades.',
+        seoTitle: 'Gzip, Deflate y ZIP Online | Compactar, Extraer y Contraseña',
         seoDescription:
           'Comprime o descomprime gzip/deflate, crea ZIP con archivos/carpetas y extrae ZIP en el navegador.',
-        h1: 'Gzip, Deflate y ZIP con Contrasena Online',
+        h1: 'Gzip, Deflate y ZIP con Contraseña Online',
         intro:
           'Selecciona archivos o carpeta, aplica gzip/deflate, crea ZIP opcionalmente cifrado o extrae un ZIP.',
         contentBlocks: [
           {
-            title: 'Flujos de compactacion en un lugar',
+            title: 'Flujos de compactación en un lugar',
             paragraphs: [
-              'Gzip y deflate son comunes en payloads HTTP, logs y artefactos tecnicos. ZIP es mejor para agrupar varios archivos o una carpeta.',
-              'La herramienta usa streams del navegador cuando estan disponibles y biblioteca ZIP para empaquetar, extraer y aplicar contrasena.',
+              'Gzip y deflate son comunes en payloads HTTP, logs y artefactos técnicos. ZIP es mejor para agrupar varios archivos o una carpeta.',
+              'La herramienta usa streams del navegador cuando están disponibles y biblioteca ZIP para empaquetar, extraer y aplicar contraseña.',
             ],
           },
           {
-            title: 'Carpetas y contrasena',
+            title: 'Carpetas y contraseña',
             paragraphs: [
-              'Usa seleccionar carpeta para conservar rutas relativas en ZIP. La contrasena es opcional y reduce acceso casual al paquete exportado.',
+              'Usa seleccionar carpeta para conservar rutas relativas en ZIP. La contraseña es opcional y reduce acceso casual al paquete exportado.',
               localPrivacy.es,
             ],
             list: ['Gzip/gunzip de archivo', 'Deflate/inflate', 'ZIP de archivos o carpeta'],
@@ -2567,15 +2569,15 @@ const frontOnlyToolSeeds = [
           {
             title: 'Limites de compatibilidad',
             paragraphs: [
-              'CompressionStream puede faltar en navegadores antiguos. ZIP con contrasena depende del soporte de biblioteca y debe probarse en destino.',
+              'CompressionStream puede faltar en navegadores antiguos. ZIP con contraseña depende del soporte de biblioteca y debe probarse en destino.',
             ],
           },
         ],
         faq: [
-          { question: 'Compacta carpeta completa?', answer: 'Si, usando selector de carpeta cuando el navegador soporta webkitdirectory.' },
-          { question: 'Crea ZIP con contrasena?', answer: 'Si. Informa una contrasena antes de crear el ZIP.' },
-          { question: 'Descomprime gzip?', answer: 'Si. Selecciona un .gz y usa descomprimir gzip.' },
-          { question: 'Los archivos se envian?', answer: 'No por defecto. El procesamiento ocurre localmente.' },
+          { question: '¿Compacta carpeta completa?', answer: 'Sí, usando selector de carpeta cuando el navegador soporta webkitdirectory.' },
+          { question: '¿Crea ZIP con contraseña?', answer: 'Sí. Informa una contraseña antes de crear el ZIP.' },
+          { question: '¿Descomprime gzip?', answer: 'Sí. Selecciona un .gz y usa descomprimir gzip.' },
+          { question: '¿Los archivos se envían?', answer: 'No por defecto. El procesamiento ocurre localmente.' },
         ],
       },
       zh: {
@@ -2640,7 +2642,7 @@ const frontOnlyToolSeeds = [
       'pt-br': {
         name: 'DNS Lookup via DoH',
         shortDescription:
-          'Consulte registros DNS A, AAAA, CNAME, MX, TXT, NS, SOA e CAA usando DNS over HTTPS publico.',
+          'Consulte registros DNS A, AAAA, CNAME, MX, TXT, NS, SOA e CAA usando DNS over HTTPS público.',
         primaryKeyword: 'dns lookup doh online',
         secondaryKeywords: [
           'consultar dns online',
@@ -2657,34 +2659,34 @@ const frontOnlyToolSeeds = [
           'Consulte registros DNS por DNS over HTTPS usando Cloudflare ou Google e exporte a resposta JSON.',
         h1: 'DNS Lookup via DNS over HTTPS',
         intro:
-          'Digite um dominio, escolha tipo de registro e resolver publico para consultar DNS direto do navegador.',
+          'Digite um domínio, escolha tipo de registro e resolver público para consultar DNS direto do navegador.',
         contentBlocks: [
           {
             title: 'Consulta DNS sem terminal',
             paragraphs: [
-              'DNS lookup ajuda a validar apontamentos de dominio, email, CDN, verificacao de propriedade e configuracoes de seguranca.',
-              'A ferramenta consulta resolvers DoH publicos e mostra respostas, TTL, dados brutos e JSON para debug ou suporte.',
+              'DNS lookup ajuda a validar apontamentos de domínio, email, CDN, verificação de propriedade e configurações de segurança.',
+              'A ferramenta consulta resolvers DoH públicos e mostra respostas, TTL, dados brutos e JSON para debug ou suporte.',
             ],
           },
           {
             title: 'Tipos de registro comuns',
             paragraphs: [
-              'Use A/AAAA para IP, CNAME para aliases, MX para email, TXT para verificacoes, NS para autoridade, SOA para zona e CAA para politica de certificados.',
-              'A consulta usa fetch publico para Cloudflare ou Google. O dominio consultado e enviado ao resolver escolhido, nao ao backend do site.',
+              'Use A/AAAA para IP, CNAME para aliases, MX para email, TXT para verificações, NS para autoridade, SOA para zona e CAA para politica de certificados.',
+              'A consulta usa fetch público para Cloudflare ou Google. O domínio consultado é enviado ao resolver escolhido, não ao backend do site.',
             ],
-            list: ['Cloudflare DoH', 'Google DoH', 'Exportacao JSON'],
+            list: ['Cloudflare DoH', 'Google DoH', 'Exportação JSON'],
           },
           {
-            title: 'Cache e propagacao',
+            title: 'Cache e propagação',
             paragraphs: [
-              'Resultados DNS podem variar conforme cache, TTL e propagacao. Para mudancas recentes, compare resolvers e aguarde o TTL anterior expirar.',
+              'Resultados DNS podem variar conforme cache, TTL e propagação. Para mudanças recentes, compare resolvers e aguarde o TTL anterior expirar.',
             ],
           },
         ],
         faq: [
-          { question: 'A consulta passa pelo servidor do site?', answer: 'Nao. O navegador chama diretamente o resolver DoH publico escolhido.' },
+          { question: 'A consulta passa pelo servidor do site?', answer: 'Não. O navegador chama diretamente o resolver DoH público escolhido.' },
           { question: 'Quais registros suporta?', answer: 'A, AAAA, CNAME, MX, TXT, NS, SOA e CAA.' },
-          { question: 'Por que meu DNS mudou em um lugar e nao em outro?', answer: 'Cache e TTL podem fazer resolvers retornarem valores diferentes durante propagacao.' },
+          { question: 'Por que meu DNS mudou em um lugar e não em outro?', answer: 'Cache e TTL podem fazer resolvers retornarem valores diferentes durante propagação.' },
           { question: 'Posso exportar a resposta?', answer: 'Sim. Copie ou baixe o JSON completo.' },
         ],
       },
@@ -2742,7 +2744,7 @@ const frontOnlyToolSeeds = [
       es: {
         name: 'DNS Lookup via DoH',
         shortDescription:
-          'Consulta registros DNS A, AAAA, CNAME, MX, TXT, NS, SOA y CAA usando DNS over HTTPS publico.',
+          'Consulta registros DNS A, AAAA, CNAME, MX, TXT, NS, SOA y CAA usando DNS over HTTPS público.',
         primaryKeyword: 'dns lookup doh online',
         secondaryKeywords: [
           'consultar dns online',
@@ -2753,41 +2755,41 @@ const frontOnlyToolSeeds = [
           'cloudflare doh dns',
         ],
         searchIntent:
-          'Desarrolladores, soporte y admins que necesitan verificar DNS rapidamente sin terminal.',
+          'Desarrolladores, soporte y admins que necesitan verificar DNS rápidamente sin terminal.',
         seoTitle: 'DNS Lookup via DoH | A, MX, TXT, CNAME, NS y CAA',
         seoDescription:
           'Consulta registros DNS por DNS over HTTPS usando Cloudflare o Google y exporta respuesta JSON.',
         h1: 'DNS Lookup via DNS over HTTPS',
         intro:
-          'Escribe un dominio, elige tipo de registro y resolver publico para consultar DNS desde el navegador.',
+          'Escribe un dominio, elige tipo de registro y resolver público para consultar DNS desde el navegador.',
         contentBlocks: [
           {
             title: 'Consulta DNS sin terminal',
             paragraphs: [
-              'DNS lookup ayuda a validar apuntamientos de dominio, email, CDN, verificacion de propiedad y seguridad.',
-              'La herramienta consulta resolvers DoH publicos y muestra respuestas, TTL, datos brutos y JSON.',
+              'DNS lookup ayuda a validar apuntamientos de dominio, email, CDN, verificación de propiedad y seguridad.',
+              'La herramienta consulta resolvers DoH públicos y muestra respuestas, TTL, datos brutos y JSON.',
             ],
           },
           {
             title: 'Tipos de registro comunes',
             paragraphs: [
               'Usa A/AAAA para IP, CNAME para aliases, MX para email, TXT para verificaciones, NS para autoridad, SOA para zona y CAA para certificados.',
-              'La consulta usa fetch publico a Cloudflare o Google. El dominio se envia al resolver elegido, no al backend del sitio.',
+              'La consulta usa fetch público a Cloudflare o Google. El dominio se envía al resolver elegido, no al backend del sitio.',
             ],
-            list: ['Cloudflare DoH', 'Google DoH', 'Exportacion JSON'],
+            list: ['Cloudflare DoH', 'Google DoH', 'Exportación JSON'],
           },
           {
-            title: 'Cache y propagacion',
+            title: 'Cache y propagación',
             paragraphs: [
-              'Resultados DNS pueden variar por cache, TTL y propagacion. Para cambios recientes, compara resolvers y espera expirar TTLs anteriores.',
+              'Resultados DNS pueden variar por cache, TTL y propagación. Para cambios recientes, compara resolvers y espera expirar TTLs anteriores.',
             ],
           },
         ],
         faq: [
-          { question: 'La consulta pasa por el servidor del sitio?', answer: 'No. El navegador llama directamente al resolver DoH publico elegido.' },
-          { question: 'Que registros soporta?', answer: 'A, AAAA, CNAME, MX, TXT, NS, SOA y CAA.' },
-          { question: 'Por que DNS cambio en un lugar y no en otro?', answer: 'Cache y TTL pueden hacer que resolvers devuelvan valores distintos durante propagacion.' },
-          { question: 'Puedo exportar la respuesta?', answer: 'Si. Copia o descarga el JSON completo.' },
+          { question: '¿La consulta pasa por el servidor del sitio?', answer: 'No. El navegador llama directamente al resolver DoH público elegido.' },
+          { question: '¿Qué registros soporta?', answer: 'A, AAAA, CNAME, MX, TXT, NS, SOA y CAA.' },
+          { question: '¿Por qué DNS cambio en un lugar y no en otro?', answer: 'Cache y TTL pueden hacer que resolvers devuelvan valores distintos durante propagación.' },
+          { question: '¿Puedo exportar la respuesta?', answer: 'Sí. Copia o descarga el JSON completo.' },
         ],
       },
       zh: {
@@ -2966,41 +2968,41 @@ const frontOnlyToolSeeds = [
           'sats a btc fee',
         ],
         searchIntent:
-          'Usuarios Bitcoin que necesitan estimar costo de transaccion por tamano virtual antes de enviar o consolidar UTXOs.',
+          'Usuarios Bitcoin que necesitan estimar costo de transacción por tamaño virtual antes de enviar o consolidar UTXOs.',
         seoTitle: 'Calculadora de Fee Bitcoin | Mempool sat/vB y BTC',
         seoDescription:
-          'Consulta fees recomendadas via mempool, informa vsize y estima costo de transaccion en sats y BTC.',
+          'Consulta fees recomendadas via mempool, informa vsize y estima costo de transacción en sats y BTC.',
         h1: 'Calculadora de Fee Bitcoin con Datos de Mempool',
         intro:
-          'Actualiza tasas recomendadas, informa tamano virtual y compara prioridad, sats totales y valor BTC.',
+          'Actualiza tasas recomendadas, informa tamaño virtual y compara prioridad, sats totales y valor BTC.',
         contentBlocks: [
           {
-            title: 'Estimacion por sat/vB',
+            title: 'Estimación por sat/vB',
             paragraphs: [
-              'Las fees Bitcoin se estiman normalmente en satoshis por virtual byte. Multiplicar sat/vB por vsize da una estimacion de costo total en sats.',
-              'La herramienta compara rapido, media hora, una hora, economica, minima y custom para planificar.',
+              'Las fees Bitcoin se estiman normalmente en satoshis por virtual byte. Multiplicar sat/vB por vsize da una estimación de costo total en sats.',
+              'La herramienta compara rápido, media hora, una hora, económica, mínima y custom para planificar.',
             ],
           },
           {
             title: 'Consulta publica de mempool',
             paragraphs: [
-              'Actualizar consulta endpoints publicos de fee recomendada para la red elegida. Si la API falla, la tabla mantiene valores de ejemplo.',
-              'No usa clave privada, seed ni firma. La pagina solo calcula costos y muestra datos de fee.',
+              'Actualizar consulta endpoints públicos de fee recomendada para la red elegida. Si la API falla, la tabla mantiene valores de ejemplo.',
+              'No usa clave privada, seed ni firma. La página solo calcula costos y muestra datos de fee.',
             ],
-            list: ['Mainnet y testnet', 'sat/vB a sats', 'Exportacion JSON'],
+            list: ['Mainnet y testnet', 'sat/vB a sats', 'Exportación JSON'],
           },
           {
-            title: 'Lo que la estimacion no garantiza',
+            title: 'Lo que la estimación no garantiza',
             paragraphs: [
-              'La fee recomendada cambia rapido segun demanda. El valor no garantiza confirmacion en un bloque especifico y debe revisarse al transmitir.',
+              'La fee recomendada cambia rápido según demanda. El valor no garantiza confirmación en un bloque específico y debe revisarse al transmitir.',
             ],
           },
         ],
         faq: [
-          { question: 'Que es vsize?', answer: 'Es el tamano virtual de la transaccion en vB, usado para calcular fee en sat/vB.' },
-          { question: 'La herramienta envia transacciones?', answer: 'No. Solo estima fees y no firma ni transmite nada.' },
-          { question: 'Busca datos de mempool?', answer: 'Si. Actualizar consulta una API publica cuando esta disponible.' },
-          { question: 'Sirve para mainnet?', answer: 'Si. Puedes elegir mainnet o testnet.' },
+          { question: '¿Qué es vsize?', answer: 'Es el tamaño virtual de la transacción en vB, usado para calcular fee en sat/vB.' },
+          { question: '¿La herramienta envía transacciones?', answer: 'No. Solo estima fees y no firma ni transmite nada.' },
+          { question: '¿Busca datos de mempool?', answer: 'Sí. Actualizar consulta una API publica cuando está disponible.' },
+          { question: '¿Sirve para mainnet?', answer: 'Sí. Puedes elegir mainnet o testnet.' },
         ],
       },
       zh: {
@@ -3187,10 +3189,10 @@ const frontOnlyToolSeeds = [
           'Inspecciona direcciones y transacciones raw hex en modo solo lectura, sin pedir seed, WIF ni clave privada.',
         contentBlocks: [
           {
-            title: 'Inspeccion sin riesgo de envio',
+            title: 'Inspección sin riesgo de envío',
             paragraphs: [
               'La herramienta valida direcciones por red y muestra scriptPubKey cuando es posible. Para raw transaction decodifica txid, inputs, outputs, valores, scripts y vsize.',
-              'No firma, no transmite y no solicita seed. El foco es lectura tecnica y debug seguro de datos publicos o transacciones preparadas.',
+              'No firma, no transmite y no solicita seed. El foco es lectura técnica y debug seguro de datos públicos o transacciones preparadas.',
             ],
           },
           {
@@ -3199,7 +3201,7 @@ const frontOnlyToolSeeds = [
               'Elegir la red correcta evita falsos negativos. Direcciones mainnet y testnet usan prefijos y reglas diferentes.',
               localPrivacy.es,
             ],
-            list: ['Validacion de direccion', 'Decode raw hex', 'Exportacion JSON'],
+            list: ['Validación de dirección', 'Decode raw hex', 'Exportación JSON'],
           },
           {
             title: 'Limites de decode',
@@ -3209,10 +3211,10 @@ const frontOnlyToolSeeds = [
           },
         ],
         faq: [
-          { question: 'La herramienta pide seed?', answer: 'No. Es read-only y no necesita seed, WIF ni clave privada.' },
-          { question: 'Transmite transaccion?', answer: 'No. Solo decodifica raw hex localmente.' },
-          { question: 'Muestra txid?', answer: 'Si. Cuando es valida, muestra txid, vsize, weight, inputs y outputs.' },
-          { question: 'Funciona en testnet?', answer: 'Si. Elige testnet en el selector de red.' },
+          { question: '¿La herramienta pide seed?', answer: 'No. Es read-only y no necesita seed, WIF ni clave privada.' },
+          { question: '¿Transmite transacción?', answer: 'No. Solo decodifica raw hex localmente.' },
+          { question: '¿Muestra txid?', answer: 'Sí. Cuando es valida, muestra txid, vsize, weight, inputs y outputs.' },
+          { question: '¿Funciona en testnet?', answer: 'Sí. Elige testnet en el selector de red.' },
         ],
       },
       zh: {
@@ -3380,7 +3382,7 @@ const frontOnlyToolSeeds = [
       es: {
         name: 'SQL Formatter y Minifier',
         shortDescription:
-          'Formatea SQL por dialecto, ajusta mayusculas de keywords, minifica consultas y exporta .sql.',
+          'Formatea SQL por dialecto, ajusta mayúsculas de keywords, minifica consultas y exporta .sql.',
         primaryKeyword: 'sql formatter online',
         secondaryKeywords: [
           'formatador sql',
@@ -3391,25 +3393,25 @@ const frontOnlyToolSeeds = [
           'sql beautifier',
         ],
         searchIntent:
-          'Desarrolladores y analistas que necesitan limpiar queries SQL para lectura, revision, debug o documentacion.',
+          'Desarrolladores y analistas que necesitan limpiar queries SQL para lectura, revisión, debug o documentación.',
         seoTitle: 'SQL Formatter Online | PostgreSQL, MySQL, SQLite y T-SQL',
         seoDescription:
           'Pega SQL, elige dialecto, formatea, minifica, copia resultado o exporta .sql en el navegador.',
         h1: 'SQL Formatter y Minifier Online',
         intro:
-          'Formatea queries SQL con dialecto, keywords upper/lower/preserve, minificacion y exportacion .sql.',
+          'Formatea queries SQL con dialecto, keywords upper/lower/preserve, minificación y exportación .sql.',
         contentBlocks: [
           {
-            title: 'SQL legible para revision',
+            title: 'SQL legible para revisión',
             paragraphs: [
-              'Queries largas son dificiles de revisar cuando llegan en una sola linea. El formatter separa clausulas, indenta secciones y normaliza keywords.',
+              'Queries largas son difíciles de revisar cuando llegan en una sola línea. El formatter separa clausulas, indenta secciones y normaliza keywords.',
               'Elige dialectos comunes como PostgreSQL, MySQL, MariaDB, SQLite, BigQuery, T-SQL y PL/SQL para mejor compatibilidad.',
             ],
           },
           {
-            title: 'Minificacion y exportacion',
+            title: 'Minificación y exportación',
             paragraphs: [
-              'El modo minificar elimina comentarios simples y espacios repetidos para crear una version compacta. Tambien puedes copiar o descargar query.sql.',
+              'El modo minificar elimina comentarios simples y espacios repetidos para crear una versión compacta. También puedes copiar o descargar query.sql.',
               localPrivacy.es,
             ],
             list: ['Formatear por dialecto', 'Minificar SQL', 'Exportar .sql'],
@@ -3417,15 +3419,15 @@ const frontOnlyToolSeeds = [
           {
             title: 'Limites del formatter',
             paragraphs: [
-              'Formatear no valida permisos, plan de ejecucion ni seguridad. Revisa queries destructivas, filtros WHERE y variables antes de ejecutar en una base real.',
+              'Formatear no valida permisos, plan de ejecución ni seguridad. Revisa queries destructivas, filtros WHERE y variables antes de ejecutar en una base real.',
             ],
           },
         ],
         faq: [
-          { question: 'Soporta PostgreSQL?', answer: 'Si. Tambien incluye MySQL, MariaDB, SQLite, BigQuery, T-SQL y PL/SQL.' },
-          { question: 'Minifica SQL?', answer: 'Si. Minificar elimina espacios repetidos y comentarios simples de linea.' },
-          { question: 'Puedo exportar .sql?', answer: 'Si. Usa exportar .sql para descargar el resultado.' },
-          { question: 'El SQL se envia?', answer: 'No por defecto. El formato ocurre en el navegador.' },
+          { question: '¿Soporta PostgreSQL?', answer: 'Sí. También incluye MySQL, MariaDB, SQLite, BigQuery, T-SQL y PL/SQL.' },
+          { question: '¿Minifica SQL?', answer: 'Sí. Minificar elimina espacios repetidos y comentarios simples de línea.' },
+          { question: 'Puedo exportar .sql?', answer: 'Sí. Usa exportar .sql para descargar el resultado.' },
+          { question: '¿El SQL se envía?', answer: 'No por defecto. El formato ocurre en el navegador.' },
         ],
       },
       zh: {
@@ -3483,7 +3485,7 @@ const frontOnlyToolSeeds = [
   },
 ] satisfies FrontOnlyToolSeed[];
 
-export { frontOnlyToolSeeds };
+export const frontOnlyToolSeeds: FrontOnlyToolSeed[] = [...baseToolSeeds, ...growthToolSeeds];
 
 export const frontOnlyToolIds = frontOnlyToolSeeds.map((tool) => tool.id);
 
@@ -3504,5 +3506,5 @@ export const getFrontOnlyToolContent = (
     throw new Error(`Unknown front-only tool id: ${id}`);
   }
 
-  return content[locale];
+  return pickLocale(content, locale);
 };

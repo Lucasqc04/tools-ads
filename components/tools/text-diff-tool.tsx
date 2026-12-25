@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
 import { trackEvent, TOOL_ID } from '@/lib/analytics';
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import {
   buildDiffReport,
   compareTexts,
@@ -46,7 +46,7 @@ type Ui = {
   noResult: string;
 };
 
-const uiByLocale: Record<AppLocale, Ui> = {
+const uiByLocale: Localized< Ui> = {
   'pt-br': {
     intro:
       'Compare duas versões de texto com diff por caractere, palavra, linha, parágrafo ou lista. Tudo local no navegador.',
@@ -103,7 +103,7 @@ const uiByLocale: Record<AppLocale, Ui> = {
   },
   es: {
     intro:
-      'Compara dos versiones de texto con diff por caracter, palabra, linea, parrafo o lista. Todo local en el navegador.',
+      'Compara dos versiones de texto con diff por carácter, palabra, línea, parrafo o lista. Todo local en el navegador.',
     textA: 'Texto original',
     textB: 'Texto nuevo',
     compare: 'Comparar textos',
@@ -118,14 +118,14 @@ const uiByLocale: Record<AppLocale, Ui> = {
     similarity: 'Similitud',
     added: 'Adiciones',
     removed: 'Eliminaciones',
-    changedLines: 'Lineas alteradas',
-    diffSize: 'Diferencia de tamano',
+    changedLines: 'Líneas alteradas',
+    diffSize: 'Diferencia de tamaño',
     summary: 'Resumen ejecutivo',
     sideBySide: 'Diff lado a lado',
     inline: 'Diff inline',
     changes: 'Lista de cambios',
-    listMode: 'Comparacion de listas',
-    options: 'Opciones de comparacion',
+    listMode: 'Comparación de listas',
+    options: 'Opciones de comparación',
     noResult: 'Pega ambos textos y ejecuta comparar para generar el diff.',
   },
   zh: {
@@ -188,7 +188,7 @@ const getDiffClassName = (type: 'equal' | 'add' | 'remove') => {
 };
 
 export function TextDiffTool({ locale = 'pt-br' }: TextDiffToolProps) {
-  const ui = uiByLocale[locale];
+  const ui = pickLocale(uiByLocale, locale);
 
   const [textA, setTextA] = useState('');
   const [textB, setTextB] = useState('');

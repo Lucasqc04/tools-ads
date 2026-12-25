@@ -1,5 +1,5 @@
 import { videoDownloaderPlatformContent, type VideoDownloaderPlatformContent } from '@/data/content/video-downloader-platforms';
-import { buildLocalePathMap, localizePath, type AppLocale } from '@/lib/i18n/config';
+import { buildLocalePathMap, localizePath, type AppLocale, pickLocale } from '@/lib/i18n/config';
 import { getPlatformDisplayName, platformDisplayNames } from '@/lib/video-downloader/platforms';
 import type { VideoPlatformId } from '@/lib/video-downloader/types';
 
@@ -36,7 +36,7 @@ export const getLocalizedVideoDownloaderPlatformContent = (
   page: VideoDownloaderPlatformPage,
   locale: AppLocale,
 ): VideoDownloaderPlatformContent =>
-  videoDownloaderPlatformContent[page.platformId][locale] ?? videoDownloaderPlatformContent[page.platformId]['pt-br'];
+  pickLocale(videoDownloaderPlatformContent[page.platformId], locale) ?? videoDownloaderPlatformContent[page.platformId]['pt-br'];
 
 export type VideoDownloaderPlatformLink = { slug: string; path: string; name: string; description: string };
 

@@ -19,7 +19,7 @@ import { Select } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/cn';
 import { formatBytes } from '@/lib/file-size';
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import { downloadBlob } from '@/lib/qr-code';
 import { trackEvent, TOOL_ID } from '@/lib/analytics';
 import { TransferLinkRoom } from '@/components/tools/transfer-link-room';
@@ -517,29 +517,29 @@ const uiByLocale = {
     copyError: 'Could not copy right now.',
   },
   es: {
-    simpleTab: 'QR rapido',
+    simpleTab: 'QR rápido',
     p2pTab: 'Archivos por enlace',
     p2pLinkMode: 'Sala por enlace',
     p2pManualMode: 'QR manual',
     simpleIntro:
-      'Usa QR para enlaces, payloads Pix, contrasenas temporales, JSON pequeno y comandos cortos. El otro dispositivo puede leerlo con la camara, en esta pagina o desde una imagen.',
+      'Usa QR para enlaces, payloads Pix, contraseñas temporales, JSON pequeño y comandos cortos. El otro dispositivo puede leerlo con la cámara, en esta página o desde una imagen.',
     p2pIntro:
       'Crea una sala con un enlace para que todos envíen y reciban archivos directamente. El emparejamiento manual por QR sigue disponible como alternativa.',
     simpleWriteTitle: '1. Generar QR en este dispositivo',
-    simpleReadTitle: '2. Leer aqui el QR del otro dispositivo',
+    simpleReadTitle: '2. Leer aquí el QR del otro dispositivo',
     simpleInputLabel: 'Texto corto, enlace, Pix, JSON o comando',
     simpleInputPlaceholder:
-      'Pega aqui un enlace, clave Pix, payload corto, JSON pequeno o comando de terminal',
+      'Pega aquí un enlace, clave Pix, payload corto, JSON pequeño o comando de terminal',
     simpleGenerate: 'Generar QR',
     simpleClear: 'Limpiar',
     simpleGeneratedTitle: 'QR actual',
-    simpleGeneratedEmpty: 'Escribe algo y genera el QR para verlo aqui.',
+    simpleGeneratedEmpty: 'Escribe algo y genera el QR para verlo aquí.',
     simpleReceivedTitle: 'Contenido leido en este dispositivo',
     simpleReceivedLabel: 'Contenido leido',
-    simpleReceivedPlaceholder: 'El texto leido aparece aqui para copiar.',
+    simpleReceivedPlaceholder: 'El texto leído aparece aquí para copiar.',
     simpleCopyReceived: 'Copiar texto',
     simpleOpenScanner: 'Abrir lector QR',
-    simpleCaptureImage: 'Leer por imagen / camara del sistema',
+    simpleCaptureImage: 'Leer por imagen / cámara del sistema',
     simpleCopyLink: 'Copiar enlace de esta parte',
     simpleChars: 'Caracteres',
     simpleCompressed: 'Compactado',
@@ -559,22 +559,22 @@ const uiByLocale = {
     p2pReceiveIntro:
       'Usa este modo en el PC o en el dispositivo que va a descargar el archivo. Genera la offer y espera la answer.',
     p2pSendIntro:
-      'Usa este modo en el movil o en el dispositivo que va a enviar el contenido. Lee la offer, genera la answer y envia el archivo o texto.',
-    receiveStep1Title: 'Paso 1 — Generar el QR de conexion en este dispositivo',
+      'Usa este modo en el móvil o en el dispositivo que va a enviar el contenido. Lee la offer, genera la answer y envía el archivo o texto.',
+    receiveStep1Title: 'Paso 1 — Generar el QR de conexión en este dispositivo',
     receiveStep1Description:
       'En el PC o en el dispositivo que va a recibir, genera la offer y deja este QR visible para el dispositivo que enviara.',
-    receiveStep2Title: 'Paso 2 — Leer la answer del dispositivo que envia',
+    receiveStep2Title: 'Paso 2 — Leer la answer del dispositivo que envía',
     receiveStep2Description:
-      'Despues de que el otro dispositivo lea la offer, vuelve aqui y lee su answer por camara, imagen o pegando el texto.',
-    receiveStep3Title: 'Paso 3 — Esperar la conexion y la recepcion',
+      'Después de que el otro dispositivo lea la offer, vuelve aquí y lee su answer por cámara, imagen o pegando el texto.',
+    receiveStep3Title: 'Paso 3 — Esperar la conexión y la recepción',
     receiveStep3Description:
       'Cuando el canal se abra, este dispositivo quedara listo para recibir archivo o texto.',
     sendStep1Title: 'Paso 1 — Leer la offer del dispositivo receptor',
     sendStep1Description:
-      'En el movil o dispositivo que va a enviar, lee la offer mostrada en el dispositivo receptor.',
+      'En el móvil o dispositivo que va a enviar, lee la offer mostrada en el dispositivo receptor.',
     sendStep2Title: 'Paso 2 — Mostrar la answer al dispositivo receptor',
     sendStep2Description:
-      'Despues de leer la offer, esta pagina genera una answer. Deja este QR abierto para que el receptor lo lea.',
+      'Después de leer la offer, esta página genera una answer. Deja este QR abierto para que el receptor lo lea.',
     sendStep3Title: 'Paso 3 — Esperar a que el canal se abra',
     sendStep3Description:
       'Cuando el receptor lea la answer, espera unos segundos hasta que el canal P2P quede listo.',
@@ -583,10 +583,10 @@ const uiByLocale = {
       'Elige un archivo o pega texto grande solo cuando el canal este abierto.',
     privacyTitle: 'Conectividad y privacidad',
     privacyHint:
-      'No hay TURN relay en esta version. Con STUN activo la transferencia sigue siendo directa, pero un STUN publico puede ayudar a descubrir la ruta.',
+      'No hay TURN relay en esta versión. Con STUN activo la transferencia sigue siendo directa, pero un STUN público puede ayudar a descubrir la ruta.',
     privacyStrict:
       'Con STUN apagado, la mejor posibilidad es estar en la misma red o en un NAT sencillo.',
-    stunToggle: 'Usar STUN publico para ayudar a la conexion directa',
+    stunToggle: 'Usar STUN público para ayudar a la conexion directa',
     generateOffer: 'Generar solicitud de conexion',
     regenerateOffer: 'Generar nueva solicitud',
     offerReadyOne: 'Offer lista. Escaneala en el otro dispositivo.',
@@ -595,10 +595,10 @@ const uiByLocale = {
     answerReadyOne: 'Answer lista. El dispositivo receptor ahora debe leer este QR.',
     answerReadyMany: (parts: number) =>
       `Answer dividida en ${parts} partes. Lee todas en el dispositivo receptor.`,
-    qrDifficultToRead: '¿Dificultad para leer? Divide en mas codigos QR:',
-    qrDivide1: '1 codigo QR',
-    qrDivide2: '2 codigos QR',
-    qrDivide4: '4 codigos QR',
+    qrDifficultToRead: '¿Dificultad para leer? Divide en más códigos QR:',
+    qrDivide1: '1 código QR',
+    qrDivide2: '2 códigos QR',
+    qrDivide4: '4 códigos QR',
     cameraFront: 'Cámara frontal',
     cameraBack: 'Cámara trasera',
     connectivityMode: 'Modo de conexión',
@@ -623,25 +623,25 @@ const uiByLocale = {
     btShareOffer: 'Compartir offer via Bluetooth / AirDrop',
     btShareAnswer: 'Compartir answer via Bluetooth / AirDrop',
     btShareNotSupported: 'Compartir no disponible. Texto copiado al portapapeles.',
-    btPasteOfferDesc: 'Recibe la offer en el otro dispositivo y pegala aqui:',
-    btPasteAnswerDesc: 'Recibe la answer en el otro dispositivo y pegala aqui:',
+    btPasteOfferDesc: 'Recibe la offer en el otro dispositivo y pégala aquí:',
+    btPasteAnswerDesc: 'Recibe la answer en el otro dispositivo y pégala aquí:',
     pasteClipboard: 'Pegar desde portapapeles',
     pasteAndImport: 'Pegar e importar ahora',
-    clipboardEmpty: 'El portapapeles esta vacio.',
+    clipboardEmpty: 'El portapapeles está vacio.',
     clipboardReadError: 'No fue posible leer el portapapeles ahora.',
-    clipboardPasted: 'Texto pegado. Revisalo e importa cuando quieras.',
+    clipboardPasted: 'Texto pegado. Revísalo e importa cuando quieras.',
     importOfferTitle: 'Leer la offer del receptor',
     importAnswerTitle: 'Leer la answer del emisor',
     importPlaceholder:
-      'Pega aqui el texto bruto de la offer/answer o usa el lector QR de abajo.',
+      'Pega aquí el texto bruto de la offer/answer o usa el lector QR de abajo.',
     importOfferButton: 'Importar offer',
     importAnswerButton: 'Importar answer',
     importByCamera: 'Leer offer/answer por QR',
     openOfferScanner: 'Abrir lector de offer',
     openAnswerScanner: 'Abrir lector de answer',
-    connectionIdle: 'Todavia no hay una conexion activa.',
+    connectionIdle: 'Todavía no hay una conexión activa.',
     connectionWaitingAnswer:
-      'Offer creada. El otro dispositivo todavia debe responder con una answer.',
+      'Offer creada. El otro dispositivo todavía debe responder con una answer.',
     connectionConnecting: 'Emparejamiento listo. Espera a que WebRTC abra el canal.',
     connectionReadyReceive:
       'Canal abierto. Este dispositivo ya puede recibir archivo o texto.',
@@ -650,18 +650,18 @@ const uiByLocale = {
     connectionClosed: 'Canal cerrado.',
     connectionFailed:
       'La conexion P2P fallo. Intenta regenerar la offer, volver a leer la answer o activar STUN.',
-    importOfferOk: 'Offer importada. Se genero una answer para el otro dispositivo.',
+    importOfferOk: 'Offer importada. Se género una answer para el otro dispositivo.',
     importAnswerOk: 'Answer aplicada. Espera a que se abra el canal.',
-    invalidOffer: 'La offer indicada es invalida.',
-    invalidAnswer: 'La answer indicada es invalida.',
+    invalidOffer: 'La offer indicada es inválida.',
+    invalidAnswer: 'La answer indicada es inválida.',
     payloadTitle: 'Contenido para enviar',
     payloadModeFile: 'Archivo',
     payloadModeText: 'Texto grande',
     payloadTextLabel: 'Texto para transferir',
     payloadTextPlaceholder:
-      'Pega aqui texto grande, logs, JSON o cualquier payload que no convenga pasar solo por QR.',
+      'Pega aquí texto grande, logs, JSON o cualquier payload que no convenga pasar solo por QR.',
     payloadChooseFile: 'Seleccionar archivo',
-    payloadNoFile: 'Ningun archivo seleccionado.',
+    payloadNoFile: 'Ningún archivo seleccionado.',
     sendNow: 'Enviar ahora',
     sending: 'Enviando...',
     sendDone: 'Envio completado.',
@@ -677,45 +677,45 @@ const uiByLocale = {
     receiveDownload: 'Descargar otra vez',
     receiveCopy: 'Copiar texto recibido',
     receiveEmpty:
-      'Cuando el canal se abra y el envio termine, el archivo o texto recibido aparecera aqui.',
-    resetSession: 'Reiniciar sesion',
-    loadingOffer: 'Generando la offer y preparando los codigos QR...',
+      'Cuando el canal se abra y el envío termine, el archivo o texto recibido aparecera aquí.',
+    resetSession: 'Reiniciar sesión',
+    loadingOffer: 'Generando la offer y preparando los códigos QR...',
     loadingOfferImport: 'Leyendo la offer y generando la answer...',
     loadingAnswerImport: 'Aplicando la answer y esperando el canal...',
-    loadingCamera: 'Abriendo la camara para leer el QR...',
+    loadingCamera: 'Abriendo la cámara para leer el QR...',
     scannerTitle: 'Lector QR integrado',
     scannerIntro:
-      'Usa la camara del navegador o sube una imagen del QR. En muchos moviles el selector de imagen tambien puede abrir la camara del sistema.',
+      'Usa la cámara del navegador o sube una imagen del QR. En muchos móviles el selector de imagen también puede abrir la cámara del sistema.',
     scannerForSimpleTitle: 'Leer QR de texto',
     scannerForOfferTitle: 'Leer QR de la offer',
     scannerForAnswerTitle: 'Leer QR de la answer',
-    scannerSimpleHint: 'Apunta la camara al QR de texto del otro dispositivo.',
-    scannerOfferHint: 'Apunta la camara al QR de la offer mostrado en el dispositivo receptor.',
-    scannerAnswerHint: 'Apunta la camara al QR de la answer mostrado en el dispositivo que va a enviar.',
-    scannerStart: 'Iniciar camara',
-    scannerStop: 'Parar camara',
+    scannerSimpleHint: 'Apunta la cámara al QR de texto del otro dispositivo.',
+    scannerOfferHint: 'Apunta la cámara al QR de la offer mostrado en el dispositivo receptor.',
+    scannerAnswerHint: 'Apunta la cámara al QR de la answer mostrado en el dispositivo que va a enviar.',
+    scannerStart: 'Iniciar cámara',
+    scannerStop: 'Parar cámara',
     scannerClose: 'Cerrar lector',
-    scannerDevice: 'Camara',
+    scannerDevice: 'Cámara',
     scannerImageLabel: 'Elegir imagen del QR',
     scannerReady: 'Lector QR listo.',
-    scannerReading: 'Apunta la camara al QR.',
+    scannerReading: 'Apunta la cámara al QR.',
     scannerAwaitMore: (count: number, total: number) =>
-      `Parte ${count} de ${total} leida. Continua con las restantes.`,
+      `Parte ${count} de ${total} leída. Continua con las restantes.`,
     scannerWrongSignal:
       'El QR leido no pertenece a este paso. Revisa si necesitas la offer o la answer.',
     scannerUnsupportedText:
-      'La camara no esta disponible ahora mismo. Aun puedes subir una imagen del QR o usar la camara del movil.',
+      'La cámara no está disponible ahora mismo. Aun puedes subir una imagen del QR o usar la cámara del móvil.',
     scannerImageError: 'No fue posible leer esa imagen como QR.',
-    scannerCameraError: 'No fue posible iniciar la camara para leer el QR.',
+    scannerCameraError: 'No fue posible iniciar la cámara para leer el QR.',
     scannerHashLoaded: (count: number, total: number) =>
-      `Esta pagina se abrio con la parte ${count} de ${total}. Usa el lector interno para completar el conjunto.`,
-    scannerHashTextDone: 'El contenido del QR se cargo automaticamente en esta pagina.',
+      `Esta página se abrio con la parte ${count} de ${total}. Usa el lector interno para completar el conjunto.`,
+    scannerHashTextDone: 'El contenido del QR se cargo automáticamente en esta página.',
     scannerHashOfferDone:
-      'Offer recibida desde la URL. La answer se genero automaticamente en este dispositivo.',
+      'Offer recibida desde la URL. La answer se género automáticamente en este dispositivo.',
     scannerHashAnswerDone:
       'Answer recibida desde la URL. Espera a que se abra el canal P2P.',
     localOnlyNote:
-      'Procesamiento local en el navegador. En modo P2P, el payload principal viaja por el data channel despues del emparejamiento.',
+      'Procesamiento local en el navegador. En modo P2P, el payload principal viaja por el data channel después del emparejamiento.',
     partLabel: (index: number, total: number) => `Parte ${index} de ${total}`,
     previous: 'Anterior',
     next: 'Siguiente',
@@ -926,8 +926,7 @@ const uiByLocale = {
     copied: 'Copied.',
     copyError: 'Could not copy right now.',
   },
-} satisfies Record<
-  AppLocale,
+} satisfies Localized<
   {
     simpleTab: string;
     p2pTab: string;
@@ -1272,7 +1271,7 @@ const isMetaMessage = (value: unknown): value is IncomingTransferMetaMessage =>
 
 export function TransferTool({ locale = 'pt-br' }: TransferToolProps) {
   const searchParams = useSearchParams();
-  const ui = useMemo(() => uiByLocale[locale] ?? uiByLocale['pt-br'], [locale]);
+  const ui = useMemo(() => pickLocale(uiByLocale, locale) ?? uiByLocale['pt-br'], [locale]);
   const initialRoomId = searchParams.get('room');
 
   const [zxing, setZxing] = useState<ZxingModule | null>(null);

@@ -1,4 +1,4 @@
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 
 export type ShareScreenUi = {
   eyebrow: string;
@@ -90,7 +90,7 @@ export type ShareScreenUi = {
   startAnother: string;
 };
 
-export const shareScreenUi: Record<AppLocale, ShareScreenUi> = {
+export const shareScreenUi: Localized< ShareScreenUi> = {
   'pt-br': {
     eyebrow: 'Chamada pelo navegador',
     startTitle: 'Converse por vídeo ou voz e compartilhe sua tela.',
@@ -271,7 +271,7 @@ export const shareScreenUi: Record<AppLocale, ShareScreenUi> = {
   },
   es: {
     eyebrow: 'Llamada en el navegador',
-    startTitle: 'Habla por vídeo o voz y comparte tu pantalla.',
+    startTitle: 'Habla por video o voz y comparte tu pantalla.',
     startDescription: 'Inicia una llamada con un enlace y sin crear una cuenta. La cámara y el micrófono son opcionales; eliges tu nombre al entrar.',
     startButton: 'Iniciar llamada',
     startShort: 'Ver ahora',
@@ -285,7 +285,7 @@ export const shareScreenUi: Record<AppLocale, ShareScreenUi> = {
     qualityMaximum: 'Máxima · 1080p / 60 FPS',
     noAccount: 'Sin cuenta',
     noInstall: 'Sin instalación',
-    p2pNote: 'Sin servidor multimedia: el audio, el vídeo y el chat viajan entre las personas de la llamada.',
+    p2pNote: 'Sin servidor multimedia: el audio, el video y el chat viajan entre las personas de la llamada.',
     connectivityNotice: 'Un servicio temporal coordina la entrada y la conexión de la sala. Las rutas directas pueden revelar datos de conexión, incluidas direcciones IP.',
     roomActive: 'Llamada en directo',
     connecting: 'Conectando',
@@ -325,7 +325,7 @@ export const shareScreenUi: Record<AppLocale, ShareScreenUi> = {
     direct: 'Directa',
     relayed: 'Retransmitida',
     unknownRoute: 'No disponible',
-    statsNote: 'La clasificación es aproximada: excelente usa RTT inferior a 120 ms, pérdida inferior al 1% y bitrate de al menos 1 Mbps; inestable usa RTT desde 350 ms, pérdida desde el 4% o bitrate inferior a 250 kbps. No se inventan métricas ausentes. El presupuesto de subida es un objetivo del encoder, no un límite rígido de transporte; sin contador de bytes, no se puede aplicar el límite de sesión. RTT mide la ida y vuelta de la conexión, no el retraso total del vídeo.',
+    statsNote: 'La clasificación es aproximada: excelente usa RTT inferior a 120 ms, pérdida inferior al 1% y bitrate de al menos 1 Mbps; inestable usa RTT desde 350 ms, pérdida desde el 4% o bitrate inferior a 250 kbps. No se inventan métricas ausentes. El presupuesto de subida es un objetivo del encoder, no un límite rígido de transporte; sin contador de bytes, no se puede aplicar el límite de sesión. RTT mide la ida y vuelta de la conexión, no el retraso total del video.',
     spectator: 'Espectador',
     hostRecovering: 'Esperando que la persona que presenta se reconecte…',
     roomEnded: 'Esta transmisión terminó.',
@@ -353,7 +353,7 @@ export const shareScreenUi: Record<AppLocale, ShareScreenUi> = {
     fullscreen: 'Pantalla completa',
     exitFullscreen: 'Salir de pantalla completa',
     audio: 'Audio',
-    p2pPrivacy: 'Chamada no graba audio, vídeo ni mensajes. La sala usa señalización temporal; las rutas directas pueden revelar datos de conexión, incluidas direcciones IP.',
+    p2pPrivacy: 'Chamada no graba audio, video ni mensajes. La sala usa señalización temporal; las rutas directas pueden revelar datos de conexión, incluidas direcciones IP.',
     negotiationFailed: 'La negociación no terminó. Revisa la red o inténtalo de nuevo.',
     connectionLost: 'La conexión se interrumpió. Intentando reconectar automáticamente…',
     startAnother: 'Iniciar otra transmisión',
@@ -449,4 +449,4 @@ export const shareScreenUi: Record<AppLocale, ShareScreenUi> = {
   },
 };
 
-export const getShareScreenUi = (locale: AppLocale): ShareScreenUi => shareScreenUi[locale];
+export const getShareScreenUi = (locale: AppLocale): ShareScreenUi => pickLocale(shareScreenUi, locale);

@@ -1,22 +1,22 @@
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 
 export type ShortcutEntry = {
   id: string;
-  actionByLocale: Record<AppLocale, string>;
+  actionByLocale: Localized< string>;
   combo: string;
   macCombo?: string;
 };
 
 export type ShortcutCategory = {
   id: string;
-  labelByLocale: Record<AppLocale, string>;
+  labelByLocale: Localized< string>;
   shortcuts: ShortcutEntry[];
 };
 
 export type ShortcutApp = {
   id: string;
-  slugWordByLocale: Record<AppLocale, string>;
-  labelByLocale: Record<AppLocale, string>;
+  slugWordByLocale: Localized< string>;
+  labelByLocale: Localized< string>;
   hasOsVariants: boolean;
   categories: ShortcutCategory[];
 };
@@ -493,7 +493,7 @@ export const searchShortcutApps = (query: string, locale: AppLocale): ShortcutAp
   }
 
   return shortcutApps.filter((app) =>
-    normalize(app.labelByLocale[locale]).includes(normalizedQuery),
+    normalize(pickLocale(app.labelByLocale, locale)).includes(normalizedQuery),
   );
 };
 
@@ -512,7 +512,7 @@ export const searchShortcuts = (
     .map((category) => ({
       ...category,
       shortcuts: category.shortcuts.filter((shortcut) =>
-        normalize(shortcut.actionByLocale[locale]).includes(normalizedQuery) ||
+        normalize(pickLocale(shortcut.actionByLocale, locale)).includes(normalizedQuery) ||
         normalize(shortcut.combo).includes(normalizedQuery),
       ),
     }))

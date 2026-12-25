@@ -57,16 +57,16 @@ export const explainRegexPattern = (pattern: string): string[] => {
   if (pattern.includes('\\w')) tips.push('\\w corresponde a letras, numeros e underscore.');
   if (pattern.includes('\\s')) tips.push('\\s corresponde a espacos e quebras de linha.');
   if (pattern.includes('.*')) tips.push('.* tenta capturar qualquer sequencia de caracteres.');
-  if (pattern.includes('^')) tips.push('^ ancora o inicio do texto ou linha (com flag m).');
+  if (pattern.includes('^')) tips.push('^ ancora o início do texto ou linha (com flag m).');
   if (pattern.includes('$')) tips.push('$ ancora o final do texto ou linha (com flag m).');
   if (pattern.includes('(') && pattern.includes(')')) tips.push('Parenteses criam grupos de captura.');
   if (pattern.includes('[') && pattern.includes(']')) tips.push('Colchetes definem conjuntos de caracteres.');
-  if (pattern.includes('+')) tips.push('+ exige uma ou mais ocorrencias do item anterior.');
-  if (pattern.includes('*')) tips.push('* aceita zero ou mais ocorrencias do item anterior.');
-  if (pattern.includes('?')) tips.push('? torna um item opcional ou nao guloso.');
+  if (pattern.includes('+')) tips.push('+ exige uma ou mais ocorrências do item anterior.');
+  if (pattern.includes('*')) tips.push('* aceita zero ou mais ocorrências do item anterior.');
+  if (pattern.includes('?')) tips.push('? torna um item opcional ou não guloso.');
 
   if (tips.length === 0) {
-    tips.push('Regex valida. Edite o padrao para ver explicacoes de partes conhecidas.');
+    tips.push('Regex válida. Edite o padrão para ver explicações de partes conhecidas.');
   }
 
   return tips;

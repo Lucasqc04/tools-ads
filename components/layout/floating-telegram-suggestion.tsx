@@ -1,9 +1,9 @@
 import { Lightbulb } from 'lucide-react';
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 
 const telegramUrl = 'https://t.me/Lucasqc04';
 
-const copyByLocale: Record<AppLocale, { label: string; ariaLabel: string }> = {
+const copyByLocale: Localized< { label: string; ariaLabel: string }> = {
   'pt-br': {
     label: 'Sugerir ferramenta',
     ariaLabel: 'Sugerir ferramenta ou melhoria no Telegram',
@@ -20,6 +20,10 @@ const copyByLocale: Record<AppLocale, { label: string; ariaLabel: string }> = {
     label: '建议工具',
     ariaLabel: '在 Telegram 上建议工具或改进意见',
   },
+  fr: {
+    label: 'Proposer un outil',
+    ariaLabel: 'Proposer un outil ou une amélioration sur Telegram',
+  },
 };
 
 type FloatingTelegramSuggestionProps = {
@@ -27,7 +31,7 @@ type FloatingTelegramSuggestionProps = {
 };
 
 export function FloatingTelegramSuggestion({ locale = 'pt-br' }: Readonly<FloatingTelegramSuggestionProps>) {
-  const copy = copyByLocale[locale];
+  const copy = pickLocale(copyByLocale, locale);
 
   return (
     <div className="pointer-events-none fixed bottom-4 right-4 z-50 hidden sm:block sm:bottom-5 sm:right-5">

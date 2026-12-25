@@ -1,4 +1,5 @@
-import type { AppLocale } from '@/lib/i18n/config';
+import { frDictionary } from '@/data/i18n/fr/dictionary';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 
 type SeoBlock = {
   title: string;
@@ -129,7 +130,8 @@ export type SiteDictionary = {
   };
 };
 
-const dictionaries: Record<AppLocale, SiteDictionary> = {
+const dictionaries: Localized<SiteDictionary> = {
+  fr: frDictionary,
   'pt-br': {
     languageName: 'Português',
     languageSwitcherLabel: 'Idioma',
@@ -245,7 +247,7 @@ const dictionaries: Record<AppLocale, SiteDictionary> = {
       h1: 'Todas as ferramentas',
       intro: 'Busque pelo nome, tarefa ou categoria e abra a ferramenta que resolve o que você precisa.',
       searchLabel: 'Buscar ferramenta',
-      searchPlaceholder: 'Buscar: JSON, boleto, PDF',
+      searchPlaceholder: 'Buscar: vídeo, nick, boleto, PDF',
       searchButton: 'Buscar',
       resultsLabel: {
         singular: 'ferramenta encontrada',
@@ -254,7 +256,7 @@ const dictionaries: Record<AppLocale, SiteDictionary> = {
         showing: 'exibidas de',
       },
       emptyMessage: 'Nenhuma ferramenta encontrada para essa busca. Tente termos como',
-      emptyHints: ['satoshi', 'json', 'pdf'],
+      emptyHints: ['video', 'json', 'pdf'],
     },
     about: {
       h1: 'Sobre o Tools Lucasqc',
@@ -303,12 +305,12 @@ const dictionaries: Record<AppLocale, SiteDictionary> = {
         {
           title: '3. Métricas e preferências',
           body:
-            'O site usa Vercel Analytics para métricas de visita. Se um contêiner estiver configurado, o site também carrega o Google Tag Manager, cujas tags podem tratar dados conforme sua configuração. Os eventos das ferramentas registram identificadores e metadados de uso, sem incluir o conteúdo digitado ou os arquivos. O idioma escolhido fica guardado nos cookies NEXT_LOCALE e LOCALE_REDIRECTED e no armazenamento local do navegador. Consulte as políticas dos serviços envolvidos para saber como eles tratam dados de navegação.',
+            'O site usa o Vercel Analytics e o Google Analytics, carregado pelo Google Tag Manager, para medir visitas. Os eventos das ferramentas registram identificadores e metadados de uso, sem incluir o conteúdo digitado ou os arquivos. O idioma escolhido fica guardado nos cookies NEXT_LOCALE e LOCALE_REDIRECTED e no armazenamento local do navegador. Consulte as políticas dos serviços envolvidos para saber como eles tratam dados de navegação.',
         },
         {
           title: '4. Publicidade',
           body:
-            'O script e os espaços de anúncio do Google AdSense estão desativados no código atual. Se a publicidade for ativada no futuro, esta política será atualizada antes da ativação.',
+            'O site não exibe anúncios no momento. Se isso mudar, esta página será atualizada antes.',
         },
         {
           title: '5. Direitos do usuário',
@@ -367,7 +369,7 @@ const dictionaries: Record<AppLocale, SiteDictionary> = {
       useToolTitle: 'Use a ferramenta',
       expandTool: 'Expandir ferramenta',
       backToPage: 'Voltar à página',
-      contentTitle: 'Guia rápido e contexto de uso',
+      contentTitle: 'Como funciona',
       faqTitle: 'Perguntas frequentes',
       relatedToolsTitle: 'Outras ferramentas úteis',
       relatedToolsDescription:
@@ -504,7 +506,7 @@ const dictionaries: Record<AppLocale, SiteDictionary> = {
       h1: 'All tools',
       intro: 'Find the right tool by name, task, category, or game.',
       searchLabel: 'Search tools',
-      searchPlaceholder: 'Search: JSON, PDF, QR code',
+      searchPlaceholder: 'Search: video, nickname, GIF, PDF',
       searchButton: 'Search',
       resultsLabel: {
         singular: 'tool found',
@@ -513,7 +515,7 @@ const dictionaries: Record<AppLocale, SiteDictionary> = {
         showing: 'shown of',
       },
       emptyMessage: 'No tools matched this query. Try terms like',
-      emptyHints: ['satoshi', 'json', 'pdf'],
+      emptyHints: ['video', 'json', 'pdf'],
     },
     about: {
       h1: 'About Tools Lucasqc',
@@ -557,12 +559,12 @@ const dictionaries: Record<AppLocale, SiteDictionary> = {
         {
           title: '2. Analytics and preferences',
           body:
-            'The site uses Vercel Analytics for visit metrics. When NEXT_PUBLIC_GTM_ID is configured, it also loads Google Tag Manager, whose tags may process data according to their configuration. Tool events record identifiers and usage metadata, not entered content or files. The language selector stores your preference in the NEXT_LOCALE cookie and browser local storage. See the relevant providers’ policies for details on browsing data.',
+            'The site uses Vercel Analytics and Google Analytics, loaded through Google Tag Manager, to measure visits. Tool events record identifiers and usage metadata, not entered content or files. The language selector stores your preference in the NEXT_LOCALE cookie and browser local storage. See the relevant providers’ policies for details on browsing data.',
         },
         {
           title: '3. Advertising',
           body:
-            'The Google AdSense script and ad spaces are disabled in the current code. If advertising is enabled in the future, this policy will be updated first.',
+            'The site does not show ads right now. If that changes, this page will be updated first.',
         },
         {
           title: '4. User rights',
@@ -621,7 +623,7 @@ const dictionaries: Record<AppLocale, SiteDictionary> = {
       useToolTitle: 'Use this tool',
       expandTool: 'Expand tool',
       backToPage: 'Back to page',
-      contentTitle: 'Quick guide and practical context',
+      contentTitle: 'How it works',
       faqTitle: 'Frequently asked questions',
       relatedToolsTitle: 'Other useful tools',
       relatedToolsDescription:
@@ -758,7 +760,7 @@ const dictionaries: Record<AppLocale, SiteDictionary> = {
       h1: 'Todas las herramientas',
       intro: 'Busca por nombre, tarea, categoría o juego y abre la herramienta adecuada.',
       searchLabel: 'Buscar herramienta',
-      searchPlaceholder: 'Buscar: JSON, boleto, PDF',
+      searchPlaceholder: 'Buscar: video, nombre, sorteo, PDF',
       searchButton: 'Buscar',
       resultsLabel: {
         singular: 'herramienta encontrada',
@@ -767,7 +769,7 @@ const dictionaries: Record<AppLocale, SiteDictionary> = {
         showing: 'mostradas de',
       },
       emptyMessage: 'No se encontraron herramientas para esta búsqueda. Prueba con',
-      emptyHints: ['satoshi', 'json', 'pdf'],
+      emptyHints: ['video', 'json', 'pdf'],
     },
     about: {
       h1: 'Sobre Tools Lucasqc',
@@ -811,12 +813,12 @@ const dictionaries: Record<AppLocale, SiteDictionary> = {
         {
           title: '2. Métricas y preferencias',
           body:
-            'El sitio usa Vercel Analytics para medir visitas. Cuando se configura NEXT_PUBLIC_GTM_ID, también carga Google Tag Manager, cuyas etiquetas pueden tratar datos según su configuración. Los eventos de las herramientas registran identificadores y metadatos de uso, no el contenido ingresado ni los archivos. El selector de idioma guarda tu preferencia en la cookie NEXT_LOCALE y en el almacenamiento local del navegador. Consulta las políticas de los proveedores para conocer cómo tratan los datos de navegación.',
+            'El sitio usa Vercel Analytics y Google Analytics, cargado mediante Google Tag Manager, para medir las visitas. Los eventos de las herramientas registran identificadores y metadatos de uso, no el contenido ingresado ni los archivos. El selector de idioma guarda tu preferencia en la cookie NEXT_LOCALE y en el almacenamiento local del navegador. Consulta las políticas de los proveedores para conocer cómo tratan los datos de navegación.',
         },
         {
           title: '3. Publicidad',
           body:
-            'El script y los espacios de Google AdSense están desactivados en el código actual. Si activamos publicidad en el futuro, actualizaremos esta política antes.',
+            'El sitio no muestra anuncios por ahora. Si eso cambia, esta página se actualizará antes.',
         },
         {
           title: '4. Derechos del usuario',
@@ -876,7 +878,7 @@ const dictionaries: Record<AppLocale, SiteDictionary> = {
       useToolTitle: 'Usa la herramienta',
       expandTool: 'Expandir herramienta',
       backToPage: 'Volver a la página',
-      contentTitle: 'Guía rápida y contexto de uso',
+      contentTitle: 'Cómo funciona',
       faqTitle: 'Preguntas frecuentes',
       relatedToolsTitle: 'Otras herramientas útiles',
       relatedToolsDescription:
@@ -1012,7 +1014,7 @@ const dictionaries: Record<AppLocale, SiteDictionary> = {
       h1: '全部工具',
       intro: '按名称、任务、类别或游戏查找所需工具。',
       searchLabel: '搜索工具',
-      searchPlaceholder: '搜索: JSON、PDF',
+      searchPlaceholder: '搜索：视频、昵称、CS2、PDF',
       searchButton: '搜索',
       resultsLabel: {
         singular: '个工具',
@@ -1021,7 +1023,7 @@ const dictionaries: Record<AppLocale, SiteDictionary> = {
         showing: '项，共',
       },
       emptyMessage: '没有找到匹配的工具,可以试试这些关键词',
-      emptyHints: ['聪', 'json', 'pdf'],
+      emptyHints: ['视频', 'json', 'pdf'],
     },
     about: {
       h1: '关于 Tools Lucasqc',
@@ -1065,12 +1067,12 @@ const dictionaries: Record<AppLocale, SiteDictionary> = {
         {
           title: '2. 统计与偏好设置',
           body:
-            '网站使用 Vercel Analytics 统计访问情况。配置 NEXT_PUBLIC_GTM_ID 后,网站也会加载 Google Tag Manager；其中启用的标签可能按其配置处理数据。工具事件记录工具标识和使用元数据,不包含输入内容或文件。语言选择器会将你的偏好保存在 NEXT_LOCALE Cookie 和浏览器本地存储中。第三方服务如何处理浏览数据,请查看其隐私政策。',
+            '网站使用 Vercel Analytics 和通过 Google Tag Manager 加载的 Google Analytics 统计访问情况。工具事件记录工具标识和使用元数据,不包含输入内容或文件。语言选择器会将你的偏好保存在 NEXT_LOCALE Cookie 和浏览器本地存储中。第三方服务如何处理浏览数据,请查看其隐私政策。',
         },
         {
           title: '3. 广告',
           body:
-            '当前代码已停用 Google AdSense 脚本和广告位。如果将来启用广告,我们会先更新本政策。',
+            '网站目前不展示广告。如有变化，我们会先更新本页。',
         },
         {
           title: '4. 用户权利',
@@ -1127,7 +1129,7 @@ const dictionaries: Record<AppLocale, SiteDictionary> = {
       useToolTitle: '使用该工具',
       expandTool: '展开工具',
       backToPage: '返回页面',
-      contentTitle: '快速指南与实用说明',
+      contentTitle: '使用说明',
       faqTitle: '常见问题',
       relatedToolsTitle: '其他实用工具',
       relatedToolsDescription: '相关链接,帮助你继续完成类似任务,无需重新开始。',
@@ -1149,4 +1151,4 @@ const dictionaries: Record<AppLocale, SiteDictionary> = {
   },
 };
 
-export const getDictionary = (locale: AppLocale): SiteDictionary => dictionaries[locale];
+export const getDictionary = (locale: AppLocale): SiteDictionary => pickLocale(dictionaries, locale);

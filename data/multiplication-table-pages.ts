@@ -1,4 +1,4 @@
-import { localizePath, type AppLocale } from '@/lib/i18n/config';
+import { localizePath, type AppLocale, type Localized, pickLocale, fallsBackToEnglish } from '@/lib/i18n/config';
 import { MAX_TABLE_NUMBER } from '@/lib/multiplication-table-quiz';
 import type { ContentBlock, FaqItem } from '@/types/content';
 
@@ -51,7 +51,7 @@ export const multiplicationTablePages: MultiplicationTablePage[] = Array.from(
   (_, index) => buildPage(index + 1),
 );
 
-const pageMaps: Record<AppLocale, Map<string, MultiplicationTablePage>> = {
+const pageMaps: Localized< Map<string, MultiplicationTablePage>> = {
   'pt-br': new Map(multiplicationTablePages.map((page) => [page.slugPtBr, page])),
   en: new Map(multiplicationTablePages.map((page) => [page.slugEn, page])),
   es: new Map(multiplicationTablePages.map((page) => [page.slugEs, page])),
@@ -75,7 +75,7 @@ export const getMultiplicationTableSlugByLocale = (
   page: MultiplicationTablePage,
   locale: AppLocale,
 ): string => {
-  if (locale === 'en') {
+  if (fallsBackToEnglish(locale)) {
     return page.slugEn;
   }
 
@@ -93,7 +93,7 @@ export const getMultiplicationTablePathByLocale = (
 
 export const getMultiplicationTableLocalePathMap = (
   page: MultiplicationTablePage,
-): Record<AppLocale, string> => ({
+): Localized< string> => ({
   'pt-br': getMultiplicationTablePathByLocale(page, 'pt-br'),
   en: getMultiplicationTablePathByLocale(page, 'en'),
   es: getMultiplicationTablePathByLocale(page, 'es'),
@@ -101,7 +101,7 @@ export const getMultiplicationTableLocalePathMap = (
 });
 
 const buildKeywords = (locale: AppLocale, n: number): string[] => {
-  if (locale === 'en') {
+  if (fallsBackToEnglish(locale)) {
     return [
       `times table ${n}`,
       `${n} times table`,
@@ -131,7 +131,7 @@ const buildKeywords = (locale: AppLocale, n: number): string[] => {
 };
 
 const buildContentBlocks = (locale: AppLocale, n: number): ContentBlock[] => {
-  if (locale === 'en') {
+  if (fallsBackToEnglish(locale)) {
     return [
       {
         title: `The times table of ${n}, from 1x to 12x`,
@@ -239,7 +239,7 @@ const buildContentBlocks = (locale: AppLocale, n: number): ContentBlock[] => {
 };
 
 const buildFaq = (locale: AppLocale, n: number): FaqItem[] => {
-  if (locale === 'en') {
+  if (fallsBackToEnglish(locale)) {
     return [
       {
         question: `What is the times table of ${n}?`,
@@ -302,7 +302,7 @@ const buildFaq = (locale: AppLocale, n: number): FaqItem[] => {
 };
 
 const buildFallbackContent = (locale: AppLocale): LocalizedMultiplicationTableContent => {
-  const fallback = {
+  const fallback = pickLocale({
     'pt-br': {
       title: 'Tabuada com Quiz',
       intro: 'Consulte a tabuada e treine multiplicação.',
@@ -327,7 +327,7 @@ const buildFallbackContent = (locale: AppLocale): LocalizedMultiplicationTableCo
       seoTitle: 'Multiplication Table Quiz',
       seoDescription: 'Look up the times table and practice with a timed quiz.',
     },
-  }[locale];
+  }, locale);
 
   return { ...fallback, keywords: [], contentBlocks: [], faq: [] };
 };
@@ -343,7 +343,7 @@ export const getLocalizedMultiplicationTableContent = (
 
   const keywords = buildKeywords(locale, n);
 
-  if (locale === 'en') {
+  if (fallsBackToEnglish(locale)) {
     return {
       title: `Times Table of ${n} with Quiz`,
       intro: `See the full times table of ${n} from 1x to 12x, then practice it with a timed quiz and printable worksheet.`,
@@ -385,13 +385,13 @@ export const toLocalizedMultiplicationTableLink = (
   slug: getMultiplicationTableSlugByLocale(page, locale),
   path: getMultiplicationTablePathByLocale(page, locale),
   name:
-    locale === 'en'
+    fallsBackToEnglish(locale)
       ? `Times table of ${page.tableNumber}`
       : locale === 'es'
         ? `Tabla del ${page.tableNumber}`
         : `Tabuada do ${page.tableNumber}`,
   description:
-    locale === 'en'
+    fallsBackToEnglish(locale)
       ? `Chart, quiz, and worksheet for the ${page.tableNumber} times table.`
       : locale === 'es'
         ? `Tabla, quiz y hoja de ejercicios de la tabla del ${page.tableNumber}.`

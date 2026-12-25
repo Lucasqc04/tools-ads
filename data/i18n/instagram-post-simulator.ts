@@ -1,4 +1,4 @@
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import type { DemoPostSeed } from '@/lib/instagram-post-simulator/demo';
 
 export type SimulatorCopy = {
@@ -861,7 +861,7 @@ const es: SimulatorCopy = {
   },
 };
 
-const copyByLocale: Record<AppLocale, SimulatorCopy> = {
+const copyByLocale: Localized< SimulatorCopy> = {
   'pt-br': ptBr,
   en,
   es,
@@ -869,4 +869,4 @@ const copyByLocale: Record<AppLocale, SimulatorCopy> = {
   zh: en,
 };
 
-export const getSimulatorCopy = (locale: AppLocale): SimulatorCopy => copyByLocale[locale];
+export const getSimulatorCopy = (locale: AppLocale): SimulatorCopy => pickLocale(copyByLocale, locale);

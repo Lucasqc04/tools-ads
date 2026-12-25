@@ -1,4 +1,4 @@
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import type { ContentBlock, FaqItem } from '@/types/content';
 
 export type UniversalConverterLocaleContent = {
@@ -15,11 +15,11 @@ export type UniversalConverterLocaleContent = {
   faq: FaqItem[];
 };
 
-const contentByLocale: Record<AppLocale, UniversalConverterLocaleContent> = {
+const contentByLocale: Localized< UniversalConverterLocaleContent> = {
   'pt-br': {
-    name: 'Conversor Universal de Texto, Codigos, Hashes, Cifras e Bases',
+    name: 'Conversor Universal de Texto, Códigos, Hashes, Cifras e Bases',
     shortDescription:
-      'Central unica para converter texto, numero, codigo, hash e cifra com validacao, presets, lote, multiplos destinos e processamento local.',
+      'Central única para converter texto, número, código, hash e cifra com validação, presets, lote, múltiplos destinos e processamento local.',
     primaryKeyword: 'conversor universal de texto codigo hash cifras e bases',
     secondaryKeywords: [
       'conversor universal online',
@@ -33,47 +33,47 @@ const contentByLocale: Record<AppLocale, UniversalConverterLocaleContent> = {
       'url encode decode',
     ],
     searchIntent:
-      'Usuarios tecnicos e estudantes que querem converter formatos em uma central unica, com validacao clara e sem instalar software.',
-    seoTitle: 'Conversor Universal de Texto, Codigo, Hash e Cifras Online',
+      'Usuários técnicos e estudantes que querem converter formatos em uma central única, com validação clara e sem instalar software.',
+    seoTitle: 'Conversor Universal de Texto, Código, Hash e Cifras Online',
     seoDescription:
-      'Converta textos, numeros, hashes, cifras classicas e bases numericas em uma central unica, com busca interna, presets e processamento local.',
-    h1: 'Conversor Universal de Texto, Codigo, Hash e Cifras',
+      'Converta textos, números, hashes, cifras clássicas e bases numéricas em uma central única, com busca interna, presets e processamento local.',
+    h1: 'Conversor Universal de Texto, Código, Hash e Cifras',
     intro:
-      'Cole qualquer texto, numero ou codigo, escolha origem e destino, e converta rapidamente entre representacoes tecnicas com feedback claro e botao de copiar.',
+      'Cole qualquer texto, número ou código, escolha origem e destino, e converta rapidamente entre representações técnicas com feedback claro e botão de copiar.',
     contentBlocks: [
       {
-        title: 'Uma central profissional de conversoes tecnicas',
+        title: 'Uma central profissional de conversões técnicas',
         paragraphs: [
-          'O Conversor Universal foi desenhado como um motor de conversao com matriz de combinacoes validas. Isso significa que a ferramenta evita promessas falsas de "tudo para tudo" e apenas habilita fluxos realmente possiveis.',
-          'Voce pode converter texto para binario, hexadecimal, ASCII, Morse, hashes e outras representacoes, alem de trabalhar com bases numericas, cifras classicas e formatos comuns de programacao.',
+          'O Conversor Universal foi desenhado como um motor de conversão com matriz de combinações válidas. Isso significa que a ferramenta evita promessas falsas de "tudo para tudo" e apenas habilita fluxos realmente possíveis.',
+          'Você pode converter texto para binário, hexadecimal, ASCII, Morse, hashes e outras representações, além de trabalhar com bases numéricas, cifras clássicas e formatos comuns de programação.',
         ],
       },
       {
-        title: 'Diferenca entre conversao, codificacao, cifra e hash',
+        title: 'Diferença entre conversão, codificação, cifra e hash',
         paragraphs: [
-          'Conversao muda representacao entre formatos equivalentes, como decimal para hexadecimal. Codificacao organiza dados para transporte, como URL encode e HTML entities. Cifras classicas transformam texto com regras historicas, como Cesar e Vigenere.',
-          'Hash e diferente: algoritmos como SHA-256 e MD5 geram impressao digital unidirecional. Nao existe conversao reversa de hash para texto original, e a interface deixa isso explicito com avisos de irreversibilidade.',
+          'Conversão muda representação entre formatos equivalentes, como decimal para hexadecimal. Codificação organiza dados para transporte, como URL encode e HTML entities. Cifras clássicas transformam texto com regras históricas, como César e Vigenere.',
+          'Hash e diferente: algoritmos como SHA-256 e MD5 geram impressão digital unidirecional. Não existe conversão reversa de hash para texto original, e a interface deixa isso explicito com avisos de irreversibilidade.',
         ],
       },
       {
-        title: 'Presets, multiplos destinos e modo lote',
+        title: 'Presets, múltiplos destinos e modo lote',
         paragraphs: [
-          'Em vez de repetir operacoes manualmente, voce pode aplicar presets como "texto para todos os hashes" ou "numero para todas as bases". A ferramenta mostra blocos separados de resultado, cada um com copiar individual e mensagens de validacao.',
-          'No modo lote, cada linha da entrada vira uma linha de saida. Isso acelera tarefas operacionais em dados de teste, logs, payloads e listas tecnicas.',
+          'Em vez de repetir operações manualmente, você pode aplicar presets como "texto para todos os hashes" ou "número para todas as bases". A ferramenta mostra blocos separados de resultado, cada um com copiar individual e mensagens de validação.',
+          'No modo lote, cada linha da entrada vira uma linha de saída. Isso acelera tarefas operacionais em dados de teste, logs, payloads e listas técnicas.',
         ],
       },
       {
-        title: 'Deteccao de entrada e pipeline em etapas',
+        title: 'Detecção de entrada e pipeline em etapas',
         paragraphs: [
-          'A central tenta identificar padroes como binario, hexadecimal, Morse, URL encoded e hash-like para sugerir conversoes sem alterar seu input automaticamente.',
-          'Para fluxos avancados, o modo pipeline permite encadear etapas e ver resultados intermediarios. Exemplo: texto -> hexadecimal -> decode ou URL encoded -> texto -> slug.',
+          'A central tenta identificar padrões como binário, hexadecimal, Morse, URL encoded e hash-like para sugerir conversões sem alterar seu input automaticamente.',
+          'Para fluxos avançados, o modo pipeline permite encadear etapas e ver resultados intermediários. Exemplo: texto -> hexadecimal -> decode ou URL encoded -> texto -> slug.',
         ],
       },
       {
         title: 'Privacidade, limites e boas praticas',
         paragraphs: [
-          'Sempre que o algoritmo permite, o processamento acontece localmente no navegador. Isso reduz dependencia de backend e aumenta confianca em tarefas de depuracao rapida.',
-          'Algumas cifras desta ferramenta sao educativas e nao devem ser tratadas como seguranca moderna. Para fluxos especializados, voce tambem encontra links para ferramentas dedicadas ja existentes no projeto.',
+          'Sempre que o algoritmo permite, o processamento acontece localmente no navegador. Isso reduz dependência de backend e aumenta confiança em tarefas de depuração rápida.',
+          'Algumas cifras desta ferramenta são educativas e não devem ser tratadas como segurança moderna. Para fluxos especializados, você também encontra links para ferramentas dedicadas já existentes no projeto.',
         ],
       },
     ],
@@ -81,22 +81,22 @@ const contentByLocale: Record<AppLocale, UniversalConverterLocaleContent> = {
       {
         question: 'Essa ferramenta envia meu texto para o servidor?',
         answer:
-          'Sempre que possivel o processamento e local no navegador. Isso e indicado no proprio fluxo da ferramenta.',
+          'Sempre que possível o processamento e local no navegador. Isso é indicado no próprio fluxo da ferramenta.',
       },
       {
         question: 'Posso converter qualquer formato para qualquer outro?',
         answer:
-          'Nao. A central usa uma matriz de conversoes validas e bloqueia combinacoes impossiveis para evitar resultados falsos.',
+          'Não. A central usa uma matriz de conversões validas e bloqueia combinações impossíveis para evitar resultados falsos.',
       },
       {
-        question: 'Por que nao da para converter SHA-256 de volta para texto?',
+        question: 'Por que não da para converter SHA-256 de volta para texto?',
         answer:
-          'Porque hash e unidirecional. SHA-256, MD5 e similares geram resumo criptografico e nao possuem reversao direta.',
+          'Porque hash e unidirecional. SHA-256, MD5 e similares geram resumo criptográfico e não possuem reversão direta.',
       },
       {
-        question: 'Qual a diferenca entre hash, cifra e codificacao?',
+        question: 'Qual a diferença entre hash, cifra e codificação?',
         answer:
-          'Hash gera assinatura irreversivel, cifra transforma texto com chave/regra e codificacao adapta dados para transporte/representacao.',
+          'Hash gera assinatura irreversível, cifra transforma texto com chave/regra e codificação adapta dados para transporte/representacao.',
       },
       {
         question: 'A ferramenta funciona no celular?',
@@ -175,9 +175,9 @@ const contentByLocale: Record<AppLocale, UniversalConverterLocaleContent> = {
     ],
   },
   es: {
-    name: 'Conversor Universal de Texto, Codigos, Hashes, Cifras y Bases',
+    name: 'Conversor Universal de Texto, Códigos, Hashes, Cifras y Bases',
     shortDescription:
-      'Central unica para convertir texto, numeros, hashes, cifras y formatos tecnicos con validacion, presets y modo lote.',
+      'Central única para convertir texto, números, hashes, cifras y formatos técnicos con validación, presets y modo lote.',
     primaryKeyword: 'conversor universal texto codigo hash cifras bases',
     secondaryKeywords: [
       'conversor universal online',
@@ -191,25 +191,25 @@ const contentByLocale: Record<AppLocale, UniversalConverterLocaleContent> = {
       'url encode decode',
     ],
     searchIntent:
-      'Usuarios tecnicos y estudiantes que necesitan conversiones validas en una sola herramienta con retroalimentacion clara.',
-    seoTitle: 'Conversor Universal de Texto, Codigo, Hash y Cifras Online',
+      'Usuarios técnicos y estudiantes que necesitan conversiones validas en una sola herramienta con retroalimentación clara.',
+    seoTitle: 'Conversor Universal de Texto, Código, Hash y Cifras Online',
     seoDescription:
-      'Convierte texto, numeros, hashes, cifras clasicas y bases numericas en una central unica con busqueda, presets y procesamiento local.',
-    h1: 'Conversor Universal de Texto, Codigo, Hash y Cifras',
+      'Convierte texto, números, hashes, cifras clásicas y bases numéricas en una central única con búsqueda, presets y procesamiento local.',
+    h1: 'Conversor Universal de Texto, Código, Hash y Cifras',
     intro:
-      'Pega cualquier texto, numero o codigo, elige origen y destino, y convierte rapido con validacion clara y boton copiar.',
+      'Pega cualquier texto, número o código, elige origen y destino, y convierte rápido con validación clara y botón copiar.',
     contentBlocks: [
       {
         title: 'Una central profesional de conversiones',
         paragraphs: [
-          'Esta herramienta usa una matriz de conversiones validas para evitar combinaciones imposibles. Solo muestra rutas tecnicamente correctas.',
-          'Puedes convertir texto, bases numericas, hashes, cifras clasicas y formatos de programacion en una sola interfaz.',
+          'Esta herramienta usa una matriz de conversiones validas para evitar combinaciones imposibles. Solo muestra rutas técnicamente correctas.',
+          'Puedes convertir texto, bases numéricas, hashes, cifras clásicas y formatos de programación en una sola interfaz.',
         ],
       },
       {
         title: 'Diferencias clave entre formatos',
         paragraphs: [
-          'Convertir no es lo mismo que codificar. Tampoco es lo mismo que cifrar o hashear. Cada categoria tiene objetivos distintos.',
+          'Convertir no es lo mismo que codificar. Tampoco es lo mismo que cifrar o hashear. Cada categoría tiene objetivos distintos.',
           'Hashes como SHA-256 y MD5 son unidireccionales y no se revierten a texto original.',
         ],
       },
@@ -217,13 +217,13 @@ const contentByLocale: Record<AppLocale, UniversalConverterLocaleContent> = {
         title: 'Presets, multiples salidas y lote',
         paragraphs: [
           'Con presets puedes generar varias salidas de una vez, por ejemplo todos los hashes.',
-          'El modo lote convierte linea por linea para flujos repetitivos y tareas operativas.',
+          'El modo lote convierte línea por línea para flujos repetitivos y tareas operativas.',
         ],
       },
       {
-        title: 'Deteccion y pipeline',
+        title: 'Detección y pipeline',
         paragraphs: [
-          'La deteccion sugiere formatos probables como binario, hexadecimal, Morse y URL encoded.',
+          'La detección sugiere formatos probables como binario, hexadecimal, Morse y URL encoded.',
           'El modo pipeline permite encadenar pasos y revisar salidas intermedias para conversiones complejas.',
         ],
       },
@@ -236,11 +236,11 @@ const contentByLocale: Record<AppLocale, UniversalConverterLocaleContent> = {
       },
     ],
     faq: [
-      { question: 'Se envia mi texto al servidor?', answer: 'No por defecto. El procesamiento principal es local cuando aplica.' },
+      { question: '¿Se envía mi texto al servidor?', answer: 'No por defecto. El procesamiento principal es local cuando aplica.' },
       { question: 'Puedo convertir cualquier formato a cualquier formato?', answer: 'No. Solo combinaciones validas en la matriz.' },
       { question: 'Por que no puedo revertir SHA-256?', answer: 'Porque es hash unidireccional.' },
-      { question: 'Puedo convertir varias lineas?', answer: 'Si. El modo lote convierte una linea por resultado.' },
-      { question: 'Funciona en celular?', answer: 'Si. La interfaz es responsiva y mobile-first.' },
+      { question: 'Puedo convertir varias lineas?', answer: 'Sí. El modo lote convierte una línea por resultado.' },
+      { question: 'Funciona en celular?', answer: 'Sí. La interfaz es responsiva y mobile-first.' },
     ],
   },
   zh: {
@@ -316,7 +316,7 @@ const contentByLocale: Record<AppLocale, UniversalConverterLocaleContent> = {
 
 export const getUniversalConverterContent = (
   locale: AppLocale,
-): UniversalConverterLocaleContent => contentByLocale[locale] ?? contentByLocale['pt-br'];
+): UniversalConverterLocaleContent => pickLocale(contentByLocale, locale) ?? contentByLocale['pt-br'];
 
 export const universalConverterIntro = contentByLocale['pt-br'].intro;
 export const universalConverterContentBlocks = contentByLocale['pt-br'].contentBlocks;

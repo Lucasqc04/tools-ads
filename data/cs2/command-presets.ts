@@ -52,9 +52,9 @@ export const cs2CommandPresets: Cs2CommandPreset[] = [
           'Quick local-practice setup with long rounds, high money, grenade access, and fast restart flow.',
       },
       es: {
-        title: 'Practica basica',
+        title: 'Practica básica',
         description:
-          'Preset rapido para practica local con rondas largas, dinero alto y flujo de repeticion.',
+          'Preset rápido para práctica local con rondas largas, dinero alto y flujo de repetición.',
       },
       zh: {
         title: '基础训练',
@@ -105,7 +105,7 @@ export const cs2CommandPresets: Cs2CommandPreset[] = [
       es: {
         title: 'Practica de granadas',
         description:
-          'Preset para lineups con trayectoria, impactos, rethrow y noclip para repetir mas rapido.',
+          'Preset para lineups con trayectoria, impactos, rethrow y noclip para repetir más rápido.',
       },
       zh: {
         title: '投掷物训练',
@@ -176,7 +176,7 @@ export const cs2CommandPresets: Cs2CommandPreset[] = [
       es: {
         title: 'Practica de spray',
         description:
-          'Muestra impactos de bala con municion infinita para mejorar control de recoil.',
+          'Muestra impactos de bala con munición infinita para mejorar control de recoil.',
       },
       zh: {
         title: '压枪训练',
@@ -248,7 +248,7 @@ export const cs2CommandPresets: Cs2CommandPreset[] = [
       es: {
         title: 'Reglas para scrim privada',
         description:
-          'Ajusta overtime, dinero de prorroga, limite de rondas y tiempos muertos en un servidor que controlas.',
+          'Ajusta overtime, dinero de prorroga, límite de rondas y tiempos muertos en un servidor que controlas.',
       },
       zh: {
         title: '私人训练赛规则',
@@ -282,7 +282,7 @@ export const cs2CommandPresets: Cs2CommandPreset[] = [
       es: {
         title: 'Radar competitivo',
         description:
-          'Preset de radar para lectura rapida de posiciones en partidas oficiales.',
+          'Preset de radar para lectura rápida de posiciones en partidas oficiales.',
       },
       zh: {
         title: '竞技雷达',
@@ -347,9 +347,9 @@ export const cs2CommandPresets: Cs2CommandPreset[] = [
           'Preset to tune FPS caps and basic telemetry without promising fixed performance gains.',
       },
       es: {
-        title: 'FPS y telemetria',
+        title: 'FPS y telemetría',
         description:
-          'Preset para ajustar limite de FPS y telemetria basica sin prometer mejora fija.',
+          'Preset para ajustar límite de FPS y telemetría básica sin prometer mejora fija.',
       },
       zh: {
         title: 'FPS 与遥测',
@@ -429,9 +429,9 @@ export const cs2CommandPresets: Cs2CommandPreset[] = [
           'One-action shortcuts for ping, clutch mode, hand switching, and utility. Change keys before copying so you do not overwrite your layout.',
       },
       es: {
-        title: 'Binds seguros de comunicacion y utilitarios',
+        title: 'Binds seguros de comunicación y utilitarios',
         description:
-          'Atajos de una sola accion para ping, clutch, mano y granadas. Cambia las teclas antes de copiar para no sobrescribir tu layout.',
+          'Atajos de una sola acción para ping, clutch, mano y granadas. Cambia las teclas antes de copiar para no sobrescribir tu layout.',
       },
       zh: {
         title: '安全的沟通与道具绑定',

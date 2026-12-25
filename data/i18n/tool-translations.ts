@@ -1,4 +1,5 @@
 import type { ContentBlock, FaqItem } from '@/types/content';
+import { frToolTranslations as frTranslations } from '@/data/i18n/fr/tool-translations';
 import type { AppLocale } from '@/lib/i18n/config';
 import { newMediaTranslations } from '@/data/i18n/media-tool-translations';
 
@@ -1035,28 +1036,28 @@ const enTranslations: Record<ToolId, ToolTranslation> = {
       'Players and social users who want to copy and test hidden Unicode patterns for Fortnite display names, game nicknames, and profiles.',
     seoTitle: 'Invisible Character for Fortnite and Games | Copy and Paste',
     seoDescription:
-      'Copy invisible character for Fortnite, generate 20 nickname variants, inspect Unicode codes, and remove hidden characters from pasted text.',
+      'Copy an invisible character with one tap for Fortnite, Discord, Roblox, and more. 20 options to try, a nickname builder, and a detector. Free.',
     h1: 'Invisible Character for Fortnite, Free Fire, COD, and Discord',
     intro:
-      'Generate and copy invisible names with platform recommendations, 20 ready-to-test variants, Unicode matrix, detector, and remover.',
+      'Copy an invisible character with one tap and paste it into Fortnite, Free Fire, Discord, and more. If a game rejects it, there are 20 options to try.',
     contentBlocks: [
       {
-        title: 'Fortnite-focused invisible name workflow',
+        title: 'How to use an invisible character in Fortnite and other games',
         paragraphs: [
-          'This tool is built for searches like invisible character Fortnite, blank Fortnite name, invisible username, and hidden Unicode copy paste. Choose Fortnite or another platform, copy the recommended sequence, then test alternate positions around a base nickname.',
-          'Because validators change over time, the tool avoids promising one permanent character. Instead, it provides combinations with Hangul Filler, Braille Blank, and zero-width characters so you can test multiple options quickly.',
+          'Choose your game or social app and tap copy, then paste into the name field. To combine it with a nickname, type the name and choose where the invisible part goes: before, after, in the middle, on both sides, or on its own.',
+          'Games change their name filters, so no single character works forever. The list includes combinations with Hangul Filler, Braille Blank, and zero-width characters, so you can move to another option quickly.',
         ],
       },
       {
-        title: '20 nickname variants and Unicode matrix',
+        title: 'The 20 options to copy',
         paragraphs: [
-          'Type a base nickname and generate variants with the invisible sequence before the name, after the name, between letters or words, around the name, or as an invisible-only output.',
-          'The Unicode matrix lists individual characters such as U+3164, U+2800, U+200B, U+200C, U+200D, U+2060, and U+FEFF so you can copy a single code point or load it into the generator.',
+          'There are 7 combinations and 13 single characters. The one recommended for your platform comes first. If it is rejected, tap another: it is copied right away and also applied to your nickname.',
+          'Single characters include U+3164, U+2800, U+200B, U+200C, U+200D, U+2060, and U+FEFF. Each option shows its Unicode code.',
         ],
         list: [
           'Copy one invisible character for quick tests.',
-          'Generate 20 ready-to-copy nickname variants.',
-          'Switch Unicode combinations when one option is blocked.',
+          'Copy another of the 20 options when the first one fails.',
+          'Place the invisible part before, after, or inside a nickname.',
           'Inspect and remove hidden characters from pasted text.',
         ],
       },
@@ -1072,12 +1073,12 @@ const enTranslations: Record<ToolId, ToolTranslation> = {
       {
         question: 'Which invisible character works best for Fortnite?',
         answer:
-          'There is no fixed guarantee, but zero-width combinations, Hangul Filler (U+3164), and Braille Blank (U+2800) are good first options. Test the 2 to 4-character variants.',
+          'There is no fixed guarantee, but zero-width combinations, Hangul Filler (U+3164), and Braille Blank (U+2800) are good first options. Test the 2 to 4-character combinations.',
       },
       {
-        question: 'Can I generate many invisible nickname variants?',
+        question: 'The first character was rejected. What now?',
         answer:
-          'Yes. Enter a base nickname and copy variants with the invisible sequence before, after, between letters or words, around the name, or by itself.',
+          'Tap another option in the list, which copies it right away, or change where the invisible part sits in your nickname. Combinations of 2 to 4 characters are a good next try.',
       },
       {
         question: 'Can I detect and remove hidden characters?',
@@ -2496,7 +2497,7 @@ const esTranslations: Record<ToolId, ToolTranslation> = {
           'Sí. Puedes copiar o exportar en texto, JSON, CSV y SQL INSERT.',
       },
       {
-        question: '¿Puedo forzar dominios como gmail.com o hotmail.com?',
+        question: '¿Puedo forzar domínios como gmail.com o hotmail.com?',
         answer:
           'Sí. Puedes elegir dominio fijo o modo aleatorio entre proveedores populares.',
       },
@@ -2670,7 +2671,7 @@ const esTranslations: Record<ToolId, ToolTranslation> = {
   'bitcoin-wallet': {
     name: 'Wallet Bitcoin para Testnet y Mainnet',
     shortDescription:
-      'Genera wallet, importa seed o WIF, consulta saldo y UTXOs, y envia BTC en testnet o mainnet con firma local.',
+      'Genera wallet, importa seed o WIF, consulta saldo y UTXOs, y envía BTC en testnet o mainnet con firma local.',
     primaryKeyword: 'wallet bitcoin testnet y mainnet',
     secondaryKeywords: [
       'generar wallet bitcoin online',
@@ -2688,37 +2689,37 @@ const esTranslations: Record<ToolId, ToolTranslation> = {
       'Usuarios y desarrolladores que necesitan crear o importar wallet Bitcoin y enviar transacciones desde el navegador.',
     seoTitle: 'Wallet Bitcoin (Testnet/Mainnet) | Generar, Importar y Enviar BTC',
     seoDescription:
-      'Crea wallet Bitcoin con seed BIP39, importa WIF, revisa saldo y UTXOs, y envia BTC con firma local y broadcast por mempool API.',
-    h1: 'Wallet Bitcoin para Testnet y Mainnet con Envio Local de BTC',
+      'Crea wallet Bitcoin con seed BIP39, importa WIF, revisa saldo y UTXOs, y envía BTC con firma local y broadcast por mempool API.',
+    h1: 'Wallet Bitcoin para Testnet y Mainnet con Envío Local de BTC',
     intro:
-      'Genera o importa wallet Bitcoin, revisa UTXOs y envia BTC en navegador con flujo BIP39/BIP84 y firma local.',
+      'Genera o importa wallet Bitcoin, revisa UTXOs y envía BTC en navegador con flujo BIP39/BIP84 y firma local.',
     contentBlocks: [
       {
         title: 'Flujo client-side con BIP39 y BIP84',
         paragraphs: [
-          'La herramienta genera mnemonic BIP39 y deriva direccion SegWit nativa (BIP84) localmente en el navegador.',
-          'Tambien puedes importar una wallet existente usando seed phrase o private key en formato WIF.',
+          'La herramienta genera mnemonic BIP39 y deriva dirección SegWit nativa (BIP84) localmente en el navegador.',
+          'También puedes importar una wallet existente usando seed phrase o private key en formato WIF.',
         ],
       },
       {
-        title: 'Consulta de saldo/UTXOs y envio con firma local',
+        title: 'Consulta de saldo/UTXOs y envío con firma local',
         paragraphs: [
-          'La pagina consulta saldo y UTXOs por endpoints publicos de mempool API. El envio selecciona inputs y firma transaccion localmente.',
-          'Despues de firmar, solo se envia el hex final al endpoint de broadcast.',
+          'La página consulta saldo y UTXOs por endpoints públicos de mempool API. El envío selecciona inputs y firma transacción localmente.',
+          'Después de firmar, solo se envía el hex final al endpoint de broadcast.',
         ],
         list: [
-          'Generar wallet con mnemonic BIP39 en ingles.',
+          'Generar wallet con mnemonic BIP39 en inglés.',
           'Importar wallet por seed o WIF.',
           'Consultar saldo confirmado y no confirmado.',
           'Inspeccionar UTXOs antes de gastar.',
-          'Definir fee rate y enviar transaccion.',
+          'Definir fee rate y enviar transacción.',
         ],
       },
       {
-        title: 'Seguridad y limites practicos',
+        title: 'Seguridad y limites prácticos',
         paragraphs: [
           'No hay custodia en servidor por defecto, pero el entorno del navegador puede tener riesgos (malware o extensiones maliciosas).',
-          'Usa testnet para pruebas y montos pequenos. Para fondos relevantes, prefiere wallet dedicada o hardware wallet.',
+          'Usa testnet para pruebas y montos pequeños. Para fondos relevantes, prefiere wallet dedicada o hardware wallet.',
         ],
       },
     ],
@@ -2726,17 +2727,17 @@ const esTranslations: Record<ToolId, ToolTranslation> = {
       {
         question: '¿Soporta testnet y mainnet?',
         answer:
-          'Si. Puedes cambiar red en la interfaz, con testnet como opcion recomendada por defecto.',
+          'Sí. Puedes cambiar red en la interfaz, con testnet como opción recomendada por defecto.',
       },
       {
         question: '¿Puedo importar seed phrase y WIF?',
         answer:
-          'Si. Se admite importacion por mnemonic BIP39 en ingles y por private key WIF.',
+          'Sí. Se admite importación por mnemonic BIP39 en inglés y por private key WIF.',
       },
       {
-        question: '¿Como funciona el envio sin backend custodial?',
+        question: '¿Cómo funciona el envío sin backend custodial?',
         answer:
-          'La transaccion se construye y firma localmente. Solo se usan endpoints publicos para UTXOs y broadcast.',
+          'La transacción se construye y firma localmente. Solo se usan endpoints públicos para UTXOs y broadcast.',
       },
       {
         question: '¿La seed y la WIF se suben al servidor?',
@@ -2908,7 +2909,7 @@ const esTranslations: Record<ToolId, ToolTranslation> = {
   'html-viewer': {
     name: 'Editor HTML con Vista Previa y Consola',
     shortDescription:
-      'Edita HTML, CSS y JavaScript con CodeMirror, preview sandbox, consola capturada, templates, importacion de archivos y exportacion .html.',
+      'Edita HTML, CSS y JavaScript con CodeMirror, preview sandbox, consola capturada, templates, importación de archivos y exportación .html.',
     primaryKeyword: 'html viewer online gratis',
     secondaryKeywords: [
       'preview html css js',
@@ -2921,10 +2922,10 @@ const esTranslations: Record<ToolId, ToolTranslation> = {
       'html preview pantalla completa',
     ],
     searchIntent:
-      'Desarrolladores y creadores que necesitan un editor HTML rapido con preview, consola, CSS/JS, gratis y sin registro.',
+      'Desarrolladores y creadores que necesitan un editor HTML rápido con preview, consola, CSS/JS, gratis y sin registro.',
     seoTitle: 'Editor HTML Online Gratis | CSS, JS, Consola y Preview',
     seoDescription:
-      'Edita HTML, CSS y JavaScript online con CodeMirror, preview sandbox, logs de consola, templates, archivos y exportacion .html.',
+      'Edita HTML, CSS y JavaScript online con CodeMirror, preview sandbox, logs de consola, templates, archivos y exportación .html.',
     h1: 'Editor HTML Gratis con CSS, JS, Preview y Consola',
     intro:
       'Herramienta dedicada para escribir, previsualizar, depurar y exportar HTML con estilos y scripts usando procesamiento local.',
@@ -2932,7 +2933,7 @@ const esTranslations: Record<ToolId, ToolTranslation> = {
       {
         title: 'Editor CodeMirror con preview real',
         paragraphs: [
-          'Esta pagina ya no es solo un visor basico. Es un playground HTML con abas CodeMirror para HTML, CSS y JavaScript, resaltado de sintaxis, numeros de linea, gutter de lint y preview en iframe sandbox.',
+          'Esta página ya no es solo un visor básico. Es un playground HTML con abas CodeMirror para HTML, CSS y JavaScript, resaltado de sintaxis, números de línea, gutter de lint y preview en iframe sandbox.',
           'El flujo sirve para desarrolladores, creadores y estudiantes que necesitan probar snippets, componentes, landing sections, formularios, tablas o emails HTML sin abrir una IDE completa.',
         ],
       },
@@ -2940,7 +2941,7 @@ const esTranslations: Record<ToolId, ToolTranslation> = {
         title: 'Consola capturada, chequeos simples y templates',
         paragraphs: [
           'La consola captura console.log, console.warn, console.error, errores runtime y promises rechazadas desde el preview. Esto ayuda a ver si el snippet realmente se ejecuto.',
-          'La herramienta tambien incluye chequeos simples para tags HTML posiblemente abiertos, llaves CSS y sintaxis JavaScript. Los templates rapidos cubren componente inicial, landing, email HTML, formulario y tabla.',
+          'La herramienta también incluye chequeos simples para tags HTML posiblemente abiertos, llaves CSS y sintaxis JavaScript. Los templates rápidos cubren componente inicial, landing, email HTML, formulario y tabla.',
         ],
         list: [
           'Editar HTML, CSS y JS en abas dedicadas.',
@@ -2950,17 +2951,17 @@ const esTranslations: Record<ToolId, ToolTranslation> = {
         ],
       },
       {
-        title: 'Archivos, preview responsivo y exportacion',
+        title: 'Archivos, preview responsivo y exportación',
         paragraphs: [
-          'Si tu codigo esta dividido en archivos, importa .html, .css y .js para poblar el editor. El HTML seleccionado se renderiza con CSS y JavaScript combinados.',
-          'Los anchos desktop, tablet y mobile ayudan a revisar responsividad. Puedes copiar el documento final, descargar un .html completo, abrir en nueva pestana o usar pantalla completa.',
+          'Si tu código esta dividido en archivos, importa .html, .css y .js para poblar el editor. El HTML seleccionado se renderiza con CSS y JavaScript combinados.',
+          'Los anchos desktop, tablet y mobile ayudan a revisar responsividad. Puedes copiar el documento final, descargar un .html completo, abrir en nueva pestaña o usar pantalla completa.',
         ],
       },
       {
-        title: 'Seguridad y limites practicos',
+        title: 'Seguridad y limites prácticos',
         paragraphs: [
-          'Los scripts se ejecutan dentro del iframe con sandbox. Usa codigo confiable cuando pruebes snippets externos.',
-          'Para escenarios grandes, abrir en nueva pestana mejora espacio de trabajo y lectura.',
+          'Los scripts se ejecutan dentro del iframe con sandbox. Usa código confiable cuando pruebes snippets externos.',
+          'Para escenarios grandes, abrir en nueva pestaña mejora espacio de trabajo y lectura.',
         ],
       },
     ],
@@ -2968,27 +2969,27 @@ const esTranslations: Record<ToolId, ToolTranslation> = {
       {
         question: '¿Este visor HTML ejecuta JavaScript?',
         answer:
-          'Si. El preview ejecuta scripts dentro del sandbox y envia logs, warnings, errores runtime y promises rechazadas a la consola.',
+          'Sí. El preview ejecuta scripts dentro del sandbox y envía logs, warnings, errores runtime y promises rechazadas a la consola.',
       },
       {
-        question: '¿El editor tiene resaltado y numeros de linea?',
+        question: '¿El editor tiene resaltado y números de línea?',
         answer:
-          'Si. Usa CodeMirror para editar HTML, CSS y JavaScript con numeros de linea, resaltado y gutter de chequeo.',
+          'Sí. Usa CodeMirror para editar HTML, CSS y JavaScript con números de línea, resaltado y gutter de chequeo.',
       },
       {
         question: '¿Puedo subir archivos separados de HTML, CSS y JS?',
         answer:
-          'Si. Puedes importar multiples .html, .css y .js, elegir el HTML principal y seguir editando en el playground.',
+          'Sí. Puedes importar multiples .html, .css y .js, elegir el HTML principal y seguir editando en el playground.',
       },
       {
         question: '¿Puedo exportar el HTML final?',
         answer:
-          'Si. Puedes copiar el documento generado o descargar un .html completo con CSS y JavaScript inyectados.',
+          'Sí. Puedes copiar el documento generado o descargar un .html completo con CSS y JavaScript inyectados.',
       },
       {
-        question: '¿Se sube mi codigo a un servidor?',
+        question: '¿Se sube mi código a un servidor?',
         answer:
-          'No por defecto. La edicion y el renderizado ocurren localmente en tu navegador.',
+          'No por defecto. La edición y el renderizado ocurren localmente en tu navegador.',
       },
     ],
   },
@@ -3009,26 +3010,26 @@ const esTranslations: Record<ToolId, ToolTranslation> = {
       'editor markdown pantalla completa',
     ],
     searchIntent:
-      'Desarrolladores, equipos de documentacion y creadores que necesitan editar markdown con preview inmediato y exportacion flexible sin instalar software.',
+      'Desarrolladores, equipos de documentación y creadores que necesitan editar markdown con preview inmediato y exportación flexible sin instalar software.',
     seoTitle: 'Editor Markdown Online Gratis | Preview, Carga .md y Exportar PDF/PNG',
     seoDescription:
-      'Abre y edita Markdown con vista previa en tiempo real, modo pantalla completa y exportacion en MD, HTML, PNG y PDF.',
+      'Abre y edita Markdown con vista previa en tiempo real, modo pantalla completa y exportación en MD, HTML, PNG y PDF.',
     h1: 'Visualizador y Editor de Markdown Online con Preview en Tiempo Real',
     intro:
-      'Espacio de trabajo para escribir y revisar documentacion tecnica, README y notas con procesamiento local en navegador.',
+      'Espacio de trabajo para escribir y revisar documentación técnica, README y notas con procesamiento local en navegador.',
     contentBlocks: [
       {
         title: 'Flujo completo de markdown en una sola interfaz',
         paragraphs: [
-          'La herramienta combina edicion de Markdown y preview estilizado en el mismo espacio para que puedas revisar estructura y legibilidad al instante.',
-          'Incluye soporte para titulos, citas, listas, checklist, enlaces, imagenes, tablas y bloques de codigo, cubriendo escenarios comunes de documentacion.',
+          'La herramienta combina edición de Markdown y preview estilizado en el mismo espacio para que puedas revisar estructura y legibilidad al instante.',
+          'Incluye soporte para títulos, citas, listas, checklist, enlaces, imágenes, tablas y bloques de código, cubriendo escenarios comunes de documentación.',
         ],
       },
       {
         title: 'Carga archivos .md existentes y acelera la escritura con atajos',
         paragraphs: [
           'Si ya tienes un archivo markdown, puedes subirlo y seguir editando sin perder formato ni contexto.',
-          'La barra de acciones permite insertar sintaxis frecuente rapidamente: H1/H2/H3, listas, enlaces, imagenes, tablas y bloques de codigo.',
+          'La barra de acciones permite insertar sintaxis frecuente rápidamente: H1/H2/H3, listas, enlaces, imágenes, tablas y bloques de código.',
         ],
         list: [
           'Cargar archivos .md o .markdown.',
@@ -3038,10 +3039,10 @@ const esTranslations: Record<ToolId, ToolTranslation> = {
         ],
       },
       {
-        title: 'Exportacion flexible y limites practicos de rendimiento',
+        title: 'Exportación flexible y limites prácticos de rendimiento',
         paragraphs: [
-          'Cuando terminas la revision, puedes exportar en el formato ideal para cada uso: MD para versionado, HTML para web, PNG para compartir visualmente y PDF para envio.',
-          'Documentos muy largos con imagenes externas pueden demandar mas memoria en exportaciones PNG/PDF. En esos casos conviene exportar por secciones.',
+          'Cuando terminas la revisión, puedes exportar en el formato ideal para cada uso: MD para versionado, HTML para web, PNG para compartir visualmente y PDF para envío.',
+          'Documentos muy largos con imágenes externas pueden demandar más memoria en exportaciones PNG/PDF. En esos casos conviene exportar por secciones.',
         ],
       },
     ],
@@ -3049,27 +3050,27 @@ const esTranslations: Record<ToolId, ToolTranslation> = {
       {
         question: '¿Puedo abrir un archivo markdown existente?',
         answer:
-          'Si. Puedes cargar archivos .md o .markdown y continuar la edicion con preview en tiempo real.',
+          'Sí. Puedes cargar archivos .md o .markdown y continuar la edición con preview en tiempo real.',
       },
       {
-        question: '¿Tiene modo de edicion en pantalla completa?',
+        question: '¿Tiene modo de edición en pantalla completa?',
         answer:
-          'Si. El modo foco usa pantalla completa y mantiene editor y preview lado a lado en pantallas amplias.',
+          'Sí. El modo foco usa pantalla completa y mantiene editor y preview lado a lado en pantallas amplias.',
       },
       {
-        question: '¿Que formatos de exportacion soporta?',
+        question: '¿Qué formatos de exportación soporta?',
         answer:
           'Puedes exportar en Markdown (.md), HTML (.html), imagen PNG y PDF.',
       },
       {
-        question: '¿El contenido se envia a servidor?',
+        question: '¿El contenido se envía a servidor?',
         answer:
-          'No por defecto. Edicion, renderizado y exportacion se ejecutan localmente en tu navegador.',
+          'No por defecto. Edición, renderizado y exportación se ejecutan localmente en tu navegador.',
       },
       {
         question: '¿Funciona en celular?',
         answer:
-          'Si. La interfaz es responsive y adapta el layout para pantallas pequenas.',
+          'Sí. La interfaz es responsive y adapta el layout para pantallas pequeñas.',
       },
     ],
   },
@@ -3136,7 +3137,7 @@ const esTranslations: Record<ToolId, ToolTranslation> = {
   'csv-viewer': {
     name: 'Visualizador y Convertidor de CSV',
     shortDescription:
-      'Pega CSV o sube archivo para ver tabla, detectar separador automaticamente, cambiar delimitador y exportar a XLSX gratis.',
+      'Pega CSV o sube archivo para ver tabla, detectar separador automáticamente, cambiar delimitador y exportar a XLSX gratis.',
     primaryKeyword: 'visualizador csv online',
     secondaryKeywords: [
       'csv a xlsx',
@@ -3149,16 +3150,16 @@ const esTranslations: Record<ToolId, ToolTranslation> = {
       'herramienta csv sin registro',
     ],
     searchIntent:
-      'Usuarios y desarrolladores que necesitan abrir CSV como tabla, ajustar separadores y exportar en XLSX de forma rapida.',
+      'Usuarios y desarrolladores que necesitan abrir CSV como tabla, ajustar separadores y exportar en XLSX de forma rápida.',
     seoTitle: 'Visualizador CSV Online | Detectar Separador y Exportar XLSX',
     seoDescription:
-      'Pega o sube CSV para ver tabla, detectar delimitador automaticamente, cambiar separador y exportar en XLSX. Gratis, sin registro y sin login.',
-    h1: 'Visualizador CSV Online con Deteccion Inteligente de Separador y Exportacion XLSX',
+      'Pega o sube CSV para ver tabla, detectar delimitador automáticamente, cambiar separador y exportar en XLSX. Gratis, sin registro y sin login.',
+    h1: 'Visualizador CSV Online con Detección Inteligente de Separador y Exportación XLSX',
     intro:
       'Abre CSV desde texto pegado o archivo, revisa datos en tabla, ajusta delimitadores y exporta a XLSX en segundos.',
     contentBlocks: [
       {
-        title: 'Deteccion inteligente de separadores CSV',
+        title: 'Detección inteligente de separadores CSV',
         paragraphs: [
           'Muchos sistemas exportan CSV con separadores distintos, como coma, punto y coma, tab o barra vertical. Esta herramienta detecta el separador probable para acelerar la apertura.',
           'Si el resultado detectado no coincide con tu archivo, puedes elegir manualmente otro separador y la tabla se recalcula al instante.',
@@ -3168,51 +3169,51 @@ const esTranslations: Record<ToolId, ToolTranslation> = {
         title: 'Pegar, subir, previsualizar y convertir en un solo flujo',
         paragraphs: [
           'Puedes pegar texto CSV o subir archivos .csv y .txt. La tabla se muestra con scroll interno para mantener buena experiencia en desktop y celular.',
-          'Despues de revisar los datos, puedes exportar a XLSX o convertir el CSV para otro delimitador segun tu flujo.',
+          'Después de revisar los datos, puedes exportar a XLSX o convertir el CSV para otro delimitador según tu flujo.',
         ],
         list: [
           'Entrada por texto pegado o carga de archivo.',
-          'Separador automatico o manual.',
-          'Previsualizacion de filas y columnas.',
-          'Conversion de delimitador con copia y descarga.',
-          'Exportacion a XLSX en un clic.',
+          'Separador automático o manual.',
+          'Previsualización de filas y columnas.',
+          'Conversión de delimitador con copia y descarga.',
+          'Exportación a XLSX en un clic.',
         ],
       },
       {
-        title: 'Privacidad y limites practicos',
+        title: 'Privacidad y limites prácticos',
         paragraphs: [
           'El procesamiento ocurre localmente en el navegador por defecto, sin necesidad de enviar datos CSV a backend para previsualizar o exportar.',
-          'Archivos muy grandes pueden consumir memoria en equipos limitados. En movil, conviene revisar datasets enormes por partes.',
+          'Archivos muy grandes pueden consumir memoria en equipos limitados. En móvil, conviene revisar datasets enormes por partes.',
         ],
       },
     ],
     faq: [
       {
-        question: '¿Puedo pegar CSV y tambien subir archivo?',
+        question: '¿Puedo pegar CSV y también subir archivo?',
         answer:
-          'Si. La herramienta acepta ambos metodos en la misma interfaz.',
+          'Sí. La herramienta acepta ambos métodos en la misma interfaz.',
       },
       {
-        question: '¿La deteccion de separador es automatica?',
+        question: '¿La detección de separador es automática?',
         answer:
-          'Si. Detecta separadores comunes automaticamente y puedes cambiarlo manualmente cuando quieras.',
+          'Sí. Detecta separadores comunes automáticamente y puedes cambiarlo manualmente cuando quieras.',
       },
       {
         question: '¿Se puede exportar a XLSX?',
         answer:
-          'Si. Puedes exportar la tabla parseada como archivo XLSX.',
+          'Sí. Puedes exportar la tabla parseada como archivo XLSX.',
       },
       {
-        question: '¿El CSV se envia a un servidor?',
+        question: '¿El CSV se envía a un servidor?',
         answer:
-          'No por defecto. El parseo y la exportacion ocurren localmente en tu navegador.',
+          'No por defecto. El parseo y la exportación ocurren localmente en tu navegador.',
       },
     ],
   },
   'text-diff': {
     name: 'Comparador de Textos y Diff Online',
     shortDescription:
-      'Compara dos versiones de texto con diff visual, resumen ejecutivo y modo lista para auditoria rapida.',
+      'Compara dos versiones de texto con diff visual, resumen ejecutivo y modo lista para auditoria rápida.',
     primaryKeyword: 'comparador de textos online',
     secondaryKeywords: [
       'diff online',
@@ -3228,63 +3229,63 @@ const esTranslations: Record<ToolId, ToolTranslation> = {
       'Usuarios, desarrolladores y equipos de contenido que necesitan revisar diferencias entre versiones de texto.',
     seoTitle: 'Comparador de Textos y Diff Online | Comparar Versiones con Resumen',
     seoDescription:
-      'Compara dos textos online con diff por palabra, linea o parrafo, detecta adiciones/eliminaciones y exporta reporte.',
+      'Compara dos textos online con diff por palabra, línea o párrafo, detecta adiciones/eliminaciones y exporta reporte.',
     h1: 'Comparador de Textos y Diff Online para Versiones, Contratos y Contenido',
     intro:
-      'Compara texto original y nuevo lado a lado o inline, con metricas practicas y exportacion de reporte.',
+      'Compara texto original y nuevo lado a lado o inline, con metricas prácticas y exportación de reporte.',
     contentBlocks: [
       {
-        title: 'Comparacion flexible por nivel',
+        title: 'Comparación flexible por nivel',
         paragraphs: [
-          'La herramienta permite comparar por caracter, palabra, linea, parrafo o lista segun el tipo de contenido.',
-          'Funciona para contratos, articulos, descripciones SEO, documentacion y codigo.',
+          'La herramienta permite comparar por carácter, palabra, línea, parrafo o lista según el tipo de contenido.',
+          'Funciona para contratos, articulos, descripciones SEO, documentación y código.',
         ],
       },
       {
-        title: 'Metricas claras para revision',
+        title: 'Metricas claras para revisión',
         paragraphs: [
-          'El resultado muestra similitud, adiciones, eliminaciones, diferencia de tamano y resumen ejecutivo.',
-          'Puedes aplicar normalizacion para ignorar diferencias cosmeticas como mayusculas, acentos, espacios y puntuacion.',
+          'El resultado muestra similitud, adiciones, eliminaciones, diferencia de tamaño y resumen ejecutivo.',
+          'Puedes aplicar normalización para ignorar diferencias cosméticas como mayúsculas, acentos, espacios y puntuación.',
         ],
         list: [
           'Diff lado a lado.',
           'Diff inline.',
           'Lista de cambios.',
-          'Modo comparacion de listas.',
-          'Exportacion TXT y JSON.',
+          'Modo comparación de listas.',
+          'Exportación TXT y JSON.',
         ],
       },
       {
         title: 'Privacidad y limites',
         paragraphs: [
           'El procesamiento se realiza localmente en el navegador por defecto.',
-          'En textos muy grandes, conviene comparar por bloques para mejor rendimiento en movil.',
+          'En textos muy grandes, conviene comparar por bloques para mejor rendimiento en móvil.',
         ],
       },
     ],
     faq: [
       {
-        question: 'Como comparar dos textos online?',
+        question: '¿Cómo comparar dos textos online?',
         answer:
           'Pega ambas versiones, elige modo y ejecuta comparar para generar el diff.',
       },
       {
-        question: 'Muestra adiciones y eliminaciones?',
+        question: '¿Muestra adiciones y eliminaciones?',
         answer:
-          'Si. El resultado resalta contenido agregado y removido.',
+          'Sí. El resultado resalta contenido agregado y removido.',
       },
       {
-        question: 'Sirve para contratos y codigo?',
+        question: '¿Sirve para contratos y código?',
         answer:
-          'Si. Funciona para texto legal, tecnico, markdown, html y codigo.',
+          'Sí. Funciona para texto legal, técnico, markdown, html y código.',
       },
       {
-        question: 'Tiene modo para listas?',
+        question: '¿Tiene modo para listas?',
         answer:
-          'Si. Muestra elementos en comun, unicos y duplicados por lado.',
+          'Sí. Muestra elementos en común, únicos y duplicados por lado.',
       },
       {
-        question: 'El texto se envia al servidor?',
+        question: '¿El texto se envía al servidor?',
         answer:
           'No por defecto. El diff se calcula en el navegador.',
       },
@@ -3310,64 +3311,64 @@ const esTranslations: Record<ToolId, ToolTranslation> = {
     seoTitle: 'Open Graph Preview Online | Validar Cards y Generar Meta Tags',
     seoDescription:
       'Previsualiza enlaces para redes sociales, valida campos OG/Twitter y genera meta tags HTML y metadata para Next.js.',
-    h1: 'Open Graph Preview Online con Diagnostico y Generador de Meta Tags',
+    h1: 'Open Graph Preview Online con Diagnóstico y Generador de Meta Tags',
     intro:
-      'Prueba como se vera tu enlace al compartirlo, ajusta tags y copia snippets listos para produccion.',
+      'Prueba como se vera tu enlace al compartirlo, ajusta tags y copia snippets listos para producción.',
     contentBlocks: [
       {
         title: 'Preview visual por plataforma',
         paragraphs: [
-          'Simula cards para Facebook, LinkedIn, WhatsApp, X y Discord para validar titulo, descripcion e imagen.',
-          'Esto reduce errores de presentacion antes de publicar campañas o contenidos.',
+          'Simula cards para Facebook, LinkedIn, WhatsApp, X y Discord para validar título, descripción e imagen.',
+          'Esto reduce errores de presentación antes de publicar campañas o contenidos.',
         ],
       },
       {
-        title: 'Auditoria por URL via backend con extraccion profunda',
+        title: 'Auditoria por URL via backend con extracción profunda',
         paragraphs: [
-          'La herramienta usa una ruta backend para consultar el HTML real y extraer metadatos con menos friccion de CORS en navegador.',
+          'La herramienta usa una ruta backend para consultar el HTML real y extraer metadatos con menos fricción de CORS en navegador.',
           'Luego puedes copiar meta tags HTML o snippet de metadata para Next.js.',
         ],
         list: [
           'Diagnostico de campos OG/Twitter.',
           'Cards de preview multi-plataforma.',
-          'Extraccion de iconos, manifest, canonical, alternates y hreflang.',
-          'Extraccion de app links y tags de verificacion.',
+          'Extracción de iconos, manifest, canonical, alternates y hreflang.',
+          'Extracción de app links y tags de verificación.',
           'Generador de meta tags HTML y snippet Next.js metadata.',
         ],
       },
       {
         title: 'Cache y comportamiento real',
         paragraphs: [
-          'Algunas redes mantienen cache de preview y no actualizan al instante aunque las tags ya esten correctas.',
+          'Algunas redes mantienen cache de preview y no actualizan al instante aunque las tags ya estén correctas.',
           'Cuando haya cambios recientes, revisa nuevamente tras un tiempo y usa validadores oficiales si es necesario.',
         ],
       },
     ],
     faq: [
       {
-        question: 'Que es Open Graph?',
+        question: '¿Qué es Open Graph?',
         answer:
-          'Es un estandar de metadatos para controlar como aparece una pagina al compartir un enlace.',
+          'Es un estandar de metadatos para controlar como aparece una página al compartir un enlace.',
       },
       {
-        question: 'Por que mi link sale sin imagen?',
+        question: '¿Por qué mi link sale sin imagen?',
         answer:
           'Suele ocurrir por og:image faltante, URL de imagen inaccesible, sin HTTPS o cache antiguo.',
       },
       {
-        question: 'Puede buscar tags automaticamente desde una URL?',
+        question: '¿Puede buscar tags automáticamente desde una URL?',
         answer:
-          'Si. Usa una ruta backend para extraer tags de forma mas confiable.',
+          'Sí. Usa una ruta backend para extraer tags de forma más confiable.',
       },
       {
         question: 'Puedo generar metadata para Next.js?',
         answer:
-          'Si. La herramienta genera objeto metadata con openGraph y twitter.',
+          'Sí. La herramienta genera objeto metadata con openGraph y twitter.',
       },
       {
-        question: 'Que tamano de imagen OG recomiendan?',
+        question: '¿Qué tamaño de imagen OG recomiendan?',
         answer:
-          'Un formato comun es 1200x630 con URL absoluta HTTPS.',
+          'Un formato común es 1200x630 con URL absoluta HTTPS.',
       },
     ],
   },
@@ -3541,9 +3542,9 @@ const esTranslations: Record<ToolId, ToolTranslation> = {
     ],
   },
   'invisible-character': {
-    name: 'Caracter Invisible para Fortnite y Juegos',
+    name: 'Carácter Invisible para Fortnite y Juegos',
     shortDescription:
-      'Copia caracteres invisibles para Fortnite, Free Fire, COD Mobile, Discord y mas con variantes de nickname, detector Unicode y removedor.',
+      'Copia caracteres invisibles para Fortnite, Free Fire, COD Mobile, Discord y más con variantes de nickname, detector Unicode y removedor.',
     primaryKeyword: 'caracter invisible fortnite',
     secondaryKeywords: [
       'nombre invisible fortnite',
@@ -3557,61 +3558,61 @@ const esTranslations: Record<ToolId, ToolTranslation> = {
     ],
     searchIntent:
       'Jugadores y usuarios de redes sociales que buscan patrones Unicode invisibles para nombre de Fortnite, nickname gamer y perfiles.',
-    seoTitle: 'Caracter Invisible para Fortnite y Juegos | Copiar y Pegar',
+    seoTitle: 'Carácter Invisible para Fortnite y Juegos | Copiar y Pegar',
     seoDescription:
-      'Copia caracter invisible para Fortnite, genera 20 variantes de nickname, inspecciona Unicode y elimina caracteres ocultos.',
-    h1: 'Caracter Invisible para Fortnite, Free Fire, COD y Discord',
+      'Copia un carácter invisible con un toque para Fortnite, Discord, Roblox y más. 20 opciones para probar, apodo invisible y detector. Gratis.',
+    h1: 'Carácter Invisible para Fortnite, Free Fire, COD y Discord',
     intro:
-      'Genera y copia nombres invisibles con recomendaciones por plataforma, 20 variantes listas, matriz Unicode, detector y removedor.',
+      'Copia un carácter invisible con un toque y pégalo en Fortnite, Free Fire, Discord y más. Si el juego lo rechaza, hay 20 opciones para probar.',
     contentBlocks: [
       {
-        title: 'Flujo enfocado en nombre invisible para Fortnite',
+        title: 'Cómo usar un carácter invisible en Fortnite y otros juegos',
         paragraphs: [
-          'Esta herramienta cubre busquedas como caracter invisible Fortnite, blank name Fortnite, nombre invisible y Unicode oculto copiar. Elige Fortnite u otra plataforma, copia la secuencia recomendada y prueba posiciones alrededor del nickname.',
-          'Como los validadores cambian con el tiempo, la herramienta no promete un caracter permanente. En su lugar ofrece combinaciones con Hangul Filler, Braille Blank y zero-width para probar opciones rapidamente.',
+          'Elige el juego o la red social y toca copiar. Luego pégalo en el campo de nombre. Para usarlo con un apodo, escribe el nombre y elige dónde va la parte invisible: antes, después, en medio, a ambos lados o sola.',
+          'Los juegos cambian sus filtros, así que ningún carácter funciona para siempre. La lista incluye combinaciones con Hangul Filler, Braille Blank y caracteres de ancho cero para probar otra opción rápido.',
         ],
       },
       {
-        title: '20 variantes de nickname y matriz Unicode',
+        title: 'Las 20 opciones para copiar',
         paragraphs: [
-          'Escribe un nickname base y genera variantes con la secuencia invisible antes del nombre, despues, entre letras o palabras, alrededor del nombre o como salida invisible.',
-          'La matriz Unicode lista caracteres individuales como U+3164, U+2800, U+200B, U+200C, U+200D, U+2060 y U+FEFF para copiar un codigo o cargarlo en el generador.',
+          'Son 7 combinaciones y 13 caracteres sueltos. La recomendada para tu plataforma aparece primero. Si la rechazan, toca otra: se copia al instante y también se aplica a tu apodo.',
+          'Entre los caracteres sueltos están U+3164, U+2800, U+200B, U+200C, U+200D, U+2060 y U+FEFF. Cada opción muestra su código Unicode.',
         ],
         list: [
-          'Copiar un caracter invisible para pruebas rapidas.',
-          'Generar 20 variantes de nickname listas para copiar.',
-          'Cambiar combinacion Unicode cuando una opcion falle.',
+          'Copiar un carácter invisible para pruebas rápidas.',
+          'Copiar otra de las 20 opciones cuando la primera falle.',
+          'Poner la parte invisible antes, después o dentro de un apodo.',
           'Inspeccionar y eliminar caracteres ocultos de texto pegado.',
         ],
       },
       {
-        title: 'Detector, removedor y limites reales',
+        title: 'Detector, limpieza y límites reales',
         paragraphs: [
-          'Pega cualquier nickname en el detector para contar caracteres visibles e invisibles, revisar puntos Unicode y crear una version limpia sin caracteres ocultos.',
-          'La generacion y deteccion se ejecutan localmente en el navegador por defecto. Ningun patron garantiza 100% de aprobacion, porque los filtros pueden cambiar con actualizaciones.',
+          'Pega cualquier nickname en el detector para contar caracteres visibles e invisibles, revisar puntos Unicode y crear una versión limpia sin caracteres ocultos.',
+          'La generación y detección se ejecutan localmente en el navegador por defecto. Ningún patrón garantiza 100% de aprobación, porque los filtros pueden cambiar con actualizaciones.',
         ],
       },
     ],
     faq: [
       {
-        question: '¿Que caracter invisible funciona mejor para Fortnite?',
+        question: '¿Qué carácter invisible funciona mejor para Fortnite?',
         answer:
-          'No hay garantia fija, pero combinaciones zero-width, Hangul Filler (U+3164) y Braille Blank (U+2800) son buenas primeras opciones. Prueba variantes de 2 a 4 caracteres.',
+          'No hay garantía fija, pero combinaciones zero-width, Hangul Filler (U+3164) y Braille Blank (U+2800) son buenas primeras opciones. Prueba las combinaciones de 2 a 4 caracteres.',
       },
       {
-        question: '¿Puedo generar muchas variantes de nickname invisible?',
+        question: 'Rechazaron el primer carácter. ¿Qué hago?',
         answer:
-          'Si. Escribe un nickname base y copia variantes con la secuencia invisible antes, despues, entre letras o palabras, alrededor del nombre o sola.',
+          'Toca otra opción de la lista, que se copia al instante, o cambia la posición de la parte invisible en tu apodo. Las combinaciones de 2 a 4 caracteres son una buena siguiente prueba.',
       },
       {
         question: '¿Puedo detectar y eliminar caracteres ocultos?',
         answer:
-          'Si. El detector lista los puntos Unicode ocultos y crea una version limpia del texto pegado.',
+          'Sí. El detector lista los puntos Unicode ocultos y crea una versión limpia del texto pegado.',
       },
       {
-        question: '¿Los datos se envian al servidor?',
+        question: '¿Los datos se envían al servidor?',
         answer:
-          'No por defecto. La deteccion y generacion ocurren localmente en tu navegador.',
+          'No por defecto. La detección y generación ocurren localmente en tu navegador.',
       },
     ],
   },
@@ -3696,9 +3697,9 @@ const esTranslations: Record<ToolId, ToolTranslation> = {
     ],
   },
   'password-generator': {
-    name: 'Generador de Contrasena Segura',
+    name: 'Generador de Contraseña Segura',
     shortDescription:
-      'Crea contrasenas seguras con longitud personalizada y tipos de caracteres, gratis, sin registro y sin login.',
+      'Crea contraseñas seguras con longitud personalizada y tipos de caracteres, gratis, sin registro y sin login.',
     primaryKeyword: 'generador de contrasena segura gratis',
     secondaryKeywords: [
       'generador de contrasenas online',
@@ -3711,67 +3712,67 @@ const esTranslations: Record<ToolId, ToolTranslation> = {
       'contrasena de longitud personalizada',
     ],
     searchIntent:
-      'Usuarios que necesitan generar contrasenas seguras rapidamente para cuentas personales, sistemas de trabajo y pruebas.',
-    seoTitle: 'Generador de Contrasena Segura Gratis | Letras, Numeros y Simbolos',
+      'Usuarios que necesitan generar contraseñas seguras rápidamente para cuentas personales, sistemas de trabajo y pruebas.',
+    seoTitle: 'Generador de Contraseña Segura Gratis | Letras, Números y Símbolos',
     seoDescription:
-      'Genera contrasenas seguras online con longitud personalizada, seleccion de caracteres, regeneracion automatica y copia en un clic. Gratis, sin registro y sin login.',
-    h1: 'Generador de Contrasena Segura Gratis con Copia Rapida',
+      'Genera contraseñas seguras online con longitud personalizada, selección de caracteres, regeneración automática y copia en un clic. Gratis, sin registro y sin login.',
+    h1: 'Generador de Contraseña Segura Gratis con Copia Rápida',
     intro:
-      'Genera contrasenas seguras en segundos con control total de longitud y tipos de caracteres, incluyendo mayusculas, minusculas, numeros y simbolos.',
+      'Genera contraseñas seguras en segundos con control total de longitud y tipos de caracteres, incluyendo mayúsculas, minúsculas, números y símbolos.',
     contentBlocks: [
       {
-        title: 'Crea contrasenas mas fuertes en pocos clics',
+        title: 'Crea contraseñas más fuertes en pocos clics',
         paragraphs: [
-          'La herramienta combina letras mayusculas, minusculas, numeros y simbolos para generar contrasenas aleatorias mas robustas.',
-          'El resultado se actualiza automaticamente cuando cambias longitud u opciones, acelerando pruebas de politicas de seguridad.',
+          'La herramienta combina letras mayúsculas, minúsculas, números y símbolos para generar contraseñas aleatorias más robustas.',
+          'El resultado se actualiza automáticamente cuando cambias longitud u opciones, acelerando pruebas de politicas de seguridad.',
         ],
       },
       {
-        title: 'Casos de uso en el dia a dia',
+        title: 'Casos de uso en el día a día',
         paragraphs: [
-          'Muchas personas reutilizan contrasenas cortas y predecibles. Un generador configurable ayuda a crear credenciales unicas para cada servicio.',
-          'Con botones de regenerar y copiar, el flujo es mas rapido para alta de cuentas, renovacion de accesos y preparacion de credenciales QA.',
+          'Muchas personas reutilizan contraseñas cortas y predecibles. Un generador configurable ayuda a crear credenciales únicas para cada servicio.',
+          'Con botones de regenerar y copiar, el flujo es más rápido para alta de cuentas, renovación de accesos y preparación de credenciales QA.',
         ],
         list: [
-          'Crear contrasenas mas fuertes para correo y plataformas SaaS.',
-          'Generar credenciales temporales para soporte tecnico.',
-          'Preparar contrasenas de prueba para staging y QA.',
-          'Cumplir reglas especificas activando o desactivando tipos de caracteres.',
+          'Crear contraseñas más fuertes para correo y plataformas SaaS.',
+          'Generar credenciales temporales para soporte técnico.',
+          'Preparar contraseñas de prueba para staging y QA.',
+          'Cumplir reglas específicas activando o desactivando tipos de caracteres.',
         ],
       },
       {
-        title: 'Privacidad y limites practicos',
+        title: 'Privacidad y limites prácticos',
         paragraphs: [
-          'La generacion ocurre localmente en el navegador por defecto, sin envio obligatorio a servidor.',
-          'El campo de longitud no tiene tope fijo en la interfaz, pero valores muy altos pueden tardar mas segun el rendimiento del dispositivo.',
+          'La generación ocurre localmente en el navegador por defecto, sin envío obligatorio a servidor.',
+          'El campo de longitud no tiene tope fijo en la interfaz, pero valores muy altos pueden tardar más según el rendimiento del dispositivo.',
         ],
       },
     ],
     faq: [
       {
-        question: '¿La contrasena se actualiza automaticamente?',
+        question: '¿La contraseña se actualiza automáticamente?',
         answer:
-          'Si. La contrasena cambia automaticamente cuando modificas longitud u opciones, y tambien puedes usar regenerar.',
+          'Sí. La contraseña cambia automáticamente cuando modificas longitud u opciones, y también puedes usar regenerar.',
       },
       {
         question: '¿Puedo elegir los tipos de caracteres?',
         answer:
-          'Si. Puedes activar o desactivar mayusculas, minusculas, numeros y simbolos.',
+          'Sí. Puedes activar o desactivar mayúsculas, minúsculas, números y símbolos.',
       },
       {
-        question: '¿Existe un maximo de longitud?',
+        question: '¿Existe un máximo de longitud?',
         answer:
-          'No hay un maximo fijo en la interfaz. Para longitudes muy altas, el tiempo depende del dispositivo.',
+          'No hay un máximo fijo en la interfaz. Para longitudes muy altas, el tiempo depende del dispositivo.',
       },
       {
-        question: '¿Puedo copiar la contrasena con un clic?',
+        question: '¿Puedo copiar la contraseña con un clic?',
         answer:
-          'Si. Usa el boton de copiar para enviar la contrasena actual al portapapeles.',
+          'Sí. Usa el botón de copiar para enviar la contraseña actual al portapapeles.',
       },
       {
-        question: '¿La contrasena se envia al servidor?',
+        question: '¿La contraseña se envía al servidor?',
         answer:
-          'No por defecto. La generacion ocurre localmente en tu navegador.',
+          'No por defecto. La generación ocurre localmente en tu navegador.',
       },
     ],
   },
@@ -3794,36 +3795,36 @@ const esTranslations: Record<ToolId, ToolTranslation> = {
       'Usuarios y desarrolladores que necesitan pegar Base64 para ver la imagen de inmediato y descargarla en otro formato.',
     seoTitle: 'Lector de Base64 para Imagen Online | Vista Previa y Descarga',
     seoDescription:
-      'Pega Base64 y visualiza imagen en tiempo real. Descarga en varios formatos con conversion local, gratis, sin registro y sin login.',
-    h1: 'Lector de Base64 para Imagen Gratis con Vista Previa Instantanea',
+      'Pega Base64 y visualiza imagen en tiempo real. Descarga en varios formatos con conversión local, gratis, sin registro y sin login.',
+    h1: 'Lector de Base64 para Imagen Gratis con Vista Previa Instantánea',
     intro:
       'Decodifica cadenas Base64 de imagen al instante, visualiza el resultado y exporta en multiples formatos.',
     contentBlocks: [
       {
         title: 'Convierte texto Base64 en imagen visible',
         paragraphs: [
-          'La herramienta decodifica el Base64 y renderiza la imagen de inmediato en tu navegador para validar contenido tecnico rapidamente.',
-          'Despues de revisar la vista previa, puedes descargar el archivo original o exportarlo a formatos como PNG, JPEG, WEBP y SVG.',
+          'La herramienta decodifica el Base64 y renderiza la imagen de inmediato en tu navegador para validar contenido técnico rápidamente.',
+          'Después de revisar la vista previa, puedes descargar el archivo original o exportarlo a formatos como PNG, JPEG, WEBP y SVG.',
         ],
       },
       {
-        title: 'Flujo practico para APIs y soporte',
+        title: 'Flujo práctico para APIs y soporte',
         paragraphs: [
-          'Es util cuando servicios backend devuelven imagenes Base64 dentro de JSON o payloads de webhooks.',
-          'La vista previa lateral y la exportacion por formato reducen pasos manuales en integraciones y pruebas QA.',
+          'Es útil cuando servicios backend devuelven imágenes Base64 dentro de JSON o payloads de webhooks.',
+          'La vista previa lateral y la exportación por formato reducen pasos manuales en integraciones y pruebas QA.',
         ],
         list: [
           'Validar payloads de imagen Base64 desde API.',
           'Decodificar data URL a archivo descargable.',
           'Convertir salida decodificada a otro formato.',
-          'Revisar imagenes sin software externo.',
+          'Revisar imágenes sin software externo.',
         ],
       },
       {
-        title: 'Privacidad y limites practicos',
+        title: 'Privacidad y limites prácticos',
         paragraphs: [
-          'La decodificacion y renderizado ocurren localmente en el navegador por defecto, sin subida obligatoria a servidor.',
-          'Cadenas Base64 muy grandes pueden requerir mas memoria y tiempo segun el dispositivo.',
+          'La decodificación y renderizado ocurren localmente en el navegador por defecto, sin subida obligatoria a servidor.',
+          'Cadenas Base64 muy grandes pueden requerir más memoria y tiempo según el dispositivo.',
         ],
       },
     ],
@@ -3836,29 +3837,29 @@ const esTranslations: Record<ToolId, ToolTranslation> = {
       {
         question: '¿Soporta data URL y Base64 puro?',
         answer:
-          'Si. Acepta ambos formatos y permite definir MIME por defecto para contenido Base64 sin prefijo.',
+          'Sí. Acepta ambos formatos y permite definir MIME por defecto para contenido Base64 sin prefijo.',
       },
       {
         question: '¿Puedo descargar en diferentes formatos?',
         answer:
-          'Si. Tras decodificar, puedes exportar en varios formatos de imagen disponibles.',
+          'Sí. Tras decodificar, puedes exportar en varios formatos de imagen disponibles.',
       },
       {
         question: '¿La vista previa se actualiza al instante?',
         answer:
-          'Si. La vista se actualiza automaticamente cuando el Base64 es valido.',
+          'Sí. La vista se actualiza automáticamente cuando el Base64 es válido.',
       },
       {
         question: '¿La herramienta es gratuita?',
         answer:
-          'Si. Es gratis y no exige registro ni login obligatorio.',
+          'Sí. Es gratis y no exige registro ni login obligatorio.',
       },
     ],
   },
   'image-to-base64': {
     name: 'Generador de Base64 desde Imagen',
     shortDescription:
-      'Sube una imagen y genera Base64 automaticamente con vista previa, copia rapida y modo de salida configurable.',
+      'Sube una imagen y genera Base64 automáticamente con vista previa, copia rápida y modo de salida configurable.',
     primaryKeyword: 'generador de base64 desde imagen online',
     secondaryKeywords: [
       'imagen a base64',
@@ -3871,26 +3872,26 @@ const esTranslations: Record<ToolId, ToolTranslation> = {
       'base64 encoder online',
     ],
     searchIntent:
-      'Usuarios y desarrolladores que necesitan convertir archivos de imagen a Base64 para APIs, front-end y pruebas tecnicas.',
+      'Usuarios y desarrolladores que necesitan convertir archivos de imagen a Base64 para APIs, front-end y pruebas técnicas.',
     seoTitle: 'Generador de Base64 desde Imagen | Convertir Imagen a Base64',
     seoDescription:
-      'Sube imagen y genera Base64 al instante con vista previa, boton de copia y modo data URL. Gratis, sin registro y sin login.',
+      'Sube imagen y genera Base64 al instante con vista previa, botón de copia y modo data URL. Gratis, sin registro y sin login.',
     h1: 'Generador de Base64 desde Imagen Gratis con Vista Previa y Copia',
     intro:
-      'Convierte imagenes a Base64 automaticamente, elige modo de salida y copia el resultado en un clic.',
+      'Convierte imágenes a Base64 automáticamente, elige modo de salida y copia el resultado en un clic.',
     contentBlocks: [
       {
-        title: 'Codifica imagenes en Base64 para integraciones reales',
+        title: 'Codifica imágenes en Base64 para integraciones reales',
         paragraphs: [
-          'La herramienta transforma imagenes subidas a Base64 para uso en payloads de API, assets inline y configuraciones tecnicas.',
+          'La herramienta transforma imágenes subidas a Base64 para uso en payloads de API, assets inline y configuraciones técnicas.',
           'Puedes elegir formato de imagen de salida antes de codificar y cambiar entre data URL completo o solo Base64.',
         ],
       },
       {
-        title: 'Usos comunes en operaciones tecnicas',
+        title: 'Usos comunes en operaciones técnicas',
         paragraphs: [
-          'Equipos de desarrollo y QA usan Base64 para prototipos rapidos, ejemplos de API y escenarios donde no conviene adjuntar archivos separados.',
-          'Con vista previa, copia y descarga en TXT, el flujo es agil para soporte tecnico y validaciones internas.',
+          'Equipos de desarrollo y QA usan Base64 para prototipos rápidos, ejemplos de API y escenarios donde no conviene adjuntar archivos separados.',
+          'Con vista previa, copia y descarga en TXT, el flujo es ágil para soporte técnico y validaciones internas.',
         ],
         list: [
           'Generar Base64 para requests de API.',
@@ -3902,43 +3903,43 @@ const esTranslations: Record<ToolId, ToolTranslation> = {
       {
         title: 'Privacidad y rendimiento',
         paragraphs: [
-          'La conversion a Base64 ocurre localmente en el navegador por defecto, sin envio obligatorio a servidor.',
-          'Imagenes grandes producen cadenas Base64 extensas, por lo que el tamano final depende de resolucion y formato elegido.',
+          'La conversión a Base64 ocurre localmente en el navegador por defecto, sin envío obligatorio a servidor.',
+          'Imágenes grandes producen cadenas Base64 extensas, por lo que el tamaño final depende de resolución y formato elegido.',
         ],
       },
     ],
     faq: [
       {
-        question: '¿La imagen se envia a servidor?',
+        question: '¿La imagen se envía a servidor?',
         answer:
-          'No por defecto. La conversion a Base64 se procesa localmente en tu navegador.',
+          'No por defecto. La conversión a Base64 se procesa localmente en tu navegador.',
       },
       {
         question: '¿Puedo copiar el Base64 con un clic?',
         answer:
-          'Si. El boton de copia envia el resultado directamente al portapapeles.',
+          'Sí. El botón de copia envía el resultado directamente al portapapeles.',
       },
       {
         question: '¿Puedo elegir entre data URL y Base64 puro?',
         answer:
-          'Si. Puedes alternar el modo de salida segun la necesidad de tu integracion.',
+          'Sí. Puedes alternar el modo de salida según la necesidad de tu integración.',
       },
       {
         question: '¿Puedo cambiar formato de imagen antes de codificar?',
         answer:
-          'Si. Hay varias opciones de formato compatibles para codificar la imagen.',
+          'Sí. Hay varias opciones de formato compatibles para codificar la imagen.',
       },
       {
         question: '¿Funciona en celular?',
         answer:
-          'Si. La interfaz responsive permite subir imagen, ver preview y copiar Base64 en mobile.',
+          'Sí. La interfaz responsive permite subir imagen, ver preview y copiar Base64 en mobile.',
       },
     ],
   },
   'image-compression': {
     name: 'Compresor de Imagen por Lote',
     shortDescription:
-      'Comprime varias imagenes online con nivel ajustable, estimacion de tamano final y preview antes de descargar.',
+      'Comprime varias imágenes online con nivel ajustable, estimación de tamaño final y preview antes de descargar.',
     primaryKeyword: 'comprimir imagen online gratis',
     secondaryKeywords: [
       'compresor de imagen online',
@@ -3953,67 +3954,67 @@ const esTranslations: Record<ToolId, ToolTranslation> = {
       'compresor de imagen sin login',
     ],
     searchIntent:
-      'Usuarios que necesitan reducir tamano de imagen rapido con control de compresion y comparacion visual.',
-    seoTitle: 'Compresor de Imagen Online Gratis por Lote | Reducir Tamano',
+      'Usuarios que necesitan reducir tamaño de imagen rápido con control de compresión y comparación visual.',
+    seoTitle: 'Compresor de Imagen Online Gratis por Lote | Reducir Tamaño',
     seoDescription:
-      'Comprime muchas imagenes a la vez con nivel ajustable, estimacion de tamano final, preview antes/despues y descarga rapida en el navegador.',
-    h1: 'Compresor de Imagen por Lote Gratis con Estimacion y Vista Previa',
+      'Comprime muchas imágenes a la vez con nivel ajustable, estimación de tamaño final, preview antes/despues y descarga rápida en el navegador.',
+    h1: 'Compresor de Imagen por Lote Gratis con Estimación y Vista Previa',
     intro:
-      'Sube varias imagenes, ajusta el nivel de compresion, compara resultados y descarga archivos mas livianos.',
+      'Sube varias imágenes, ajusta el nivel de compresión, compara resultados y descarga archivos más livianos.',
     contentBlocks: [
       {
-        title: 'Como funciona la compresion de imagen por lote',
+        title: 'Como funciona la compresión de imagen por lote',
         paragraphs: [
-          'La herramienta permite cargar varias imagenes en una sola tanda y aplicar compresion local directamente en el navegador.',
-          'Antes de procesar, cada archivo muestra una estimacion de tamano final para ayudarte a elegir el nivel ideal.',
+          'La herramienta permite cargar varias imágenes en una sola tanda y aplicar compresión local directamente en el navegador.',
+          'Antes de procesar, cada archivo muestra una estimación de tamaño final para ayudarte a elegir el nivel ideal.',
         ],
       },
       {
         title: 'Control de calidad y peso en un solo flujo',
         paragraphs: [
-          'Puedes mantener formato original o convertir a JPEG/WEBP para mejorar reduccion segun tu caso de uso.',
-          'Cada item incluye preview original y comprimido, tamano final y porcentaje de reduccion para validar antes de descargar.',
+          'Puedes mantener formato original o convertir a JPEG/WEBP para mejorar reducción según tu caso de uso.',
+          'Cada item incluye preview original y comprimido, tamaño final y porcentaje de reducción para validar antes de descargar.',
         ],
         list: [
-          'Compresion ligera para conservar calidad.',
-          'Compresion media para equilibrio general.',
-          'Compresion alta para bajar mas peso.',
+          'Compresión ligera para conservar calidad.',
+          'Compresión media para equilibrio general.',
+          'Compresión alta para bajar más peso.',
           'Proceso por lote para muchos archivos en una sola corrida.',
         ],
       },
       {
-        title: 'Privacidad y limites practicos',
+        title: 'Privacidad y limites prácticos',
         paragraphs: [
-          'El procesamiento ocurre localmente por defecto, sin subida automatica a servidor.',
-          'Imagenes muy grandes pueden tardar mas segun CPU y memoria del dispositivo.',
+          'El procesamiento ocurre localmente por defecto, sin subida automática a servidor.',
+          'Imágenes muy grandes pueden tardar más según CPU y memoria del dispositivo.',
         ],
       },
     ],
     faq: [
       {
-        question: '¿Puedo comprimir varias imagenes a la vez?',
+        question: '¿Puedo comprimir varias imágenes a la vez?',
         answer:
-          'Si. La herramienta soporta carga multiple y estado individual por archivo.',
+          'Sí. La herramienta soporta carga múltiple y estado individual por archivo.',
       },
       {
         question: '¿Puedo elegir cuanto comprimir?',
         answer:
-          'Si. El slider permite definir compresion mas leve o mas agresiva.',
+          'Sí. El slider permite definir compresión más leve o más agresiva.',
       },
       {
-        question: '¿La estimacion de tamano final es exacta?',
+        question: '¿La estimación de tamaño final es exacta?',
         answer:
-          'Es una estimacion tecnica. El resultado real puede variar por contenido, resolucion y formato.',
+          'Es una estimación técnica. El resultado real puede variar por contenido, resolución y formato.',
       },
       {
-        question: '¿Las imagenes se envian al servidor?',
+        question: '¿Las imágenes se envían al servidor?',
         answer:
-          'No por defecto. La compresion se ejecuta localmente en tu navegador.',
+          'No por defecto. La compresión se ejecuta localmente en tu navegador.',
       },
       {
-        question: '¿Funciona en movil?',
+        question: '¿Funciona en móvil?',
         answer:
-          'Si. El layout es responsive y se adapta a pantallas pequenas.',
+          'Sí. El layout es responsive y se adapta a pantallas pequeñas.',
       },
     ],
   },
@@ -4099,7 +4100,7 @@ const esTranslations: Record<ToolId, ToolTranslation> = {
   'remover-fundo-imagem': {
     name: 'Removedor de Fondo de Imagen por Chroma Key',
     shortDescription:
-      'Quita fondos verdes, magenta, blancos o de color manual y descarga un PNG transparente en tamano original.',
+      'Quita fondos verdes, magenta, blancos o de color manual y descarga un PNG transparente en tamaño original.',
     primaryKeyword: 'removedor de fondo chroma key',
     secondaryKeywords: [
       'quitar fondo verde de imagen',
@@ -4114,74 +4115,74 @@ const esTranslations: Record<ToolId, ToolTranslation> = {
       'despill chroma key imagen',
     ],
     searchIntent:
-      'Usuarios que necesitan quitar un fondo chroma de una imagen y exportar PNG transparente sin reducir resolucion.',
+      'Usuarios que necesitan quitar un fondo chroma de una imagen y exportar PNG transparente sin reducir resolución.',
     seoTitle: 'Removedor de Fondo Chroma Key | PNG Transparente',
     seoDescription:
-      'Quita fondos verdes, magenta, blancos o manuales de imagenes, compara 3 recortes y descarga PNG transparente.',
+      'Quita fondos verdes, magenta, blancos o manuales de imágenes, compara 3 recortes y descarga PNG transparente.',
     h1: 'Removedor de Fondo de Imagen por Chroma Key para PNG Transparente',
     intro:
-      'Quita fondos chroma de color solido, ajusta threshold y softness, compara 3 resultados y exporta PNG transparente en tamano original.',
+      'Quita fondos chroma de color sólido, ajusta threshold y softness, compara 3 resultados y exporta PNG transparente en tamaño original.',
     contentBlocks: [
       {
-        title: 'Como funciona el recorte por chroma key',
+        title: 'Cómo funciona el recorte por chroma key',
         paragraphs: [
-          'Esta herramienta elimina fondos de color solido o casi solido directamente en el navegador. Sube una imagen, elige el color chroma y compara recortes ligero, equilibrado y fuerte.',
-          'El algoritmo mide la distancia de cada pixel al color elegido. Los pixels parecidos se vuelven transparentes, los bordes reciben una transicion suave y los pixels lejanos quedan opacos.',
+          'Esta herramienta elimina fondos de color sólido o casi sólido directamente en el navegador. Sube una imagen, elige el color chroma y compara recortes ligero, equilibrado y fuerte.',
+          'El algoritmo mide la distancia de cada pixel al color elegido. Los pixels parecidos se vuelven transparentes, los bordes reciben una transición suave y los pixels lejanos quedan opacos.',
         ],
       },
       {
         title: 'Control de threshold, softness y despill',
         paragraphs: [
-          'Threshold define que tan agresiva sera la remocion del color elegido. Aumentalo si quedan restos de fondo; reducelo si el corte esta comiendo cabello, tela o detalles finos.',
-          'Softness controla la transicion del borde. Despill ayuda a reducir manchas verdes, magenta o blancas en bordes semi-transparentes.',
+          'Threshold define que tan agresiva será la remoción del color elegido. Aumentalo si quedan restos de fondo; reducelo si el corte esta comiendo cabello, tela o detalles finos.',
+          'Softness controla la transición del borde. Despill ayuda a reducir manchas verdes, magenta o blancas en bordes semi-transparentes.',
         ],
         list: [
           'Recorte ligero para detalles finos y bordes delicados.',
           'Recorte equilibrado como primer intento.',
           'Recorte fuerte cuando quedan halos o restos de fondo.',
-          'Color automatico por esquinas cuando el fondo esta limpio en los bordes.',
+          'Color automático por esquinas cuando el fondo esta limpio en los bordes.',
         ],
       },
       {
         title: 'PNG transparente en dimensiones originales',
         paragraphs: [
-          'Los previews se reducen solo para comparar rapido. Al descargar, el recorte se aplica nuevamente sobre las dimensiones originales.',
-          'La salida es PNG transparente, formato que conserva el canal alpha y evita recompresion JPEG en la exportacion.',
+          'Los previews se reducen solo para comparar rápido. Al descargar, el recorte se aplica nuevamente sobre las dimensiones originales.',
+          'La salida es PNG transparente, formato que conserva el canal alpha y evita recompresión JPEG en la exportación.',
         ],
       },
       {
-        title: 'Limites practicos',
+        title: 'Limites prácticos',
         paragraphs: [
-          'Chroma key funciona mejor con fondo bien iluminado y separacion clara entre sujeto y color de fondo.',
-          'Escenas complejas, sombras fuertes, reflejos o colores del sujeto parecidos al fondo pueden requerir edicion manual.',
+          'Chroma key funciona mejor con fondo bien iluminado y separación clara entre sujeto y color de fondo.',
+          'Escenas complejas, sombras fuertes, reflejos o colores del sujeto parecidos al fondo pueden requerir edición manual.',
         ],
       },
     ],
     faq: [
       {
-        question: '¿Quita cualquier fondo automaticamente?',
+        question: '¿Quita cualquier fondo automáticamente?',
         answer:
-          'Esta enfocada en fondos chroma como verde, magenta, blanco o un color solido manual. Fondos reales complejos pueden requerir edicion manual.',
+          'Está enfocada en fondos chroma como verde, magenta, blanco o un color sólido manual. Fondos reales complejos pueden requerir edición manual.',
       },
       {
-        question: '¿La descarga reduce la resolucion?',
+        question: '¿La descarga reduce la resolución?',
         answer:
-          'No. El preview se reduce para ir rapido, pero la descarga procesa la imagen original y mantiene ancho y alto originales.',
+          'No. El preview se reduce para ir rápido, pero la descarga procesa la imagen original y mantiene ancho y alto originales.',
       },
       {
-        question: '¿Las imagenes se suben al servidor?',
+        question: '¿Las imágenes se suben al servidor?',
         answer:
-          'No por defecto. Upload, preview, recorte y generacion del PNG ocurren localmente en tu navegador.',
+          'No por defecto. Upload, preview, recorte y generación del PNG ocurren localmente en tu navegador.',
       },
       {
-        question: '¿Que formato de salida genera?',
+        question: '¿Qué formato de salida genera?',
         answer:
           'La herramienta exporta PNG con transparencia porque PNG conserva el canal alpha.',
       },
       {
         question: '¿Funciona en celular?',
         answer:
-          'Si. El layout es responsive, aunque imagenes muy grandes pueden tardar en celulares con poca memoria.',
+          'Sí. El layout es responsive, aunque imágenes muy grandes pueden tardar en celulares con poca memoria.',
       },
     ],
   },
@@ -4203,31 +4204,31 @@ const esTranslations: Record<ToolId, ToolTranslation> = {
       'bajar peso de video',
     ],
     searchIntent:
-      'Usuarios que buscan reducir tamano de video con control de compresion y preview antes de descargar.',
-    seoTitle: 'Compresor de Video Online Gratis | Reducir Tamano',
+      'Usuarios que buscan reducir tamaño de video con control de compresión y preview antes de descargar.',
+    seoTitle: 'Compresor de Video Online Gratis | Reducir Tamaño',
     seoDescription:
-      'Comprime videos de hasta 10 GB en el navegador con nivel ajustable, estimacion de tamano y vista previa. Los archivos permanecen en tu dispositivo.',
+      'Comprime videos de hasta 10 GB en el navegador con nivel ajustable, estimación de tamaño y vista previa. Los archivos permanecen en tu dispositivo.',
     h1: 'Compresor de Video Gratis para Archivos Grandes',
     intro:
-      'Agrega videos de hasta 10 GB, ajusta la compresion, revisa el resultado y descarga archivos MP4 mas livianos. Todos los archivos se procesan en tu dispositivo.',
+      'Agrega videos de hasta 10 GB, ajusta la compresión, revisa el resultado y descarga archivos MP4 más livianos. Todos los archivos se procesan en tu dispositivo.',
     contentBlocks: [
       {
-        title: 'Compresion de video en navegador',
+        title: 'Compresión de video en navegador',
         paragraphs: [
-          'La herramienta reduce tamano de videos sin instalar software de escritorio.',
+          'La herramienta reduce tamaño de videos sin instalar software de escritorio.',
           'Permite trabajar por lote y acompañar el progreso de cada archivo. Todos los videos se procesan en el navegador y no se envían al servidor del sitio. Los archivos de más de 512 MB usan procesamiento local en flujo.',
         ],
       },
       {
-        title: 'Nivel de compresion con expectativa de tamano',
+        title: 'Nivel de compresión con expectativa de tamaño',
         paragraphs: [
-          'Con el slider puedes elegir entre compresion suave, media o fuerte segun calidad deseada.',
-          'Antes de ejecutar, se muestra una estimacion de tamano final basada en duracion y perfil seleccionado.',
+          'Con el slider puedes elegir entre compresión suave, media o fuerte según calidad deseada.',
+          'Antes de ejecutar, se muestra una estimación de tamaño final basada en duración y perfil seleccionado.',
         ],
         list: [
-          'Compresion baja para mantener mas calidad.',
-          'Compresion media para subidas diarias.',
-          'Compresion alta para limites estrictos de peso.',
+          'Compresión baja para mantener más calidad.',
+          'Compresión media para subidas diarias.',
+          'Compresión alta para limites estrictos de peso.',
           'Flujo en lote para varios videos.',
         ],
       },
@@ -4235,8 +4236,8 @@ const esTranslations: Record<ToolId, ToolTranslation> = {
         title: 'Privacidad y rendimiento',
         paragraphs: [
           'Todos los videos permanecen en el dispositivo y se comprimen en el navegador. Los archivos de más de 512 MB usan un worker con resultado temporal en el almacenamiento local. Los componentes de compresión pueden descargarse en el primer uso.',
-          'Los videos grandes y de alta resolucion pueden tardar bastante. Los navegadores moviles pueden pausar el trabajo al cambiar de aplicacion o bloquear el celular; deja esta pagina abierta y conecta el dispositivo a la corriente si es posible.',
-          'La herramienta procesa el flujo de medios en lugar de dividir el video en clips comprimidos por separado, para evitar cortes y problemas de sincronizacion al unir segmentos.',
+          'Los videos grandes y de alta resolución pueden tardar bastante. Los navegadores móviles pueden pausar el trabajo al cambiar de aplicación o bloquear el celular; deja esta página abierta y conecta el dispositivo a la corriente si es posible.',
+          'La herramienta procesa el flujo de medios en lugar de dividir el video en clips comprimidos por separado, para evitar cortes y problemas de sincronización al unir segmentos.',
         ],
       },
     ],
@@ -4244,27 +4245,27 @@ const esTranslations: Record<ToolId, ToolTranslation> = {
       {
         question: '¿Puedo comprimir varios videos a la vez?',
         answer:
-          'Si. Se admite carga multiple y cada video conserva estado individual.',
+          'Sí. Se admite carga múltiple y cada video conserva estado individual.',
       },
       {
-        question: '¿Puedo controlar la intensidad de compresion?',
+        question: '¿Puedo controlar la intensidad de compresión?',
         answer:
-          'Si. El slider de nivel define cuanto se reduce el archivo.',
+          'Sí. El slider de nivel define cuanto se reduce el archivo.',
       },
       {
-        question: '¿La estimacion de tamano final es exacta?',
+        question: '¿La estimación de tamaño final es exacta?',
         answer:
-          'Es una proyeccion tecnica. El peso real puede variar segun codec y complejidad de escenas.',
+          'Es una proyección técnica. El peso real puede variar según codec y complejidad de escenas.',
       },
       {
-        question: '¿Los videos se envian al servidor?',
+        question: '¿Los videos se envían al servidor?',
         answer:
           'No. Los videos se procesan en el navegador y no se envían al servidor del sitio. Los componentes de compresión pueden descargarse la primera vez que uses la herramienta.',
       },
       {
         question: '¿Puedo comprimir un video de 5 GB en el celular?',
         answer:
-          'Se aceptan archivos de hasta 10 GB, pero un video de 5 GB puede tardar bastante y requiere codecs compatibles y espacio libre. Deja la pagina abierta; el navegador movil puede pausar el proceso cuando la aplicacion pasa a segundo plano.',
+          'Se aceptan archivos de hasta 10 GB, pero un video de 5 GB puede tardar bastante y requiere codecs compatibles y espacio libre. Deja la página abierta; el navegador móvil puede pausar el proceso cuando la aplicación pasa a segundo plano.',
       },
     ],
   },
@@ -4286,7 +4287,7 @@ const esTranslations: Record<ToolId, ToolTranslation> = {
       'audio cutter online',
     ],
     searchIntent:
-      'Usuarios que necesitan extraer sonidos especificos de videos o audios, cortar por onda sonora, escuchar clips y descargar archivos separados.',
+      'Usuarios que necesitan extraer sonidos específicos de videos o audios, cortar por onda sonora, escuchar clips y descargar archivos separados.',
     seoTitle: 'Extraer Audio de Video Online Gratis | Editor Waveform y MP3',
     seoDescription:
       'Extrae audio de video, importa MP3/WAV/M4A o URLs directas de media, corta en la waveform, escucha clips, renombra archivos y descarga audios separados. Gratis y sin registro.',
@@ -4297,15 +4298,15 @@ const esTranslations: Record<ToolId, ToolTranslation> = {
       {
         title: 'Extraer audio de video y editar en el mismo flujo',
         paragraphs: [
-          'Esta herramienta sirve para quien necesita capturar sonidos especificos de un video y convertirlos en archivos de audio utilizables. Sube un video, importa una URL directa de archivo de media, extrae la pista de audio y abre el editor con waveform para seleccionar el momento exacto.',
-          'Tambien puedes importar audio directamente. Es util cuando ya tienes un MP3, WAV, M4A, OGG o FLAC y solo quieres recortar, renombrar y exportar clips menores.',
+          'Esta herramienta sirve para quien necesita capturar sonidos específicos de un video y convertirlos en archivos de audio utilizables. Sube un video, importa una URL directa de archivo de media, extrae la pista de audio y abre el editor con waveform para seleccionar el momento exacto.',
+          'También puedes importar audio directamente. Es útil cuando ya tienes un MP3, WAV, M4A, OGG o FLAC y solo quieres recortar, renombrar y exportar clips menores.',
         ],
       },
       {
-        title: 'Cortes por waveform, preview y exportacion por clip',
+        title: 'Cortes por waveform, preview y exportación por clip',
         paragraphs: [
-          'Despues de cargar una pista, la pagina muestra la onda sonora para encontrar picos, silencios, voces y efectos con mas rapidez. Haz clic para ubicar el cursor, arrastra en la waveform para crear selecciones y usa las asas del clip para mover o redimensionar cortes con precision.',
-          'Cada corte puede tener su propio nombre antes de descargar. Esto ayuda a organizar efectos de juego, frases, sonidos ambiente, samples, musica corta y clips de referencia.',
+          'Después de cargar una pista, la página muestra la onda sonora para encontrar picos, silencios, voces y efectos con más rapidez. Haz clic para ubicar el cursor, arrastra en la waveform para crear selecciones y usa las asas del clip para mover o redimensionar cortes con precisión.',
+          'Cada corte puede tener su propio nombre antes de descargar. Esto ayuda a organizar efectos de juego, frases, sonidos ambiente, samples, música corta y clips de referencia.',
         ],
         list: [
           'Extraer audio de video en MP3, WAV, M4A, OGG o WEBM.',
@@ -4317,18 +4318,18 @@ const esTranslations: Record<ToolId, ToolTranslation> = {
         ],
       },
       {
-        title: 'Usos practicos',
+        title: 'Usos prácticos',
         paragraphs: [
           'Un desarrollador de juego puede subir un video del celular, encontrar un sonido limpio de agua, puerta, pasos o impacto, y descargar un MP3 separado para probarlo en el proyecto.',
-          'Creadores de contenido pueden quitar espacios muertos al inicio y final de una grabacion, dividir una entrevista en partes menores o extraer audio de un video corto para ediciones futuras.',
+          'Creadores de contenido pueden quitar espacios muertos al inicio y final de una grabación, dividir una entrevista en partes menores o extraer audio de un video corto para ediciones futuras.',
         ],
       },
       {
         title: 'Privacidad, formatos y limites',
         paragraphs: [
-          'El editor esta pensado para procesamiento local en el navegador. La waveform, el preview y la exportacion con FFmpeg corren en el dispositivo del usuario, sin subida automatica de archivos por esta herramienta.',
+          'El editor está pensado para procesamiento local en el navegador. La waveform, el preview y la exportación con FFmpeg corren en el dispositivo del usuario, sin subida automática de archivos por esta herramienta.',
           'Las URLs directas dependen de CORS y del permiso del servidor de origen. Los enlaces de plataformas como YouTube, X/Twitter y Facebook no se descargan directamente con la herramienta; usa un archivo local que tengas permiso para editar.',
-          'Archivos largos o pesados pueden requerir bastante memoria y CPU. En celulares simples, trabaja con videos menores o exporta pocos cortes por vez. Algunos formatos antiguos o muy especificos dependen del soporte de FFmpeg en el navegador.',
+          'Archivos largos o pesados pueden requerir bastante memoria y CPU. En celulares simples, trabaja con videos menores o exporta pocos cortes por vez. Algunos formatos antiguos o muy específicos dependen del soporte de FFmpeg en el navegador.',
         ],
       },
     ],
@@ -4336,17 +4337,17 @@ const esTranslations: Record<ToolId, ToolTranslation> = {
       {
         question: '¿Puedo extraer audio de un video y descargar MP3?',
         answer:
-          'Si. Sube el video o importa una URL directa de archivo, extrae el audio y elige MP3 como formato de salida antes de exportar los clips.',
+          'Sí. Sube el video o importa una URL directa de archivo, extrae el audio y elige MP3 como formato de salida antes de exportar los clips.',
       },
       {
         question: '¿Puedo importar un audio listo y solo recortarlo?',
         answer:
-          'Si. La herramienta acepta audios como MP3, WAV, M4A, OGG y FLAC para cortar, escuchar y exportar clips separados.',
+          'Sí. La herramienta acepta audios como MP3, WAV, M4A, OGG y FLAC para cortar, escuchar y exportar clips separados.',
       },
       {
         question: '¿Puede separar pistas internas de audio de un video?',
         answer:
-          'La herramienta intenta separar streams de audio cuando el archivo tiene mas de una pista interna. Si el video tiene todo mezclado en una unica pista, no puede aislar voz, musica o efectos perfectamente sin separacion por inteligencia artificial.',
+          'La herramienta intenta separar streams de audio cuando el archivo tiene más de una pista interna. Si el video tiene todo mezclado en una única pista, no puede aislar voz, música o efectos perfectamente sin separación por inteligencia artificial.',
       },
       {
         question: '¿Los archivos se suben a servidor?',
@@ -4502,7 +4503,7 @@ const esTranslations: Record<ToolId, ToolTranslation> = {
     ],
     faq: [
       {
-        question: 'Qué es una IP pública?',
+        question: '¿Qué es una IP pública?',
         answer:
           'Una IP pública es la dirección que su conexión usa en Internet y que ven los servidores externos. Varios dispositivos detrás de un router pueden compartir la misma IP pública.',
       },
@@ -4530,7 +4531,7 @@ const esTranslations: Record<ToolId, ToolTranslation> = {
   'email-temporario': {
     name: 'Correo Temporal',
     shortDescription:
-      'Genera un correo desechable para recibir mensajes por hasta 1 hora, con expiracion automatica.',
+      'Genera un correo desechable para recibir mensajes por hasta 1 hora, con expiración automática.',
     primaryKeyword: 'correo temporal gratis',
     secondaryKeywords: [
       'correo temporal',
@@ -4543,72 +4544,72 @@ const esTranslations: Record<ToolId, ToolTranslation> = {
       'proteccion contra spam',
     ],
     searchIntent:
-      'Usuarios y equipos tecnicos que necesitan una inbox de corta duracion para registros simples, pruebas de QA y privacidad basica.',
+      'Usuarios y equipos técnicos que necesitan una inbox de corta duración para registros simples, pruebas de QA y privacidad básica.',
     seoTitle: 'Correo Temporal Gratis',
     seoDescription:
-      'Crea un correo temporal gratis para recibir mensajes por tiempo limitado. Ideal para pruebas, registros rapidos y reducir spam en tu email principal.',
+      'Crea un correo temporal gratis para recibir mensajes por tiempo limitado. Ideal para pruebas, registros rápidos y reducir spam en tu email principal.',
     h1: 'Correo Temporal',
     intro:
-      'Genera una inbox desechable en segundos para recibir correos por tiempo limitado y proteger tu direccion principal.',
+      'Genera una inbox desechable en segundos para recibir correos por tiempo limitado y proteger tu dirección principal.',
     contentBlocks: [
       {
-        title: 'Que es un correo temporal?',
+        title: '¿Qué es un correo temporal?',
         paragraphs: [
-          'Un correo temporal es una direccion desechable creada al instante para uso corto. Permite recibir mensajes sin exponer tu inbox personal o de trabajo en todos los sitios.',
-          'En esta herramienta, cada inbox tiene expiracion y los mensajes se eliminan automaticamente al finalizar el TTL.',
+          'Un correo temporal es una dirección desechable creada al instante para uso corto. Permite recibir mensajes sin exponer tu inbox personal o de trabajo en todos los sitios.',
+          'En esta herramienta, cada inbox tiene expiración y los mensajes se eliminan automáticamente al finalizar el TTL.',
         ],
       },
       {
-        title: 'Para que sirve un correo temporal?',
+        title: '¿Para que sirve un correo temporal?',
         paragraphs: [
-          'Las inbox temporales son utiles para flujos de bajo riesgo, como registros de prueba, validaciones rapidas y revisiones de formularios.',
-          'Tambien son utiles en QA para validar correos transaccionales sin crear cuentas permanentes.',
+          'Las inbox temporales son útiles para flujos de bajo riesgo, como registros de prueba, validaciones rápidas y revisiones de formularios.',
+          'También son útiles en QA para validar correos transaccionales sin crear cuentas permanentes.',
         ],
         list: [
-          'Probar flujos de registro y verificacion por email.',
-          'Recibir codigos de un solo uso en staging o QA.',
+          'Probar flujos de registro y verificación por email.',
+          'Recibir códigos de un solo uso en staging o QA.',
           'Proteger tu correo principal contra spam de marketing.',
           'Validar plantillas de email disparadas por webhook.',
         ],
       },
       {
-        title: 'Es seguro usar correo temporal?',
+        title: '¿Es seguro usar correo temporal?',
         paragraphs: [
-          'Es una opcion practica para privacidad basica y control de spam, pero no garantiza anonimato total. Debe usarse como canal temporal para escenarios de bajo riesgo.',
-          'Como la informacion expira, no conviene usarla en cuentas que dependan de historial de mensajes.',
+          'Es una opción practica para privacidad básica y control de spam, pero no garantiza anonimato total. Debe usarse como canal temporal para escenarios de bajo riesgo.',
+          'Como la información expira, no conviene usarla en cuentas que dependan de historial de mensajes.',
         ],
       },
       {
         title: 'Cuando no usar correo temporal',
         paragraphs: [
-          'No lo uses para bancos, exchanges, servicios financieros, recuperacion de contrasena o cuentas donde necesites acceso permanente a notificaciones.',
-          'Para servicios importantes, usa un correo permanente con autenticacion fuerte.',
+          'No lo uses para bancos, exchanges, servicios financieros, recuperación de contraseña o cuentas donde necesites acceso permanente a notificaciones.',
+          'Para servicios importantes, usa un correo permanente con autenticación fuerte.',
         ],
       },
     ],
     faq: [
       {
-        question: 'Cuanto tiempo queda activa la inbox temporal?',
+        question: '¿Cuánto tiempo queda activa la inbox temporal?',
         answer:
-          'Por defecto, la inbox dura 1 hora y luego expira automaticamente junto con sus mensajes.',
+          'Por defecto, la inbox dura 1 hora y luego expira automáticamente junto con sus mensajes.',
       },
       {
-        question: 'Puedo enviar correos desde esta herramienta?',
+        question: '¿Puedo enviar correos desde esta herramienta?',
         answer:
-          'No. Esta funcionalidad es solo para recepcion de mensajes inbound.',
+          'No. Esta funcionalidad es solo para recepción de mensajes inbound.',
       },
       {
-        question: 'Necesito crear cuenta para usarla?',
+        question: '¿Necesito crear cuenta para usarla?',
         answer:
-          'No. Puedes generar una direccion y leer mensajes directamente en la pagina.',
+          'No. Puedes generar una dirección y leer mensajes directamente en la página.',
       },
       {
-        question: 'Los mensajes se guardan para siempre?',
+        question: '¿Los mensajes se guardan para siempre?',
         answer:
-          'No. El almacenamiento es temporal y los datos se eliminan automaticamente al expirar el TTL.',
+          'No. El almacenamiento es temporal y los datos se eliminan automáticamente al expirar el TTL.',
       },
       {
-        question: 'Sirve para cuentas criticas o financieras?',
+        question: '¿Sirve para cuentas criticas o financieras?',
         answer:
           'No es recomendado. Para cuentas importantes usa un correo permanente y seguro.',
       },
@@ -4711,28 +4712,28 @@ const zhTranslations: Record<ToolId, ToolTranslation> = {
       '希望为 Fortnite 显示名称、游戏昵称和个人资料复制并测试隐藏 Unicode 字符的玩家和社交用户。',
     seoTitle: 'Fortnite 与游戏隐藏字符 | 复制粘贴',
     seoDescription:
-      '复制适用于 Fortnite 的隐藏字符,生成20个昵称变体,查看 Unicode 编码,并从粘贴文本中移除隐藏字符。',
+      '一键复制隐藏字符，适用于 Fortnite、Discord、Roblox 等。提供 20 个选项、昵称组合和检测工具，免费使用。',
     h1: 'Fortnite、Free Fire、COD 和 Discord 的隐藏字符',
     intro:
-      '根据平台推荐生成并复制隐藏名称,提供20个可直接测试的变体、Unicode 字符表、检测工具和清除功能。',
+      '一键复制隐藏字符，粘贴到 Fortnite、Free Fire、Discord 等平台。如果被拒绝，还有 20 个选项可以尝试。',
     contentBlocks: [
       {
-        title: '专注 Fortnite 的隐藏昵称工作流程',
+        title: '如何在 Fortnite 等游戏中使用隐藏字符',
         paragraphs: [
-          '本工具专为"Fortnite 隐藏字符""Fortnite 空白名字""隐藏用户名""隐藏 Unicode 复制粘贴"等搜索需求打造。选择 Fortnite 或其他平台,复制推荐的字符序列,然后在基础昵称周围测试不同的位置。',
-          '由于验证规则会随时间变化,本工具不会承诺某一种固定字符永久有效。相反,它提供了 Hangul Filler、Braille Blank 和零宽度字符等多种组合,方便你快速测试多个选项。',
+          '选择游戏或社交平台，点击复制，然后粘贴到名称栏。如需与昵称搭配，请输入昵称并选择隐藏字符的位置：前面、后面、中间、两侧或单独使用。',
+          '游戏会更改名称过滤规则，因此没有永久有效的字符。列表中包含 Hangul Filler、Braille Blank 和零宽度字符的组合，方便你快速换用其他选项。',
         ],
       },
       {
-        title: '20 个昵称变体与 Unicode 字符表',
+        title: '可复制的 20 个选项',
         paragraphs: [
-          '输入一个基础昵称,即可生成将隐藏字符放在名字前面、后面、字母或单词之间、环绕名字,或仅输出隐藏字符本身的多种变体。',
-          'Unicode 字符表列出了 U+3164、U+2800、U+200B、U+200C、U+200D、U+2060 和 U+FEFF 等单个字符,你可以复制单个编码点,也可以将其加载到生成器中。',
+          '共有 7 种组合和 13 个单独字符，适合所选平台的选项排在最前面。如果被拒绝，点击其他选项即可立即复制，并同时应用到你的昵称。',
+          '单独字符包括 U+3164、U+2800、U+200B、U+200C、U+200D、U+2060 和 U+FEFF。每个选项都会显示其 Unicode 编码。',
         ],
         list: [
           '复制单个隐藏字符用于快速测试。',
-          '生成20个可直接复制的昵称变体。',
-          '当某个选项被屏蔽时,切换其他 Unicode 组合。',
+          '第一个选项无效时，从 20 个选项中另选一个。',
+          '把隐藏字符放在昵称的前面、后面或中间。',
           '检测并移除粘贴文本中的隐藏字符。',
         ],
       },
@@ -4751,9 +4752,9 @@ const zhTranslations: Record<ToolId, ToolTranslation> = {
           '没有固定的保证,但零宽度字符组合、Hangul Filler(U+3164)和 Braille Blank(U+2800)是不错的首选。可以先测试2到4个字符的组合。',
       },
       {
-        question: '可以生成多个隐藏昵称变体吗?',
+        question: '第一个字符被拒绝了怎么办？',
         answer:
-          '可以。输入一个基础昵称,即可复制将隐藏字符放在前面、后面、字母或单词之间、环绕名字,或单独输出的多种变体。',
+          '点击列表中的其他选项即可立即复制，或者更改隐藏字符在昵称中的位置。建议接着尝试 2 到 4 个字符的组合。',
       },
       {
         question: '可以检测并移除隐藏字符吗?',
@@ -4768,7 +4769,7 @@ const zhTranslations: Record<ToolId, ToolTranslation> = {
   },
 };
 
-const translations: Record<NonPtLocale, Record<ToolId, ToolTranslation>> = {
+const translations: Record<Exclude<NonPtLocale, 'fr'>, Record<ToolId, ToolTranslation>> = {
   en: enTranslations,
   es: esTranslations,
   zh: zhTranslations,
@@ -4777,4 +4778,7 @@ const translations: Record<NonPtLocale, Record<ToolId, ToolTranslation>> = {
 export const getToolTranslation = (
   locale: NonPtLocale,
   toolId: ToolId,
-): ToolTranslation => translations[locale][toolId];
+): ToolTranslation =>
+  locale === 'fr'
+    ? { ...enTranslations[toolId], ...frTranslations[toolId] }
+    : translations[locale][toolId];

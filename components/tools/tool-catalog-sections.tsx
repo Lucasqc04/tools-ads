@@ -1,11 +1,10 @@
+import { isNewTool } from '@/data/new-tools';
 import { ToolCard } from '@/components/tools/tool-card';
-import type { AppLocale } from '@/lib/i18n/config';
 import { getToolGameGroup, isTechnicalToolCategory } from '@/lib/tools/catalog';
 import type { ToolCatalogEntry } from '@/types/tool';
 
 type ToolCatalogSectionsProps = {
   tools: ToolCatalogEntry[];
-  locale: AppLocale;
   headingLevel: 2 | 3;
   labelsCategory: {
     crypto: string;
@@ -22,15 +21,16 @@ type ToolCatalogSectionsProps = {
     gaming: string;
     utility: string;
   };
+  newBadge: string;
 };
 
 export function ToolCatalogSections({
   tools,
-  locale,
   headingLevel,
   labelsCategory,
   labelsGame,
   labelsSection,
+  newBadge,
 }: Readonly<ToolCatalogSectionsProps>) {
   const technicalGroups = [
     {
@@ -98,8 +98,8 @@ export function ToolCatalogSections({
                   <ToolCard
                     key={tool.id}
                     tool={tool}
-                    locale={locale}
                     headingLevel={groupedToolHeadingLevel}
+                    badge={isNewTool(tool.id) ? newBadge : undefined}
                   />
                 ))}
               </div>
@@ -127,8 +127,8 @@ export function ToolCatalogSections({
                   <ToolCard
                     key={tool.id}
                     tool={tool}
-                    locale={locale}
                     headingLevel={groupedToolHeadingLevel}
+                    badge={isNewTool(tool.id) ? newBadge : undefined}
                   />
                 ))}
               </div>
@@ -147,8 +147,8 @@ export function ToolCatalogSections({
               <ToolCard
                 key={tool.id}
                 tool={tool}
-                locale={locale}
                 headingLevel={utilityToolHeadingLevel}
+                badge={isNewTool(tool.id) ? newBadge : undefined}
               />
             ))}
           </div>

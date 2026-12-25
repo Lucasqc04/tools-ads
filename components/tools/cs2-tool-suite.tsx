@@ -14,7 +14,7 @@ import {
   getCs2ToolPathForLocale,
   type Cs2ToolId,
 } from '@/data/cs2/tools';
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, pickLocale, fallsBackToEnglish } from '@/lib/i18n/config';
 import {
   defaultCs2CommandFilters,
   filterCs2Commands,
@@ -42,11 +42,11 @@ type Cs2ToolSuiteProps = {
 };
 
 export function Cs2ToolSuite({ locale, toolId }: Readonly<Cs2ToolSuiteProps>) {
-  const copy = cs2SharedUiCopyByLocale[locale];
+  const copy = pickLocale(cs2SharedUiCopyByLocale, locale);
   const uiConfig = getCs2ToolUiConfig(toolId);
 
   let modeTitle = 'Modo CS2';
-  if (locale === 'en') {
+  if (fallsBackToEnglish(locale)) {
     modeTitle = 'CS2 mode';
   }
 
@@ -116,7 +116,7 @@ export function Cs2ToolSuite({ locale, toolId }: Readonly<Cs2ToolSuiteProps>) {
                 }
                 aria-current={isActive ? 'page' : undefined}
               >
-                {item.labelByLocale[locale]}
+                {pickLocale(item.labelByLocale, locale)}
               </Link>
             );
           })}

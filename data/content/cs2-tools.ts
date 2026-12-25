@@ -1,4 +1,4 @@
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale, usesEnglishCopy } from '@/lib/i18n/config';
 import type { ContentBlock, FaqItem } from '@/types/content';
 import type { Cs2ToolId } from '@/data/cs2/tools';
 import { getCs2DemoStudioContent } from '@/data/content/cs2-demo-studio';
@@ -93,24 +93,24 @@ export type Cs2SharedUiCopy = {
   valvePatchNotesLabel: string;
 };
 
-const safeWarning: Record<AppLocale, string> = {
+const safeWarning: Localized< string> = {
   'pt-br':
     'Servidores oficiais podem bloquear automações que combinam movimento ou ataque no mesmo input. Esta ferramenta usa binds de uma única ação, treino local separado e configurações client-side seguras.',
   en:
     'Official servers can block automation that combines movement or attack actions on one input. This tool uses one-action binds, separate local practice, and safe client-side settings.',
   es:
-    'Los servidores oficiales pueden bloquear automatizaciones que combinan movimiento o ataque en una entrada. Esta herramienta usa binds de una sola accion, practica local separada y ajustes cliente seguros.',
+    'Los servidores oficiales pueden bloquear automatizaciones que combinan movimiento o ataque en una entrada. Esta herramienta usa binds de una sola acción, practica local separada y ajustes cliente seguros.',
   zh:
     '官方服务器可能会屏蔽将移动和攻击组合在同一按键上的自动化操作。本工具使用单一动作的绑定、独立的本地训练以及安全的客户端设置。',
 };
 
-const performanceNote: Record<AppLocale, string> = {
+const performanceNote: Localized< string> = {
   'pt-br':
     'Esses comandos ajudam a ajustar limite de FPS, telemetria e elementos visuais, mas o ganho real depende do hardware e das configurações do jogo.',
   en:
     'These commands help tune FPS caps, telemetry, and visual elements, but real gains depend on your hardware and full game setup.',
   es:
-    'Estos comandos ayudan a ajustar limite de FPS, telemetria y elementos visuales, pero la mejora real depende del hardware y de la configuracion completa.',
+    'Estos comandos ayudan a ajustar límite de FPS, telemetría y elementos visuales, pero la mejora real depende del hardware y de la configuración completa.',
   zh:
     '这些指令有助于调整 FPS 上限、遥测信息和视觉元素,但实际提升效果取决于你的硬件和整体游戏设置。',
 };
@@ -118,7 +118,7 @@ const performanceNote: Record<AppLocale, string> = {
 export const cs2SafetyAlertByLocale = safeWarning;
 export const cs2PerformanceHonestNoteByLocale = performanceNote;
 
-export const cs2SharedUiCopyByLocale: Record<AppLocale, Cs2SharedUiCopy> = {
+export const cs2SharedUiCopyByLocale: Localized< Cs2SharedUiCopy> = {
   'pt-br': {
     searchLabel: 'Buscar comando',
     searchPlaceholder: 'Ex.: sv_cheats, noclip, radar, viewmodel',
@@ -280,8 +280,8 @@ export const cs2SharedUiCopyByLocale: Record<AppLocale, Cs2SharedUiCopy> = {
   es: {
     searchLabel: 'Buscar comando',
     searchPlaceholder: 'Ej.: sv_cheats, noclip, radar, viewmodel',
-    categoryLabel: 'Categoria',
-    categoryAll: 'Todas las categorias',
+    categoryLabel: 'Categoría',
+    categoryAll: 'Todas las categorías',
     safeOnlyLabel: 'Solo comandos seguros para competitivo',
     localOnlyLabel: 'Solo comandos de practica local/private server',
     svCheatsLabel: 'Solo comandos que requieren sv_cheats 1',
@@ -314,23 +314,23 @@ export const cs2SharedUiCopyByLocale: Record<AppLocale, Cs2SharedUiCopy> = {
     volumeGeneratorTitle: 'Generador de volumen',
     fpsGeneratorTitle: 'Generador de FPS',
     fpsGeneratorHelp:
-      'Define fps_max antes de entrar a un servidor. Desde 2025, CS2 no permite cambiar ese limite mientras estas conectado.',
+      'Define fps_max antes de entrar a un servidor. Desde 2025, CS2 no permite cambiar ese límite mientras estas conectado.',
     telemetryGeneratorTitle: 'Generador de telemetria',
     telemetryGeneratorHelp:
       'Usa indicadores solo cuando haya un problema para mantener la pantalla limpia e identificar stutter, ping y perdida de paquetes.',
     telemetryFrameLabel: 'Frame time / FPS',
     telemetryPingLabel: 'Ping',
     telemetryNetworkLabel: 'Perdida o paquetes fuera de orden',
-    telemetryGraphLabel: 'Incluir grafico de calidad de red',
+    telemetryGraphLabel: 'Incluir gráfico de calidad de red',
     telemetryOffOption: 'Desactivado',
     telemetryPoorOption: 'Solo en condiciones malas',
     telemetryAlwaysOption: 'Mostrar siempre',
     bindGeneratorTitle: 'Generador de binds seguros',
     bindGeneratorHelp:
-      'Genera un bind de una sola accion para comunicacion, utilitarios o viewmodel. Elige una tecla libre para no sobrescribir tu layout.',
+      'Genera un bind de una sola acción para comunicación, utilitarios o viewmodel. Elige una tecla libre para no sobrescribir tu layout.',
     bindKeyLabel: 'Tecla',
-    bindActionLabel: 'Accion',
-    bindPingAction: 'Marcar ubicacion (ping)',
+    bindActionLabel: 'Acción',
+    bindPingAction: 'Marcar ubicación (ping)',
     bindClutchAction: 'Alternar modo clutch',
     bindSwitchHandsAction: 'Cambiar mano del viewmodel',
     bindHeAction: 'Seleccionar HE',
@@ -454,8 +454,7 @@ type ToolContentMode =
 
 type ToolSeed = {
   mode: ToolContentMode;
-  localized: Record<
-    AppLocale,
+  localized: Localized<
     {
       name: string;
       shortDescription: string;
@@ -478,42 +477,42 @@ const buildContentBlocks = (locale: AppLocale, mode: ToolContentMode, focus: str
         title:
           locale === 'pt-br'
             ? 'Comandos de performance sem promessa falsa'
-            : locale === 'en'
+            : usesEnglishCopy(locale)
               ? 'Performance commands without fake promises'
               : locale === 'zh'
                 ? '性能相关指令,不做虚假承诺'
                 : 'Comandos de rendimiento sin promesas falsas',
         paragraphs: [
-          performanceNote[locale],
+          pickLocale(performanceNote, locale),
           locale === 'pt-br'
-            ? 'Use comparacoes consistentes: mesmo mapa, mesma resolucao e mesma situacao. Isso evita conclusao errada sobre ganho de desempenho.'
-            : locale === 'en'
+            ? 'Use comparações consistentes: mesmo mapa, mesma resolução e mesma situação. Isso evita conclusão errada sobre ganho de desempenho.'
+            : usesEnglishCopy(locale)
               ? 'Use consistent comparisons: same map, same resolution, and same scenario. This avoids false conclusions about performance gains.'
               : locale === 'zh'
                 ? '使用一致的对比条件:相同地图、相同分辨率、相同场景,避免对性能提升得出错误结论。'
-                : 'Usa comparaciones consistentes: mismo mapa, misma resolucion y misma situacion. Asi evitas conclusiones falsas.',
+                : 'Usa comparaciones consistentes: mismo mapa, misma resolución y misma situación. Así evitas conclusiones falsas.',
         ],
       },
       {
         title:
           locale === 'pt-br'
             ? 'Comandos principais para medir e ajustar'
-            : locale === 'en'
+            : usesEnglishCopy(locale)
               ? 'Core commands for measuring and tuning'
               : locale === 'zh'
                 ? '用于测量和调优的核心指令'
                 : 'Comandos clave para medir y ajustar',
         paragraphs: [
           locale === 'pt-br'
-            ? 'fps_max, fps_max_ui, cl_showfps, cq_netgraph e a telemetria do HUD ajudam a montar uma baseline de desempenho. Em builds atuais, defina fps_max antes de entrar em um servidor, porque ele nao pode ser alterado durante a conexao.'
-            : locale === 'en'
+            ? 'fps_max, fps_max_ui, cl_showfps, cq_netgraph e a telemetria do HUD ajudam a montar uma baseline de desempenho. Em builds atuais, defina fps_max antes de entrar em um servidor, porque ele não pode ser alterado durante a conexão.'
+            : usesEnglishCopy(locale)
               ? 'fps_max, fps_max_ui, cl_showfps, cq_netgraph, and HUD telemetry help build a measurable performance baseline. On current builds, set fps_max before joining a server because it cannot be changed while connected.'
               : locale === 'zh'
                 ? 'fps_max、fps_max_ui、cl_showfps、cq_netgraph 以及 HUD 遥测信息有助于建立可量化的性能基线。在当前版本中,请在加入服务器前设置好 fps_max,因为连接后无法修改该数值。'
-                : 'fps_max, fps_max_ui, cl_showfps, cq_netgraph y la telemetria HUD ayudan a crear una baseline medible. En builds actuales, define fps_max antes de entrar a un servidor porque no se puede cambiar durante la conexion.',
+                : 'fps_max, fps_max_ui, cl_showfps, cq_netgraph y la telemetría HUD ayudan a crear una baseline medible. En builds actuales, define fps_max antes de entrar a un servidor porque no se puede cambiar durante la conexión.',
           locale === 'pt-br'
-            ? 'Evite alterar tudo ao mesmo tempo. Mudancas pequenas por etapa facilitam identificar causa de melhora ou piora.'
-            : locale === 'en'
+            ? 'Evite alterar tudo ao mesmo tempo. Mudanças pequenas por etapa facilitam identificar causa de melhora ou piora.'
+            : usesEnglishCopy(locale)
               ? 'Avoid changing everything at once. Small step-by-step adjustments make it easier to identify what improved or worsened.'
               : locale === 'zh'
                 ? '避免一次性修改所有设置。分步骤进行小幅调整,更容易判断具体是什么带来了改善或下降。'
@@ -523,21 +522,21 @@ const buildContentBlocks = (locale: AppLocale, mode: ToolContentMode, focus: str
       {
         title:
           locale === 'pt-br'
-            ? 'Separacao entre competitivo e treino local'
-            : locale === 'en'
+            ? 'Separação entre competitivo e treino local'
+            : usesEnglishCopy(locale)
               ? 'Competitive vs local practice separation'
               : locale === 'zh'
                 ? '竞技配置与本地训练的区分'
-                : 'Separacion entre competitivo y practica local',
+                : 'Separación entre competitivo y practica local',
         paragraphs: [
           locale === 'pt-br'
             ? 'Comandos de FPS e HUD podem entrar em config competitiva segura. Comandos de treino local com sv_cheats devem ficar em arquivo separado.'
-            : locale === 'en'
+            : usesEnglishCopy(locale)
               ? 'FPS and HUD commands can be part of safe competitive config. Local sv_cheats practice commands should stay in separate files.'
               : locale === 'zh'
                 ? 'FPS 和 HUD 相关指令可以纳入安全的竞技配置。需要 sv_cheats 的本地训练指令应放在单独的文件中。'
                 : 'Comandos de FPS y HUD pueden formar parte de config competitiva segura. Comandos locales con sv_cheats deben quedar separados.',
-          safeWarning[locale],
+          pickLocale(safeWarning, locale),
         ],
       },
     ];
@@ -549,7 +548,7 @@ const buildContentBlocks = (locale: AppLocale, mode: ToolContentMode, focus: str
         title:
           locale === 'pt-br'
             ? 'Mapa de cores da HUD no CS2'
-            : locale === 'en'
+            : usesEnglishCopy(locale)
               ? 'CS2 HUD color map'
               : locale === 'zh'
                 ? 'CS2 HUD 颜色对照表'
@@ -557,44 +556,44 @@ const buildContentBlocks = (locale: AppLocale, mode: ToolContentMode, focus: str
         paragraphs: [
           locale === 'pt-br'
             ? 'A ferramenta traduz cl_hud_color para nomes amigáveis: default, white, light blue, blue, purple, red, orange, yellow, green, aqua e pink.'
-            : locale === 'en'
+            : usesEnglishCopy(locale)
               ? 'This tool maps cl_hud_color values to friendly names: default, white, light blue, blue, purple, red, orange, yellow, green, aqua, and pink.'
               : locale === 'zh'
                 ? '本工具将 cl_hud_color 的数值对应到易懂的名称:default、white、light blue、blue、purple、red、orange、yellow、green、aqua 和 pink。'
                 : 'La herramienta mapea valores de cl_hud_color a nombres amigables: default, white, light blue, blue, purple, red, orange, yellow, green, aqua y pink.',
           locale === 'pt-br'
-            ? 'Se algum valor mudar em update, marcamos como validacao para voce testar antes de fixar no autoexec.'
-            : locale === 'en'
+            ? 'Se algum valor mudar em update, marcamos como validação para você testar antes de fixar no autoexec.'
+            : usesEnglishCopy(locale)
               ? 'If value behavior changes after updates, we flag it for validation before you lock it into autoexec.'
               : locale === 'zh'
                 ? '如果某个数值在更新后表现发生变化,我们会标记为待验证,建议先测试再固定写入 autoexec。'
-                : 'Si algun valor cambia tras updates, lo marcamos para validacion antes de fijarlo en autoexec.',
+                : 'Si algún valor cambia tras updates, lo marcamos para validación antes de fijarlo en autoexec.',
         ],
       },
       {
         title:
           locale === 'pt-br'
             ? 'Escolha de cor para leitura competitiva'
-            : locale === 'en'
+            : usesEnglishCopy(locale)
               ? 'Color choice for competitive readability'
               : locale === 'zh'
                 ? '为竞技可读性选择颜色'
-                : 'Eleccion de color para lectura competitiva',
+                : 'Elección de color para lectura competitiva',
         paragraphs: [
           locale === 'pt-br'
-            ? 'A melhor cor depende do contraste com mapa e brilho do monitor. O ideal e testar em mapas claros e escuros antes de fechar configuracao.'
-            : locale === 'en'
+            ? 'A melhor cor depende do contraste com mapa e brilho do monitor. O ideal é testar em mapas claros e escuros antes de fechar configuração.'
+            : usesEnglishCopy(locale)
               ? 'Best color depends on map contrast and monitor brightness. Test on bright and dark maps before locking your setup.'
               : locale === 'zh'
                 ? '最佳颜色取决于与地图的对比度和显示器亮度。建议先在明暗不同的地图上测试,再最终确定配置。'
-                : 'El mejor color depende del contraste del mapa y brillo del monitor. Prueba en mapas claros y oscuros antes de fijar configuracion.',
+                : 'El mejor color depende del contraste del mapa y brillo del monitor. Prueba en mapas claros y oscuros antes de fijar configuración.',
           locale === 'pt-br'
-            ? 'Comando de cor da HUD e client-side e normalmente seguro para competitivo, sem automacao de gameplay.'
-            : locale === 'en'
+            ? 'Comando de cor da HUD e client-side e normalmente seguro para competitivo, sem automação de gameplay.'
+            : usesEnglishCopy(locale)
               ? 'HUD color commands are client-side and generally safe for competitive play, with no gameplay automation.'
               : locale === 'zh'
                 ? 'HUD 颜色指令属于客户端设置,通常在竞技对局中是安全的,不涉及任何游戏自动化。'
-                : 'El comando de color HUD es cliente y normalmente seguro para competitivo, sin automatizacion de gameplay.',
+                : 'El comando de color HUD es cliente y normalmente seguro para competitivo, sin automatización de gameplay.',
         ],
       },
     ];
@@ -611,7 +610,7 @@ const buildContentBlocks = (locale: AppLocale, mode: ToolContentMode, focus: str
   const modeTitle =
     locale === 'pt-br'
       ? `Como usar ${focus} no CS2`
-      : locale === 'en'
+      : usesEnglishCopy(locale)
         ? `How to use ${focus} in CS2`
         : locale === 'zh'
           ? `如何在 CS2 中使用${focus}`
@@ -619,17 +618,17 @@ const buildContentBlocks = (locale: AppLocale, mode: ToolContentMode, focus: str
 
   const flowTitle =
     locale === 'pt-br'
-      ? 'Fluxo recomendado de configuracao e treino'
-      : locale === 'en'
+      ? 'Fluxo recomendado de configuração e treino'
+      : usesEnglishCopy(locale)
         ? 'Recommended setup and training flow'
         : locale === 'zh'
           ? '推荐的配置与训练流程'
-          : 'Flujo recomendado de configuracion y practica';
+          : 'Flujo recomendado de configuración y practica';
 
   const safetyTitle =
     locale === 'pt-br'
-      ? 'Seguranca, limites e uso competitivo'
-      : locale === 'en'
+      ? 'Segurança, limites e uso competitivo'
+      : usesEnglishCopy(locale)
         ? 'Safety, limits, and competitive usage'
         : locale === 'zh'
           ? '安全性、限制与竞技使用'
@@ -637,28 +636,28 @@ const buildContentBlocks = (locale: AppLocale, mode: ToolContentMode, focus: str
 
   const firstParagraph =
     locale === 'pt-br'
-      ? `A ferramenta de ${focus} foi criada para encurtar o caminho entre pesquisa e execucao. Em vez de montar comando manualmente, voce escolhe opcoes, copia blocos prontos e testa em segundos.`
-      : locale === 'en'
+      ? `A ferramenta de ${focus} foi criada para encurtar o caminho entre pesquisa e execução. Em vez de montar comando manualmente, você escolhe opções, copia blocos prontos e testa em segundos.`
+      : usesEnglishCopy(locale)
         ? `The ${focus} tool is built to shorten the path from setup to execution. Instead of assembling commands manually, you choose options, copy ready blocks, and test in seconds.`
         : locale === 'zh'
           ? `${focus}工具的设计目标是缩短从查找到实际执行之间的路径。你无需手动拼接指令,只需选择选项、复制现成的配置块,几秒内即可测试。`
-          : `La herramienta de ${focus} fue creada para acortar el camino entre busqueda y ejecucion. En lugar de montar comandos manualmente, eliges opciones y copias bloques listos.`;
+          : `La herramienta de ${focus} fue creada para acortar el camino entre búsqueda y ejecución. En lugar de montar comandos manualmente, eliges opciones y copias bloques listos.`;
 
   const secondParagraph =
     locale === 'pt-br'
-      ? 'Esse formato melhora consistencia de treino e evita erro de digitacao em momentos de pressa. Tambem facilita repetir rotina entre mapas e comparar resultados.'
-      : locale === 'en'
+      ? 'Esse formato melhora consistência de treino e evita erro de digitação em momentos de pressa. Também facilita repetir rotina entre mapas e comparar resultados.'
+      : usesEnglishCopy(locale)
         ? 'This format improves routine consistency and avoids typing mistakes under pressure. It also makes map-to-map repetition and result comparison easier.'
         : locale === 'zh'
           ? '这种方式能提升训练流程的一致性,避免在紧张时刻手误输错指令,也让你更容易在不同地图之间重复流程并比较结果。'
-          : 'Este formato mejora consistencia de rutina y evita errores de escritura en momentos de prisa. Tambien facilita repetir y comparar resultados.';
+          : 'Este formato mejora consistencia de rutina y evita errores de escritura en momentos de prisa. También facilita repetir y comparar resultados.';
 
   const flowParagraphA =
     locale === 'pt-br'
       ? isPracticeOrFun
-        ? 'Use presets para montar base rapida e depois ajuste detalhes por objetivo: smoke, spray, bots, movimento ou sessao fun de servidor privado.'
+        ? 'Use presets para montar base rápida e depois ajuste detalhes por objetivo: smoke, spray, bots, movimento ou sessão fun de servidor privado.'
         : 'Comece com um preset equilibrado, ajuste em passos pequenos e valide por alguns mapas antes de adotar em definitivo.'
-      : locale === 'en'
+      : usesEnglishCopy(locale)
         ? isPracticeOrFun
           ? 'Use presets for a quick baseline, then adjust details by objective: smokes, spray, bots, movement, or private fun sessions.'
           : 'Start from a balanced preset, tune in small steps, and validate over several maps before adopting permanently.'
@@ -667,15 +666,15 @@ const buildContentBlocks = (locale: AppLocale, mode: ToolContentMode, focus: str
             ? '使用预设快速搭建基础配置,再根据具体目标(烟雾弹、压枪、Bot、走位或私服娱乐)调整细节。'
             : '从一套均衡的预设开始,分小步调整,并在多张地图上验证后再最终确定配置。'
           : isPracticeOrFun
-            ? 'Usa presets para base rapida y luego ajusta detalles por objetivo: smokes, spray, bots, movimiento o sesion fun privada.'
-            : 'Empieza con preset equilibrado, ajusta en pasos pequenos y valida en varios mapas antes de fijar definitivo.';
+            ? 'Usa presets para base rápida y luego ajusta detalles por objetivo: smokes, spray, bots, movimiento o sesión fun privada.'
+            : 'Empieza con preset equilibrado, ajusta en pasos pequeños y valida en varios mapas antes de fijar definitivo.';
 
   const flowParagraphB =
     locale === 'pt-br'
       ? mode === 'autoexec'
         ? 'Mantenha autoexec.cfg para comandos client-side e separe practice.cfg/fun.cfg para comandos locais. Isso reduz risco operacional em dia de partida oficial.'
-        : 'Salve comandos em arquivo .cfg quando a rotina estiver boa. Reaplicar com exec reduz friccao e mantém o treino organizado.'
-      : locale === 'en'
+        : 'Salve comandos em arquivo .cfg quando a rotina estiver boa. Reaplicar com exec reduz fricção e mantém o treino organizado.'
+      : usesEnglishCopy(locale)
         ? mode === 'autoexec'
           ? 'Keep autoexec.cfg for client-side commands and separate practice.cfg/fun.cfg for local-only commands. This reduces operational risk on official match days.'
           : 'Save your routine in .cfg files once stable. Reapplying with exec reduces friction and keeps practice structured.'
@@ -684,15 +683,15 @@ const buildContentBlocks = (locale: AppLocale, mode: ToolContentMode, focus: str
             ? '将客户端指令保留在 autoexec.cfg 中,本地专用指令分别放入 practice.cfg/fun.cfg。这样可以降低正式比赛当天的操作风险。'
             : '当流程稳定后,将指令保存到 .cfg 文件中。之后用 exec 重新加载可以减少摩擦,让训练保持有条理。'
           : mode === 'autoexec'
-            ? 'Mantén autoexec.cfg para comandos cliente y separa practice.cfg/fun.cfg para comandos locales. Esto reduce riesgo en dias oficiales.'
-            : 'Guarda rutina en archivos .cfg cuando este estable. Reaplicar con exec reduce friccion y mantiene practica organizada.';
+            ? 'Mantén autoexec.cfg para comandos cliente y separa practice.cfg/fun.cfg para comandos locales. Esto reduce riesgo en días oficiales.'
+            : 'Guarda rutina en archivos .cfg cuando este estable. Reaplicar con exec reduce fricción y mantiene practica organizada.';
 
   const safetyParagraphA =
     locale === 'pt-br'
       ? mode === 'competitive' || mode === 'tournament'
-        ? 'Config competitiva segura deve evitar comandos de treino local e automacao de multiplas acoes. Priorize radar, HUD, viewmodel, audio, FPS e binds simples.'
+        ? 'Config competitiva segura deve evitar comandos de treino local e automação de múltiplas ações. Priorize radar, HUD, viewmodel, áudio, FPS e binds simples.'
         : 'Comandos com sv_cheats devem ficar em treino local/private server. Para competitivo oficial mantenha apenas ajustes client-side comuns.'
-      : locale === 'en'
+      : usesEnglishCopy(locale)
         ? mode === 'competitive' || mode === 'tournament'
           ? 'Safe competitive config should avoid local training commands and multi-action automation. Prioritize radar, HUD, viewmodel, audio, FPS, and simple binds.'
           : 'sv_cheats commands should stay in local/private practice. For official competitive play, keep only common client-side adjustments.'
@@ -701,8 +700,8 @@ const buildContentBlocks = (locale: AppLocale, mode: ToolContentMode, focus: str
             ? '安全的竞技配置应避免本地训练指令和多动作自动化操作。优先使用雷达、HUD、viewmodel、音频、FPS 和简单绑定相关设置。'
             : '带有 sv_cheats 的指令应保留在本地/私人训练中。官方竞技对局只应使用常见的客户端调整。'
           : mode === 'competitive' || mode === 'tournament'
-            ? 'Config competitiva segura debe evitar comandos locales y automatizacion multiaccion. Prioriza radar, HUD, viewmodel, audio, FPS y binds simples.'
-            : 'Comandos con sv_cheats deben quedarse en practica local/private. Para competitivo oficial, usa solo ajustes cliente comunes.';
+            ? 'Config competitiva segura debe evitar comandos locales y automatización multiacción. Prioriza radar, HUD, viewmodel, audio, FPS y binds simples.'
+            : 'Comandos con sv_cheats deben quedarse en práctica local/private. Para competitivo oficial, usa solo ajustes cliente comunes.';
 
   return [
     {
@@ -715,11 +714,11 @@ const buildContentBlocks = (locale: AppLocale, mode: ToolContentMode, focus: str
       list:
         locale === 'pt-br'
           ? [
-              'Defina objetivo da sessao antes de copiar comandos.',
+              'Defina objetivo da sessão antes de copiar comandos.',
               'Teste em blocos pequenos e registre o que funcionou.',
-              'Mantenha um preset base para nao recomeçar do zero.',
+              'Mantenha um preset base para não recomeçar do zero.',
             ]
-          : locale === 'en'
+          : usesEnglishCopy(locale)
             ? [
                 'Define session objective before copying commands.',
                 'Test in small blocks and record what worked.',
@@ -733,20 +732,20 @@ const buildContentBlocks = (locale: AppLocale, mode: ToolContentMode, focus: str
                 ]
               : [
                   'Define objetivo de sesion antes de copiar comandos.',
-                  'Prueba en bloques pequenos y registra lo que funciono.',
+                  'Prueba en bloques pequeños y registra lo que funciono.',
                   'Mantén un preset base para no reiniciar desde cero.',
                 ],
     },
     {
       title: safetyTitle,
-      paragraphs: [safetyParagraphA, safeWarning[locale]],
+      paragraphs: [safetyParagraphA, pickLocale(safeWarning, locale)],
     },
   ];
 };
 
 const buildFaq = (locale: AppLocale, mode: ToolContentMode): FaqItem[] => {
   const q = (pt: string, en: string, es: string, zh: string) =>
-    locale === 'pt-br' ? pt : locale === 'en' ? en : locale === 'zh' ? zh : es;
+    locale === 'pt-br' ? pt : usesEnglishCopy(locale) ? en : locale === 'zh' ? zh : es;
 
   const base: FaqItem[] = [
     {
@@ -757,7 +756,7 @@ const buildFaq = (locale: AppLocale, mode: ToolContentMode): FaqItem[] => {
         '如何在 CS2 中打开控制台?',
       ),
       answer: q(
-        'Ative Developer Console nas configuracoes e use a tecla configurada para abrir durante treino ou partida.',
+        'Ative Developer Console nas configurações e use a tecla configurada para abrir durante treino ou partida.',
         'Enable Developer Console in settings and use your configured key during practice or matches.',
         'Activa Developer Console en ajustes y usa tu tecla configurada durante practica o partida.',
         '在设置中启用开发者控制台(Developer Console),然后在训练或对局中使用你设置的按键打开它。',
@@ -785,13 +784,13 @@ const buildFaq = (locale: AppLocale, mode: ToolContentMode): FaqItem[] => {
         question: q(
           'Onde colocar autoexec.cfg, practice.cfg e fun.cfg?',
           'Where should I place autoexec.cfg, practice.cfg, and fun.cfg?',
-          'Donde debo colocar autoexec.cfg, practice.cfg y fun.cfg?',
+          '¿Dónde debo colocar autoexec.cfg, practice.cfg y fun.cfg?',
           'autoexec.cfg、practice.cfg 和 fun.cfg 应该放在哪里?',
         ),
         answer: q(
           'Salve os arquivos na pasta cfg do CS2 e carregue com exec autoexec, exec practice e exec fun conforme o contexto.',
           'Save files in the CS2 cfg folder and run exec autoexec, exec practice, and exec fun depending on context.',
-          'Guarda archivos en carpeta cfg de CS2 y ejecuta exec autoexec, exec practice y exec fun segun contexto.',
+          'Guarda archivos en carpeta cfg de CS2 y ejecuta exec autoexec, exec practice y exec fun según contexto.',
           '将文件保存在 CS2 的 cfg 文件夹中,并根据场景使用 exec autoexec、exec practice 和 exec fun 加载。',
         ),
       },
@@ -799,7 +798,7 @@ const buildFaq = (locale: AppLocale, mode: ToolContentMode): FaqItem[] => {
         question: q(
           'Por que separar arquivos em vez de usar um so?',
           'Why separate files instead of one single file?',
-          'Por que separar archivos en lugar de uno solo?',
+          '¿Por qué separar archivos en lugar de uno solo?',
           '为什么要分开多个文件,而不是使用一个文件?',
         ),
         answer: q(
@@ -821,7 +820,7 @@ const buildFaq = (locale: AppLocale, mode: ToolContentMode): FaqItem[] => {
         '如何在 CS2 中修改 HUD 颜色?',
       ),
       answer: q(
-        'Use cl_hud_color com o numero da cor desejada e salve no autoexec para manter padrao.',
+        'Use cl_hud_color com o número da cor desejada e salve no autoexec para manter padrão.',
         'Use cl_hud_color with your desired color value and store it in autoexec for consistency.',
         'Usa cl_hud_color con el valor de color deseado y guardalo en autoexec para mantener consistencia.',
         '使用 cl_hud_color 加上你想要的颜色数值,并保存到 autoexec 中以保持一致。',
@@ -838,7 +837,7 @@ const buildFaq = (locale: AppLocale, mode: ToolContentMode): FaqItem[] => {
         '这些指令能保证提升 FPS 吗?',
       ),
       answer: q(
-        'Nao. Eles ajudam a ajustar comportamento, mas o resultado final depende do hardware e do setup completo.',
+        'Não. Eles ajudam a ajustar comportamento, mas o resultado final depende do hardware e do setup completo.',
         'No. They help tune behavior, but final results depend on hardware and complete setup.',
         'No. Ayudan a ajustar comportamiento, pero el resultado final depende de hardware y setup completo.',
         '不能。它们有助于调整相关设置,但最终效果取决于硬件和整体配置。',
@@ -849,12 +848,12 @@ const buildFaq = (locale: AppLocale, mode: ToolContentMode): FaqItem[] => {
   if (mode === 'fun' || mode === 'tournament' || mode === 'competitive') {
     base.push({
       question: q(
-        'Binds de automacao sao recomendados?',
+        'Binds de automação são recomendados?',
         'Are automation binds recommended?',
-        'Se recomiendan binds de automatizacion?',
+        '¿Se recomiendan binds de automatización?',
         '推荐使用自动化绑定吗?',
       ),
-      answer: safeWarning[locale],
+      answer: pickLocale(safeWarning, locale),
     });
   }
 
@@ -863,13 +862,13 @@ const buildFaq = (locale: AppLocale, mode: ToolContentMode): FaqItem[] => {
       question: q(
         'Como salvar comandos em arquivo .cfg?',
         'How can I save commands into a .cfg file?',
-        'Como guardo comandos en archivo .cfg?',
+        '¿Cómo guardo comandos en archivo .cfg?',
         '如何将指令保存到 .cfg 文件中?',
       ),
       answer: q(
         'Crie o arquivo na pasta cfg, coloque um comando por linha e execute com exec nome-do-arquivo.',
         'Create the file in the cfg folder, place one command per line, and run it with exec file-name.',
-        'Crea el archivo en carpeta cfg, coloca un comando por linea y ejecútalo con exec nombre-del-archivo.',
+        'Crea el archivo en carpeta cfg, coloca un comando por línea y ejecútalo con exec nombre-del-archivo.',
         '在 cfg 文件夹中创建文件,每行写一条指令,然后使用 exec 文件名执行。',
       ),
     });
@@ -929,7 +928,7 @@ const seedByToolId: Record<ExistingCs2ToolId, ToolSeed> = {
       es: {
         name: 'Comandos de Practica CS2',
         shortDescription:
-          'Copia comandos de practica CS2 para smokes, bots, tiempo de ronda, compra y repeticion de granadas.',
+          'Copia comandos de práctica CS2 para smokes, bots, tiempo de ronda, compra y repetición de granadas.',
         primaryKeyword: 'comandos de practica cs2',
         secondaryKeywords: [
           'config de practica cs2',
@@ -939,13 +938,13 @@ const seedByToolId: Record<ExistingCs2ToolId, ToolSeed> = {
           'comandos bots cs2',
         ],
         searchIntent:
-          'Jugadores que quieren montar una sesion de practica local en CS2 con comandos listos.',
+          'Jugadores que quieren montar una sesión de práctica local en CS2 con comandos listos.',
         seoTitle: 'Comandos de Practica CS2 - Smokes, Bots, Granadas y Config',
         seoDescription:
-          'Copia comandos utiles de practica CS2: municion infinita, rondas largas, trayectoria, bots, noclip y presets listos.',
+          'Copia comandos útiles de práctica CS2: munición infinita, rondas largas, trayectoria, bots, noclip y presets listos.',
         h1: 'Comandos de practica CS2',
         intro:
-          'Copia comandos utiles para crear una sesion de practica en CS2 con rondas largas, economia alta, bots y repeticion de utilidades.',
+          'Copia comandos útiles para crear una sesión de práctica en CS2 con rondas largas, economía alta, bots y repetición de utilidades.',
         focus: 'comandos de practica',
       },
       zh: {
@@ -1028,13 +1027,13 @@ const seedByToolId: Record<ExistingCs2ToolId, ToolSeed> = {
           'exec practice cs2',
         ],
         searchIntent:
-          'Jugadores que quieren archivos .cfg listos para practica local en CS2 sin montar comandos a mano.',
+          'Jugadores que quieren archivos .cfg listos para práctica local en CS2 sin montar comandos a mano.',
         seoTitle: 'Config de Practica CS2 - Generar practice.cfg para Smokes, Bots y Spray',
         seoDescription:
-          'Genera practice.cfg de CS2 con presets listos para practica basica, granadas, bots y spray. Copia o descarga rapido.',
+          'Genera practice.cfg de CS2 con presets listos para práctica básica, granadas, bots y spray. Copia o descarga rápido.',
         h1: 'Generador de config de practica CS2',
         intro:
-          'Crea tu config de practica para CS2 con presets listos, copia bloques de comandos y descarga practice.cfg.',
+          'Crea tu config de práctica para CS2 con presets listos, copia bloques de comandos y descarga practice.cfg.',
         focus: 'config de practica',
       },
       zh: {
@@ -1117,13 +1116,13 @@ const seedByToolId: Record<ExistingCs2ToolId, ToolSeed> = {
           'sv_rethrow_last_grenade',
         ],
         searchIntent:
-          'Jugadores que quieren repetir lineups de granadas en CS2 con feedback visual y reset rapido.',
+          'Jugadores que quieren repetir lineups de granadas en CS2 con feedback visual y reset rápido.',
         seoTitle: 'Comandos de Granadas CS2 - Trayectoria, Rethrow y Practica de Utility',
         seoDescription:
           'Copia comandos de granadas CS2 con trayectoria, sv_rethrow_last_grenade, impactos, noclip y limpieza de proyectiles.',
         h1: 'Comandos de granadas CS2',
         intro:
-          'Entrena lineups de granadas en CS2 con trayectoria, repeticion de ultima granada, noclip e impactos para validar cada tiro.',
+          'Entrena lineups de granadas en CS2 con trayectoria, repetición de última granada, noclip e impactos para validar cada tiro.',
         focus: 'comandos de granadas',
       },
       zh: {
@@ -1196,7 +1195,7 @@ const seedByToolId: Record<ExistingCs2ToolId, ToolSeed> = {
       es: {
         name: 'Comandos de Smoke CS2',
         shortDescription:
-          'Comandos enfocados en practica de smokes CS2 con rethrow, noclip, trayectoria y rondas largas.',
+          'Comandos enfocados en práctica de smokes CS2 con rethrow, noclip, trayectoria y rondas largas.',
         primaryKeyword: 'comandos smoke cs2',
         secondaryKeywords: [
           'practicar smoke cs2',
@@ -1205,7 +1204,7 @@ const seedByToolId: Record<ExistingCs2ToolId, ToolSeed> = {
           'rethrow granada cs2',
         ],
         searchIntent:
-          'Jugadores que quieren rutina dedicada para practicar smoke en CS2 con repeticion rapida y lectura visual.',
+          'Jugadores que quieren rutina dedicada para practicar smoke en CS2 con repetición rápida y lectura visual.',
         seoTitle: 'Comandos de Smoke CS2 - Practicar Lineups con Rethrow y Trayectoria',
         seoDescription:
           'Copia comandos para practicar smokes en CS2 con trayectoria, rethrow, noclip y ronda larga.',
@@ -1291,7 +1290,7 @@ const seedByToolId: Record<ExistingCs2ToolId, ToolSeed> = {
           'Jugadores que necesitan control total de bots en CS2 para ejercicios enfocados sin servidor lleno.',
         seoTitle: 'Comandos de Bots CS2 - Como Agregar, Parar y Practicar',
         seoDescription:
-          'Usa comandos de bots CS2 como bot_add_t, bot_add_ct, bot_stop, bot_place, dificultad y respawn para practica.',
+          'Usa comandos de bots CS2 como bot_add_t, bot_add_ct, bot_stop, bot_place, dificultad y respawn para práctica.',
         h1: 'Comandos de bots CS2',
         intro:
           'Configura bots de CS2 para pre-fire, posicionamiento, spray y movimiento con bloques de comandos listos.',
@@ -1359,9 +1358,9 @@ const seedByToolId: Record<ExistingCs2ToolId, ToolSeed> = {
         focus: 'radar settings',
       },
       es: {
-        name: 'Configuracion de Radar CS2',
+        name: 'Configuración de Radar CS2',
         shortDescription:
-          'Genera configuraciones de radar CS2 con escala, rotacion, centrado y colores de companeros.',
+          'Genera configuraciones de radar CS2 con escala, rotación, centrado y colores de compañeros.',
         primaryKeyword: 'configuracion radar cs2',
         secondaryKeywords: [
           'comandos radar cs2',
@@ -1371,13 +1370,13 @@ const seedByToolId: Record<ExistingCs2ToolId, ToolSeed> = {
         ],
         searchIntent:
           'Jugadores que quieren optimizar radar de CS2 para mejor lectura de mapa y equipo.',
-        seoTitle: 'Configuracion de Radar CS2 - Generador de Comandos Competitivos',
+        seoTitle: 'Configuración de Radar CS2 - Generador de Comandos Competitivos',
         seoDescription:
           'Ajusta cl_radar_scale, cl_hud_radar_scale, cl_radar_rotate y otros comandos de radar CS2 para mejorar decisiones.',
-        h1: 'Generador de configuracion de radar CS2',
+        h1: 'Generador de configuración de radar CS2',
         intro:
-          'Configura radar de CS2 para mejorar lectura de rotaciones, espaciado e informacion de companeros en competitivo.',
-        focus: 'configuracion de radar',
+          'Configura radar de CS2 para mejorar lectura de rotaciones, espaciado e información de compañeros en competitivo.',
+        focus: 'configuración de radar',
       },
       zh: {
         name: 'CS2 雷达设置生成器',
@@ -1444,17 +1443,17 @@ const seedByToolId: Record<ExistingCs2ToolId, ToolSeed> = {
       es: {
         name: 'Comandos de HUD CS2',
         shortDescription:
-          'Ajusta HUD en CS2 con escala, loadout, death notices y colores para informacion clara en competitivo.',
+          'Ajusta HUD en CS2 con escala, loadout, death notices y colores para información clara en competitivo.',
         primaryKeyword: 'comandos hud cs2',
         secondaryKeywords: ['hud_scaling cs2', 'cl_showloadout cs2', 'cl_hud_color cs2', 'cambiar hud cs2'],
         searchIntent:
-          'Jugadores que quieren HUD mas limpio y legible en CS2 sin perder informacion importante.',
+          'Jugadores que quieren HUD más limpio y legible en CS2 sin perder información importante.',
         seoTitle: 'Comandos HUD CS2 - Escala, Colores e Interfaz Competitiva',
         seoDescription:
           'Copia comandos de HUD CS2 para ajustar hud_scaling, cl_showloadout, cl_hud_color y mejorar lectura.',
         h1: 'Comandos de HUD CS2',
         intro:
-          'Ajusta la interfaz de CS2 con comandos de HUD para equilibrar visibilidad, foco y lectura de informacion esencial.',
+          'Ajusta la interfaz de CS2 con comandos de HUD para equilibrar visibilidad, foco y lectura de información esencial.',
         focus: 'comandos de HUD',
       },
       zh: {
@@ -1520,10 +1519,10 @@ const seedByToolId: Record<ExistingCs2ToolId, ToolSeed> = {
         primaryKeyword: 'color hud cs2',
         secondaryKeywords: ['cl_hud_color cs2', 'colores hud cs2', 'cambiar color hud cs2', 'hud rosa cs2'],
         searchIntent:
-          'Jugadores que quieren cambiar color de HUD en CS2 sin memorizar valores numericos.',
+          'Jugadores que quieren cambiar color de HUD en CS2 sin memorizar valores numéricos.',
         seoTitle: 'Color HUD CS2 - Generador de comando cl_hud_color',
         seoDescription:
-          'Genera comando cl_hud_color en CS2 con nombres de color amigables y copia rapido a tu config.',
+          'Genera comando cl_hud_color en CS2 con nombres de color amigables y copia rápido a tu config.',
         h1: 'Generador de color HUD en CS2',
         intro:
           'Elige color de HUD por nombre, mira el comando y copia cl_hud_color listo para consola o autoexec.',
@@ -1592,7 +1591,7 @@ const seedByToolId: Record<ExistingCs2ToolId, ToolSeed> = {
         primaryKeyword: 'generador viewmodel cs2',
         secondaryKeywords: ['viewmodel cs2', 'viewmodel_fov 68', 'viewmodel_offset_x cs2', 'config viewmodel competitivo'],
         searchIntent:
-          'Jugadores que quieren ajustar posicion del arma en CS2 para mejor lectura y consistencia.',
+          'Jugadores que quieren ajustar posición del arma en CS2 para mejor lectura y consistencia.',
         seoTitle: 'Generador de Viewmodel CS2 - FOV, Offsets y Presets Listos',
         seoDescription:
           'Configura tu viewmodel en CS2 con viewmodel_fov y offsets x/y/z usando presets como compact, pro style y max visibility.',
@@ -1666,17 +1665,17 @@ const seedByToolId: Record<ExistingCs2ToolId, ToolSeed> = {
       es: {
         name: 'Comandos de FPS CS2',
         shortDescription:
-          'Ajusta limite de FPS, telemetria y elementos visuales en CS2 con comandos listos para probar.',
+          'Ajusta límite de FPS, telemetría y elementos visuales en CS2 con comandos listos para probar.',
         primaryKeyword: 'comandos fps cs2',
         secondaryKeywords: ['aumentar fps cs2', 'fps_max cs2', 'cl_showfps cs2', 'comandos rendimiento cs2'],
         searchIntent:
           'Jugadores que quieren ajustar comandos de rendimiento en CS2 sin promesas irreales de FPS garantizado.',
-        seoTitle: 'Comandos FPS CS2 - Limite, Telemetria y Ajustes de Rendimiento',
+        seoTitle: 'Comandos FPS CS2 - Límite, Telemetría y Ajustes de Rendimiento',
         seoDescription:
           'Copia comandos de FPS CS2 como fps_max, cl_showfps, cq_netgraph y ajustes visuales para probar rendimiento.',
         h1: 'Comandos de FPS en CS2',
         intro:
-          'Prueba comandos de limite de FPS y telemetria en CS2 para equilibrar fluidez, estabilidad y visibilidad.',
+          'Prueba comandos de límite de FPS y telemetría en CS2 para equilibrar fluidez, estabilidad y visibilidad.',
         focus: 'comandos de FPS',
       },
       zh: {
@@ -1811,14 +1810,14 @@ const seedByToolId: Record<ExistingCs2ToolId, ToolSeed> = {
       es: {
         name: 'Config Competitiva CS2',
         shortDescription:
-          'Monta config competitiva segura en CS2 con radar, viewmodel, HUD, FPS y binds simples sin comandos de practica.',
+          'Monta config competitiva segura en CS2 con radar, viewmodel, HUD, FPS y binds simples sin comandos de práctica.',
         primaryKeyword: 'config competitiva cs2',
         secondaryKeywords: ['config segura cs2', 'binds seguros cs2', 'radar competitivo cs2', 'viewmodel competitivo cs2'],
         searchIntent:
-          'Jugadores que quieren base de configuracion competitiva en CS2 sin comandos riesgosos ni locales.',
+          'Jugadores que quieren base de configuración competitiva en CS2 sin comandos riesgosos ni locales.',
         seoTitle: 'Config Competitiva CS2 - Radar, Viewmodel, HUD y Binds Seguros',
         seoDescription:
-          'Genera config competitiva segura de CS2 con comandos cliente comunes, sin sv_cheats, noclip ni automatizacion riesgosa.',
+          'Genera config competitiva segura de CS2 con comandos cliente comunes, sin sv_cheats, noclip ni automatización riesgosa.',
         h1: 'Config competitiva CS2',
         intro:
           'Monta una config competitiva segura en CS2 enfocada en radar legible, HUD clara, viewmodel consistente y binds simples.',
@@ -1884,17 +1883,17 @@ const seedByToolId: Record<ExistingCs2ToolId, ToolSeed> = {
       es: {
         name: 'Config Torneo CS2',
         shortDescription:
-          'Monta config segura para torneo CS2 con comandos cliente comunes y sin bloques de practica local.',
+          'Monta config segura para torneo CS2 con comandos cliente comunes y sin bloques de práctica local.',
         primaryKeyword: 'config torneo cs2',
         secondaryKeywords: ['config segura cs2', 'config torneo cs2', 'binds seguros cs2', 'autoexec torneo cs2'],
         searchIntent:
           'Jugadores que necesitan una config limpia para torneo sin comandos locales ni automatizaciones riesgosas.',
         seoTitle: 'Config Torneo CS2 - Setup Seguro para Competitivo Oficial',
         seoDescription:
-          'Crea config de torneo CS2 con radar, HUD, viewmodel y binds simples, sin sv_cheats ni automatizacion riesgosa.',
+          'Crea config de torneo CS2 con radar, HUD, viewmodel y binds simples, sin sv_cheats ni automatización riesgosa.',
         h1: 'Config torneo CS2',
         intro:
-          'Monta una config simple y segura para competitivo en CS2 sin comandos de practica local, sin sv_cheats y sin automatizacion riesgosa.',
+          'Monta una config simple y segura para competitivo en CS2 sin comandos de práctica local, sin sv_cheats y sin automatización riesgosa.',
         focus: 'config de torneo',
       },
       zh: {
@@ -2733,7 +2732,7 @@ const ptBrContentByToolId: Record<ExistingCs2ToolId, Cs2PtBrToolContent> = {
 
 const buildContent = (toolId: ExistingCs2ToolId, locale: AppLocale): Cs2ToolLocaleContent => {
   const seed = seedByToolId[toolId];
-  const entry = seed.localized[locale];
+  const entry = pickLocale(seed.localized, locale);
 
   return {
     name: entry.name,

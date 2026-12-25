@@ -1,4 +1,4 @@
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import type { ContentBlock, FaqItem } from '@/types/content';
 
 export type UnixTimestampLocaleContent = {
@@ -15,7 +15,7 @@ export type UnixTimestampLocaleContent = {
   faq: FaqItem[];
 };
 
-const contentByLocale: Record<AppLocale, UnixTimestampLocaleContent> = {
+const contentByLocale: Localized< UnixTimestampLocaleContent> = {
   'pt-br': {
     name: 'Conversor Unix Timestamp',
     shortDescription: 'Converta um timestamp Unix (em segundos ou milissegundos) em data UTC e local, e uma data em timestamp. Tudo no navegador.',
@@ -101,39 +101,39 @@ const contentByLocale: Record<AppLocale, UnixTimestampLocaleContent> = {
     shortDescription: 'Convierte timestamp Unix a fecha legible y fecha a timestamp en segundos y milisegundos.',
     primaryKeyword: 'conversor unix timestamp online',
     secondaryKeywords: ['timestamp a fecha', 'fecha a timestamp', 'epoch converter', 'timestamp segundos milisegundos', 'jwt exp converter'],
-    searchIntent: 'Usuarios tecnicos que interpretan fechas de APIs, logs, JWT y bases de datos.',
+    searchIntent: 'Usuarios técnicos que interpretan fechas de APIs, logs, JWT y bases de datos.',
     seoTitle: 'Conversor Unix Timestamp Online | Segundos y Milisegundos',
-    seoDescription: 'Convierte timestamp Unix a fecha local/UTC y fecha a timestamp con deteccion automatica.',
+    seoDescription: 'Convierte timestamp Unix a fecha local/UTC y fecha a timestamp con detección automática.',
     h1: 'Conversor Unix Timestamp para Fecha y Fecha para Timestamp',
-    intro: 'Interpreta timestamps con conversion bidireccional, salida local/UTC y contexto relativo.',
+    intro: 'Interpreta timestamps con conversión bidireccional, salida local/UTC y contexto relativo.',
     contentBlocks: [
       {
         title: 'Que es Unix timestamp',
         paragraphs: [
-          'Unix timestamp expresa el tiempo desde 1970-01-01 UTC. Aparece en APIs, logs, eventos y campos de expiracion.',
-          'Aqui puedes convertir en ambos sentidos para revisar valores rapido.',
+          'Unix timestamp expresa el tiempo desde 1970-01-01 UTC. Aparece en APIs, logs, eventos y campos de expiración.',
+          'Aquí puedes convertir en ambos sentidos para revisar valores rápido.',
         ],
       },
       {
         title: 'Segundos y milisegundos',
         paragraphs: [
           'Confundir segundos con milisegundos genera errores comunes. La herramienta detecta formato y muestra ambos resultados.',
-          'Tambien incluye fecha local, UTC y si el valor es pasado o futuro.',
+          'También incluye fecha local, UTC y si el valor es pasado o futuro.',
         ],
       },
       {
         title: 'Casos reales de uso',
         paragraphs: [
-          'Util para revisar exp/iat de JWT, analizar logs y validar payloads de integracion.',
+          'Útil para revisar exp/iat de JWT, analizar logs y validar payloads de integración.',
           'Ten en cuenta diferencias de zona horaria para interpretar correctamente los datos.',
         ],
       },
     ],
     faq: [
-      { question: 'Detecta segundos y milisegundos?', answer: 'Si. La deteccion es automatica.' },
-      { question: 'Convierte fecha a timestamp?', answer: 'Si. Incluye conversion inversa.' },
-      { question: 'Muestra UTC y hora local?', answer: 'Si. Se muestran ambas.' },
-      { question: 'Funciona localmente?', answer: 'Si. Corre en el navegador.' },
+      { question: '¿Detecta segundos y milisegundos?', answer: 'Sí. La detección es automática.' },
+      { question: '¿Convierte fecha a timestamp?', answer: 'Sí. Incluye conversión inversa.' },
+      { question: '¿Muestra UTC y hora local?', answer: 'Sí. Se muestran ambas.' },
+      { question: '¿Funciona localmente?', answer: 'Sí. Corre en el navegador.' },
     ],
   },
   zh: {
@@ -179,7 +179,7 @@ const contentByLocale: Record<AppLocale, UnixTimestampLocaleContent> = {
 };
 
 export const getUnixTimestampContent = (locale: AppLocale): UnixTimestampLocaleContent =>
-  contentByLocale[locale] ?? contentByLocale['pt-br'];
+  pickLocale(contentByLocale, locale) ?? contentByLocale['pt-br'];
 
 export const unixTimestampIntro = contentByLocale['pt-br'].intro;
 export const unixTimestampContentBlocks = contentByLocale['pt-br'].contentBlocks;

@@ -32,7 +32,7 @@ import {
   buildSoftwareApplicationJsonLd,
   buildToolWebPageJsonLd,
 } from '@/lib/json-ld';
-import { buildLocalePathMap, locales, localizePath } from '@/lib/i18n/config';
+import { buildLocalePathMap, locales, localizePath, pickLocale } from '@/lib/i18n/config';
 import { getDictionary } from '@/lib/i18n/dictionary';
 import { resolveLocale } from '@/lib/i18n/resolve-locale';
 import { buildLocalizedMetadata } from '@/lib/seo';
@@ -44,7 +44,7 @@ export function generateStaticParams() {
     [
       ...cs2ToolConfigs.map((tool) => ({
         locale,
-        toolAliasSlug: tool.slugByLocale[locale],
+        toolAliasSlug: pickLocale(tool.slugByLocale, locale),
       })),
       ...frontOnlyToolSeeds.map((tool) => ({
         locale,

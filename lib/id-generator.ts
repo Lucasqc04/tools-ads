@@ -1,5 +1,4 @@
 import { createId } from '@paralleldrive/cuid2';
-import KSUID from 'ksuid';
 import { ulid } from 'ulid';
 import { parse as parseUuid, v1, v1ToV6, v3, v4, v5, v6, v7 } from 'uuid';
 
@@ -7,6 +6,31 @@ const nanoDefaultAlphabet = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmno
 const uuidNamespaceDns = '6ba7b810-9dad-11d1-80b4-00c04fd430c8';
 
 export type UuidVersion = 'v1' | 'v3' | 'v4' | 'v5' | 'v6' | 'v7';
+
+const BASE62 = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+const KSUID_EPOCH_SECONDS = 1_400_000_000;
+
+/**
+ * KSUID: 4-byte timestamp + 16 random bytes, written as 27 base62 characters.
+ * Written here because the npm package needs Node's crypto and util, which do not exist in the browser.
+ */
+export const createKsuid = (
+  nowMs = Date.now(),
+  payload = crypto.getRandomValues(new Uint8Array(16)),
+): string => {
+  const seconds = Math.floor(nowMs / 1000) - KSUID_EPOCH_SECONDS;
+  let value = BigInt(seconds);
+  payload.forEach((byte) => {
+    value = value * BigInt(256) + BigInt(byte);
+  });
+
+  let text = '';
+  for (let index = 0; index < 27; index += 1) {
+    text = BASE62[Number(value % BigInt(62))] + text;
+    value /= BigInt(62);
+  }
+  return text;
+};
 
 export type IdMode = 'uuid' | 'nanoid' | 'ulid' | 'ksuid' | 'cuid2' | 'objectid';
 
@@ -148,7 +172,7 @@ export const generateUlidList = (amountRaw: number): string[] => {
 
 export const generateKsuidList = (amountRaw: number): string[] => {
   const amount = clamp(Math.floor(amountRaw), 1, 500);
-  return Array.from({ length: amount }, () => KSUID.randomSync().string);
+  return Array.from({ length: amount }, () => createKsuid());
 };
 
 export const generateCuid2List = (amountRaw: number): string[] => {

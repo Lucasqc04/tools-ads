@@ -12,7 +12,7 @@ import {
   buildSoftwareApplicationJsonLd,
   buildToolWebPageJsonLd,
 } from '@/lib/json-ld';
-import { buildLocalePathMap, localizePath, type AppLocale } from '@/lib/i18n/config';
+import { buildLocalePathMap, localizePath, type Localized, pickLocale } from '@/lib/i18n/config';
 import { getDictionary } from '@/lib/i18n/dictionary';
 import { resolveLocale } from '@/lib/i18n/resolve-locale';
 import { buildLocalizedMetadata } from '@/lib/seo';
@@ -23,17 +23,17 @@ type PageProps = {
   params: Promise<{ locale: string }>;
 };
 
-const aliasSectionByLocale: Record<AppLocale, { title: string; description: string }> = {
+const aliasSectionByLocale: Localized< { title: string; description: string }> = {
   'pt-br': {
-    title: 'Recomendacoes de variacoes de busca',
-    description: 'Atalhos para intencoes relacionadas como diff online, comparar listas e comparar contratos.',
+    title: 'Recomendações de variações de busca',
+    description: 'Atalhos para intenções relacionadas como diff online, comparar listas e comparar contratos.',
   },
   en: {
     title: 'Related search recommendations',
     description: 'Shortcuts for related intents such as online diff, list compare, and contract compare.',
   },
   es: {
-    title: 'Recomendaciones de busqueda relacionadas',
+    title: 'Recomendaciones de búsqueda relacionadas',
     description: 'Atajos para intenciones relacionadas como diff online, comparar listas y contratos.',
   },
   zh: {
@@ -107,8 +107,8 @@ export default async function TextDiffPage({ params }: PageProps) {
         toolUi={<TextDiffTool locale={locale} />}
         afterContentSection={
           <ToolAliasLinks
-            title={aliasSectionByLocale[locale].title}
-            description={aliasSectionByLocale[locale].description}
+            title={pickLocale(aliasSectionByLocale, locale).title}
+            description={pickLocale(aliasSectionByLocale, locale).description}
             links={aliasLinks}
           />
         }

@@ -1,4 +1,4 @@
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import type { ContentBlock, FaqItem } from '@/types/content';
 
 export type Cs2CrosshairCodesUiCopy = {
@@ -322,9 +322,9 @@ const enContent: Cs2CrosshairCodesLocaleContent = {
 };
 
 const esContent: Cs2CrosshairCodesLocaleContent = {
-  name: 'Codigos de Mira CS2 de Pro Players',
+  name: 'Códigos de Mira CS2 de Pro Players',
   shortDescription:
-    'Consulta codigos de mira de CS2 y CS:GO, filtra por equipo/pais/rol y copia cada crosshair en un clic.',
+    'Consulta códigos de mira de CS2 y CS:GO, filtra por equipo/pais/rol y copia cada crosshair en un clic.',
   primaryKeyword: 'codigo de mira cs2',
   secondaryKeywords: [
     'mira csgo codigo',
@@ -334,100 +334,100 @@ const esContent: Cs2CrosshairCodesLocaleContent = {
     'mira donk cs2',
   ],
   searchIntent:
-    'Jugadores de Counter-Strike que buscan copiar codigos de mira de profesionales y ajustarlos rapido para su estilo.',
-  seoTitle: 'Codigos de Mira CS2 y CS:GO de Pro Players | Copiar Crosshair',
+    'Jugadores de Counter-Strike que buscan copiar códigos de mira de profesionales y ajustarlos rápido para su estilo.',
+  seoTitle: 'Códigos de Mira CS2 y CS:GO de Pro Players | Copiar Crosshair',
   seoDescription:
-    'Copia codigos de mira CS2/CS:GO de pro players, filtra por equipo, pais y rol, y aprende como importar la crosshair en segundos.',
-  h1: 'Codigos de Mira CS2 y CS:GO de Pro Players',
+    'Copia códigos de mira CS2/CS:GO de pro players, filtra por equipo, país y rol, y aprende como importar la crosshair en segundos.',
+  h1: 'Códigos de Mira CS2 y CS:GO de Pro Players',
   intro:
-    'Copia codigos de mira de profesionales de Counter-Strike 2, busca por nombre y filtra por equipo, pais y rol para importar rapido.',
+    'Copia códigos de mira de profesionales de Counter-Strike 2, busca por nombre y filtra por equipo, país y rol para importar rápido.',
   contentBlocks: [
     {
       title: 'Como aprovechar esta base de miras en CS2',
       paragraphs: [
-        'La pagina esta enfocada en accion rapida: buscas el jugador, aplicas filtros y copias el codigo desde el mismo bloque sin pasos innecesarios.',
-        'La base ahora tiene 31 perfiles con codigos en el formato actual. Veinte usan el codigo de la partida mas reciente registrada por CSstats, con partidas fechadas del 8 al 28 de octubre de 2026; los otros 11 se generaron desde configuraciones publicas de profesionales. Cada ficha muestra la fuente, la fecha de verificacion y, cuando esta disponible, la fecha de la partida.',
-        'Despues de importar, conviene ajustar color, grosor, gap y tamano segun tu resolucion y visibilidad. Un codigo profesional es una base util, no un ajuste final obligatorio.',
+        'La página está enfocada en acción rápida: buscas el jugador, aplicas filtros y copias el código desde el mismo bloque sin pasos innecesarios.',
+        'La base ahora tiene 31 perfiles con códigos en el formato actual. Veinte usan el código de la partida más reciente registrada por CSstats, con partidas fechadas del 8 al 28 de octubre de 2026; los otros 11 se generaron desde configuraciones públicas de profesionales. Cada ficha muestra la fuente, la fecha de verificación y, cuando está disponible, la fecha de la partida.',
+        'Después de importar, conviene ajustar color, grosor, gap y tamaño según tu resolución y visibilidad. Un código profesional es una base útil, no un ajuste final obligatorio.',
       ],
     },
     {
       title: 'Cuando copiar una mira profesional si vale la pena',
       paragraphs: [
-        'Copiar una mira de pro player reduce el tiempo de prueba y error, sobre todo si vienes de una configuracion inestable o cambiaste monitor/resolucion.',
-        'Tambien ayuda al cambiar de rol. Un AWPer no siempre necesita la misma lectura visual que un entry o un lurker en rondas de alta velocidad.',
+        'Copiar una mira de pro player reduce el tiempo de prueba y error, sobre todo si vienes de una configuración inestable o cambiaste monitor/resolucion.',
+        'También ayuda al cambiar de rol. Un AWPer no siempre necesita la misma lectura visual que un entry o un lurker en rondas de alta velocidad.',
       ],
       list: [
         'Prueba cada mira durante varios mapas antes de fijarla.',
         'Evita cambiar de crosshair cada partida para mantener memoria visual.',
-        'Guarda tus codigos favoritos para aplicarlos rapido cuando entrenas.',
+        'Guarda tus códigos favoritos para aplicarlos rápido cuando entrenas.',
       ],
     },
     {
-      title: 'Limites y notas de actualizacion',
+      title: 'Limites y notas de actualización',
       paragraphs: [
-        'Los jugadores profesionales pueden cambiar sus ajustes por torneos, monitores o preferencia. CSstats muestra la partida mas reciente que tiene registrada, pero el historial depende de las partidas disponibles para cada jugador. Los 11 codigos generados desde configuraciones publicas no fueron compartidos directamente por los jugadores; los codigos antiguos que faltan renovar siguen marcados para confirmarlos en el juego.',
-        'Si un codigo no esta totalmente confirmado, queda marcado con confianza media o baja para que lo uses como referencia inicial y no como dato absoluto.',
-        'Recuerda que la mira no reemplaza fundamentos de juego: colocacion de crosshair, control de spray, timing y toma de decisiones.',
+        'Los jugadores profesionales pueden cambiar sus ajustes por torneos, monitores o preferencia. CSstats muestra la partida más reciente que tiene registrada, pero el historial depende de las partidas disponibles para cada jugador. Los 11 códigos generados desde configuraciones públicas no fueron compartidos directamente por los jugadores; los códigos antiguos que faltan renovar siguen marcados para confirmarlos en el juego.',
+        'Si un código no esta totalmente confirmado, queda marcado con confianza media o baja para que lo uses como referencia inicial y no como dato absoluto.',
+        'Recuerda que la mira no reemplaza fundamentos de juego: colocación de crosshair, control de spray, timing y toma de decisiones.',
       ],
     },
     {
-      title: 'Privacidad y experiencia rapida',
+      title: 'Privacidad y experiencia rápida',
       paragraphs: [
-        'Busqueda, filtros y copia funcionan en el navegador. No necesitas crear cuenta para usar la herramienta.',
-        'El diseno esta optimizado para movil y desktop, para copiar codigo, abrir CS2 y volver al entrenamiento sin friccion.',
+        'Búsqueda, filtros y copia funcionan en el navegador. No necesitas crear cuenta para usar la herramienta.',
+        'El diseño esta optimizado para móvil y desktop, para copiar código, abrir CS2 y volver al entrenamiento sin fricción.',
       ],
     },
   ],
   faq: [
     {
-      question: 'Como importo un codigo de mira en CS2?',
+      question: '¿Cómo importo un código de mira en CS2?',
       answer:
-        'Abre Settings > Crosshair/Scopes > Share or Import y pega el codigo. Los codigos actuales empiezan con CS; los codigos antiguos CSGO- aparecen marcados en la ficha y conviene revisarlos en el juego despues de convertirlos.',
+        'Abre Settings > Crosshair/Scopes > Share or Import y pega el código. Los códigos actuales empiezan con CS; los códigos antiguos CSGO- aparecen marcados en la ficha y conviene revisarlos en el juego después de convertirlos.',
     },
     {
-      question: 'Estos codigos tambien sirven para busquedas de CS:GO crosshair?',
+      question: '¿Estos códigos también sirven para búsquedas de CS:GO crosshair?',
       answer:
-        'Los terminos de CS:GO siguen ayudando a encontrar miras. Valve cambio el formato compartido en septiembre de 2026, asi que los codigos anteriores a la actualizacion deben comprobarse en el juego actual.',
+        'Los términos de CS:GO siguen ayudando a encontrar miras. Valve cambio el formato compartido en septiembre de 2026, así que los códigos anteriores a la actualización deben comprobarse en el juego actual.',
     },
     {
-      question: 'Las miras de pro players cambian con frecuencia?',
+      question: '¿Las miras de pro players cambian con frecuencia?',
       answer:
-        'Pueden cambiar. Revisa siempre la fecha de verificacion y la confianza indicada en cada tarjeta.',
+        'Pueden cambiar. Revisa siempre la fecha de verificación y la confianza indicada en cada tarjeta.',
     },
     {
-      question: 'Copiar una mira profesional mejora mi aim automaticamente?',
+      question: '¿Copiar una mira profesional mejora mi aim automáticamente?',
       answer:
-        'No automaticamente. Es un buen punto de partida, pero la mejora real viene del entrenamiento y de los fundamentos.',
+        'No automáticamente. Es un buen punto de partida, pero la mejora real viene del entrenamiento y de los fundamentos.',
     },
     {
-      question: 'La herramienta es gratuita?',
-      answer: 'Si. Puedes usarla gratis y sin registro.',
+      question: '¿La herramienta es gratuita?',
+      answer: 'Sí. Puedes usarla gratis y sin registro.',
     },
   ],
   ui: {
     searchLabel: 'Buscar jugador',
     searchPlaceholder: 'Ej.: yuurih, donk, ZywOo',
-    countryLabel: 'Pais',
-    countryAll: 'Todos los paises',
+    countryLabel: 'País',
+    countryAll: 'Todos los países',
     teamLabel: 'Equipo',
     teamAll: 'Todos los equipos',
     roleLabel: 'Rol',
     roleAll: 'Todos los roles',
-    withCodeOnly: 'Mostrar solo jugadores con codigo confirmado',
+    withCodeOnly: 'Mostrar solo jugadores con código confirmado',
     resultCount: 'jugador(es) encontrado(s)',
     emptyState: 'No se encontraron jugadores con esos filtros.',
-    copyCode: 'Copiar codigo',
-    copiedCode: 'Codigo copiado',
-    noCode: 'Codigo de mira todavia no confirmado con confianza fuerte.',
+    copyCode: 'Copiar código',
+    copiedCode: 'Código copiado',
+    noCode: 'Código de mira todavía no confirmado con confianza fuerte.',
     importTitle: 'Como importar en CS2',
     importSteps: [
       'Abre CS2 y entra en Settings.',
       'Ve a Game > Crosshair.',
       'Pulsa Share or Import.',
-      'Pega el codigo y confirma.',
+      'Pega el código y confirma.',
     ],
-    updatedLabel: 'Ultima revision',
-    lastUsedLabel: 'Ultima partida registrada',
+    updatedLabel: 'Última revisión',
+    lastUsedLabel: 'Última partida registrada',
     confidenceLabel: 'Confianza',
     confidenceValues: {
       high: 'Alta',
@@ -436,19 +436,19 @@ const esContent: Cs2CrosshairCodesLocaleContent = {
     },
     cautionTitle: 'Aviso importante',
     cautionText:
-      'La base tiene 31 perfiles con codigos actuales: 20 de partidas recientes y 11 basados en ajustes publicos. Revisa la fuente y la fecha de cada ficha.',
+      'La base tiene 31 perfiles con códigos actuales: 20 de partidas recientes y 11 basados en ajustes públicos. Revisa la fuente y la fecha de cada ficha.',
     sourceLabel: 'Fuente',
-    currentCodeNote: 'Codigo en formato actual; consulta la fuente y la fecha abajo.',
+    currentCodeNote: 'Código en formato actual; consulta la fuente y la fecha abajo.',
     legacyCodeNote:
-      'Este codigo es anterior a la actualizacion de septiembre de 2026 y no fue revalidado en el formato actual de CS2.',
+      'Este código es anterior a la actualización de septiembre de 2026 y no fue revalidado en el formato actual de CS2.',
     pixelGeneratorTitle: 'Generador de mira para el sistema actual de pixeles',
     pixelGeneratorHelp:
-      'Valve ahora mide grosor y longitud en pixeles. El ejemplo oficial usa 1 px de grosor, 8 px de longitud y gap 4. El juego reescala los valores si cambia la resolucion.',
+      'Valve ahora mide grosor y longitud en pixeles. El ejemplo oficial usa 1 px de grosor, 8 px de longitud y gap 4. El juego reescala los valores si cambia la resolución.',
     thicknessLabel: 'Grosor (px)',
     lengthLabel: 'Longitud (px)',
     gapLabel: 'Gap',
     gapHelp:
-      'El gap negativo se permite con el estilo dinamico clasico. Este generador no cambia el estilo de tu mira.',
+      'El gap negativo se permite con el estilo dinámico clásico. Este generador no cambia el estilo de tu mira.',
     copySettings: 'Copiar comandos',
     copiedSettings: 'Comandos copiados',
     officialUpdateLink: 'Notas oficiales de Valve',
@@ -583,7 +583,7 @@ const zhContent: Cs2CrosshairCodesLocaleContent = {
   },
 };
 
-const contentByLocale: Record<AppLocale, Cs2CrosshairCodesLocaleContent> = {
+const contentByLocale: Localized< Cs2CrosshairCodesLocaleContent> = {
   'pt-br': ptBrContent,
   en: enContent,
   es: esContent,
@@ -592,7 +592,7 @@ const contentByLocale: Record<AppLocale, Cs2CrosshairCodesLocaleContent> = {
 
 export const getCs2CrosshairCodesContent = (
   locale: AppLocale,
-): Cs2CrosshairCodesLocaleContent => contentByLocale[locale];
+): Cs2CrosshairCodesLocaleContent => pickLocale(contentByLocale, locale);
 
 export const cs2CrosshairCodesIntro = ptBrContent.intro;
 export const cs2CrosshairCodesFaq = ptBrContent.faq;

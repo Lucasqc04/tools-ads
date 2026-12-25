@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import {
   convertCsvDelimiter,
   detectCsvDelimiter,
@@ -56,7 +56,7 @@ type CsvViewerUi = {
   nextPage: string;
 };
 
-const uiByLocale: Record<AppLocale, CsvViewerUi> = {
+const uiByLocale: Localized< CsvViewerUi> = {
   'pt-br': {
     localNotice:
       'Processamento local no navegador. Cole CSV ou envie arquivo para visualizar, ajustar separador e exportar.',
@@ -98,7 +98,7 @@ const uiByLocale: Record<AppLocale, CsvViewerUi> = {
     localNotice:
       'Local browser processing. Paste CSV or upload a file to preview, adjust delimiters, and export.',
     pasteLabel: 'Paste your CSV',
-    pastePlaceholder: 'name,age,city\nLucas,31,Sao Paulo\nAna,28,Porto',
+    pastePlaceholder: 'name,age,city\nLucas,31,São Paulo\nAna,28,Porto',
     uploadLabel: 'Or upload a CSV/TXT file',
     uploadHelp: 'Accepts .csv and .txt files. Data stays in your browser.',
     autoSeparatorLabel: 'Auto-detected separator',
@@ -138,7 +138,7 @@ const uiByLocale: Record<AppLocale, CsvViewerUi> = {
     pastePlaceholder: 'nombre;edad;ciudad\nLucas;31;Sao Paulo\nAna;28;Porto',
     uploadLabel: 'O sube un archivo CSV/TXT',
     uploadHelp: 'Acepta .csv y .txt. El archivo se procesa localmente.',
-    autoSeparatorLabel: 'Separador detectado automaticamente',
+    autoSeparatorLabel: 'Separador detectado automáticamente',
     sourceSeparatorLabel: 'Separador de lectura',
     outputSeparatorLabel: 'Separador para CSV convertido',
     rowsLabel: 'Filas',
@@ -154,16 +154,16 @@ const uiByLocale: Record<AppLocale, CsvViewerUi> = {
     parseError: 'No se pudo interpretar el CSV con este separador.',
     fileReadError: 'No se pudo leer el archivo.',
     chooseSeparatorAuto: 'Auto',
-    filtersTitle: 'Ordenacion y filtros de tabla',
+    filtersTitle: 'Ordenación y filtros de tabla',
     globalFilterLabel: 'Filtro global',
     globalFilterPlaceholder: 'Filtrar en todas las columnas...',
     columnFilterPlaceholder: 'Filtrar columna...',
-    clearFiltersAndSort: 'Limpiar filtros y ordenacion',
+    clearFiltersAndSort: 'Limpiar filtros y ordenación',
     filteredRowsLabel: 'Filas visibles',
     sortAsc: 'Ascendente',
     sortDesc: 'Descendente',
-    rowsPerPageLabel: 'Filas por pagina',
-    pageLabel: 'Pagina',
+    rowsPerPageLabel: 'Filas por página',
+    pageLabel: 'Página',
     ofLabel: 'de',
     prevPage: 'Anterior',
     nextPage: 'Siguiente',
@@ -172,7 +172,7 @@ const uiByLocale: Record<AppLocale, CsvViewerUi> = {
     localNotice:
       'Local browser processing. Paste CSV or upload a file to preview, adjust delimiters, and export.',
     pasteLabel: 'Paste your CSV',
-    pastePlaceholder: 'name,age,city\nLucas,31,Sao Paulo\nAna,28,Porto',
+    pastePlaceholder: 'name,age,city\nLucas,31,São Paulo\nAna,28,Porto',
     uploadLabel: 'Or upload a CSV/TXT file',
     uploadHelp: 'Accepts .csv and .txt files. Data stays in your browser.',
     autoSeparatorLabel: 'Auto-detected separator',
@@ -271,7 +271,7 @@ const compareCellValues = (a: string, b: string): number => {
 };
 
 export function CsvViewerTool({ locale = 'pt-br' }: CsvViewerToolProps) {
-  const ui = uiByLocale[locale];
+  const ui = pickLocale(uiByLocale, locale);
 
   const [input, setInput] = useState('');
   const [selectedSeparator, setSelectedSeparator] = useState<'auto' | CsvDelimiter>('auto');

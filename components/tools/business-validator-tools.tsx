@@ -8,7 +8,7 @@ import { Select } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { formatCnpj, generateValidCnpjList, isValidCnpj, stripCnpjFormatting } from '@/lib/cnpj';
 import { parseBoleto, type BoletoParseResult } from '@/lib/boleto';
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import { trackEvent, TOOL_ID, type ToolId } from '@/lib/analytics';
 
 type CopyState = 'idle' | 'copied' | 'error';
@@ -69,8 +69,8 @@ const cnpjUi = {
     quantity: 'Quantidade',
     branch: 'Filial',
     branchHint: 'Use 0001 para matriz ou informe outro código de filial.',
-    withMask: 'Com pontuacao',
-    withoutMask: 'Sem pontuacao',
+    withMask: 'Com pontuação',
+    withoutMask: 'Sem pontuação',
     generate: 'Gerar',
     copy: 'Copiar',
     copyAll: 'Copiar todos',
@@ -129,16 +129,16 @@ const cnpjUi = {
     validatorTitle: 'Validar CNPJ',
     validatorPlaceholder: '00.000.000/0001-00',
     validate: 'Validar',
-    valid: 'CNPJ valido',
-    invalid: 'CNPJ invalido',
+    valid: 'CNPJ válido',
+    invalid: 'CNPJ inválido',
     formatted: 'Formateado',
-    digits: 'Solo numeros',
+    digits: 'Solo números',
     generatorTitle: 'Generar CNPJ',
     quantity: 'Cantidad',
     branch: 'Sucursal',
-    branchHint: 'Usa 0001 para matriz o informa otro codigo de sucursal.',
-    withMask: 'Con puntuacion',
-    withoutMask: 'Sin puntuacion',
+    branchHint: 'Usa 0001 para matriz o informa otro código de sucursal.',
+    withMask: 'Con puntuación',
+    withoutMask: 'Sin puntuación',
     generate: 'Generar',
     copy: 'Copiar',
     copyAll: 'Copiar todos',
@@ -151,10 +151,10 @@ const cnpjUi = {
     exportJson: 'JSON',
     clear: 'Limpiar',
     resultTitle: 'Resultado',
-    generatedCount: 'CNPJ valido(s) generado(s).',
+    generatedCount: 'CNPJ válido(s) generado(s).',
     invalidQuantity: 'Informa una cantidad entre 1 y 200.',
     copyError: 'No fue posible copiar.',
-    localProcessingNote: 'La generacion se realiza localmente en tu navegador. Ningun CNPJ se envia al servidor.',
+    localProcessingNote: 'La generación se realiza localmente en tu navegador. Ningún CNPJ se envía al servidor.',
     empty: 'Genera CNPJ para ver la lista.',
   },
   zh: {
@@ -191,10 +191,10 @@ const cnpjUi = {
     localProcessingNote: 'Generation runs locally in your browser. No CNPJ is sent to a server.',
     empty: 'Generate CNPJs to view the list.',
   },
-} satisfies Record<AppLocale, Record<string, string>>;
+} satisfies Localized< Record<string, string>>;
 
 export function CnpjValidatorGeneratorTool({ locale = 'pt-br' }: Readonly<{ locale?: AppLocale }>) {
-  const ui = cnpjUi[locale];
+  const ui = pickLocale(cnpjUi, locale);
   const [value, setValue] = useState('');
   const [quantity, setQuantity] = useState('10');
   const [branch, setBranch] = useState('0001');
@@ -425,7 +425,7 @@ const boletoUi = {
     exportJson: 'Exportar JSON',
     copied: 'Copiado',
     valid: 'Boleto válido',
-    invalid: 'Boleto com divergencias',
+    invalid: 'Boleto com divergências',
     kind: 'Tipo',
     amount: 'Valor',
     bank: 'Banco',
@@ -470,34 +470,34 @@ const boletoUi = {
     segmentedLine: 'Segmented digitable line',
   },
   es: {
-    title: 'Validador de boleto y linea digitável',
-    intro: 'Pega una linea o codigo de barras para validar digitos, convertir formatos y extraer vencimiento, valor y campo libre.',
+    title: 'Validador de boleto y línea digitável',
+    intro: 'Pega una línea o código de barras para validar dígitos, convertir formatos y extraer vencimiento, valor y campo libre.',
     input: 'Linea digitavel o codigo de barras',
     placeholder: '34191.09008 72564.898723 32408.290008 1 10010000082831',
     validate: 'Validar boleto',
-    startCamera: 'Abrir camara',
-    stopCamera: 'Parar camara',
-    cameraTitle: 'Scanner por camara',
-    cameraHint: 'Apunta la camara al codigo de barras. Si el navegador bloquea la camara, pega la linea digitavel arriba.',
-    cameraFound: 'Codigo leido por camara.',
-    copyBarcode: 'Copiar codigo de barras',
-    copyLine: 'Copiar linea',
+    startCamera: 'Abrir cámara',
+    stopCamera: 'Parar cámara',
+    cameraTitle: 'Scanner por cámara',
+    cameraHint: 'Apunta la cámara al código de barras. Si el navegador bloquea la cámara, pega la línea digitavel arriba.',
+    cameraFound: 'Código leido por cámara.',
+    copyBarcode: 'Copiar código de barras',
+    copyLine: 'Copiar línea',
     exportJson: 'Exportar JSON',
     copied: 'Copiado',
-    valid: 'Boleto valido',
+    valid: 'Boleto válido',
     invalid: 'Boleto con divergencias',
     kind: 'Tipo',
     amount: 'Valor',
     bank: 'Banco',
     due: 'Vencimiento',
-    barcode: 'Codigo de barras',
+    barcode: 'Código de barras',
     freeField: 'Campo libre',
     issues: 'Inconsistencias',
     noIssues: 'Ninguna divergencia encontrada.',
     bankBoleto: 'Boleto bancario',
     collectionBoleto: 'Recaudacion/servicios',
     partsTitle: 'Partes explicadas',
-    segmentedLine: 'Linea digitavel segmentada',
+    segmentedLine: 'Línea digitavel segmentada',
   },
   zh: {
     title: 'Boleto and digitable line validator',
@@ -529,7 +529,7 @@ const boletoUi = {
     partsTitle: 'Explained parts',
     segmentedLine: 'Segmented digitable line',
   },
-} satisfies Record<AppLocale, Record<string, string>>;
+} satisfies Localized< Record<string, string>>;
 
 type BoletoVisualSegment = {
   label: string;
@@ -577,21 +577,21 @@ const boletoSegmentText = {
   },
   es: {
     bankCode: 'Banco',
-    bankCodeDesc: 'Los primeros 3 digitos identifican la institucion emisora.',
+    bankCodeDesc: 'Los primeros 3 dígitos identifican la institución emisora.',
     currency: 'Moneda',
-    currencyDesc: 'Codigo de moneda. En boletos comunes, 9 representa Real.',
+    currencyDesc: 'Código de moneda. En boletos comunes, 9 representa Real.',
     generalDac: 'Digito general',
-    generalDacDesc: 'Digito verificador de todo el codigo de barras.',
+    generalDacDesc: 'Dígito verificador de todo el código de barras.',
     dueFactor: 'Vencimiento',
     dueFactorDesc: 'Factor que apunta a la fecha de vencimiento.',
     amount: 'Valor',
-    amountDesc: 'Valor codificado en centavos dentro del codigo de barras.',
+    amountDesc: 'Valor codificado en centavos dentro del código de barras.',
     freeField: 'Campo libre',
-    freeFieldDesc: 'Area usada por banco o convenio para datos internos.',
+    freeFieldDesc: 'Área usada por banco o convenio para datos internos.',
     field: 'Campo',
-    fieldDesc: 'Bloque de la linea digitavel con su propio digito verificador.',
-    collectionType: 'Tipo de recaudacion',
-    collectionTypeDesc: 'Indica convenio, servicio o formato de recaudacion.',
+    fieldDesc: 'Bloque de la línea digitavel con su propio dígito verificador.',
+    collectionType: 'Tipo de recaudación',
+    collectionTypeDesc: 'Indica convenio, servicio o formato de recaudación.',
   },
   zh: {
     bankCode: 'Bank',
@@ -611,7 +611,7 @@ const boletoSegmentText = {
     collectionType: 'Collection type',
     collectionTypeDesc: 'Indicates utility, agreement, or collection format.',
   },
-} satisfies Record<AppLocale, Record<string, string>>;
+} satisfies Localized< Record<string, string>>;
 
 const boletoSegmentClasses = [
   'border-cyan-200 bg-cyan-50 text-cyan-900',
@@ -623,7 +623,7 @@ const boletoSegmentClasses = [
 ];
 
 const getBoletoVisualSegments = (result: BoletoParseResult, locale: AppLocale): BoletoVisualSegment[] => {
-  const text = boletoSegmentText[locale];
+  const text = pickLocale(boletoSegmentText, locale);
   const barcode = result.barcode ?? '';
 
   if (result.kind === 'bank' && barcode.length === 44) {
@@ -659,7 +659,7 @@ const getBoletoVisualSegments = (result: BoletoParseResult, locale: AppLocale): 
 };
 
 const getBoletoLineSegments = (result: BoletoParseResult, locale: AppLocale): BoletoVisualSegment[] => {
-  const text = boletoSegmentText[locale];
+  const text = pickLocale(boletoSegmentText, locale);
   const line = result.lineDigits ?? '';
 
   if (result.kind === 'bank' && line.length === 47) {
@@ -691,7 +691,7 @@ const getKindLabel = (result: BoletoParseResult, ui: Record<string, string>) => 
 };
 
 export function BoletoValidatorTool({ locale = 'pt-br' }: Readonly<{ locale?: AppLocale }>) {
-  const ui = boletoUi[locale];
+  const ui = pickLocale(boletoUi, locale);
   const [input, setInput] = useState('');
   const [result, setResult] = useState<BoletoParseResult | null>(null);
   const [copyState, setCopyState] = useState<CopyState>('idle');

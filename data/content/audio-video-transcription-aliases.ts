@@ -1,5 +1,5 @@
 import type { ContentBlock, FaqItem } from '@/types/content';
-import type { AppLocale } from '@/lib/i18n/config';
+import type { AppLocale, Localized } from '@/lib/i18n/config';
 
 export type AudioVideoTranscriptionAliasContent = {
   title: string;
@@ -12,7 +12,7 @@ export type AudioVideoTranscriptionAliasContent = {
   faq: FaqItem[];
 };
 
-const pages: Partial<Record<AppLocale, Record<string, AudioVideoTranscriptionAliasContent>>> = {
+const pages: Partial<Localized< Record<string, AudioVideoTranscriptionAliasContent>>> = {
   'pt-br': {
     'legendar-video-online': {
       title: 'Legendar Vídeo Online com Texto e Estilo Personalizados',

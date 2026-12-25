@@ -1,14 +1,16 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import { ArrowRight, Search } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Input } from '@/components/ui/input';
-import { Select } from '@/components/ui/select';
 import { ToolCard } from '@/components/tools/tool-card';
 import { ToolCatalogSections } from '@/components/tools/tool-catalog-sections';
-import type { AppLocale } from '@/lib/i18n/config';
-import { localizePath } from '@/lib/i18n/config';
+import { catalogLabels } from '@/data/i18n/catalog-labels';
+import { isNewTool } from '@/data/new-tools';
+import { cn } from '@/lib/cn';
+import { localizePath, pickLocale, type AppLocale } from '@/lib/i18n/config';
 import {
   filterToolsCatalog,
   isToolCategoryFilter,
@@ -25,30 +27,22 @@ type ToolCatalogExplorerProps = Readonly<{
   initialQuery: string;
   initialCategory: ToolCategoryFilter;
   initialGame: ToolGameFilter;
-  labelsCategory: Record<ToolCategoryFilter, string> & { allShort: string };
-  labelsGame: Record<ToolGameFilter, string> & { allShort: string };
-  labelsSection: {
-    technical: string;
-    gaming: string;
-    utility: string;
-  };
   searchLabel: string;
   searchPlaceholder: string;
   resultsLabel: {
     singular: string;
     plural: string;
-    catalog: string;
-    showing: string;
   };
   emptyMessage: string;
   emptyHints: string[];
   sectionHeadingLevel?: 2 | 3;
-  showSearchLabel?: boolean;
-  showQuerySuffix?: boolean;
   isHome?: boolean;
   popularity?: Readonly<Record<string, number>>;
   viewAllLabel?: string;
 }>;
+
+const categoryChips = ['all', 'gaming', 'documents', 'utility', 'dev', 'crypto'] as const satisfies readonly ToolCategoryFilter[];
+const gameChips = ['all', 'cs2', 'gta', 'other'] as const satisfies readonly ToolGameFilter[];
 
 export function ToolCatalogExplorer({
   tools,
@@ -56,21 +50,17 @@ export function ToolCatalogExplorer({
   initialQuery,
   initialCategory,
   initialGame,
-  labelsCategory,
-  labelsGame,
-  labelsSection,
   searchLabel,
   searchPlaceholder,
   resultsLabel,
   emptyMessage,
   emptyHints,
   sectionHeadingLevel = 2,
-  showSearchLabel = false,
-  showQuerySuffix = false,
   isHome = false,
   popularity,
   viewAllLabel,
 }: ToolCatalogExplorerProps) {
+  const labels = pickLocale(catalogLabels, locale);
   const pathname = usePathname();
   const [query, setQuery] = useState(initialQuery);
   const [category, setCategory] = useState<ToolCategoryFilter>(initialCategory);
@@ -108,7 +98,7 @@ export function ToolCatalogExplorer({
     () => sortToolsCatalog(filteredTools, trimmedQuery, popularity),
     [filteredTools, trimmedQuery, popularity],
   );
-  const visibleLimit = isHome ? (trimmedQuery ? 12 : 8) : sortedTools.length;
+  const visibleLimit = isHome ? 12 : sortedTools.length;
   const visibleTools = sortedTools.slice(0, visibleLimit);
 
   useEffect(() => {
@@ -131,16 +121,8 @@ export function ToolCatalogExplorer({
     return () => window.clearTimeout(handle);
   }, [filtersReady, trimmedQuery, category, game, pathname]);
 
-  const showGameFilter = category === 'all' || category === 'gaming';
-  const querySuffix =
-    showQuerySuffix && trimmedQuery
-      ? locale === 'en'
-        ? ` for "${trimmedQuery}"`
-        : ` para "${trimmedQuery}"`
-      : '';
 
-  const handleCategoryChange = (value: string) => {
-    const nextCategory = value as ToolCategoryFilter;
+  const handleCategoryChange = (nextCategory: ToolCategoryFilter) => {
     setCategory(nextCategory);
     if (nextCategory !== 'all' && nextCategory !== 'gaming') {
       setGame('all');
@@ -157,21 +139,20 @@ export function ToolCatalogExplorer({
     ? `${fullCatalogPath}?${fullCatalogQuery}`
     : fullCatalogPath;
 
+  const chipClass = (active: boolean) =>
+    cn(
+      'shrink-0 whitespace-nowrap rounded-full border px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500',
+      active
+        ? 'border-brand-300 bg-brand-50 text-brand-800'
+        : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50',
+    );
+  const hasFilters = Boolean(trimmedQuery) || category !== 'all' || game !== 'all';
+
   return (
-    <div className="space-y-5 md:space-y-7">
-      <div className="space-y-2">
-        {showSearchLabel ? (
-          <label htmlFor="search-tools" className="block text-sm font-semibold text-slate-800">
-            {searchLabel}
-          </label>
-        ) : null}
-        <div
-          className={
-            showGameFilter
-              ? 'grid grid-cols-2 gap-2 lg:grid-cols-[minmax(0,1.4fr)_minmax(190px,0.8fr)_minmax(180px,0.75fr)]'
-              : 'grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(240px,0.55fr)]'
-          }
-        >
+    <div className="space-y-4 md:space-y-5">
+      <div className="space-y-3">
+        <div className="relative">
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" aria-hidden="true" />
           <Input
             id="search-tools"
             type="search"
@@ -179,74 +160,62 @@ export function ToolCatalogExplorer({
             onChange={(event) => setQuery(event.target.value)}
             placeholder={searchPlaceholder}
             autoComplete="off"
-            aria-label={showSearchLabel ? undefined : searchLabel}
-            className={showGameFilter ? 'col-span-2 lg:col-span-1' : undefined}
+            aria-label={searchLabel}
+            className="pl-10"
           />
-          <Select
-            value={category}
-            onChange={(event) => handleCategoryChange(event.target.value)}
-            aria-label={labelsCategory.all}
-          >
-            <option value="all">{labelsCategory.allShort}</option>
-            <option value="technical">{labelsCategory.technical}</option>
-            <option value="gaming">{labelsCategory.gaming}</option>
-            <option value="utility">{labelsCategory.utility}</option>
-            <option value="crypto">{labelsCategory.crypto}</option>
-            <option value="dev">{labelsCategory.dev}</option>
-            <option value="documents">{labelsCategory.documents}</option>
-          </Select>
-          {showGameFilter ? (
-            <Select
-              value={game}
-              onChange={(event) => setGame(event.target.value as ToolGameFilter)}
-              aria-label={labelsGame.all}
-            >
-              <option value="all">{labelsGame.allShort}</option>
-              <option value="cs2">{labelsGame.cs2}</option>
-              <option value="gta">{labelsGame.gta}</option>
-              <option value="other">{labelsGame.other}</option>
-            </Select>
-          ) : null}
         </div>
+        <div role="group" aria-label={labels.categoryGroup} className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
+          {categoryChips.map((value) => (
+            <button key={value} type="button" aria-pressed={category === value} onClick={() => handleCategoryChange(value)} className={chipClass(category === value)}>
+              {labels.category[value]}
+            </button>
+          ))}
+        </div>
+        {category === 'gaming' ? (
+          <div role="group" aria-label={labels.gameGroup} className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
+            {gameChips.map((value) => (
+              <button key={value} type="button" aria-pressed={game === value} onClick={() => setGame(value)} className={chipClass(game === value)}>
+                {labels.game[value]}
+              </button>
+            ))}
+          </div>
+        ) : null}
       </div>
 
-      <p className="text-sm text-slate-600" aria-live="polite" aria-atomic="true">
-        {isHome && filteredTools.length > visibleTools.length ? (
-          <>
-            <strong className="text-slate-900">{visibleTools.length}</strong> {resultsLabel.showing}{' '}
-            <strong className="text-slate-900">{filteredTools.length}</strong> {resultsLabel.plural}
-          </>
-        ) : (
-          <>
+      {hasFilters ? (
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-600">
+          <p aria-live="polite" aria-atomic="true">
             <strong className="text-slate-900">{filteredTools.length}</strong>{' '}
             {filteredTools.length === 1 ? resultsLabel.singular : resultsLabel.plural}
-          </>
-        )}
-        {querySuffix}.
-      </p>
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              setQuery('');
+              setCategory('all');
+              setGame('all');
+            }}
+            className="font-semibold text-brand-700 hover:text-brand-900"
+          >
+            {labels.clearFilters}
+          </button>
+        </div>
+      ) : null}
 
-      {isHome ? (
+      {isHome || trimmedQuery ? (
         <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
           {visibleTools.map((tool) => (
-            <ToolCard key={tool.id} tool={tool} locale={locale} headingLevel={3} />
+            <ToolCard key={tool.id} tool={tool} headingLevel={3} badge={isNewTool(tool.id) ? labels.newBadge : undefined} />
           ))}
         </div>
       ) : (
         <ToolCatalogSections
           tools={visibleTools}
-          locale={locale}
           headingLevel={sectionHeadingLevel}
-          labelsCategory={{
-            crypto: labelsCategory.crypto,
-            dev: labelsCategory.dev,
-            documents: labelsCategory.documents,
-          }}
-          labelsGame={{
-            cs2: labelsGame.cs2,
-            gta: labelsGame.gta,
-            other: labelsGame.other,
-          }}
-          labelsSection={labelsSection}
+          labelsCategory={labels.category}
+          labelsGame={labels.game}
+          labelsSection={labels.section}
+          newBadge={labels.newBadge}
         />
       )}
 
@@ -254,25 +223,24 @@ export function ToolCatalogExplorer({
         <p className="text-sm text-slate-700" role="status">
           {emptyMessage}{' '}
           {emptyHints.map((hint, index) => (
-            <span key={hint} className="font-semibold">
+            <span key={hint}>
               {index > 0 ? ', ' : ''}
-              {hint}
+              <button type="button" onClick={() => { setQuery(hint); setCategory('all'); setGame('all'); }} className="font-semibold text-brand-700 underline underline-offset-2">
+                {hint}
+              </button>
             </span>
           ))}
           .
         </p>
       ) : null}
 
-      {isHome &&
-      (trimmedQuery || category !== 'all' || game !== 'all') &&
-      filteredTools.length > visibleTools.length &&
-      viewAllLabel ? (
+      {isHome && filteredTools.length > visibleTools.length && viewAllLabel ? (
         <Link
           href={fullCatalogHref}
-          className="inline-flex items-center gap-1 text-sm font-semibold text-brand-700 transition-colors hover:text-brand-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300"
+          className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-900 transition hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 sm:w-auto"
         >
-          {viewAllLabel}
-          <span aria-hidden="true">↗</span>
+          {viewAllLabel} ({filteredTools.length})
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
       ) : null}
     </div>

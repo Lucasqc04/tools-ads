@@ -15,7 +15,7 @@ import {
   type Base64ImageOutputFormat,
   type ParsedBase64Image,
 } from '@/lib/base64-image';
-import { type AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 
 type Base64ImageViewerToolProps = Readonly<{
   locale?: AppLocale;
@@ -42,7 +42,7 @@ type ViewerUi = {
   formatLabels: Record<Base64ImageOutputFormat, string>;
 };
 
-const uiByLocale: Record<AppLocale, ViewerUi> = {
+const uiByLocale: Localized< ViewerUi> = {
   'pt-br': {
     title: 'Leitor de Base64 para imagem',
     intro:
@@ -128,7 +128,7 @@ const uiByLocale: Record<AppLocale, ViewerUi> = {
     intro:
       'Pega un Base64 y previsualiza la imagen al instante. Luego descargala en varios formatos.',
     inputLabel: 'Base64 de la imagen',
-    inputPlaceholder: 'Pega aqui un data URL o Base64 puro de imagen',
+    inputPlaceholder: 'Pega aquí un data URL o Base64 puro de imagen',
     fallbackMimeLabel: 'MIME por defecto para Base64 puro',
     fallbackMimeHint:
       'Si el contenido no tiene prefijo data:image, se usa este tipo para renderizar la imagen.',
@@ -136,12 +136,12 @@ const uiByLocale: Record<AppLocale, ViewerUi> = {
     outputFormatOriginal: 'Archivo original decodificado',
     viewImage: 'Ver imagen',
     previewTitle: 'Vista previa de la imagen',
-    previewEmpty: 'Pega un Base64 valido para ver la imagen aqui.',
+    previewEmpty: 'Pega un Base64 válido para ver la imagen aquí.',
     clear: 'Limpiar',
     download: 'Descargar imagen',
     downloading: 'Descargando...',
     localNote:
-      'La decodificacion y vista previa se realizan localmente en tu navegador. El Base64 no se envia al servidor por defecto.',
+      'La decodificación y vista previa se realizan localmente en tu navegador. El Base64 no se envía al servidor por defecto.',
     invalidPrefix: 'Error:',
     mimeTypes: [
       { value: 'image/png', label: 'PNG (image/png)' },
@@ -206,7 +206,7 @@ const uiByLocale: Record<AppLocale, ViewerUi> = {
 };
 
 export function Base64ImageViewerTool({ locale = 'pt-br' }: Base64ImageViewerToolProps) {
-  const ui = uiByLocale[locale];
+  const ui = pickLocale(uiByLocale, locale);
 
   const [input, setInput] = useState('');
   const [fallbackMime, setFallbackMime] = useState('image/png');

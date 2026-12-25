@@ -1,6 +1,6 @@
 'use client';
 
-import { type AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import { formatClockTime } from '@/lib/transcription/timestamps';
 import type { TranscriptSegment } from '@/lib/transcription/transcription-types';
 
@@ -11,7 +11,7 @@ type TranscriptSegmentsProps = Readonly<{
   locale: AppLocale;
 }>;
 
-const jumpToLabel: Record<AppLocale, (time: string) => string> = {
+const jumpToLabel: Localized< (time: string) => string> = {
   'pt-br': (time) => `Ir para ${time}`,
   en: (time) => `Jump to ${time}`,
   es: (time) => `Ir a ${time}`,
@@ -37,7 +37,7 @@ export function TranscriptSegments({ segments, currentTime, onSeek, locale }: Tr
               type="button"
               onClick={() => onSeek?.(segment.start)}
               disabled={!onSeek}
-              aria-label={jumpToLabel[locale](timeLabel)}
+              aria-label={pickLocale(jumpToLabel, locale)(timeLabel)}
               className="mb-1 font-mono text-xs font-semibold text-brand-700 underline-offset-2 hover:underline disabled:no-underline disabled:text-slate-500"
             >
               {timeLabel}

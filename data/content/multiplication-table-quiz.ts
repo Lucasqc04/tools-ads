@@ -1,4 +1,4 @@
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import type { ContentBlock, FaqItem } from '@/types/content';
 
 export type MultiplicationTableQuizContent = {
@@ -15,7 +15,7 @@ export type MultiplicationTableQuizContent = {
   faq: FaqItem[];
 };
 
-const contentByLocale: Record<AppLocale, MultiplicationTableQuizContent> = {
+const contentByLocale: Localized< MultiplicationTableQuizContent> = {
   'pt-br': {
     name: 'Tabuada com Quiz',
     shortDescription:
@@ -348,4 +348,4 @@ const contentByLocale: Record<AppLocale, MultiplicationTableQuizContent> = {
 
 export const getMultiplicationTableQuizContent = (
   locale: AppLocale,
-): MultiplicationTableQuizContent => contentByLocale[locale];
+): MultiplicationTableQuizContent => pickLocale(contentByLocale, locale);

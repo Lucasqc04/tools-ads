@@ -1,4 +1,5 @@
-import type { AppLocale } from '@/lib/i18n/config';
+import { frNicknameSymbolGenerator } from '@/data/i18n/fr/nickname-symbol-generator';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import type { ContentBlock, FaqItem } from '@/types/content';
 
 export type NicknameSymbolGeneratorContent = {
@@ -15,7 +16,7 @@ export type NicknameSymbolGeneratorContent = {
   faq: FaqItem[];
 };
 
-const contentByLocale: Record<AppLocale, NicknameSymbolGeneratorContent> = {
+const contentByLocale: Localized< NicknameSymbolGeneratorContent> = {
   'pt-br': {
     name: 'Gerador de Símbolos para Nickname',
     shortDescription:
@@ -182,14 +183,14 @@ const contentByLocale: Record<AppLocale, NicknameSymbolGeneratorContent> = {
       {
         question: 'Can I place symbols in the middle of a gaming name?',
         answer:
-          'Yes. Tap the desired point in the editor, keep At cursor selected, and then tap any symbol. It will be inserted at that exact position.',
+          'Yes. Tap the desired point in the name, keep Insert selected, and then tap any symbol. It will be inserted at that exact position.',
       },
     ],
   },
   es: {
-    name: 'Generador de Simbolos para Nicknames',
+    name: 'Generador de Símbolos para Nicknames',
     shortDescription:
-      'Crea nombres con mas de 650 simbolos y emojis, 28 marcos y 12 estilos de letras para Fortnite, Free Fire, Roblox, Valorant, COD Mobile y otros juegos.',
+      'Crea nombres con más de 650 símbolos y emojis, 28 marcos y 12 estilos de letras para Fortnite, Free Fire, Roblox, Valorant, COD Mobile y otros juegos.',
     primaryKeyword: 'simbolos para nombre fortnite',
     secondaryKeywords: [
       'generador de nicknames con simbolos',
@@ -200,29 +201,29 @@ const contentByLocale: Record<AppLocale, NicknameSymbolGeneratorContent> = {
       'nickname gamer copiar y pegar',
     ],
     searchIntent:
-      'Jugadores que quieren decorar un nickname con simbolos Unicode, marcos y estilos de letras antes de copiarlo al perfil.',
-    seoTitle: 'Simbolos para Nombre Fortnite y Juegos | Generador Online',
+      'Jugadores que quieren decorar un nickname con símbolos Unicode, marcos y estilos de letras antes de copiarlo al perfil.',
+    seoTitle: 'Símbolos para Nombre Fortnite y Juegos | Generador Online',
     seoDescription:
-      'Monta nombres para Fortnite y otros juegos con un teclado de simbolos. Inserta caracteres donde quieras, elige marcos y copia sin registro.',
-    h1: 'Generador de Simbolos para Nombres de Fortnite y Juegos',
+      'Monta nombres para Fortnite y otros juegos con un teclado de símbolos. Inserta caracteres donde quieras, elige marcos y copia sin registro.',
+    h1: 'Generador de Símbolos para Nombres de Fortnite y Juegos',
     intro:
-      'Escribe tu nombre y usa el teclado para insertar mas de 650 simbolos y emojis en cualquier posicion. Explora 22 categorias, 28 marcos y 12 estilos Unicode.',
+      'Escribe tu nombre y usa el teclado para insertar más de 650 símbolos y emojis en cualquier posición. Explora 22 categorías, 28 marcos y 12 estilos Unicode.',
     contentBlocks: [
       {
-        title: 'Como crear un nickname gamer con simbolos',
+        title: 'Cómo crear un nickname gamer con símbolos',
         paragraphs: [
-          'Empieza con el nombre que ya usas o una palabra corta que represente tu estilo. Coloca el cursor antes, despues o entre las letras y toca el teclado de simbolos para montar la combinacion libremente. Tambien puedes seleccionar una parte, sustituirla por un simbolo, borrar o limpiar todo sin depender de un preset.',
-          'El preview personalizado combina la escritura libre con prefijos, sufijos y 12 estilos de letras, como original, small caps, ancho completo, negrita, cursiva, circulado, cuadrados, espaciado y subrayado. Cuando una combinacion siga legible, copiala y pruebala en el campo real del perfil antes de confirmar el cambio.',
+          'Empieza con el nombre que ya usas o una palabra corta que represente tu estilo. Coloca el cursor antes, después o entre las letras y toca el teclado de símbolos para montar la combinación libremente. También puedes seleccionar una parte, sustituirla por un símbolo, borrar o limpiar todo sin depender de un preset.',
+          'El preview personalizado combina la escritura libre con prefijos, sufijos y 12 estilos de letras, como original, small caps, ancho completo, negrita, cursiva, circulado, cuadrados, espaciado y subrayado. Cuando una combinación siga legible, copiala y pruebala en el campo real del perfil antes de confirmar el cambio.',
         ],
       },
       {
         title: 'Presets para Fortnite, Free Fire, Roblox y otros juegos',
         paragraphs: [
-          'Cada juego muestra los nombres en contextos diferentes. En Fortnite debe seguir reconocible en lobbies y listas de amigos. Free Fire y COD Mobile usan pantallas pequenas donde funcionan mejor los marcos compactos. Roblox puede aplicar reglas distintas al usuario y al nombre visible. Por eso el orden de presets cambia segun la plataforma.',
-          'Las paginas dedicadas usan el mismo generador completo, pero ya abren con el juego y los estilos relevantes seleccionados. Esto reduce pruebas sin prometer que un simbolo sera aceptado siempre.',
+          'Cada juego muestra los nombres en contextos diferentes. En Fortnite debe seguir reconocible en lobbies y listas de amigos. Free Fire y COD Mobile usan pantallas pequeñas donde funcionan mejor los marcos compactos. Roblox puede aplicar reglas distintas al usuario y al nombre visible. Por eso el orden de presets cambia según la plataforma.',
+          'Las páginas dedicadas usan el mismo generador completo, pero ya abren con el juego y los estilos relevantes seleccionados. Esto reduce pruebas sin prometer que un símbolo será aceptado siempre.',
         ],
         list: [
-          'Fortnite: rayos, katakana, cuchillas y decoracion corta.',
+          'Fortnite: rayos, katakana, cuchillas y decoración corta.',
           'Free Fire: marcos, coronas, alas y estilos small caps.',
           'Valorant y CS2: formatos cortos para marcador y feed.',
           'Roblox: combinaciones simples para chat y nombre visible.',
@@ -231,43 +232,43 @@ const contentByLocale: Record<AppLocale, NicknameSymbolGeneratorContent> = {
       {
         title: 'Compatibilidad Unicode y longitud del nombre',
         paragraphs: [
-          'Los resultados usan caracteres Unicode reales, no imagenes. Aun asi, juegos, cuentas vinculadas, consolas, telefonos y fuentes pueden mostrar el mismo simbolo de formas diferentes. Un caracter correcto en el navegador puede convertirse en un cuadrado vacio dentro del juego. Los emoji y marcos complejos suelen variar mas que los simbolos de texto.',
-          'El contador incluye las decoraciones en el total final. Usalo para comparar opciones, pero confirma el limite actual dentro del juego porque las reglas pueden cambiar. Si una version es rechazada, elimina el marco, vuelve a las letras originales o prueba un preset mas corto.',
+          'Los resultados usan caracteres Unicode reales, no imágenes. Aun así, juegos, cuentas vinculadas, consolas, teléfonos y fuentes pueden mostrar el mismo símbolo de formas diferentes. Un carácter correcto en el navegador puede convertirse en un cuadrado vacio dentro del juego. Los emoji y marcos complejos suelen variar más que los símbolos de texto.',
+          'El contador incluye las decoraciones en el total final. Úsalo para comparar opciones, pero confirma el límite actual dentro del juego porque las reglas pueden cambiar. Si una versión es rechazada, elimina el marco, vuelve a las letras originales o prueba un preset más corto.',
         ],
       },
       {
-        title: 'Generacion local, privacidad y uso responsable',
+        title: 'Generación local, privacidad y uso responsable',
         paragraphs: [
-          'La creacion del nickname ocurre localmente en el navegador. El texto no necesita enviarse a una API y puedes cambiarlo o limpiarlo cuando quieras. Los botones de copia solo usan el portapapeles del dispositivo.',
-          'Los nombres de juegos se usan para organizar presets y ejemplos. La herramienta no esta afiliada a sus publishers y no comprueba disponibilidad. Evita suplantar de forma enganosa a creadores, jugadores profesionales, equipos o marcas y respeta las reglas de cada comunidad.',
+          'La creación del nickname ocurre localmente en el navegador. El texto no necesita enviarse a una API y puedes cambiarlo o limpiarlo cuando quieras. Los botones de copia solo usan el portapapeles del dispositivo.',
+          'Los nombres de juegos se usan para organizar presets y ejemplos. La herramienta no esta afiliada a sus publishers y no comprueba disponibilidad. Evita suplantar de forma engañosa a creadores, jugadores profesionales, equipos o marcas y respeta las reglas de cada comunidad.',
         ],
       },
     ],
     faq: [
       {
-        question: '¿Que simbolos puedo usar en un nombre de Fortnite?',
+        question: '¿Qué símbolos puedo usar en un nombre de Fortnite?',
         answer:
-          'La aceptacion puede cambiar. Empieza con simbolos cortos como ϟ, ツ, 乂, ★ o marcos simples. Copia el resultado y validalo en el campo de nombre de Epic antes de confirmar.',
+          'La aceptación puede cambiar. Empieza con símbolos cortos como ϟ, ツ, 乂, ★ o marcos simples. Copia el resultado y validalo en el campo de nombre de Epic antes de confirmar.',
       },
       {
         question: '¿El generador funciona para otros juegos?',
         answer:
-          'Si. Incluye presets para Fortnite, Free Fire, Roblox, Valorant, COD Mobile, PUBG Mobile, CS2, Minecraft, Brawl Stars y Rocket League.',
+          'Sí. Incluye presets para Fortnite, Free Fire, Roblox, Valorant, COD Mobile, PUBG Mobile, CS2, Minecraft, Brawl Stars y Rocket League.',
       },
       {
-        question: '¿Por que algunos simbolos aparecen como cuadrados?',
+        question: '¿Por qué algunos símbolos aparecen como cuadrados?',
         answer:
-          'La fuente del juego o del dispositivo puede no incluir ese glifo Unicode. Prueba un simbolo mas simple o vuelve al estilo de letras original.',
+          'La fuente del juego o del dispositivo puede no incluir ese glifo Unicode. Prueba un símbolo más simple o vuelve al estilo de letras original.',
       },
       {
-        question: '¿La herramienta comprueba si el nombre esta disponible?',
+        question: '¿La herramienta comprueba si el nombre está disponible?',
         answer:
-          'No. Crea y copia variaciones, pero la disponibilidad y validacion final dependen del juego y de tu cuenta.',
+          'No. Crea y copia variaciones, pero la disponibilidad y validación final dependen del juego y de tu cuenta.',
       },
       {
-        question: '¿Puedo colocar simbolos en el medio del nickname?',
+        question: '¿Puedo colocar símbolos en el medio del nickname?',
         answer:
-          'Si. Toca el punto deseado en el editor, deja En el cursor seleccionado y despues toca cualquier simbolo. Se insertara exactamente en esa posicion.',
+          'Sí. Toca el punto deseado en el editor, deja En el cursor seleccionado y después toca cualquier símbolo. Se insertara exactamente en esa posición.',
       },
     ],
   },
@@ -352,12 +353,13 @@ const contentByLocale: Record<AppLocale, NicknameSymbolGeneratorContent> = {
       {
         question: '可以在昵称中间插入符号吗?',
         answer:
-          '可以。在编辑框中点击你想要的位置,保持"在光标处"选项,然后点击任意符号,它会准确插入到那个位置。',
+          '可以。在编辑框中点击你想要的位置,保持"插入"选项,然后点击任意符号,它会准确插入到那个位置。',
       },
     ],
   },
+  fr: frNicknameSymbolGenerator,
 };
 
 export const getNicknameSymbolGeneratorContent = (
   locale: AppLocale,
-): NicknameSymbolGeneratorContent => contentByLocale[locale];
+): NicknameSymbolGeneratorContent => pickLocale(contentByLocale, locale);

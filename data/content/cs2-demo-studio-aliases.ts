@@ -1,4 +1,4 @@
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import type { ContentBlock } from '@/types/content';
 import type { Cs2DemoStudioContent } from '@/data/content/cs2-demo-studio';
 import { getCs2DemoStudioContent } from '@/data/content/cs2-demo-studio';
@@ -13,7 +13,7 @@ type AliasCopy = {
   searchIntent: (keyword: string) => string;
 };
 
-const intentBySlug: Record<string, Partial<Record<AppLocale, AliasIntent>>> = {
+const intentBySlug: Record<string, Partial<Localized< AliasIntent>>> = {
   'analisador-de-demo-cs2': { 'pt-br': 'analyzer' },
   'cs2-demo-viewer': { en: 'analyzer', zh: 'analyzer' },
   'visor-de-demos-de-cs2': { es: 'analyzer' },
@@ -24,7 +24,7 @@ const intentBySlug: Record<string, Partial<Record<AppLocale, AliasIntent>>> = {
   'analizar-partida-cs2': { es: 'match-analysis' },
 };
 
-const copyByLocale: Record<AppLocale, Record<AliasIntent, AliasCopy>> = {
+const copyByLocale: Localized< Record<AliasIntent, AliasCopy>> = {
   'pt-br': {
     analyzer: {
       sectionTitle: 'Abra a partida e encontre os dados importantes',
@@ -228,7 +228,7 @@ export const getCs2DemoStudioAliasContent = (
   const intent = intentBySlug[slug]?.[locale];
   if (!intent) return undefined;
 
-  const copy = copyByLocale[locale][intent];
+  const copy = pickLocale(copyByLocale, locale)[intent];
   const base = getCs2DemoStudioContent(locale);
   const contextualBlock: ContentBlock = {
     title: copy.sectionTitle,

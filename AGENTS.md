@@ -55,6 +55,9 @@ Por padrão, toda ferramenta deve ter uma página de entrada enxuta e um modo de
 Ferramentas realmente simples podem abrir diretamente com a interface, sem uma etapa redundante de “Começar agora”, quando a tarefa couber com clareza na primeira tela, tiver poucos controles e não precisar de uma área separada para etapas, previews ou resultados. Ferramentas com múltiplas etapas, upload, controles avançados ou resultados que precisem de mais espaço devem usar o modo foco. Essa exceção não remove título, descrição, conteúdo explicativo, FAQ, metadados ou os demais requisitos da página.
 
 - TRADUÇÕES (OBRIGATÓRIO): Toda nova ferramenta deve fornecer traduções obrigatórias para pelo menos as seguintes localidades: `pt-br`, `en` e `es`. Isso inclui: strings de UI, `h1`, `intro`, `seoTitle`, `seoDescription`, `contentBlocks` e `faq`. As traduções devem ser registradas no sistema de i18n do projeto (por exemplo `data/i18n/tool-translations.ts`) e/ou em arquivos de conteúdo localizados em `data/content/` seguindo o padrão do projeto.
+- FRANCÊS E CHINÊS (`fr`, `zh`): são opcionais por página, mas obrigatórios no nome e no resumo do catálogo (`data/i18n/catalog-translations.ts` quando a página não foi traduzida). Mapas de texto usam o tipo `Localized<T>` e são lidos sempre com `pickLocale(mapa, locale)`, que usa o inglês quando falta tradução. Nunca leia com `mapa[locale]`. Em textos escritos com `if`, use `usesEnglishCopy(locale)` se houver ramo em chinês e `fallsBackToEnglish(locale)` se não houver.
+- NAVEGADOR: componentes de ferramenta não podem depender de módulos do Node (`crypto`, `util`, `Buffer` global). O build da Cloudflare não os simula e a ferramenta quebra só em produção. Importe `Buffer` do pacote `buffer` quando for necessário e confira se `npm run build:vinext` não avisa “externalized for browser compatibility”.
+- FFMPEG: use sempre `FFMPEG_CORE_SOURCES` (`lib/ffmpeg-core-sources.ts`). O build da Cloudflare só carrega os arquivos `esm` e o do Next.js só os `umd`; uma lista própria quebra a ferramenta em um dos dois.
 
 ## 3. SEO - REGRAS OBRIGATÓRIAS
 
@@ -678,6 +681,8 @@ Regras:
 - incluir rotas dinâmicas de conversão (quando existirem)
 - incluir versões por idioma quando aplicável
 - evitar URLs duplicadas no sitemap
+- a cobertura por idioma vem de `data/locale-coverage.ts`: página ainda não traduzida para `fr` ou `zh` continua acessível, mas aponta canonical para o inglês e fica fora do hreflang e do sitemap
+- atualizar `contentLastModified` quando o conteúdo mudar, nunca a cada build
 
 ### 19.2. ROTA OBRIGATÓRIA: /robots.txt
 
@@ -752,6 +757,10 @@ Padrão obrigatório:
 - toda variação de slug deve estar listada em estruturas de dados versionadas
 - toda variação deve ser resolvível no servidor sem fetch externo obrigatório
 - toda variação deve aparecer no sitemap
+- toda página específica (jogo, conversão, tabuada etc.) deve estar em `data/hub-links.ts`, para ter link na página da ferramenta
+- frases em chinês não geram endereço quando só sobrariam as palavras latinas (`/zh/fortnite`)
+- não criar página irmã com o mesmo nome da ferramenta
+- toda ferramenta com página irmã precisa estar em `simpleAliasToolSlugs` e em `components/tools/platform-alias-tool-router.tsx`
 
 ### 19.8. MATRIZ DE COBERTURA (TOOLS x IDIOMAS x VARIAÇÕES)
 

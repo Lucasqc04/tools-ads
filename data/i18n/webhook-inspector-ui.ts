@@ -1,4 +1,4 @@
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, pickLocale } from '@/lib/i18n/config';
 
 const copy = {
   'pt-br': {
@@ -311,4 +311,4 @@ const copy = {
   },
 } as const;
 
-export const getWebhookInspectorUi = (locale: AppLocale) => copy[locale];
+export const getWebhookInspectorUi = (locale: AppLocale) => pickLocale(copy, locale);

@@ -1,4 +1,5 @@
 import { FFmpeg, type LogEvent, type ProgressEvent } from '@ffmpeg/ffmpeg';
+import { FFMPEG_CORE_SOURCES } from '@/lib/ffmpeg-core-sources';
 import { fetchFile } from '@ffmpeg/util';
 import { getVideoCompressionProfile, type VideoCompressionProfile } from '@/lib/video-compression-profile';
 import {
@@ -31,28 +32,10 @@ type CompressionAttempt = {
 const clamp = (value: number, min: number, max: number): number =>
   Math.min(max, Math.max(min, value));
 
-const CORE_VERSION = '0.12.10';
 const CORE_FILES = {
   core: 'ffmpeg-core.js',
   wasm: 'ffmpeg-core.wasm',
 } as const;
-const CORE_SOURCES = [
-  {
-    label: 'unpkg',
-    getAssetUrl: (fileName: string) =>
-      `https://unpkg.com/@ffmpeg/core@${CORE_VERSION}/dist/umd/${fileName}`,
-  },
-  {
-    label: 'jsdelivr',
-    getAssetUrl: (fileName: string) =>
-      `https://cdn.jsdelivr.net/npm/@ffmpeg/core@${CORE_VERSION}/dist/umd/${fileName}`,
-  },
-  {
-    label: 'api-local',
-    getAssetUrl: (fileName: string) => `/api/ffmpeg?asset=${encodeURIComponent(fileName)}`,
-  },
-] as const;
-
 export const LARGE_VIDEO_THRESHOLD_BYTES = 512 * 1024 * 1024;
 export const MAX_VIDEO_FILE_SIZE_BYTES = 10 * 1024 * 1024 * 1024;
 
@@ -77,9 +60,9 @@ const toLoadErrorMessage = (error: unknown): string => {
 
 const buildFfmpegLoadError = (failures: string[]): Error =>
   new Error(
-    `Nao foi possivel iniciar o mecanismo de compressao de video (${failures.join(
+    `Não foi possível iniciar o mecanismo de compressão de vídeo (${failures.join(
       ' | ',
-    )}). Verifique sua conexao, extensoes de bloqueio e tente novamente.`,
+    )}). Verifique sua conexão, extensões de bloqueio e tente novamente.`,
   );
 
 const getSanitizedName = (fileName: string): string =>
@@ -249,7 +232,7 @@ const ensureFfmpeg = async (): Promise<FFmpeg> => {
     ffmpegLoadPromise = (async () => {
       const loadFailures: string[] = [];
 
-      for (const source of CORE_SOURCES) {
+      for (const source of FFMPEG_CORE_SOURCES) {
         try {
           const ffmpeg = new FFmpeg();
           const coreURL = source.getAssetUrl(CORE_FILES.core);
@@ -529,7 +512,7 @@ export const compressVideoFile = async (
       const details =
         logTail.length > 0 ? ` Detalhes: ${logTail.slice(-2).join(' | ')}` : '';
       throw new Error(
-        `Falha na compressao de video apos tentativas automaticas (${attemptFailures.join(', ')}).${details}`,
+        `Falha na compressão de vídeo após tentativas automáticas (${attemptFailures.join(', ')}).${details}`,
       );
     }
 
@@ -555,7 +538,7 @@ export const compressVideoFile = async (
     ffmpeg.off('log', logHandler);
     ffmpeg.off('progress', progressHandler);
 
-    emitLog(options, 'Limpando arquivos temporarios do FFmpeg local.');
+    emitLog(options, 'Limpando arquivos temporários do FFmpeg local.');
 
     await ffmpeg.deleteFile(inputName).catch(() => undefined);
     await Promise.all(

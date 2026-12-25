@@ -18,7 +18,7 @@ import {
   buildSoftwareApplicationJsonLd,
   buildToolWebPageJsonLd,
 } from '@/lib/json-ld';
-import { buildLocalePathMap, localizePath, type AppLocale } from '@/lib/i18n/config';
+import { buildLocalePathMap, localizePath, type Localized, pickLocale } from '@/lib/i18n/config';
 import { getDictionary } from '@/lib/i18n/dictionary';
 import { resolveLocale } from '@/lib/i18n/resolve-locale';
 import { buildLocalizedMetadata } from '@/lib/seo';
@@ -31,8 +31,7 @@ type ImageConverterPageProps = {
   }>;
 };
 
-const conversionSectionByLocale: Record<
-  AppLocale,
+const conversionSectionByLocale: Localized<
   { title: string; description: string }
 > = {
   'pt-br': {
@@ -90,7 +89,7 @@ export default async function ImageConverterPage({ params }: ImageConverterPageP
   const featuredConversionLinks = getFeaturedImageConversionPages(4).map((page) =>
     toLocalizedImageConversionLink(page, locale),
   );
-  const sectionCopy = conversionSectionByLocale[locale];
+  const sectionCopy = pickLocale(conversionSectionByLocale, locale);
 
   return (
     <>

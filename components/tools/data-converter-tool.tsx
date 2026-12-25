@@ -24,7 +24,7 @@ import {
   type DataConverterFormat,
   type ParsedDataTable,
 } from '@/lib/data-converter';
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import { trackEvent, TOOL_ID } from '@/lib/analytics';
 
 type DataConverterToolProps = {
@@ -71,7 +71,7 @@ type DataConverterUi = {
   formatLabels: Record<OutputFormat, string>;
 };
 
-const uiByLocale: Record<AppLocale, DataConverterUi> = {
+const uiByLocale: Localized< DataConverterUi> = {
   'pt-br': {
     localNotice:
       'Processamento local no navegador. Cole dados, envie arquivo ou importe TXT para detectar e converter entre formatos tabulares.',
@@ -175,7 +175,7 @@ const uiByLocale: Record<AppLocale, DataConverterUi> = {
       'Acepta .json, .sql, .csv, .tsv, .txt, .xlsx y .xls. XLSX usa la primera hoja.',
     sourceFormat: 'Formato de origen',
     targetFormat: 'Formato de destino',
-    autoDetect: 'Detectar automaticamente',
+    autoDetect: 'Detectar automáticamente',
     firstRowHeader: 'Usar primera fila como cabecera',
     tableName: 'Tabla SQL',
     tableNamePlaceholder: 'converted_data',
@@ -191,12 +191,12 @@ const uiByLocale: Record<AppLocale, DataConverterUi> = {
     selectedFile: 'Archivo',
     preview: 'Vista previa de tabla',
     result: 'Resultado',
-    resultPlaceholder: 'La salida de texto aparece aqui despues de convertir.',
+    resultPlaceholder: 'La salida de texto aparece aquí después de convertir.',
     noData: 'Pega datos o sube un archivo para generar la vista previa.',
     parseError: 'No se pudo interpretar la entrada con el formato seleccionado.',
     fileReadError: 'No se pudo leer el archivo.',
     clipboardError: 'No se pudo acceder al clipboard.',
-    convertedText: 'Conversion lista. Copia o descarga el resultado.',
+    convertedText: 'Conversión lista. Copia o descarga el resultado.',
     convertedXlsx: 'XLSX generado y descargado.',
     xlsxSheetMissing: 'El archivo XLSX no tiene una hoja legible.',
     outputEmpty: 'No hay filas suficientes para generar este formato.',
@@ -297,7 +297,7 @@ const tableToXlsxRows = (table: ParsedDataTable): Array<Array<string | number | 
   table.rows.map((row) => row.map((cell) => cell ?? ''));
 
 export function DataConverterTool({ locale = 'pt-br' }: DataConverterToolProps) {
-  const ui = uiByLocale[locale];
+  const ui = pickLocale(uiByLocale, locale);
   const [input, setInput] = useState('');
   const [sourceFormat, setSourceFormat] = useState<DataConverterFormat>('auto');
   const [outputFormat, setOutputFormat] = useState<OutputFormat>('json');

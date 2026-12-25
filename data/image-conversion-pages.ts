@@ -1,4 +1,4 @@
-import { localizePath, type AppLocale } from '@/lib/i18n/config';
+import { localizePath, type AppLocale, type Localized, fallsBackToEnglish } from '@/lib/i18n/config';
 import type { ContentBlock, FaqItem } from '@/types/content';
 import { imageFormatIds, type ImageFormatId } from '@/types/image-conversion';
 
@@ -448,7 +448,7 @@ export const getImageConversionPathByLocale = (
 
 export const getImageConversionLocalePathMap = (
   page: ImageConversionPage,
-): Record<AppLocale, string> => ({
+): Localized< string> => ({
   'pt-br': getImageConversionPathByLocale(page, 'pt-br'),
   en: getImageConversionPathByLocale(page, 'en'),
   es: getImageConversionPathByLocale(page, 'es'),
@@ -466,7 +466,7 @@ const getConversionContext = (
         ? 'image-to-pdf'
         : 'image-to-image';
 
-  if (locale === 'en') {
+  if (fallsBackToEnglish(locale)) {
     if (flow === 'pdf-to-image') {
       return 'PDF to image workflow';
     }

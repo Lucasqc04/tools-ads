@@ -31,7 +31,7 @@ import { Select } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { trackEvent, TOOL_ID } from '@/lib/analytics';
 import { cn } from '@/lib/cn';
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import {
   buildBatchZpl,
   buildLabelZpl,
@@ -164,7 +164,7 @@ type ToolUi = {
   pdfReady: (count: number) => string;
 };
 
-const uiByLocale: Record<AppLocale, ToolUi> = {
+const uiByLocale: Localized< ToolUi> = {
   'pt-br': {
     importTitle: 'Importe seu lote de etiquetas',
     importSubtitle: 'Arraste um arquivo ZPL ou cole o código para separar as etiquetas automaticamente.',
@@ -191,7 +191,7 @@ const uiByLocale: Record<AppLocale, ToolUi> = {
     labels: 'Etiquetas', search: 'Buscar', searchPlaceholder: 'Buscar descripción...', all: 'Todas', filled: 'Completadas', pending: 'Pendientes', nextPending: 'Siguiente pendiente', focus: 'Individual', grid: 'Cuadrícula', description: 'Descripción del producto', descriptionPlaceholder: 'Ej.: Havaianas Slim Negro 39', keyboardHint: 'Enter: guardar y avanzar. Shift + Enter: nueva línea.', note: 'Nota opcional', notePlaceholder: 'Ej.: color confirmado', saveAndNext: 'Guardar y siguiente', previous: 'Anterior', next: 'Siguiente', generated: 'Generar PDF', exportPdf: 'Exportar PDF', exportZpl: 'Exportar ZPL', exportPng: 'PNG actual', advanced: 'ZPL avanzado', batch: 'Lote', selected: (current, total) => `Etiqueta ${current} de ${total}`,
     original: 'Original preservado', restoreLabel: 'Restaurar etiqueta original', settings: 'Estilo de descripción', applyStyle: (count) => `Aplicar estilo a ${count} etiquetas`, position: 'Posición', editPosition: 'Editar posición en preview', stopEditingPosition: 'Terminar posición', fontSize: 'Tamaño de fuente', alignment: 'Alineación', alignLeft: 'Izquierda', alignCenter: 'Centro', alignRight: 'Derecha', maxLines: 'Máximo de líneas', width: 'Anchura disponible', dpi: 'DPI', labelSize: 'Tamaño de etiqueta (mm)', rotation: 'Rotación', styleSaved: 'Estilo aplicado al lote.',
     ready: (count) => `${count} etiquetas listas`, incomplete: (filled, total) => `${filled} de ${total} completadas`, reviewPending: 'Revisar pendientes', generateAnyway: 'Generar de todos modos', previewFallback: 'Preview local simplificado', previewProvider: 'Preview compatible con ZPL', previewLoading: 'Generando vista previa…', previewPrivacy: 'El lote se guarda localmente. Al generar un preview preciso o PDF, solo la etiqueta en proceso se envía al renderizador ZPL.', dragDescription: 'Mover descripción', noLabels: 'No hay etiquetas en este filtro.',
-    confirmClear: 'Eliminar todas las descripciones del lote?', confirmRestore: 'Restaurar todas las etiquetas a su contenido original?', clearAll: 'Limpiar descripciones', restoreAll: 'Restaurar todas', confirm: 'Confirmar', cancel: 'Cancelar', undo: 'Deshacer', restored: 'Etiquetas restauradas.', cleared: 'Descripciones eliminadas.', codeEditor: 'Código de la etiqueta seleccionada', codeHint: 'Edita solo si conoces ZPL. La descripción se aplica por separado.', batchZpl: 'ZPL generado para todo el lote', warnings: 'Avisos de ZPL', noWarnings: 'No hay avisos estructurales simples.', fullscreen: 'Pantalla completa', close: 'Cerrar', gridSize: 'Tamaño de cuadrícula', small: 'Pequeño', medium: 'Mediano', large: 'Grande', generating: (current, total) => `Generando PDF: ${current} de ${total}`, pdfReady: (count) => `PDF generado con ${count} etiquetas.`,
+    confirmClear: '¿Eliminar todas las descripciones del lote?', confirmRestore: '¿Restaurar todas las etiquetas a su contenido original?', clearAll: 'Limpiar descripciones', restoreAll: 'Restaurar todas', confirm: 'Confirmar', cancel: 'Cancelar', undo: 'Deshacer', restored: 'Etiquetas restauradas.', cleared: 'Descripciones eliminadas.', codeEditor: 'Código de la etiqueta seleccionada', codeHint: 'Edita solo si conoces ZPL. La descripción se aplica por separado.', batchZpl: 'ZPL generado para todo el lote', warnings: 'Avisos de ZPL', noWarnings: 'No hay avisos estructurales simples.', fullscreen: 'Pantalla completa', close: 'Cerrar', gridSize: 'Tamaño de cuadrícula', small: 'Pequeño', medium: 'Mediano', large: 'Grande', generating: (current, total) => `Generando PDF: ${current} de ${total}`, pdfReady: (count) => `PDF generado con ${count} etiquetas.`,
   },
   zh: {} as ToolUi,
 };
@@ -222,7 +222,7 @@ const blobToDataUrl = (blob: Blob): Promise<string> =>
   });
 
 export function ZplLabelEditorTool({ locale = 'pt-br' }: ZplLabelEditorToolProps) {
-  const ui = uiByLocale[locale];
+  const ui = pickLocale(uiByLocale, locale);
   const [labels, setLabels] = useState<LabelItem[]>([]);
   const [style, setStyle] = useState<LabelStyle>(defaultLabelStyle);
   const [fileName, setFileName] = useState('etiquetas.zpl');

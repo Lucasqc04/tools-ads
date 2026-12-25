@@ -1,5 +1,5 @@
 import type { VideoPlatformId } from './types';
-import type { AppLocale } from '../i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '../i18n/config';
 
 /**
  * Client-safe platform metadata. The server providers and the browser UI both read
@@ -30,15 +30,37 @@ export const platformDisplayNames: Record<VideoPlatformId, string> = {
   direct: 'Link direto de vídeo',
 };
 
-const directPlatformDisplayNames: Record<AppLocale, string> = {
+const unsupportedPlatforms = [
+  { id: 'youtube', name: 'YouTube', host: /(^|\.)(youtube\.com|youtu\.be)$/ },
+  { id: 'instagram', name: 'Instagram', host: /(^|\.)instagram\.com$/ },
+  { id: 'tiktok', name: 'TikTok', host: /(^|\.)tiktok\.com$/ },
+  { id: 'facebook', name: 'Facebook', host: /(^|\.)(facebook\.com|fb\.watch)$/ },
+  { id: 'reddit', name: 'Reddit', host: /(^|\.)(reddit\.com|redd\.it)$/ },
+] as const;
+
+export type UnsupportedPlatform = (typeof unsupportedPlatforms)[number];
+
+/** Known services this tool does not cover, so the UI can say it before calling the server. */
+export const findUnsupportedPlatform = (text: string): UnsupportedPlatform | null => {
+  const candidate = text.match(/https?:\/\/[^\s<>"']+/i)?.[0] ?? text.trim();
+  try {
+    const { hostname } = new URL(/^https?:\/\//i.test(candidate) ? candidate : `https://${candidate}`);
+    return unsupportedPlatforms.find((platform) => platform.host.test(hostname.toLowerCase())) ?? null;
+  } catch {
+    return null;
+  }
+};
+
+const directPlatformDisplayNames: Localized< string> = {
   'pt-br': 'Link direto de vídeo',
   en: 'Direct video link',
   es: 'Enlace directo de video',
-  zh: 'Direct video link',
+  zh: '视频直链',
+  fr: 'Lien direct vers une vidéo',
 };
 
 export const getPlatformDisplayName = (id: VideoPlatformId, locale: AppLocale): string =>
-  id === 'direct' ? directPlatformDisplayNames[locale] : platformDisplayNames[id];
+  id === 'direct' ? pickLocale(directPlatformDisplayNames, locale) : platformDisplayNames[id];
 
 export const videoPlatformIds = Object.keys(platformHostMatchers) as VideoPlatformId[];
 

@@ -1,7 +1,7 @@
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import type { ToolTranslation } from '@/data/i18n/tool-translations';
 
-const content: Record<AppLocale, ToolTranslation> = {
+const content: Localized< ToolTranslation> = {
   'pt-br': {
     name: 'Testador de Webhook e Capturador de Requisições',
     shortDescription: 'Crie uma URL temporária para receber webhooks, inspecione headers, query e body e teste respostas HTTP em um painel ao vivo.',
@@ -124,4 +124,4 @@ const content: Record<AppLocale, ToolTranslation> = {
   },
 };
 
-export const getWebhookInspectorContent = (locale: AppLocale): ToolTranslation => content[locale];
+export const getWebhookInspectorContent = (locale: AppLocale): ToolTranslation => pickLocale(content, locale);

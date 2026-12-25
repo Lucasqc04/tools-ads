@@ -1,4 +1,5 @@
 import { FFmpeg, type LogEvent, type ProgressEvent } from '@ffmpeg/ffmpeg';
+import { FFMPEG_CORE_SOURCES } from '@/lib/ffmpeg-core-sources';
 import { fetchFile } from '@ffmpeg/util';
 
 export type AudioExportFormat = 'mp3' | 'wav' | 'm4a' | 'ogg' | 'webm';
@@ -51,29 +52,11 @@ export const audioExportFormats: AudioExportFormatConfig[] = [
 
 const formatConfigById = new Map(audioExportFormats.map((format) => [format.id, format]));
 
-const CORE_VERSION = '0.12.10';
 const MIN_AUDIO_SEGMENT_EXPORT_SECONDS = 0.005;
 const CORE_FILES = {
   core: 'ffmpeg-core.js',
   wasm: 'ffmpeg-core.wasm',
 } as const;
-
-const CORE_SOURCES = [
-  {
-    label: 'unpkg',
-    getAssetUrl: (fileName: string) =>
-      `https://unpkg.com/@ffmpeg/core@${CORE_VERSION}/dist/umd/${fileName}`,
-  },
-  {
-    label: 'jsdelivr',
-    getAssetUrl: (fileName: string) =>
-      `https://cdn.jsdelivr.net/npm/@ffmpeg/core@${CORE_VERSION}/dist/umd/${fileName}`,
-  },
-  {
-    label: 'api-local',
-    getAssetUrl: (fileName: string) => `/api/ffmpeg?asset=${encodeURIComponent(fileName)}`,
-  },
-] as const;
 
 let ffmpegInstance: FFmpeg | null = null;
 let ffmpegLoadPromise: Promise<FFmpeg> | null = null;
@@ -104,7 +87,7 @@ const getSourceExtension = (fileName: string): string => {
 const getFormatConfig = (format: AudioExportFormat): AudioExportFormatConfig => {
   const config = formatConfigById.get(format);
   if (!config) {
-    throw new Error(`Formato de audio nao suportado: ${format}`);
+    throw new Error(`Formato de áudio não suportado: ${format}`);
   }
 
   return config;
@@ -117,9 +100,9 @@ const toLoadErrorMessage = (error: unknown): string => {
 
 const buildFfmpegLoadError = (failures: string[]): Error =>
   new Error(
-    `Nao foi possivel iniciar o mecanismo de audio (${failures.join(
+    `Não foi possível iniciar o mecanismo de áudio (${failures.join(
       ' | ',
-    )}). Verifique a conexao, extensoes de bloqueio e tente novamente.`,
+    )}). Verifique a conexão, extensões de bloqueio e tente novamente.`,
   );
 
 const ensureFfmpeg = async (): Promise<FFmpeg> => {
@@ -131,7 +114,7 @@ const ensureFfmpeg = async (): Promise<FFmpeg> => {
     ffmpegLoadPromise = (async () => {
       const loadFailures: string[] = [];
 
-      for (const source of CORE_SOURCES) {
+      for (const source of FFMPEG_CORE_SOURCES) {
         try {
           const ffmpeg = new FFmpeg();
           const coreURL = source.getAssetUrl(CORE_FILES.core);

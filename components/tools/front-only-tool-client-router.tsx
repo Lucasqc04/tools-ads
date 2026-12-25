@@ -73,6 +73,40 @@ const frontOnlyToolComponents: Record<FrontOnlyToolId, FrontOnlyToolComponent> =
     () => import('@/components/tools/dev-qr-archive-tools').then((mod) => mod.SqlFormatterTool),
     { ssr: false },
   ),
+  'fancy-text-generator': dynamic(
+    () => import('@/components/tools/fancy-text-generator-tool').then((mod) => mod.FancyTextGeneratorTool),
+  ),
+  'glitch-text-generator': dynamic(
+    () => import('@/components/tools/glitch-text-generator-tool').then((mod) => mod.GlitchTextGeneratorTool),
+  ),
+  'kaomoji-copy-paste': dynamic(
+    () => import('@/components/tools/kaomoji-tool').then((mod) => mod.KaomojiTool),
+  ),
+  'discord-timestamp-generator': dynamic(
+    () => import('@/components/tools/discord-timestamp-tool').then((mod) => mod.DiscordTimestampTool),
+    { ssr: false },
+  ),
+  'sensitivity-converter': dynamic(
+    () => import('@/components/tools/sensitivity-converter-tool').then((mod) => mod.SensitivityConverterTool),
+  ),
+  'cps-test': dynamic(
+    () => import('@/components/tools/cps-test-tool').then((mod) => mod.CpsTestTool),
+  ),
+  'reaction-time-test': dynamic(
+    () => import('@/components/tools/reaction-time-test-tool').then((mod) => mod.ReactionTimeTestTool),
+  ),
+  'slowed-reverb-generator': dynamic(
+    () => import('@/components/tools/slowed-reverb-tool').then((mod) => mod.SlowedReverbTool),
+    { ssr: false },
+  ),
+  'video-to-gif': dynamic(
+    () => import('@/components/tools/video-to-gif-tool').then((mod) => mod.VideoToGifTool),
+    { ssr: false },
+  ),
+  'video-trimmer': dynamic(
+    () => import('@/components/tools/video-trimmer-tool').then((mod) => mod.VideoTrimmerTool),
+    { ssr: false },
+  ),
 };
 
 export function FrontOnlyToolClientRouter({

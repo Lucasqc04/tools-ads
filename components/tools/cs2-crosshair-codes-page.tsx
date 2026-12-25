@@ -15,7 +15,7 @@ import {
   buildSoftwareApplicationJsonLd,
   buildToolWebPageJsonLd,
 } from '@/lib/json-ld';
-import { localizePath, type AppLocale } from '@/lib/i18n/config';
+import { localizePath, type AppLocale, pickLocale } from '@/lib/i18n/config';
 import { getDictionary } from '@/lib/i18n/dictionary';
 import { buildLocalizedMetadata } from '@/lib/seo';
 import type { ToolDefinition } from '@/types/tool';
@@ -48,7 +48,7 @@ export function Cs2CrosshairCodesPage({ locale }: Readonly<{ locale: AppLocale }
   const localizedTool: ToolDefinition = {
     ...tool,
     ...content,
-    canonicalPath: getCs2CrosshairLocalePathMap()[locale],
+    canonicalPath: pickLocale(getCs2CrosshairLocalePathMap(), locale),
   };
 
   return (

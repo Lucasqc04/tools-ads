@@ -18,7 +18,7 @@ import {
   buildSoftwareApplicationJsonLd,
   buildToolWebPageJsonLd,
 } from '@/lib/json-ld';
-import { buildLocalePathMap, localizePath, type AppLocale } from '@/lib/i18n/config';
+import { buildLocalePathMap, localizePath, type Localized, pickLocale } from '@/lib/i18n/config';
 import { getDictionary } from '@/lib/i18n/dictionary';
 import { resolveLocale } from '@/lib/i18n/resolve-locale';
 import { buildLocalizedMetadata } from '@/lib/seo';
@@ -31,11 +31,11 @@ type InvisibleCharacterPageProps = {
   }>;
 };
 
-const platformSectionCopy: Record<AppLocale, { title: string; description: string }> = {
+const platformSectionCopy: Localized< { title: string; description: string }> = {
   'pt-br': {
-    title: 'Paginas por jogo e rede social',
+    title: 'Páginas por jogo e rede social',
     description:
-      'Acesse versoes especificas para Free Fire, COD, Discord e outras plataformas com regras proprias de validacao.',
+      'Acesse versões específicas para Free Fire, COD, Discord e outras plataformas com regras próprias de validação.',
   },
   en: {
     title: 'Pages by game and social platform',
@@ -43,14 +43,18 @@ const platformSectionCopy: Record<AppLocale, { title: string; description: strin
       'Open dedicated versions for Free Fire, COD, Discord, and other platforms with different nickname validation rules.',
   },
   es: {
-    title: 'Paginas por juego y red social',
+    title: 'Páginas por juego y red social',
     description:
-      'Abre versiones especificas para Free Fire, COD, Discord y otras plataformas con reglas de validacion distintas.',
+      'Abre versiones específicas para Free Fire, COD, Discord y otras plataformas con reglas de validación distintas.',
   },
   zh: {
     title: '按游戏和社交平台分类的页面',
     description:
       '打开针对 Free Fire、COD、Discord 等平台的专属版本,各平台有不同的昵称验证规则。',
+  },
+  fr: {
+    title: 'Pages par jeu et réseau social',
+    description: 'Des pages pour Free Fire, COD, Discord et d’autres plateformes, chacune avec ses règles de pseudo.',
   },
 };
 
@@ -128,8 +132,8 @@ export default async function InvisibleCharacterPage({
         toolUi={<InvisibleCharacterTool locale={locale} />}
         afterToolSection={
           <InvisiblePlatformLinks
-            title={platformSectionCopy[locale].title}
-            description={platformSectionCopy[locale].description}
+            title={pickLocale(platformSectionCopy, locale).title}
+            description={pickLocale(platformSectionCopy, locale).description}
             links={featuredLinks}
           />
         }

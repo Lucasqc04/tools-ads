@@ -24,7 +24,7 @@ import {
   buildSoftwareApplicationJsonLd,
   buildToolWebPageJsonLd,
 } from '@/lib/json-ld';
-import { buildLocalePathMap, localizePath, locales, type AppLocale } from '@/lib/i18n/config';
+import { buildLocalePathMap, localizePath, locales, type Localized, pickLocale } from '@/lib/i18n/config';
 import { getDictionary } from '@/lib/i18n/dictionary';
 import { resolveLocale } from '@/lib/i18n/resolve-locale';
 import { buildLocalizedMetadata } from '@/lib/seo';
@@ -34,7 +34,7 @@ export const dynamicParams = true;
 
 const toolSlug = 'image-converter';
 
-const localizedSearchIntent: Record<AppLocale, string> = {
+const localizedSearchIntent: Localized< string> = {
   'pt-br':
     'Pessoas que querem converter entre múltiplos formatos de imagem e PDF com rapidez, sem cadastro e direto no navegador.',
   en: 'People who need fast in-browser conversion across many image and PDF formats with no sign-up.',
@@ -42,8 +42,7 @@ const localizedSearchIntent: Record<AppLocale, string> = {
   zh: 'People who need fast in-browser conversion across many image and PDF formats with no sign-up.',
 };
 
-const conversionSectionByLocale: Record<
-  AppLocale,
+const conversionSectionByLocale: Localized<
   { title: string; description: string }
 > = {
   'pt-br': {
@@ -152,7 +151,7 @@ export default async function ConversionLandingPage({
   const relatedConversions = getRelatedImageConversionPages(conversionPage.slug, 4).map((page) =>
     toLocalizedImageConversionLink(page, locale),
   );
-  const sectionCopy = conversionSectionByLocale[locale];
+  const sectionCopy = pickLocale(conversionSectionByLocale, locale);
 
   const landingTool: ToolDefinition = {
     ...baseTool,
@@ -164,7 +163,7 @@ export default async function ConversionLandingPage({
     canonicalPath,
     primaryKeyword: localized.keywords[0] ?? baseTool.primaryKeyword,
     secondaryKeywords: localized.keywords.slice(1),
-    searchIntent: localizedSearchIntent[locale],
+    searchIntent: pickLocale(localizedSearchIntent, locale),
     contentBlocks: localized.contentBlocks,
     faq: localized.faq,
   };

@@ -1,7 +1,7 @@
 import { buildSlug } from '@/lib/slug-generator';
 import { removeAccentsText } from '@/lib/remove-accents';
 
-import type { AppLocale } from '@/lib/i18n/config';
+import type { Localized } from '@/lib/i18n/config';
 
 export type UniversalConversionCategory =
   | 'text-encoding'
@@ -72,7 +72,7 @@ export type UniversalConversionDefinition = {
   category: UniversalConversionCategory;
   from: string;
   to: string;
-  labelByLocale: Record<AppLocale, string>;
+  labelByLocale: Localized< string>;
   searchTerms: string[];
   reversible: boolean;
   reverseConversionId?: UniversalConversionId;
@@ -113,9 +113,9 @@ export type UniversalPresetId =
 
 export type UniversalPreset = {
   id: UniversalPresetId;
-  labelByLocale: Record<AppLocale, string>;
+  labelByLocale: Localized< string>;
   destinationIds: UniversalConversionId[];
-  warningByLocale?: Partial<Record<AppLocale, string>>;
+  warningByLocale?: Partial<Localized< string>>;
 };
 
 const isBrowser = (): boolean => globalThis.window !== undefined;
@@ -2041,7 +2041,7 @@ export const universalPresets: UniversalPreset[] = [
     warningByLocale: {
       'pt-br': 'Cifras clássicas são educativas e não substituem criptografia moderna.',
       en: 'Classic ciphers are educational and not modern encryption.',
-      es: 'Las cifras clasicas son educativas y no reemplazan cifrado moderno.',
+      es: 'Las cifras clásicas son educativas y no reemplazan cifrado moderno.',
       zh: 'Classic ciphers are educational and not modern encryption.',
     },
   },
@@ -2212,7 +2212,7 @@ const conversionHandlers: Record<UniversalConversionId, ConversionHandler> = {
   'text-to-sha3-256': async () => unavailableHashResult('SHA3-256'),
   'text-to-sha3-512': async () => unavailableHashResult('SHA3-512'),
   'text-to-ripemd160': async () => unavailableHashResult('RIPEMD-160'),
-  'text-to-crc32': async (input) => successful(crc32(input), 'Checksum nao e reversivel.'),
+  'text-to-crc32': async (input) => successful(crc32(input), 'Checksum não e reversível.'),
   'text-to-morse': async (input) => successful(textToMorse(input), 'Cifra educativa, não é criptografia moderna.'),
   'morse-to-text': async (input) => {
     const parsed = morseToText(input);
@@ -2229,9 +2229,9 @@ const conversionHandlers: Record<UniversalConversionId, ConversionHandler> = {
     return successful(caesarEncode(input, -shift), 'Use deslocamento correto para recuperar o texto.');
   },
   'text-to-rot13': async (input) => successful(caesarEncode(input, 13), 'ROT13 e cifra educativa.'),
-  'rot13-to-text': async (input) => successful(caesarEncode(input, 13), 'ROT13 e reversivel aplicando novamente.'),
+  'rot13-to-text': async (input) => successful(caesarEncode(input, 13), 'ROT13 e reversível aplicando novamente.'),
   'text-to-atbash': async (input) => successful(atbashTransform(input), 'Atbash e cifra educativa.'),
-  'atbash-to-text': async (input) => successful(atbashTransform(input), 'Atbash e reversivel pela mesma operacao.'),
+  'atbash-to-text': async (input) => successful(atbashTransform(input), 'Atbash e reversível pela mesma operação.'),
   'text-to-vigenere': async (input, options) => {
     const transformed = vigenereTransform(input, options.key ?? '', false);
     return transformed === undefined
@@ -2300,7 +2300,7 @@ const conversionHandlers: Record<UniversalConversionId, ConversionHandler> = {
   'text-remove-invisible': async (input) =>
     successful(input ? removeInvisibleCharacters(input) : '', 'Tambem existe a ferramenta dedicada de caractere invisivel.'),
   'text-show-invisible': async (input) =>
-    successful(input ? showInvisibleCharacters(input) : '', 'Analise visual para depuracao de caracteres ocultos.'),
+    successful(input ? showInvisibleCharacters(input) : '', 'Analise visual para depuração de caracteres ocultos.'),
 };
 
 export const convertById = async (
@@ -2510,7 +2510,7 @@ export const detectInputType = (value: string): UniversalInputDetection => {
 
 export const categoryLabelByLocale: Record<
   UniversalConversionCategory,
-  Record<AppLocale, string>
+  Localized< string>
 > = {
   'text-encoding': {
     'pt-br': 'Texto e codificação',
@@ -2539,7 +2539,7 @@ export const categoryLabelByLocale: Record<
   'web-programming': {
     'pt-br': 'Web e programação',
     en: 'Web and programming',
-    es: 'Web y programacion',
+    es: 'Web y programación',
     zh: 'Web and programming',
   },
 };

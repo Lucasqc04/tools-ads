@@ -1,4 +1,4 @@
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import type { ContentBlock, FaqItem } from '@/types/content';
 
 export type SymbolsToCopyContent = {
@@ -15,7 +15,7 @@ export type SymbolsToCopyContent = {
   faq: FaqItem[];
 };
 
-const contentByLocale: Record<AppLocale, SymbolsToCopyContent> = {
+const contentByLocale: Localized< SymbolsToCopyContent> = {
   'pt-br': {
     name: 'Símbolos para Copiar e Colar',
     shortDescription:
@@ -194,7 +194,7 @@ const contentByLocale: Record<AppLocale, SymbolsToCopyContent> = {
       'simbolo de moneda para copiar',
     ],
     searchIntent:
-      'Personas que buscan un simbolo especifico (flecha, corazon, estrella, simbolo matematico) para copiar y pegar rapidamente en una bio, post o documento.',
+      'Personas que buscan un símbolo específico (flecha, corazón, estrella, símbolo matemático) para copiar y pegar rápidamente en una bio, post o documento.',
     seoTitle: 'Símbolos para Copiar y Pegar | Flechas, Corazones, Estrellas y Más',
     seoDescription:
       'Copia símbolos Unicode organizados por categoría: flechas, corazones, estrellas, matemáticas, monedas y más. Busca, arma secuencias y copia como texto, HTML o codepoint.',
@@ -224,7 +224,7 @@ const contentByLocale: Record<AppLocale, SymbolsToCopyContent> = {
       {
         title: 'Compatibilidad entre dispositivos y fuentes',
         paragraphs: [
-          'La mayoría de los símbolos de esta lista forman parte del estándar Unicode y son ampliamente compatibles con navegadores, celulares y apps modernas. Aun así, la fuente activa en cada plataforma puede mostrar algunos símbolos de forma ligeramente distinta, y los símbolos muy recientes pueden aparecer como un cuadrado vacío en sistemas antiguos. Si un símbolo no se muestra correctamente, prueba una alternativa de la misma categoría.',
+          'La mayoría de los símbolos de está lista forman parte del estándar Unicode y son ampliamente compatibles con navegadores, celulares y apps modernas. Aun así, la fuente activa en cada plataforma puede mostrar algunos símbolos de forma ligeramente distinta, y los símbolos muy recientes pueden aparecer como un cuadrado vacío en sistemas antiguos. Si un símbolo no se muestra correctamente, prueba una alternativa de la misma categoría.',
         ],
       },
       {
@@ -344,4 +344,4 @@ const contentByLocale: Record<AppLocale, SymbolsToCopyContent> = {
 };
 
 export const getSymbolsToCopyContent = (locale: AppLocale): SymbolsToCopyContent =>
-  contentByLocale[locale];
+  pickLocale(contentByLocale, locale);

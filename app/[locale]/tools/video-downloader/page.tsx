@@ -12,14 +12,14 @@ import {
   buildSoftwareApplicationJsonLd,
   buildToolWebPageJsonLd,
 } from '@/lib/json-ld';
-import { buildLocalePathMap, localizePath, type AppLocale } from '@/lib/i18n/config';
+import { buildLocalePathMap, localizePath, type Localized, pickLocale } from '@/lib/i18n/config';
 import { getDictionary } from '@/lib/i18n/dictionary';
 import { resolveLocale } from '@/lib/i18n/resolve-locale';
 import { buildLocalizedMetadata } from '@/lib/seo';
 
 const toolSlug = 'video-downloader';
 
-const platformsSectionCopy: Record<AppLocale, { title: string; description: string }> = {
+const platformsSectionCopy: Localized< { title: string; description: string }> = {
   'pt-br': {
     title: 'Baixar vídeo por plataforma ou link direto',
     description: 'Instruções e limites de cada tipo de link, usando a mesma ferramenta.',
@@ -33,8 +33,12 @@ const platformsSectionCopy: Record<AppLocale, { title: string; description: stri
     description: 'Instrucciones y límites de cada tipo de enlace con la misma herramienta.',
   },
   zh: {
-    title: 'Download videos by platform',
-    description: 'Instructions and limits specific to each service, using the same tool.',
+    title: '按平台或直接链接下载',
+    description: '各类链接的说明和限制，使用同一个工具。',
+  },
+  fr: {
+    title: 'Télécharger par plateforme ou lien direct',
+    description: 'Consignes et limites de chaque type de lien, avec le même outil.',
   },
 };
 
@@ -68,7 +72,7 @@ export default async function VideoDownloaderPage({ params }: VideoDownloaderPag
   }
 
   const related = getLocalizedRelatedTools(locale, tool.id);
-  const sectionCopy = platformsSectionCopy[locale];
+  const sectionCopy = pickLocale(platformsSectionCopy, locale);
 
   return (
     <>

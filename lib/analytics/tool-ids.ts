@@ -72,6 +72,18 @@ export const TOOL_ID = {
   pixDecoder: 'pix_decoder',
   codeConverter: 'code_converter',
 
+  // data/content/growth-tools
+  fancyTextGenerator: 'fancy_text_generator',
+  glitchTextGenerator: 'glitch_text_generator',
+  kaomoji: 'kaomoji_copy_paste',
+  discordTimestamp: 'discord_timestamp_generator',
+  sensitivityConverter: 'sensitivity_converter',
+  cpsTest: 'cps_test',
+  reactionTimeTest: 'reaction_time_test',
+  slowedReverb: 'slowed_reverb_generator',
+  videoToGif: 'video_to_gif',
+  videoTrimmer: 'video_trimmer',
+
   // data/content/front-only-tool-suite.ts
   cnpjGenerator: 'gerador_cnpj',
   boletoValidator: 'validar_boleto',

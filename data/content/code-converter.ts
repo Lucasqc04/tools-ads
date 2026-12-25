@@ -1,5 +1,5 @@
 import type { ContentBlock, FaqItem } from '@/types/content';
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, fallsBackToEnglish } from '@/lib/i18n/config';
 
 // ---------- pt-br ----------
 
@@ -183,7 +183,7 @@ const codeConverterFaqEs: FaqItem[] = [
 // ---------- Getter ----------
 
 export function getCodeConverterContent(locale: AppLocale) {
-  if (locale === 'en') {
+  if (fallsBackToEnglish(locale)) {
     return {
       name: 'Educational Code Converter',
       shortDescription: 'Convert code between Pascal, C, Java and Pseudocode with syntax explanations.',

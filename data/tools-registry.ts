@@ -1,3 +1,4 @@
+import { catalogTranslations } from '@/data/i18n/catalog-translations';
 import {
   bitcoinWalletContentBlocks,
   bitcoinWalletFaq,
@@ -290,7 +291,7 @@ import {
   isFrontOnlyToolId,
 } from '@/data/content/front-only-tool-suite';
 import { getToolTranslation } from '@/data/i18n/tool-translations';
-import { localizePath, type AppLocale } from '@/lib/i18n/config';
+import { localizePath, type AppLocale, type Localized } from '@/lib/i18n/config';
 import type { ToolCatalogEntry, ToolDefinition } from '@/types/tool';
 
 const cs2ToolIds: Cs2ToolId[] = [
@@ -560,7 +561,7 @@ export const toolsRegistry: ToolDefinition[] = [
     slug: 'markdown-editor',
     name: 'Editor e Visualizador de Markdown',
     shortDescription:
-      'Edite, visualize e exporte Markdown online com upload de .md, modo tela cheia e saida em MD, HTML, PNG e PDF.',
+      'Edite, visualize e exporte Markdown online com upload de .md, modo tela cheia e saída em MD, HTML, PNG e PDF.',
     category: 'dev',
     primaryKeyword: 'editor markdown online gratis',
     secondaryKeywords: [
@@ -575,9 +576,9 @@ export const toolsRegistry: ToolDefinition[] = [
       'markdown editor fullscreen',
     ],
     searchIntent:
-      'Usuarios, devs e times de conteudo que precisam editar Markdown com preview imediato e exportacao em formatos diferentes sem instalar aplicativos.',
+      'Usuários, devs e times de conteúdo que precisam editar Markdown com preview imediato e exportação em formatos diferentes sem instalar aplicativos.',
     seoTitle:
-      'Editor Markdown Online Gratis | Preview, Upload .md e Exportar PDF/PNG',
+      'Editor Markdown Online Grátis | Preview, Upload .md e Exportar PDF/PNG',
     seoDescription:
       'Use o editor e visualizador de Markdown para abrir .md, editar em tela cheia, inserir titulos/listas/codigo e exportar em MD, HTML, PNG e PDF.',
     h1: 'Editor e Visualizador de Markdown Online com Preview em Tempo Real',
@@ -634,11 +635,11 @@ export const toolsRegistry: ToolDefinition[] = [
       'ferramenta csv sem cadastro',
     ],
     searchIntent:
-      'Usuarios e devs que precisam abrir, validar e converter CSV em tabela rapidamente, com suporte a separadores diferentes e exportacao XLSX.',
+      'Usuários e devs que precisam abrir, validar e converter CSV em tabela rapidamente, com suporte a separadores diferentes e exportação XLSX.',
     seoTitle: 'Visualizador de CSV Online | Detectar Separador e Exportar XLSX',
     seoDescription:
-      'Cole ou envie CSV para visualizar tabela, detectar delimitador automaticamente, trocar separador e exportar em XLSX. Gratis, sem cadastro e sem login.',
-    h1: 'Visualizador de CSV Online com Deteccao de Separador e Exportacao XLSX',
+      'Cole ou envie CSV para visualizar tabela, detectar delimitador automaticamente, trocar separador e exportar em XLSX. Grátis, sem cadastro e sem login.',
+    h1: 'Visualizador de CSV Online com Detecção de Separador e Exportação XLSX',
     intro: csvViewerIntro,
     canonicalPath: '/tools/csv-viewer',
     faq: csvViewerFaq,
@@ -658,7 +659,7 @@ export const toolsRegistry: ToolDefinition[] = [
     slug: 'data-converter',
     name: 'Conversor de JSON, SQL, XLSX, CSV e TSV',
     shortDescription:
-      'Converta dados tabulares entre JSON, SQL INSERT, XLSX, CSV e TSV com colar, upload, deteccao automatica e processamento local.',
+      'Converta dados tabulares entre JSON, SQL INSERT, XLSX, CSV e TSV com colar, upload, detecção automática e processamento local.',
     category: 'dev',
     primaryKeyword: 'conversor json csv xlsx online',
     secondaryKeywords: [
@@ -670,7 +671,7 @@ export const toolsRegistry: ToolDefinition[] = [
       'tsv para xlsx',
     ],
     searchIntent:
-      'Usuarios, analistas e devs que precisam transformar dados tabulares entre formatos comuns de planilha, API e banco de dados sem instalar software.',
+      'Usuários, analistas e devs que precisam transformar dados tabulares entre formatos comuns de planilha, API e banco de dados sem instalar software.',
     seoTitle: 'Conversor JSON, CSV, XLSX, TSV e SQL Online | Sem Cadastro',
     seoDescription:
       'Cole ou envie arquivo para converter JSON, SQL INSERT, XLSX, CSV e TSV no navegador. Detecta formato automaticamente e exporta para planilha ou texto.',
@@ -686,7 +687,7 @@ export const toolsRegistry: ToolDefinition[] = [
     slug: 'text-diff',
     name: 'Comparador de Textos e Diff Online',
     shortDescription:
-      'Compare duas versoes de texto com diff visual, resumo executivo, metricas e modo para listas.',
+      'Compare duas versões de texto com diff visual, resumo executivo, métricas e modo para listas.',
     category: 'dev',
     primaryKeyword: 'comparador de textos online',
     secondaryKeywords: [
@@ -700,11 +701,11 @@ export const toolsRegistry: ToolDefinition[] = [
       'diff por linha',
     ],
     searchIntent:
-      'Usuarios, devs e times de conteudo que precisam identificar mudancas entre versoes de texto com clareza e rapidez.',
-    seoTitle: 'Comparador de Textos e Diff Online | Compare Versoes com Resumo',
+      'Usuários, devs e times de conteúdo que precisam identificar mudanças entre versões de texto com clareza e rapidez.',
+    seoTitle: 'Comparador de Textos e Diff Online | Compare Versões com Resumo',
     seoDescription:
-      'Compare dois textos online com diff por palavra, linha ou paragrafo, veja adicoes/remocoes, resumo executivo e exporte relatorio. Gratis e sem cadastro.',
-    h1: 'Comparador de Textos e Diff Online para Versoes, Contratos e Conteudo',
+      'Compare dois textos online com diff por palavra, linha ou paragrafo, veja adicoes/remocoes, resumo executivo e exporte relatório. Grátis e sem cadastro.',
+    h1: 'Comparador de Textos e Diff Online para Versões, Contratos e Conteúdo',
     intro: textDiffIntro,
     canonicalPath: '/tools/text-diff',
     faq: textDiffFaq,
@@ -840,7 +841,7 @@ export const toolsRegistry: ToolDefinition[] = [
     slug: 'base64-image-viewer',
     name: 'Leitor de Base64 para Imagem',
     shortDescription:
-      'Cole Base64, veja a imagem na hora e baixe em varios formatos, gratis, sem cadastro e sem login.',
+      'Cole Base64, veja a imagem na hora e baixe em vários formatos, grátis, sem cadastro e sem login.',
     category: 'dev',
     primaryKeyword: 'leitor de base64 para imagem online',
     secondaryKeywords: [
@@ -854,11 +855,11 @@ export const toolsRegistry: ToolDefinition[] = [
       'download de imagem base64',
     ],
     searchIntent:
-      'Usuarios e devs que precisam colar Base64 e visualizar imagem imediatamente para validar e baixar em formatos diferentes.',
+      'Usuários e devs que precisam colar Base64 e visualizar imagem imediatamente para validar e baixar em formatos diferentes.',
     seoTitle: 'Leitor de Base64 para Imagem Online | Preview e Download',
     seoDescription:
-      'Cole Base64 e visualize imagem em tempo real. Baixe em varios formatos com conversao local, gratis, sem cadastro e sem login.',
-    h1: 'Leitor de Base64 para Imagem Grátis com Preview Instantaneo',
+      'Cole Base64 e visualize imagem em tempo real. Baixe em vários formatos com conversão local, grátis, sem cadastro e sem login.',
+    h1: 'Leitor de Base64 para Imagem Grátis com Preview Instantâneo',
     intro: base64ImageViewerIntro,
     canonicalPath: '/tools/base64-image-viewer',
     faq: base64ImageViewerFaq,
@@ -870,7 +871,7 @@ export const toolsRegistry: ToolDefinition[] = [
     slug: 'image-to-base64',
     name: 'Gerador de Base64 por Imagem',
     shortDescription:
-      'Converta imagem para Base64 com preview, copia em um clique e opcao de data URL ou Base64 puro.',
+      'Converta imagem para Base64 com preview, copia em um clique e opção de data URL ou Base64 puro.',
     category: 'dev',
     primaryKeyword: 'gerador de base64 por imagem online',
     secondaryKeywords: [
@@ -884,11 +885,11 @@ export const toolsRegistry: ToolDefinition[] = [
       'base64 encoder imagem',
     ],
     searchIntent:
-      'Usuarios e devs que precisam transformar imagem em Base64 rapidamente para usar em APIs, HTML e testes de integracao.',
+      'Usuários e devs que precisam transformar imagem em Base64 rapidamente para usar em APIs, HTML e testes de integração.',
     seoTitle: 'Gerador de Base64 por Imagem | Converter Imagem para Base64',
     seoDescription:
-      'Envie imagem e gere Base64 automaticamente com preview, copia rapida e modo data URL. Gratis, sem cadastro e sem login.',
-    h1: 'Gerador de Base64 por Imagem Grátis com Preview e Copia Rapida',
+      'Envie imagem e gere Base64 automaticamente com preview, copia rápida e modo data URL. Grátis, sem cadastro e sem login.',
+    h1: 'Gerador de Base64 por Imagem Grátis com Preview e Copia Rápida',
     intro: imageToBase64Intro,
     canonicalPath: '/tools/image-to-base64',
     faq: imageToBase64Faq,
@@ -1358,7 +1359,7 @@ export const toolsRegistry: ToolDefinition[] = [
       'click to chat whatsapp',
     ],
     searchIntent:
-      'Usuarios que precisam criar links de contato para WhatsApp e Telegram com mensagem pronta para acelerar o primeiro atendimento.',
+      'Usuários que precisam criar links de contato para WhatsApp e Telegram com mensagem pronta para acelerar o primeiro atendimento.',
     seoTitle: 'Gerador de Link WhatsApp e Telegram com Mensagem Pronta',
     seoDescription:
       'Crie links wa.me e t.me com mensagem pronta a partir de um número com código do país ou de um @nick. Gere no navegador, copie e use em botões, bio e anúncios.',
@@ -1391,7 +1392,7 @@ export const toolsRegistry: ToolDefinition[] = [
       'roleta com nomes gratis',
     ],
     searchIntent:
-      'Usuarios que querem sortear nomes, numeros ou listas completas de forma rapida, com transparencia e opcoes avancadas de configuracao.',
+      'Usuários que querem sortear nomes, números ou listas completas de forma rápida, com transparência e opções avançadas de configuração.',
     seoTitle:
       'Sorteador Online de Nomes, Números e Equipes | Com Roleta',
     seoDescription:
@@ -1422,7 +1423,7 @@ export const toolsRegistry: ToolDefinition[] = [
       'detector de caracteres invisiveis',
     ],
     searchIntent:
-      'Usuarios que precisam analisar texto de forma completa para SEO, social media, estudos, redacao e tarefas tecnicas.',
+      'Usuários que precisam analisar texto de forma completa para SEO, social media, estudos, redação e tarefas técnicas.',
     seoTitle: 'Contador de Caracteres e Palavras Online | Limites por Rede',
     seoDescription:
       'Conte caracteres, palavras, linhas, frases, emojis e hashtags, veja se o texto cabe nos limites de SEO, Instagram, X e WhatsApp e exporte as métricas.',
@@ -1438,7 +1439,7 @@ export const toolsRegistry: ToolDefinition[] = [
     slug: 'jwt-decoder',
     name: 'JWT Decoder Online',
     shortDescription:
-      'Decodifique JWT e visualize header, payload e assinatura com JSON legivel, claims comuns e alerta de expiracao.',
+      'Decodifique JWT e visualize header, payload e assinatura com JSON legível, claims comuns e alerta de expiração.',
     category: 'dev',
     primaryKeyword: 'jwt decoder online',
     secondaryKeywords: [
@@ -1449,10 +1450,10 @@ export const toolsRegistry: ToolDefinition[] = [
       'jwt debugger',
     ],
     searchIntent:
-      'Devs que precisam inspecionar conteudo de token JWT para debug de autenticacao e integracoes.',
+      'Devs que precisam inspecionar conteúdo de token JWT para debug de autenticação e integrações.',
     seoTitle: 'JWT Decoder Online | Header, Payload, Signature e Claims',
     seoDescription:
-      'Cole seu token JWT e veja header, payload e signature com JSON formatado, claims comuns e aviso de expiracao.',
+      'Cole seu token JWT e veja header, payload e signature com JSON formatado, claims comuns e aviso de expiração.',
     h1: 'JWT Decoder Online com Header, Payload e Claims',
     intro: jwtDecoderIntro,
     canonicalPath: '/tools/jwt-decoder',
@@ -1483,7 +1484,7 @@ export const toolsRegistry: ToolDefinition[] = [
       'testador de expressao regular',
     ],
     searchIntent:
-      'Devs e estudantes que querem testar, gerar, explicar, validar e extrair dados com expressoes regulares.',
+      'Devs e estudantes que querem testar, gerar, explicar, validar e extrair dados com expressões regulares.',
     seoTitle: 'Regex Studio Online | Testador, Gerador e Explicador de Regex',
     seoDescription:
       'Teste, gere, explique e valide regex online. Biblioteca de padrões, construtor visual, extração de dados, substituição, diagnóstico e código para JS, Python, PHP, Java, C# e Go.',
@@ -1510,7 +1511,7 @@ export const toolsRegistry: ToolDefinition[] = [
       'gerar ksuid',
     ],
     searchIntent:
-      'Desenvolvedores que precisam gerar identificadores unicos para APIs, bancos de dados, eventos e dados de teste.',
+      'Desenvolvedores que precisam gerar identificadores únicos para APIs, bancos de dados, eventos e dados de teste.',
     seoTitle: 'Gerador de UUID v1-v7, ULID, KSUID, CUID2 e NanoID Online',
     seoDescription:
       'Gere até 500 IDs por vez no navegador: UUID v1 a v7, NanoID com alfabeto próprio, ULID, KSUID, CUID2 e ObjectId. Copie ou exporte em TXT e CSV.',
@@ -1526,7 +1527,7 @@ export const toolsRegistry: ToolDefinition[] = [
     slug: 'conversor-unix-timestamp',
     name: 'Conversor Unix Timestamp',
     shortDescription:
-      'Converta Unix timestamp para data legivel e data para timestamp em segundos e milissegundos com UTC e horario local.',
+      'Converta Unix timestamp para data legível e data para timestamp em segundos e milissegundos com UTC e horário local.',
     category: 'dev',
     primaryKeyword: 'conversor unix timestamp online',
     secondaryKeywords: [
@@ -1537,7 +1538,7 @@ export const toolsRegistry: ToolDefinition[] = [
       'converter exp jwt',
     ],
     searchIntent:
-      'Usuarios tecnicos que precisam interpretar timestamps em logs, APIs, JWT e banco de dados.',
+      'Usuários técnicos que precisam interpretar timestamps em logs, APIs, JWT e banco de dados.',
     seoTitle: 'Conversor Unix Timestamp Online | Data, UTC e Epoch',
     seoDescription:
       'Converta timestamp Unix para data local/UTC e converta data para timestamp em segundos e milissegundos.',
@@ -1553,7 +1554,7 @@ export const toolsRegistry: ToolDefinition[] = [
     slug: 'url-encoder-decoder',
     name: 'URL Encoder e Decoder',
     shortDescription:
-      'Codifique e decodifique URL completa ou parametros, parse query string e reconstrua links com seguranca.',
+      'Codifique e decodifique URL completa ou parâmetros, parse query string e reconstrua links com segurança.',
     category: 'dev',
     primaryKeyword: 'url encoder e decoder online',
     secondaryKeywords: [
@@ -1564,10 +1565,10 @@ export const toolsRegistry: ToolDefinition[] = [
       'utm encoder',
     ],
     searchIntent:
-      'Devs, analistas e marketing que precisam tratar links e parametros para APIs, redirects e campanhas.',
+      'Devs, analistas e marketing que precisam tratar links e parâmetros para APIs, redirects e campanhas.',
     seoTitle: 'URL Encoder e Decoder Online | Encode e Decode de URL',
     seoDescription:
-      'Ferramenta para encode/decode de URL, parametro e query string com tabela de parametros e reconstruir URL final.',
+      'Ferramenta para encode/decode de URL, parâmetro e query string com tabela de parâmetros e reconstruir URL final.',
     h1: 'URL Encoder e Decoder Online',
     intro: urlEncoderDecoderIntro,
     canonicalPath: '/tools/url-encoder-decoder',
@@ -1591,7 +1592,7 @@ export const toolsRegistry: ToolDefinition[] = [
       'slug nextjs',
     ],
     searchIntent:
-      'Criadores de conteudo e desenvolvedores que precisam padronizar URLs limpas para blogs, CMS e e-commerce.',
+      'Criadores de conteúdo e desenvolvedores que precisam padronizar URLs limpas para blogs, CMS e e-commerce.',
     seoTitle: 'Gerador de Slug para URL Online | Criar Slug Amigável',
     seoDescription:
       'Gere o slug de um título: a ferramenta tira acentos e símbolos, escolhe hífen ou underscore, limita o tamanho e monta a URL completa com prefixo.',
@@ -1618,7 +1619,7 @@ export const toolsRegistry: ToolDefinition[] = [
       'gerar texto para slug',
     ],
     searchIntent:
-      'Usuarios que precisam normalizar textos para planilhas, integracoes, identificadores e URL.',
+      'Usuários que precisam normalizar textos para planilhas, integrações, identificadores e URL.',
     seoTitle: 'Remover Acentos de Texto Online | Tirar Cedilha e Til',
     seoDescription:
       'Tire acentos, til e cedilha de um texto colado, escolha maiúsculas ou minúsculas, limpe símbolos e emojis, troque espaços por hífen ou underscore e copie o resultado.',
@@ -1632,9 +1633,9 @@ export const toolsRegistry: ToolDefinition[] = [
   {
     id: 'conversor-universal',
     slug: 'conversor-universal',
-    name: 'Conversor Universal de Texto, Codigos, Hashes, Cifras e Bases',
+    name: 'Conversor Universal de Texto, Códigos, Hashes, Cifras e Bases',
     shortDescription:
-      'Central unica para converter texto, codigos, hashes, cifras classicas e bases numericas com validacao, lote e multiplas saidas.',
+      'Central única para converter texto, códigos, hashes, cifras clássicas e bases numéricas com validação, lote e múltiplas saídas.',
     category: 'dev',
     primaryKeyword: 'conversor universal de texto codigo hash cifras e bases',
     secondaryKeywords: [
@@ -1648,12 +1649,12 @@ export const toolsRegistry: ToolDefinition[] = [
       'url encode decode',
     ],
     searchIntent:
-      'Usuarios tecnicos e estudantes que precisam converter formatos em uma central unica com validacao clara e fluxo rapido.',
-    seoTitle: 'Conversor Universal de Texto, Codigo, Hash e Cifras Online',
+      'Usuários técnicos e estudantes que precisam converter formatos em uma central única com validação clara e fluxo rápido.',
+    seoTitle: 'Conversor Universal de Texto, Código, Hash e Cifras Online',
     seoDescription:
-      'Converta texto, hashes, cifras classicas, encodings web e bases numericas com presets, lote e processamento local no navegador.',
-    h1: 'Conversor Universal de Texto, Codigo, Hash e Cifras',
-    intro: 'Converta formatos tecnicos em uma central unica com filtros, presets e validacao de entrada.',
+      'Converta texto, hashes, cifras clássicas, encodings web e bases numéricas com presets, lote e processamento local no navegador.',
+    h1: 'Conversor Universal de Texto, Código, Hash e Cifras',
+    intro: 'Converta formatos técnicos em uma central única com filtros, presets e validação de entrada.',
     canonicalPath: '/tools/conversor-universal',
     faq: getUniversalConverterContent('pt-br').faq,
     contentBlocks: getUniversalConverterContent('pt-br').contentBlocks,
@@ -1696,9 +1697,9 @@ export const toolsRegistry: ToolDefinition[] = [
   {
     id: 'invisible-character',
     slug: 'invisible-character',
-    name: 'Caractere Invisivel para Jogos',
+    name: 'Caractere Invisível para Jogos',
     shortDescription:
-      'Copie e gere caractere invisivel para jogos e redes sociais, com variacoes 2, 3 e 4 chars, detector Unicode e paginas por plataforma.',
+      'Copie e gere caractere invisível para jogos e redes sociais, com variações 2, 3 e 4 chars, detector Unicode e páginas por plataforma.',
     category: 'utility',
     primaryKeyword: 'caractere invisivel free fire',
     secondaryKeywords: [
@@ -1715,12 +1716,12 @@ export const toolsRegistry: ToolDefinition[] = [
       'invisible username generator',
     ],
     searchIntent:
-      'Usuarios que querem copiar ou gerar nome invisivel para jogos e redes sociais com mais chance de passar em validacoes de nickname.',
+      'Usuários que querem copiar ou gerar nome invisível para jogos e redes sociais com mais chance de passar em validações de nickname.',
     seoTitle:
-      'Caractere Invisivel para Free Fire, COD e Discord | Copiar e Colar',
+      'Caractere Invisível para Free Fire, COD e Discord | Copiar e Colar',
     seoDescription:
-      'Copie caractere invisivel e gere nome invisivel para Free Fire, COD Mobile, Discord e outras plataformas. Teste combinacoes 2, 3 e 4 caracteres.',
-    h1: 'Caractere Invisivel para Jogos (Free Fire, COD, Discord e mais)',
+      'Copie caractere invisível e gere nome invisível para Free Fire, COD Mobile, Discord e outras plataformas. Teste combinações 2, 3 e 4 caracteres.',
+    h1: 'Caractere Invisível para Jogos (Free Fire, COD, Discord e mais)',
     intro: invisibleCharacterIntro,
     canonicalPath: '/tools/invisible-character',
     faq: invisibleCharacterFaq,
@@ -1820,9 +1821,9 @@ export const toolsRegistry: ToolDefinition[] = [
   {
     id: 'cs2-crosshair-codes',
     slug: 'cs2-crosshair-codes',
-    name: 'Codigos de Mira CS2 de Pro Players',
+    name: 'Códigos de Mira CS2 de Pro Players',
     shortDescription:
-      'Encontre codigos de mira CS2 e CS:GO de jogadores profissionais, filtre por time/pais/funcao e copie em um clique.',
+      'Encontre códigos de mira CS2 e CS:GO de jogadores profissionais, filtre por time/pais/funcao e copie em um clique.',
     category: 'gaming',
     primaryKeyword: 'codigos de mira cs2',
     secondaryKeywords: [
@@ -1833,11 +1834,11 @@ export const toolsRegistry: ToolDefinition[] = [
       'mira yuurih cs2',
     ],
     searchIntent:
-      'Jogadores de Counter-Strike que querem copiar codigos de mira de pro players e ajustar rapidamente para seu proprio estilo.',
-    seoTitle: 'Codigos de Mira CS2 e CS:GO de Pro Players | Copiar Crosshair',
+      'Jogadores de Counter-Strike que querem copiar códigos de mira de pro players e ajustar rapidamente para seu próprio estilo.',
+    seoTitle: 'Códigos de Mira CS2 e CS:GO de Pro Players | Copiar Crosshair',
     seoDescription:
-      'Copie codigos de mira CS2/CS:GO de jogadores profissionais, filtre por time, pais e funcao e veja como importar no Counter-Strike 2.',
-    h1: 'Codigos de Mira CS2 e CS:GO de Pro Players',
+      'Copie códigos de mira CS2/CS:GO de jogadores profissionais, filtre por time, pais e função e veja como importar no Counter-Strike 2.',
+    h1: 'Códigos de Mira CS2 e CS:GO de Pro Players',
     intro: cs2CrosshairCodesIntro,
     canonicalPath: '/tools/cs2-crosshair-codes',
     canonicalPathByLocale: {
@@ -1853,9 +1854,9 @@ export const toolsRegistry: ToolDefinition[] = [
   {
     id: 'gta-cheat-codes',
     slug: 'gta-cheat-codes',
-    name: 'Codigos GTA (San Andreas, V, IV, III e Vice City)',
+    name: 'Códigos GTA (San Andreas, V, IV, III e Vice City)',
     shortDescription:
-      'Busque e copie codigos GTA por jogo, categoria e plataforma com filtros inteligentes em pt-br/en/es.',
+      'Busque e copie códigos GTA por jogo, categoria e plataforma com filtros inteligentes em pt-br/en/es.',
     category: 'gaming',
     primaryKeyword: 'codigos gta',
     secondaryKeywords: [
@@ -1866,11 +1867,11 @@ export const toolsRegistry: ToolDefinition[] = [
       'codigos gta vice city',
     ],
     searchIntent:
-      'Jogadores que querem encontrar e copiar cheats GTA por jogo, categoria e plataforma com busca semantica rapida.',
-    seoTitle: 'Codigos GTA: San Andreas, GTA 5, GTA 4, GTA 3 e Vice City',
+      'Jogadores que querem encontrar e copiar cheats GTA por jogo, categoria e plataforma com busca semântica rápida.',
+    seoTitle: 'Códigos GTA: San Andreas, GTA 5, GTA 4, GTA 3 e Vice City',
     seoDescription:
-      'Copie codigos GTA para single-player/story mode com filtros por jogo e categoria, busca inteligente e avisos de compatibilidade.',
-    h1: 'Codigos GTA por jogo, categoria e plataforma',
+      'Copie códigos GTA para single-player/story mode com filtros por jogo e categoria, busca inteligente e avisos de compatibilidade.',
+    h1: 'Códigos GTA por jogo, categoria e plataforma',
     intro: gtaCheatsIntro,
     canonicalPath: '/tools/gta-cheat-codes',
     canonicalPathByLocale: {
@@ -1898,7 +1899,7 @@ export const toolsRegistry: ToolDefinition[] = [
       'ip info',
     ],
     searchIntent:
-      'Usuarios que precisam saber o IP publico atual, provedor e detalhes basicos do dispositivo para diagnostico e configuracao de rede.',
+      'Usuários que precisam saber o IP público atual, provedor e detalhes básicos do dispositivo para diagnostico e configuração de rede.',
     seoTitle: 'Descobrir IP Público | ISP, Localização e Dispositivo',
     seoDescription:
       'Veja seu IP público, provedor (ISP), cidade e país estimados, além do navegador e do sistema. A consulta vai direto do seu navegador a um serviço de IP.',
@@ -1928,7 +1929,7 @@ export const toolsRegistry: ToolDefinition[] = [
       'protecao contra spam',
     ],
     searchIntent:
-      'Usuarios e times tecnicos que precisam receber e-mails por tempo limitado para testes, cadastros simples e protecao de privacidade.',
+      'Usuários e times técnicos que precisam receber e-mails por tempo limitado para testes, cadastros simples e proteção de privacidade.',
     seoTitle: 'E-mail Temporário Grátis | Inbox Descartável por 1 Hora',
     seoDescription:
       'Crie um e-mail temporário grátis, sem cadastro, e receba mensagens por 1 hora com leitura isolada. Ideal para testes e cadastros rápidos, não para contas importantes.',
@@ -2159,11 +2160,12 @@ export const getToolCanonicalPathByLocale = (
 
 export const getToolLocalePathMap = (
   tool: ToolDefinition,
-): Record<AppLocale, string> => ({
+): Localized< string> => ({
   'pt-br': getToolCanonicalPathByLocale(tool, 'pt-br'),
   en: getToolCanonicalPathByLocale(tool, 'en'),
   es: getToolCanonicalPathByLocale(tool, 'es'),
   zh: getToolCanonicalPathByLocale(tool, 'zh'),
+  fr: getToolCanonicalPathByLocale(tool, 'fr'),
 });
 
 type LocalizableToolId =
@@ -2233,7 +2235,7 @@ const localizableToolIds = new Set<LocalizableToolId>([
 const isLocalizableToolId = (toolId: string): toolId is LocalizableToolId =>
   localizableToolIds.has(toolId as LocalizableToolId);
 
-const localizeTool = (tool: ToolDefinition, locale: AppLocale): ToolDefinition => {
+const localizeToolContent = (tool: ToolDefinition, locale: AppLocale): ToolDefinition => {
   if (tool.id === 'webhook-inspector') {
     return {
       ...tool,
@@ -2577,6 +2579,16 @@ const localizeTool = (tool: ToolDefinition, locale: AppLocale): ToolDefinition =
     ...translation,
     canonicalPath: getToolCanonicalPathByLocale(tool, locale),
   };
+};
+
+/** Tools without a full translation still get their name and summary in the visitor's language. */
+const localizeTool = (tool: ToolDefinition, locale: AppLocale): ToolDefinition => {
+  const localized = localizeToolContent(tool, locale);
+  const card = locale === 'fr' || locale === 'zh' ? catalogTranslations[tool.id]?.[locale] : undefined;
+  if (!card || localized.shortDescription !== localizeToolContent(tool, 'en').shortDescription) return localized;
+
+  const [name, shortDescription] = card;
+  return { ...localized, name, shortDescription };
 };
 
 export const getLocalizedToolsRegistry = (locale: AppLocale): ToolDefinition[] =>

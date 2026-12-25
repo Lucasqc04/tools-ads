@@ -18,7 +18,7 @@ import {
   buildSoftwareApplicationJsonLd,
   buildToolWebPageJsonLd,
 } from '@/lib/json-ld';
-import { buildLocalePathMap, localizePath, type AppLocale } from '@/lib/i18n/config';
+import { buildLocalePathMap, localizePath, type Localized, pickLocale } from '@/lib/i18n/config';
 import { getDictionary } from '@/lib/i18n/dictionary';
 import { resolveLocale } from '@/lib/i18n/resolve-locale';
 import { buildLocalizedMetadata } from '@/lib/seo';
@@ -31,11 +31,11 @@ type DataConverterPageProps = {
   }>;
 };
 
-const aliasSectionByLocale: Record<AppLocale, { title: string; description: string }> = {
+const aliasSectionByLocale: Localized< { title: string; description: string }> = {
   'pt-br': {
-    title: 'Conversoes de dados relacionadas',
+    title: 'Conversões de dados relacionadas',
     description:
-      'Atalhos para variacoes comuns como JSON para CSV, CSV para SQL INSERT e XLSX para JSON.',
+      'Atalhos para variações comuns como JSON para CSV, CSV para SQL INSERT e XLSX para JSON.',
   },
   en: {
     title: 'Related data conversions',
@@ -123,8 +123,8 @@ export default async function DataConverterPage({ params }: DataConverterPagePro
         toolUi={<DataConverterTool locale={locale} />}
         afterContentSection={
           <ToolAliasLinks
-            title={aliasSectionByLocale[locale].title}
-            description={aliasSectionByLocale[locale].description}
+            title={pickLocale(aliasSectionByLocale, locale).title}
+            description={pickLocale(aliasSectionByLocale, locale).description}
             links={aliasLinks}
           />
         }

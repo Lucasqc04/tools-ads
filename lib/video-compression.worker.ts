@@ -87,7 +87,7 @@ const compressLargeVideo = async (request: VideoCompressionWorkerRequest): Promi
 
     const videoTrack = await input.getPrimaryVideoTrack();
     if (!videoTrack) {
-      throw Object.assign(new Error('No video track was found.'), { name: 'NotSupportedError' });
+      throw Object.assign(new Error('No vídeo track was found.'), { name: 'NotSupportedError' });
     }
 
     if (!(await videoTrack.canDecode())) {

@@ -7,14 +7,17 @@ import { Faq } from '@/components/shared/faq';
 import { RelatedTools } from '@/components/shared/related-tools';
 import { TrustNote } from '@/components/shared/trust-note';
 import { ZhTranslationNotice } from '@/components/shared/zh-translation-notice';
+import { HubLinks } from '@/components/tools/hub-links';
 import { ToolAliasLinks } from '@/components/tools/tool-alias-links';
 import { ToolPageExperience } from '@/components/tools/tool-page-experience';
+import { getHubLinkGroup } from '@/data/hub-links';
 import {
   getRelatedToolAliasPages,
   toLocalizedToolAliasLink,
 } from '@/data/tool-alias-pages';
-import { localizePath, type AppLocale } from '@/lib/i18n/config';
+import { localizePath, type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import { getDictionary } from '@/lib/i18n/dictionary';
+import { getLocalizedToolBySlug } from '@/data/tools-registry';
 import type { ToolDefinition } from '@/types/tool';
 
 type ToolPageShellProps = {
@@ -50,7 +53,11 @@ export function ToolPageShell({
       )
     : [];
 
-  const intentSectionCopy: Record<AppLocale, { title: string; description: string }> = {
+  const hubLinkGroup = isCanonicalToolRoute ? getHubLinkGroup(tool.slug, locale) : null;
+  // Landing pages point back to the tool they belong to.
+  const parentTool = isCanonicalToolRoute ? undefined : getLocalizedToolBySlug(locale, tool.slug);
+
+  const intentSectionCopy: Localized< { title: string; description: string }> = {
     'pt-br': {
       title: 'Tarefas específicas com esta ferramenta',
       description: 'Atalhos para usos frequentes com o mesmo fluxo completo.',
@@ -65,10 +72,14 @@ export function ToolPageShell({
     },
     zh: {
       title: '使用该工具的具体任务',
-      description: '针对常见用途的快捷入口,使用相同的完整流程。',
+      description: '常见用途的快捷入口，使用同一个工具。',
+    },
+    fr: {
+      title: 'Tâches précises avec cet outil',
+      description: 'Raccourcis vers les usages courants, avec le même outil complet.',
     },
   };
-  const trustNoteByToolId: Partial<Record<string, Record<AppLocale, { title: string; text: string }>>> = {
+  const trustNoteByToolId: Partial<Record<string, Localized< { title: string; text: string }>>> = {
     'video-downloader': {
       'pt-br': {
         title: 'Privacidade da mídia',
@@ -83,8 +94,12 @@ export function ToolPageShell({
         text: 'El enlace se envía al servidor para localizar o identificar el contenido. El archivo se obtiene directamente de la plataforma o dirección de origen, el sitio no lo almacena ni lo incluye en los eventos de análisis.',
       },
       zh: {
-        title: 'Media privacy',
-        text: 'The link is sent to the server to locate or identify media. The file is retrieved directly from the platform or source address, is not stored by the site and is not included in analytics events.',
+        title: '媒体隐私',
+        text: '链接会发送到服务器，用于查找或识别媒体。文件直接从平台或来源地址获取，网站不会保存，也不会写入统计事件。',
+      },
+      fr: {
+        title: 'Confidentialité des médias',
+        text: 'Le lien est envoyé au serveur pour localiser ou identifier le média. Le fichier est récupéré directement depuis la plateforme ou l’adresse d’origine ; il n’est ni conservé par le site ni inclus dans les mesures d’audience.',
       },
     },
     'celular-como-webcam': {
@@ -119,8 +134,8 @@ export function ToolPageShell({
         text: 'Las fotos y los videos se leen y procesan solo en tu navegador y no se envían a los servidores del sitio. Esta herramienta no publica nada en Instagram ni se conecta a la API de la plataforma. No es oficial ni está afiliada a Meta.',
       },
       zh: {
-        title: 'Privacy and simulation',
-        text: 'Photos and videos are read and processed only in your browser and are not sent to the site servers. This tool publishes nothing to Instagram and does not connect to the platform API. It is not official and is not affiliated with Meta.',
+        title: '隐私与模拟说明',
+        text: '照片和视频只在你的浏览器中读取和处理，不会发送到网站服务器。本工具不会在 Instagram 上发布任何内容，也不连接其 API。本工具并非官方产品，与 Meta 无关。',
       },
     },
     'zpl-label-editor': {
@@ -137,8 +152,8 @@ export function ToolPageShell({
         text: 'El lote y borrador permanecen en este navegador. Para generar previews y PDF compatibles con ZPL, la etiqueta en proceso se envía al renderizador; el contenido no se incluye en eventos analíticos.',
       },
       zh: {
-        title: 'Privacy and label rendering',
-        text: 'The batch and draft stay in this browser. To produce ZPL-compatible previews and PDFs, the label being processed is sent to the renderer; label content is not included in analytics events.',
+        title: '隐私与标签渲染',
+        text: '批次和草稿保存在此浏览器中。为生成兼容 ZPL 的预览和 PDF，正在处理的标签会发送到渲染服务；标签内容不会写入统计事件。',
       },
     },
     'image-converter': {
@@ -232,7 +247,8 @@ export function ToolPageShell({
       },
     },
   };
-  const trustNote = trustNoteByToolId[tool.id]?.[locale] ?? {
+  const toolTrustNote = trustNoteByToolId[tool.id];
+  const trustNote = toolTrustNote ? pickLocale(toolTrustNote, locale) : {
     title: dictionary.toolShell.trustTitle,
     text: dictionary.toolShell.trustText,
   };
@@ -252,6 +268,9 @@ export function ToolPageShell({
             items={[
               { name: dictionary.common.home, href: localizePath(locale, '/') },
               { name: dictionary.common.tools, href: localizePath(locale, '/tools') },
+              ...(parentTool && parentTool.name !== tool.name
+                ? [{ name: parentTool.name, href: parentTool.canonicalPath }]
+                : []),
               { name: tool.name },
             ]}
           />
@@ -291,12 +310,14 @@ export function ToolPageShell({
             />
 
             <ToolAliasLinks
-              title={intentSectionCopy[locale].title}
-              description={intentSectionCopy[locale].description}
+              title={pickLocale(intentSectionCopy, locale).title}
+              description={pickLocale(intentSectionCopy, locale).description}
               links={intentLinks}
             />
 
             {afterContentSection ? afterContentSection : null}
+
+            {hubLinkGroup ? <HubLinks group={hubLinkGroup} /> : null}
 
             <TrustNote
               title={trustNote.title}

@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { SearchableSelect } from '@/components/ui/searchable-select';
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import { trackEvent, TOOL_ID } from '@/lib/analytics';
 import {
   type IdMode,
@@ -50,7 +50,7 @@ type UuidUi = {
   uuidVersionLabelByVersion: Record<UuidVersion, string>;
 };
 
-const uiByLocale: Record<AppLocale, UuidUi> = {
+const uiByLocale: Localized< UuidUi> = {
   'pt-br': {
     localNote: 'Os IDs são gerados no navegador, sem login e sem enviar dados ao servidor.',
     modeLabel: 'Tipo de ID',
@@ -144,22 +144,22 @@ const uiByLocale: Record<AppLocale, UuidUi> = {
     },
   },
   es: {
-    localNote: 'Generacion local en el navegador, sin login y sin backend obligatorio.',
+    localNote: 'Generación local en el navegador, sin login y sin backend obligatorio.',
     modeLabel: 'Tipo de ID',
-    uuidVersionLabel: 'Version UUID',
+    uuidVersionLabel: 'Versión UUID',
     uuidNamespaceLabel: 'Namespace UUID (v3/v5)',
     uuidNameLabel: 'Nombre UUID (v3/v5)',
     amountLabel: 'Cantidad',
     nanoLengthLabel: 'Longitud NanoID',
     nanoAlphabetLabel: 'Alfabeto NanoID',
-    shortLengthWarning: 'Longitudes muy pequenas aumentan riesgo de colision.',
+    shortLengthWarning: 'Longitudes muy pequeñas aumentan riesgo de colisión.',
     deterministicUuidWarning: 'UUID v3/v5 depende de namespace+nombre. Sin cambiar nombre, el resultado es determinista.',
     generate: 'Generar IDs',
     regenerate: 'Generar nuevamente',
     copyAll: 'Copiar todos',
     copied: 'Copiado',
     clearList: 'Limpiar lista',
-    copyLineBreakLabel: 'Copiar con salto de linea',
+    copyLineBreakLabel: 'Copiar con salto de línea',
     generatedIds: 'IDs generados',
     copy: 'Copiar',
     exportTxt: 'Exportar TXT',
@@ -168,7 +168,7 @@ const uiByLocale: Record<AppLocale, UuidUi> = {
       uuid: 'UUID con versiones v1, v3, v4, v5, v6 y v7.',
       nanoid: 'NanoID con longitud y alfabeto personalizable.',
       ulid: 'ULID ordenable por tiempo para logs y base de datos.',
-      ksuid: 'KSUID con timestamp embebido para orden cronologico.',
+      ksuid: 'KSUID con timestamp embebido para orden cronológico.',
       cuid2: 'CUID2 para IDs cortos y resistentes a colisiones.',
       objectid: 'ObjectId estilo MongoDB (24 hex) con timestamp al inicio.',
     },
@@ -250,7 +250,7 @@ const downloadTextFile = (filename: string, content: string, mimeType = 'text/pl
 };
 
 export function UuidNanoIdGeneratorTool({ locale = 'pt-br' }: UuidNanoIdGeneratorToolProps) {
-  const ui = uiByLocale[locale];
+  const ui = pickLocale(uiByLocale, locale);
 
   const [mode, setMode] = useState<IdMode>('uuid');
   const [uuidVersion, setUuidVersion] = useState<UuidVersion>('v4');

@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button';
 import { cs2CrosshairPlayers, type Cs2PlayerRole } from '@/data/cs2/crosshair-players';
 import { getCs2CrosshairCodesContent } from '@/data/content/cs2-crosshair-codes';
 import { Cs2CrosshairSettingsGenerator } from '@/components/tools/cs2-crosshair-settings-generator';
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import {
   filterCs2Players,
   getCountryOptions,
@@ -18,7 +18,7 @@ import {
 } from '@/lib/cs2/crosshair';
 import { trackEvent, TOOL_ID } from '@/lib/analytics';
 
-const localeTagByAppLocale: Record<AppLocale, string> = {
+const localeTagByAppLocale: Localized< string> = {
   'pt-br': 'pt-BR',
   en: 'en-US',
   es: 'es-ES',
@@ -84,7 +84,7 @@ export function Cs2CrosshairCodesTool({ locale = 'pt-br' }: Readonly<Cs2Crosshai
 
   const dateFormatter = useMemo(
     () =>
-      new Intl.DateTimeFormat(localeTagByAppLocale[locale], {
+      new Intl.DateTimeFormat(pickLocale(localeTagByAppLocale, locale), {
         dateStyle: 'medium',
       }),
     [locale],
@@ -275,7 +275,6 @@ export function Cs2CrosshairCodesTool({ locale = 'pt-br' }: Readonly<Cs2Crosshai
                     )}
                   </p>
                 ) : null}
-                {player.warnings?.[0] ? <p>{player.warnings[0]}</p> : null}
               </footer>
             </article>
           );

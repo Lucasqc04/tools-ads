@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
 import { trackEvent, TOOL_ID } from '@/lib/analytics';
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import { decodeJwtToken } from '@/lib/jwt-decoder';
 
 type JwtDecoderToolProps = Readonly<{
@@ -37,7 +37,7 @@ type JwtUi = {
   noClaims: string;
 };
 
-const uiByLocale: Record<AppLocale, JwtUi> = {
+const uiByLocale: Localized< JwtUi> = {
   'pt-br': {
     inputLabel: 'Token JWT',
     inputPlaceholder: 'Cole o JWT aqui...',
@@ -88,7 +88,7 @@ const uiByLocale: Record<AppLocale, JwtUi> = {
   },
   es: {
     inputLabel: 'Token JWT',
-    inputPlaceholder: 'Pega tu JWT aqui...',
+    inputPlaceholder: 'Pega tu JWT aquí...',
     decode: 'Decodificar',
     clear: 'Limpiar',
     loadExample: 'Cargar ejemplo',
@@ -103,9 +103,9 @@ const uiByLocale: Record<AppLocale, JwtUi> = {
     warningsTitle: 'Avisos importantes',
     claimsTitle: 'Claims comunes',
     expired: 'Token expirado',
-    valid: 'Token aun valido',
-    wrapToken: 'Mostrar con saltos de linea',
-    singleLine: 'Mostrar en una sola linea',
+    valid: 'Token aun válido',
+    wrapToken: 'Mostrar con saltos de línea',
+    singleLine: 'Mostrar en una sola línea',
     localOnlyTitle: 'Importante',
     localOnlyText: 'Esta herramienta solo decodifica JWT. NO valida firma y NO garantiza autenticidad del token.',
     noClaims: 'No se encontraron claims comunes.',
@@ -181,7 +181,7 @@ const exampleToken = (): string => {
 };
 
 export function JwtDecoderTool({ locale = 'pt-br' }: JwtDecoderToolProps) {
-  const ui = uiByLocale[locale];
+  const ui = pickLocale(uiByLocale, locale);
   const [token, setToken] = useState('');
   const [copiedKey, setCopiedKey] = useState('');
   const [wrapMode, setWrapMode] = useState(true);

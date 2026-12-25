@@ -3,13 +3,9 @@ import { Container } from '@/components/layout/container';
 import { Breadcrumbs } from '@/components/shared/breadcrumbs';
 import { ToolCatalogExplorer } from '@/components/tools/tool-catalog-explorer';
 import { getLocalizedToolsCatalog } from '@/data/tools-registry';
-import {
-  type ToolCategoryFilter,
-  type ToolGameFilter,
-} from '@/lib/tools/catalog';
 import { buildLocalePathMap, localizePath } from '@/lib/i18n/config';
 import { getDictionary } from '@/lib/i18n/dictionary';
-import { getVercelToolPopularity } from '@/lib/analytics/vercel-tool-popularity';
+import { getToolPopularity } from '@/data/tool-popularity-snapshot';
 import { resolveLocale } from '@/lib/i18n/resolve-locale';
 import { buildLocalizedMetadata } from '@/lib/seo';
 
@@ -18,103 +14,6 @@ type ToolsIndexPageProps = {
     locale: string;
   }>;
 };
-
-const categoryLabels = {
-  'pt-br': {
-    all: 'Todas as categorias',
-    allShort: 'Categoria',
-    technical: 'Técnicas',
-    gaming: 'Jogos',
-    utility: 'Utilitárias',
-    crypto: 'Cripto',
-    dev: 'Dev',
-    documents: 'Docs e mídia',
-  },
-  en: {
-    all: 'All categories',
-    allShort: 'Category',
-    technical: 'Technical',
-    gaming: 'Gaming',
-    utility: 'Utilities',
-    crypto: 'Crypto',
-    dev: 'Dev',
-    documents: 'Docs/media',
-  },
-  es: {
-    all: 'Todas las categorias',
-    allShort: 'Categoría',
-    technical: 'Técnicas',
-    gaming: 'Juegos',
-    utility: 'Utilidades',
-    crypto: 'Cripto',
-    dev: 'Dev',
-    documents: 'Docs y medios',
-  },
-  zh: {
-    all: '全部分类',
-    allShort: '类别',
-    technical: '技术工具',
-    gaming: '游戏工具',
-    utility: '实用工具',
-    crypto: '加密货币',
-    dev: '开发工具',
-    documents: '文档与媒体',
-  },
-} satisfies Record<string, Record<ToolCategoryFilter, string> & { allShort: string }>;
-
-const gameLabels = {
-  'pt-br': {
-    all: 'Todos os jogos',
-    allShort: 'Jogo',
-    cs2: 'Counter-Strike 2',
-    gta: 'GTA',
-    other: 'Outros jogos',
-  },
-  en: {
-    all: 'All games',
-    allShort: 'Game',
-    cs2: 'Counter-Strike 2',
-    gta: 'GTA',
-    other: 'Other games',
-  },
-  es: {
-    all: 'Todos los juegos',
-    allShort: 'Juego',
-    cs2: 'Counter-Strike 2',
-    gta: 'GTA',
-    other: 'Otros juegos',
-  },
-  zh: {
-    all: '全部游戏',
-    allShort: '游戏',
-    cs2: 'Counter-Strike 2',
-    gta: 'GTA',
-    other: '其他游戏',
-  },
-} satisfies Record<string, Record<ToolGameFilter, string> & { allShort: string }>;
-
-const sectionLabels = {
-  'pt-br': {
-    technical: 'Ferramentas técnicas',
-    gaming: 'Ferramentas para jogos',
-    utility: 'Ferramentas utilitárias',
-  },
-  en: {
-    technical: 'Technical tools',
-    gaming: 'Tools for games',
-    utility: 'Everyday utilities',
-  },
-  es: {
-    technical: 'Herramientas técnicas',
-    gaming: 'Herramientas para juegos',
-    utility: 'Utilidades cotidianas',
-  },
-  zh: {
-    technical: '技术工具',
-    gaming: '游戏工具',
-    utility: '日常实用工具',
-  },
-} satisfies Record<string, { technical: string; gaming: string; utility: string }>;
 
 export async function generateMetadata({
   params,
@@ -140,11 +39,8 @@ export default async function ToolsIndexPage({
   const dictionary = getDictionary(locale);
 
   const tools = getLocalizedToolsCatalog(locale);
-  const popularity = await getVercelToolPopularity(locale);
+  const popularity = getToolPopularity(locale);
 
-  const labelsCategory = categoryLabels[locale];
-  const labelsGame = gameLabels[locale];
-  const labelsSection = sectionLabels[locale];
 
   return (
     <Container className="py-4 md:py-8">
@@ -171,17 +67,12 @@ export default async function ToolsIndexPage({
           initialQuery=""
           initialCategory="all"
           initialGame="all"
-          labelsCategory={labelsCategory}
-          labelsGame={labelsGame}
-          labelsSection={labelsSection}
           searchLabel={dictionary.toolsIndex.searchLabel}
           searchPlaceholder={dictionary.toolsIndex.searchPlaceholder}
           resultsLabel={dictionary.toolsIndex.resultsLabel}
           emptyMessage={dictionary.toolsIndex.emptyMessage}
           emptyHints={dictionary.toolsIndex.emptyHints}
           popularity={popularity}
-          showSearchLabel
-          showQuerySuffix
         />
       </div>
 

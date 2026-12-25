@@ -11,7 +11,7 @@ import { calculateFileChecksums, type ChecksumAlgorithm, type FileChecksumResult
 import { formatBytes } from '@/lib/file-size';
 import { downloadBlob } from '@/lib/image-conversion';
 import { generateFaviconPackage, loadImageBitmapFromFile, type FaviconAsset, type FaviconPackage } from '@/lib/favicon-generator';
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import { trackEvent, TOOL_ID } from '@/lib/analytics';
 
 type Notice = { tone: 'info' | 'success' | 'error'; text: string } | null;
@@ -133,13 +133,13 @@ const hashUi = {
     intro: 'Calcula MD5, SHA y CRC32 de archivos locales y compara con checksums esperados.',
     file: 'Archivo',
     expected: 'Checksum esperado',
-    expectedPlaceholder: 'Pega un hash para comparar automaticamente',
+    expectedPlaceholder: 'Pega un hash para comparar automáticamente',
     calculate: 'Calcular hashes',
     calculating: 'Calculando...',
     algorithms: 'Algoritmos',
     algorithm: 'Algoritmo',
     hash: 'Hash',
-    compare: 'Comparacion',
+    compare: 'Comparación',
     copyAll: 'Copiar todos',
     copyHash: 'Copiar hash',
     exportJson: 'Exportar JSON',
@@ -172,12 +172,12 @@ const hashUi = {
     noMatch: 'No match',
     empty: 'Select a file to calculate checksums.',
   },
-} satisfies Record<AppLocale, Record<string, string>>;
+} satisfies Localized< Record<string, string>>;
 
 const algorithms: ChecksumAlgorithm[] = ['md5', 'sha1', 'sha256', 'sha384', 'sha512', 'crc32'];
 
 export function FileHashChecksumTool({ locale = 'pt-br' }: Readonly<{ locale?: AppLocale }>) {
-  const ui = hashUi[locale];
+  const ui = pickLocale(hashUi, locale);
   const [files, setFiles] = useState<File[]>([]);
   const [expected, setExpected] = useState('');
   const [selectedAlgorithms, setSelectedAlgorithms] = useState<ChecksumAlgorithm[]>(['md5', 'sha256', 'sha512', 'crc32']);
@@ -365,8 +365,8 @@ const exifUi = {
   },
   es: {
     title: 'Lector y removedor de EXIF',
-    intro: 'Lee metadatos de imagenes, detecta GPS/camara y descarga una copia limpia generada por canvas.',
-    file: 'Imagenes',
+    intro: 'Lee metadatos de imágenes, detecta GPS/camara y descarga una copia limpia generada por canvas.',
+    file: 'Imágenes',
     read: 'Leer metadatos',
     remove: 'Remover EXIF de imagen activa',
     removeAll: 'Remover EXIF de todas',
@@ -378,17 +378,17 @@ const exifUi = {
     selectedImage: 'Imagen',
     fileInfo: 'Archivo',
     dimensions: 'Dimensiones',
-    createdAt: 'Fecha de creacion',
+    createdAt: 'Fecha de creación',
     software: 'Software',
-    camera: 'Camara',
+    camera: 'Cámara',
     lens: 'Lente',
-    gps: 'Ubicacion GPS',
+    gps: 'Ubicación GPS',
     colors: 'Colores',
-    orientation: 'Orientacion',
+    orientation: 'Orientación',
     notFound: 'No informado',
     noMetadata: 'No se encontraron metadatos EXIF o el formato no es compatible.',
     cleanDone: 'Imagen limpia generada.',
-    cleanAllDone: 'Imagenes limpias generadas en ZIP.',
+    cleanAllDone: 'Imágenes limpias generadas en ZIP.',
     copied: 'Copiado.',
     copyError: 'No fue posible copiar.',
     quality: 'Calidad JPEG/WEBP',
@@ -425,7 +425,7 @@ const exifUi = {
     quality: 'JPEG/WEBP quality',
     format: 'Clean format',
   },
-} satisfies Record<AppLocale, Record<string, string>>;
+} satisfies Localized< Record<string, string>>;
 
 const cleanImage = async (file: File, format: 'png' | 'jpeg' | 'webp', quality: number): Promise<Blob> => {
   const bitmap = await loadImageBitmapFromFile(file);
@@ -566,7 +566,7 @@ const buildExifFriendlyCards = (
 };
 
 export function ExifReaderRemoverTool({ locale = 'pt-br' }: Readonly<{ locale?: AppLocale }>) {
-  const ui = exifUi[locale];
+  const ui = pickLocale(exifUi, locale);
   const [files, setFiles] = useState<File[]>([]);
   const [metadataItems, setMetadataItems] = useState<ExifImageMetadata[]>([]);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -788,11 +788,11 @@ const resizeUi = {
   },
   es: {
     title: 'Redimensionar y cortar imagen',
-    intro: 'Redimensiona, recorta con proporcion fija y exporta PNG, JPEG o WEBP localmente.',
+    intro: 'Redimensiona, recorta con proporción fija y exporta PNG, JPEG o WEBP localmente.',
     file: 'Imagen',
     width: 'Ancho',
     height: 'Alto',
-    keepRatio: 'Mantener proporcion',
+    keepRatio: 'Mantener proporción',
     mode: 'Modo',
     fit: 'Ajustar sin cortar',
     cover: 'Cortar para cubrir',
@@ -832,7 +832,7 @@ const resizeUi = {
     noImage: 'Select an image to open the editor.',
     copied: 'Image ready.',
   },
-} satisfies Record<AppLocale, Record<string, string>>;
+} satisfies Localized< Record<string, string>>;
 
 type ResizeMode = 'fit' | 'cover' | 'square';
 
@@ -1006,7 +1006,7 @@ const renderResizedBlob = async (
 };
 
 export function ImageResizeCropTool({ locale = 'pt-br' }: Readonly<{ locale?: AppLocale }>) {
-  const ui = resizeUi[locale];
+  const ui = pickLocale(resizeUi, locale);
   const [files, setFiles] = useState<File[]>([]);
   const [width, setWidth] = useState('1080');
   const [height, setHeight] = useState('1080');
@@ -1351,31 +1351,31 @@ const pdfUi = {
   },
   es: {
     title: 'Unir, dividir y reordenar PDF',
-    intro: 'Combina PDFs, reorganiza archivos, soporta PDFs con contrasena, remueve proteccion si sabes la contrasena y exporta PDF final protegido.',
+    intro: 'Combina PDFs, reorganiza archivos, soporta PDFs con contraseña, remueve protección si sabes la contraseña y exporta PDF final protegido.',
     files: 'Archivos PDF',
     merge: 'Unir PDFs',
     split: 'Dividir primer PDF en ZIP',
     inspect: 'Verificar seguridad',
-    decrypt: 'Remover contrasena del primer PDF',
+    decrypt: 'Remover contraseña del primer PDF',
     protectFirst: 'Proteger primer PDF',
     clear: 'Limpiar',
-    zipPassword: 'Contrasena del ZIP de paginas (opcional)',
-    inputPassword: 'Contrasena del PDF de entrada',
-    inputPasswordHint: 'Usala para abrir/remover proteccion de un PDF que ya vino con contrasena. La misma contrasena se usa en PDFs protegidos de la cola.',
-    outputPassword: 'Contrasena para proteger PDF final',
-    ownerPassword: 'Contrasena de propietario (opcional)',
-    outputPasswordHint: 'Si completas este campo, el PDF unido o el primer PDF se exporta con contrasena de apertura.',
+    zipPassword: 'Contraseña del ZIP de páginas (opcional)',
+    inputPassword: 'Contraseña del PDF de entrada',
+    inputPasswordHint: 'Úsala para abrir/remover protección de un PDF que ya vino con contraseña. La misma contraseña se usa en PDFs protegidos de la cola.',
+    outputPassword: 'Contraseña para proteger PDF final',
+    ownerPassword: 'Contraseña de propietario (opcional)',
+    outputPasswordHint: 'Si completas este campo, el PDF unido o el primer PDF se exporta con contraseña de apertura.',
     security: 'Seguridad de PDFs',
     encrypted: 'Protegido',
-    notEncrypted: 'Sin contrasena',
-    needsPassword: 'PDF protegido: informa la contrasena de entrada.',
-    wrongPassword: 'Contrasena incorrecta o cifrado no soportado.',
+    notEncrypted: 'Sin contraseña',
+    needsPassword: 'PDF protegido: informa la contraseña de entrada.',
+    wrongPassword: 'Contraseña incorrecta o cifrado no soportado.',
     moveUp: 'Subir',
     moveDown: 'Bajar',
     remove: 'Remover',
     ready: 'Archivo listo.',
-    decryptedReady: 'PDF sin contrasena generado.',
-    encryptedReady: 'PDF protegido con contrasena generado.',
+    decryptedReady: 'PDF sin contraseña generado.',
+    encryptedReady: 'PDF protegido con contraseña generado.',
   },
   zh: {
     title: 'Merge, split, and reorder PDF',
@@ -1405,7 +1405,7 @@ const pdfUi = {
     decryptedReady: 'Password-free PDF generated.',
     encryptedReady: 'Password-protected PDF generated.',
   },
-} satisfies Record<AppLocale, Record<string, string>>;
+} satisfies Localized< Record<string, string>>;
 
 type PdfSecurityInfo = {
   fileKey: string;
@@ -1452,7 +1452,7 @@ const encryptPdfBytes = async (
 };
 
 export function PdfOrganizerTool({ locale = 'pt-br' }: Readonly<{ locale?: AppLocale }>) {
-  const ui = pdfUi[locale];
+  const ui = pickLocale(pdfUi, locale);
   const [files, setFiles] = useState<File[]>([]);
   const [zipPassword, setZipPassword] = useState('');
   const [inputPassword, setInputPassword] = useState('');
@@ -1737,10 +1737,10 @@ const faviconUi = {
     useBackground: 'Usar color de fondo',
     useTheme: 'Usar color del tema',
     invert: 'Invertir color de imagen',
-    autoGenerate: 'Actualizar automaticamente',
+    autoGenerate: 'Actualizar automáticamente',
     previewTab: 'Previews',
     filesTab: 'Archivos',
-    codeTab: 'Codigos',
+    codeTab: 'Códigos',
     sourcePreview: 'Imagen original',
     pwaPreview: 'PWA / Android',
     iosPreview: 'iOS Home Screen',
@@ -1800,7 +1800,7 @@ const faviconUi = {
     filesReady: 'files ready',
     copied: 'Copied.',
   },
-} satisfies Record<AppLocale, Record<string, string>>;
+} satisfies Localized< Record<string, string>>;
 
 type FaviconTab = 'preview' | 'files' | 'code';
 type FaviconStandardBackground = 'transparent' | 'background' | 'theme';
@@ -1845,7 +1845,7 @@ const buildNextFaviconSnippet = (themeColor: string, backgroundColor: string): s
   ].join('\n');
 
 export function FaviconManifestGeneratorTool({ locale = 'pt-br' }: Readonly<{ locale?: AppLocale }>) {
-  const ui = faviconUi[locale];
+  const ui = pickLocale(faviconUi, locale);
   const [files, setFiles] = useState<File[]>([]);
   const [name, setName] = useState('Meu Site');
   const [shortName, setShortName] = useState('Site');

@@ -1,4 +1,4 @@
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import type { ContentBlock, FaqItem } from '@/types/content';
 
 export type RemoveAccentsLocaleContent = {
@@ -15,13 +15,13 @@ export type RemoveAccentsLocaleContent = {
   faq: FaqItem[];
 };
 
-const contentByLocale: Record<AppLocale, RemoveAccentsLocaleContent> = {
+const contentByLocale: Localized< RemoveAccentsLocaleContent> = {
   'pt-br': {
     name: 'Remover Acentos de Texto',
     shortDescription: 'Remova acentos, cedilha e caracteres especiais de textos para URL, arquivo, planilha e padronização de dados.',
     primaryKeyword: 'remover acentos de texto online',
     secondaryKeywords: ['tirar acento', 'remover cedilha', 'texto sem acento', 'normalizar texto', 'gerar texto para slug'],
-    searchIntent: 'Usuarios e devs que precisam normalizar texto para sistemas, arquivos, URLs e integracoes.',
+    searchIntent: 'Usuários e devs que precisam normalizar texto para sistemas, arquivos, URLs e integrações.',
     seoTitle: 'Remover Acentos de Texto Online | Tirar Cedilha e Til',
     seoDescription: 'Tire acentos, til e cedilha de um texto colado, escolha maiúsculas ou minúsculas, limpe símbolos e emojis, troque espaços por hífen ou underscore e copie o resultado.',
     h1: 'Remover Acentos de Texto Online',
@@ -30,7 +30,7 @@ const contentByLocale: Record<AppLocale, RemoveAccentsLocaleContent> = {
       {
         title: 'Como remover os acentos de um texto',
         paragraphs: [
-          'Cole ou digite o texto no campo "Texto original". O resultado aparece abaixo, já sem acentos, til, trema e cedilha: "ação" vira "acao", "João" vira "Joao" e "São Paulo" vira "Sao Paulo". Depois é só copiar, baixar em TXT ou usar "Substituir original" para continuar editando.',
+          'Cole ou digite o texto no campo "Texto original". O resultado aparece abaixo, já sem acentos, til, trema e cedilha: "ação" vira "ação", "João" vira "Joao" e "São Paulo" vira "São Paulo". Depois é só copiar, baixar em TXT ou usar "Substituir original" para continuar editando.',
           'Os botões "Carregar exemplo" e "Limpar" ajudam a testar. O campo de resultado também pode ser editado, e o texto digitado ali volta para o campo original.',
         ],
       },
@@ -103,27 +103,27 @@ const contentByLocale: Record<AppLocale, RemoveAccentsLocaleContent> = {
   },
   es: {
     name: 'Quitar Acentos de Texto',
-    shortDescription: 'Quita acentos y caracteres especiales para URLs, nombres de archivo, planillas y normalizacion.',
+    shortDescription: 'Quita acentos y caracteres especiales para URLs, nombres de archivo, planillas y normalización.',
     primaryKeyword: 'quitar acentos de texto online',
     secondaryKeywords: ['eliminar acentos', 'normalizar texto', 'texto sin acentos', 'limpiar caracteres especiales', 'texto para slug'],
     searchIntent: 'Usuarios que necesitan estandarizar texto para sistemas e integraciones.',
     seoTitle: 'Quitar Acentos de Texto Online | Normalizar Caracteres',
-    seoDescription: 'Convierte texto con acentos a formato limpio con opciones de mayusculas/minusculas, simbolos, emojis y modo slug.',
+    seoDescription: 'Convierte texto con acentos a formato limpio con opciones de mayusculas/minusculas, símbolos, emojis y modo slug.',
     h1: 'Quitar Acentos de Texto Online',
     intro: 'Normaliza texto con acentos para usar en URLs, archivos, planillas y sistemas.',
     contentBlocks: [
       {
         title: 'Para que sirve quitar acentos',
         paragraphs: [
-          'Muchos sistemas antiguos o tecnicos prefieren texto sin acentos para evitar errores de compatibilidad.',
-          'Esta herramienta ayuda a convertir rapidamente texto acentuado en una version mas simple.',
+          'Muchos sistemas antiguos o técnicos prefieren texto sin acentos para evitar errores de compatibilidad.',
+          'Esta herramienta ayuda a convertir rápidamente texto acentuado en una versión más simple.',
         ],
       },
       {
-        title: 'Opciones de transformacion',
+        title: 'Opciones de transformación',
         paragraphs: [
           'Puedes definir mayusculas/minusculas, eliminar puntuacion/simbolos, remover emojis y ajustar espacios.',
-          'Tambien puedes generar una version tipo slug para URLs.',
+          'También puedes generar una versión tipo slug para URLs.',
         ],
       },
       {
@@ -135,10 +135,10 @@ const contentByLocale: Record<AppLocale, RemoveAccentsLocaleContent> = {
       },
     ],
     faq: [
-      { question: 'Elimina tambien cedilla?', answer: 'Si. Incluye conversion de caracteres similares.' },
-      { question: 'Soporta varias lineas?', answer: 'Si. Puedes procesar texto multilinea.' },
-      { question: 'Puede generar modo slug?', answer: 'Si. Hay opcion para salida estilo slug.' },
-      { question: 'Se procesa localmente?', answer: 'Si. Todo corre en el navegador.' },
+      { question: '¿Elimina también cedilla?', answer: 'Sí. Incluye conversión de caracteres similares.' },
+      { question: '¿Soporta varias líneas?', answer: 'Sí. Puedes procesar texto multilinea.' },
+      { question: '¿Puede generar modo slug?', answer: 'Sí. Hay opción para salida estilo slug.' },
+      { question: '¿Se procesa localmente?', answer: 'Sí. Todo corre en el navegador.' },
     ],
   },
   zh: {
@@ -184,7 +184,7 @@ const contentByLocale: Record<AppLocale, RemoveAccentsLocaleContent> = {
 };
 
 export const getRemoveAccentsContent = (locale: AppLocale): RemoveAccentsLocaleContent =>
-  contentByLocale[locale] ?? contentByLocale['pt-br'];
+  pickLocale(contentByLocale, locale) ?? contentByLocale['pt-br'];
 
 export const removeAccentsIntro = contentByLocale['pt-br'].intro;
 export const removeAccentsContentBlocks = contentByLocale['pt-br'].contentBlocks;

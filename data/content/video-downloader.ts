@@ -1,4 +1,6 @@
-import type { AppLocale } from '@/lib/i18n/config';
+import { frVideoDownloader } from '@/data/i18n/fr/video-downloader';
+import { zhVideoDownloader } from '@/data/i18n/zh/video-downloader';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import type { ContentBlock, FaqItem } from '@/types/content';
 
 export type VideoDownloaderLocaleContent = {
@@ -16,7 +18,7 @@ export type VideoDownloaderLocaleContent = {
 };
 
 const ptBr: VideoDownloaderLocaleContent = {
-  name: 'Baixar Vídeos do X, Pinterest e Links Diretos',
+  name: 'Baixar Vídeo do X (Twitter) e Pinterest',
   shortDescription:
     'Cole um link público do X ou Pinterest, ou o endereço direto de um arquivo de vídeo, para salvar no celular ou computador.',
   primaryKeyword: 'baixar vídeo online grátis',
@@ -32,12 +34,12 @@ const ptBr: VideoDownloaderLocaleContent = {
   ],
   searchIntent:
     'Pessoas que querem salvar um vídeo público do X, um pin público do Pinterest ou um arquivo de vídeo por seu link direto.',
-  seoTitle: 'Baixar Vídeos do X, Pinterest e Links Diretos',
+  seoTitle: 'Baixar Vídeo do X (Twitter) e Pinterest',
   seoDescription:
-    'Baixe vídeos públicos do X, vídeos e imagens do Pinterest e arquivos MP4, WebM, MOV e mais por link direto. Grátis e sem cadastro.',
-  h1: 'Baixar Vídeos do X, Pinterest e Links Diretos',
+    'Cole o link do X, do Pinterest ou de um MP4, escolha a qualidade e salve o vídeo. Também extrai MP3. Grátis e sem cadastro.',
+  h1: 'Baixar vídeo do X (Twitter) e do Pinterest',
   intro:
-    'Cole o link de um post público do X ou pin do Pinterest, ou o endereço direto de um arquivo de vídeo. No X, escolha a qualidade; para links diretos, mantenha o formato original.',
+    'Cole o link e a busca começa sozinha. Escolha a qualidade e salve o vídeo no celular ou no computador.',
   contentBlocks: [
     {
       title: 'Como salvar um vídeo ou imagem pelo link',
@@ -96,7 +98,7 @@ const ptBr: VideoDownloaderLocaleContent = {
 };
 
 const en: VideoDownloaderLocaleContent = {
-  name: 'Download X, Pinterest and Direct Video Links',
+  name: 'X (Twitter) and Pinterest Video Downloader',
   shortDescription:
     'Paste a public X or Pinterest link, or the direct address of a video file, to save it on your device.',
   primaryKeyword: 'online video downloader',
@@ -112,22 +114,22 @@ const en: VideoDownloaderLocaleContent = {
   ],
   searchIntent:
     'People who want to save a public X video, a public Pinterest pin or a video file from its direct link.',
-  seoTitle: 'Download X, Pinterest and Direct Video Links',
+  seoTitle: 'X (Twitter) and Pinterest Video Downloader',
   seoDescription:
-    'Download public X videos, Pinterest videos and images, and MP4, WebM, MOV files from direct links. Free and no sign-up.',
-  h1: 'Download X, Pinterest and Direct Video Links',
+    'Paste an X, Pinterest, or MP4 link, pick a quality, and save the video. MP3 extraction included. Free, with no sign-up.',
+  h1: 'X (Twitter) and Pinterest video downloader',
   intro:
-    'Paste a public X post or Pinterest pin link, or the direct address of a video file. Choose an available X quality or keep the original format of a direct file.',
+    'Paste the link and the search starts by itself. Pick a quality and save the video to your phone or computer.',
   contentBlocks: [
     {
       title: 'How to save a video or image from its link',
       paragraphs: [
         'This tool saves public X videos, media from public Pinterest pins or video files when a link points directly to the file. On X, it lists post videos in their original order and shows available qualities. On Pinterest, it recognizes multiple items when the public page exposes their files.',
-        'Copy the link, paste it and tap analyze. Choose a quality and select the X videos to download in sequence. Each Pinterest item opens in a new tab. Direct file links keep their original format and download in your browser.',
+        'Copy the link and paste it: the search starts by itself. Choose a quality and select the X videos to download in sequence. Each Pinterest item opens in a new tab. Direct file links keep their original format and download in your browser.',
       ],
       list: [
         'Copy the post link from the app or the website.',
-        'Paste it into the field and tap analyze link.',
+        'Paste it into the field.',
         'Check the preview and the media format found.',
         'For X videos, pick a quality. For direct links, save the detected file format; on Pinterest, open and save the media in your browser.',
       ],
@@ -137,7 +139,7 @@ const en: VideoDownloaderLocaleContent = {
       paragraphs: [
         'The tool accepts public X posts, public Pinterest video or image pins (including pin.it short links), and direct links to video files. Each link type has its own page with instructions and limits.',
         'X videos offer the available MP4 qualities and MP3 audio extraction in your browser. Pinterest media opens in a new tab so you can save it from the browser or player menu. Direct links can point to MP4, WebM, MOV, M4V, MKV, AVI, OGV or 3GP files; the original format is preserved.',
-        'Links to posts that require login, cookies or do not expose a public media file are not processed. The tool does not bypass private accounts or access controls.',
+        'YouTube, Instagram, TikTok, Facebook, and Reddit links are not supported. Posts that require a login or do not expose a public media file are not processed, and the tool does not bypass private accounts or access controls.',
       ],
     },
     {
@@ -176,7 +178,7 @@ const en: VideoDownloaderLocaleContent = {
 };
 
 const es: VideoDownloaderLocaleContent = {
-  name: 'Descargar Videos de X, Pinterest y Enlaces Directos',
+  name: 'Descargar Videos de X (Twitter) y Pinterest',
   shortDescription:
     'Pega un enlace público de X o Pinterest, o la dirección directa de un archivo de video, para guardarlo en tu dispositivo.',
   primaryKeyword: 'descargar videos online gratis',
@@ -192,12 +194,12 @@ const es: VideoDownloaderLocaleContent = {
   ],
   searchIntent:
     'Personas que quieren guardar un video público de X, un pin público de Pinterest o un archivo de video desde su enlace directo.',
-  seoTitle: 'Descargar Videos de X, Pinterest y Enlaces Directos',
+  seoTitle: 'Descargar Videos de X (Twitter) y Pinterest',
   seoDescription:
-    'Descarga videos públicos de X, videos e imágenes de Pinterest y archivos MP4, WebM, MOV y más por enlace directo. Gratis y sin registro.',
-  h1: 'Descargar Videos de X, Pinterest y Enlaces Directos',
+    'Pega un enlace de X, Pinterest o MP4, elige la calidad y guarda el video. También extrae MP3. Gratis y sin registro.',
+  h1: 'Descargar videos de X (Twitter) y Pinterest',
   intro:
-    'Pega el enlace de una publicación pública de X o un pin de Pinterest, o la dirección directa de un archivo de video. Elige la calidad en X y conserva el formato original de los enlaces directos.',
+    'Pega el enlace y la búsqueda empieza sola. Elige la calidad y guarda el video en tu celular o computadora.',
   contentBlocks: [
     {
       title: 'Cómo guardar un video o una imagen desde su enlace',
@@ -255,16 +257,16 @@ const es: VideoDownloaderLocaleContent = {
   ],
 };
 
-const contentByLocale: Record<AppLocale, VideoDownloaderLocaleContent> = {
+const contentByLocale: Localized< VideoDownloaderLocaleContent> = {
   'pt-br': ptBr,
   en,
   es,
-  // No Chinese copy yet: the zh pages render English and show the "not translated" notice.
-  zh: en,
+  zh: zhVideoDownloader,
+  fr: frVideoDownloader,
 };
 
 export const getVideoDownloaderContent = (locale: AppLocale): VideoDownloaderLocaleContent =>
-  contentByLocale[locale] ?? contentByLocale['pt-br'];
+  pickLocale(contentByLocale, locale) ?? contentByLocale['pt-br'];
 
 export const videoDownloaderIntro = ptBr.intro;
 export const videoDownloaderContentBlocks = ptBr.contentBlocks;

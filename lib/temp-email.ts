@@ -34,7 +34,7 @@ export class TempEmailCustomAddressError extends Error {
   readonly reason: 'invalid' | 'unavailable';
 
   constructor(reason: 'invalid' | 'unavailable') {
-    super(reason === 'invalid' ? 'Prefixo de e-mail temporario invalido.' : 'Endereco temporario indisponivel.');
+    super(reason === 'invalid' ? 'Prefixo de e-mail temporário inválido.' : 'Endereco temporario indisponivel.');
     this.name = 'TempEmailCustomAddressError';
     this.reason = reason;
   }
@@ -327,7 +327,7 @@ export const createTempInbox = async (
   const domain = getTempEmailDomain();
 
   if (!domain) {
-    throw new Error('TEMP_EMAIL_DOMAIN nao configurado corretamente.');
+    throw new Error('TEMP_EMAIL_DOMAIN não configurado corretamente.');
   }
 
   const ttlSeconds = parseTtlSeconds();
@@ -376,7 +376,7 @@ export const createTempInbox = async (
     };
   }
 
-  throw new Error('Nao foi possivel gerar e-mail temporario agora.');
+  throw new Error('Não foi possível gerar e-mail temporário agora.');
 };
 
 export const getTempInboxMessages = async (

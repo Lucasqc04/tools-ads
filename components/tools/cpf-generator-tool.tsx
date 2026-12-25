@@ -6,7 +6,7 @@ import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Select } from '@/components/ui/select';
 import { generateValidCpfList, type GenerateCpfOptions } from '@/lib/cpf';
-import { type AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import { trackEvent, TOOL_ID } from '@/lib/analytics';
 
 type CpfGeneratorToolProps = Readonly<{
@@ -36,7 +36,7 @@ type CpfUi = {
   localProcessingNote: string;
 };
 
-const uiByLocale: Record<AppLocale, CpfUi> = {
+const uiByLocale: Localized< CpfUi> = {
   'pt-br': {
     title: 'Criador de CPF válido',
     intro:
@@ -150,7 +150,7 @@ const parseQuantity = (value: string): number | null => {
 };
 
 export function CpfGeneratorTool({ locale = 'pt-br' }: CpfGeneratorToolProps) {
-  const ui = uiByLocale[locale];
+  const ui = pickLocale(uiByLocale, locale);
 
   const [quantityInput, setQuantityInput] = useState('10');
   const [withPunctuation, setWithPunctuation] = useState(true);

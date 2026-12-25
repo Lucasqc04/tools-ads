@@ -1,5 +1,5 @@
 import type { Cs2Command, Cs2CommandCategory } from '@/data/cs2/commands';
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 
 export type Cs2CommandFilters = {
   query: string;
@@ -63,7 +63,7 @@ export const filterCs2Commands = (
       return true;
     }
 
-    const localized = command.locales[locale];
+    const localized = pickLocale(command.locales, locale);
     const haystack = [
       command.command,
       command.category,
@@ -81,7 +81,7 @@ export const filterCs2Commands = (
 };
 
 export const getCommandCategoryLabel = (category: Cs2CommandCategory, locale: AppLocale): string => {
-  const labels: Record<Cs2CommandCategory, Record<AppLocale, string>> = {
+  const labels: Record<Cs2CommandCategory, Localized< string>> = {
     practice: { 'pt-br': 'Treino', en: 'Practice', es: 'Practica', zh: '训练' },
     round: { 'pt-br': 'Round/Tempo', en: 'Round/Time', es: 'Ronda/Tiempo', zh: '回合/时间' },
     money: { 'pt-br': 'Dinheiro/Compra', en: 'Money/Buy', es: 'Dinero/Compra', zh: '金钱/购买' },
@@ -106,5 +106,5 @@ export const getCommandCategoryLabel = (category: Cs2CommandCategory, locale: Ap
     },
   };
 
-  return labels[category][locale];
+  return pickLocale(labels[category], locale);
 };

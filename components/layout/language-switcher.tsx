@@ -41,6 +41,22 @@ export function LanguageSwitcher({ currentLocale, label }: LanguageSwitcherProps
   const pathnameWithoutLocale = stripLocaleFromPathname(pathname || '/');
   const queryString = searchParams.toString();
 
+  // Landing pages have a different slug per language, so prefer the page's own hreflang address.
+  const [alternatePaths, setAlternatePaths] = useState<Partial<Record<AppLocale, string>>>({});
+  useEffect(() => {
+    if (!open) return;
+    setAlternatePaths(
+      Object.fromEntries(
+        locales.flatMap((locale) => {
+          const href = document
+            .querySelector<HTMLLinkElement>(`link[rel="alternate"][hreflang="${localeMetadata[locale].hreflang}" i]`)
+            ?.getAttribute('href');
+          return href ? [[locale, new URL(href, window.location.origin).pathname]] : [];
+        }),
+      ),
+    );
+  }, [open, pathname]);
+
   return (
     <div ref={ref} className="relative">
       <button
@@ -88,7 +104,7 @@ export function LanguageSwitcher({ currentLocale, label }: LanguageSwitcherProps
       {open && (
         <div className="absolute right-0 top-full z-50 mt-1.5 min-w-[152px] overflow-hidden rounded-xl border border-slate-200 bg-white py-1 shadow-lg">
           {locales.map((nextLocale) => {
-            const nextPath = localizePath(nextLocale, pathnameWithoutLocale);
+            const nextPath = alternatePaths[nextLocale] ?? localizePath(nextLocale, pathnameWithoutLocale);
             const href = queryString ? `${nextPath}?${queryString}` : nextPath;
             const isActive = currentLocale === nextLocale;
 
@@ -96,6 +112,8 @@ export function LanguageSwitcher({ currentLocale, label }: LanguageSwitcherProps
               <Link
                 key={nextLocale}
                 href={href}
+                hrefLang={localeMetadata[nextLocale].htmlLang}
+                prefetch={false}
                 locale={false}
                 onClick={() => {
                   document.cookie = `${localeCookieName}=${nextLocale}; path=/; max-age=${ONE_YEAR_IN_SECONDS}; samesite=lax`;

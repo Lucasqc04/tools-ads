@@ -1,4 +1,4 @@
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import type { ContentBlock, FaqItem } from '@/types/content';
 
 export type GamerUsernameGeneratorContent = {
@@ -15,7 +15,7 @@ export type GamerUsernameGeneratorContent = {
   faq: FaqItem[];
 };
 
-const contentByLocale: Record<AppLocale, GamerUsernameGeneratorContent> = {
+const contentByLocale: Localized< GamerUsernameGeneratorContent> = {
   'pt-br': {
     name: 'Gerador de Nick para Jogos',
     shortDescription:
@@ -348,4 +348,4 @@ const contentByLocale: Record<AppLocale, GamerUsernameGeneratorContent> = {
 
 export const getGamerUsernameGeneratorContent = (
   locale: AppLocale,
-): GamerUsernameGeneratorContent => contentByLocale[locale];
+): GamerUsernameGeneratorContent => pickLocale(contentByLocale, locale);

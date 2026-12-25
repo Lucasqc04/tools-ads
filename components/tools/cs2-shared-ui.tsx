@@ -13,7 +13,7 @@ import type {
 } from '@/data/cs2/command-presets';
 import { getCommandsForPreset, getPresetCommandText } from '@/data/cs2/command-presets';
 import type { Cs2SharedUiCopy } from '@/data/content/cs2-tools';
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, pickLocale } from '@/lib/i18n/config';
 import { getCommandCategoryLabel, type Cs2CommandFilters } from '@/lib/cs2/commands';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -187,7 +187,7 @@ export function Cs2CommandCard({
   locale: AppLocale;
   copy: Cs2SharedUiCopy;
 }) {
-  const localized = command.locales[locale];
+  const localized = pickLocale(command.locales, locale);
 
   return (
     <article className="min-w-0 space-y-3 rounded-xl border border-slate-200 bg-white p-4">
@@ -362,7 +362,7 @@ export function Cs2PresetCard({
   locale: AppLocale;
   copy: Cs2SharedUiCopy;
 }) {
-  const localized = preset.locales[locale];
+  const localized = pickLocale(preset.locales, locale);
   const commandText = getPresetCommandText(preset);
   const preview = getCommandsForPreset(preset).slice(0, 8);
 

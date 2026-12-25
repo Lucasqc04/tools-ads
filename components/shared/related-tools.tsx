@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ToolIcon } from '@/components/tools/tool-icon';
 import type { AppLocale } from '@/lib/i18n/config';
 import { getDictionary } from '@/lib/i18n/dictionary';
 import type { ToolDefinition } from '@/types/tool';
@@ -29,10 +30,13 @@ export function RelatedTools({ tools, locale = 'pt-br' }: RelatedToolsProps) {
             key={tool.id}
             href={tool.canonicalPath}
             prefetch={false}
-            className="rounded-xl border border-slate-200 bg-white p-4 transition hover:border-brand-300 hover:shadow-card"
+            className="group flex gap-3 rounded-xl border border-slate-200 bg-white p-4 transition hover:border-brand-300 hover:shadow-card"
           >
-            <p className="text-base font-semibold text-slate-900">{tool.name}</p>
-            <p className="mt-1 text-sm leading-6 text-slate-600">{tool.shortDescription}</p>
+            <ToolIcon toolId={tool.id} category={tool.category} />
+            <span className="min-w-0">
+              <span className="block text-base font-semibold text-slate-900">{tool.name}</span>
+              <span className="mt-1 line-clamp-2 text-sm leading-5 text-slate-600">{tool.shortDescription}</span>
+            </span>
           </Link>
         ))}
       </div>

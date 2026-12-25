@@ -1,6 +1,30 @@
-export const locales = ['pt-br', 'en', 'es', 'zh'] as const;
+export const locales = ['pt-br', 'en', 'es', 'zh', 'fr'] as const;
 
 export type AppLocale = (typeof locales)[number];
+
+/** Locales every localized map must provide. Newer locales are optional and fall back to English. */
+export type CoreLocale = Exclude<AppLocale, 'fr'>;
+
+/**
+ * Localized value. `pt-br`, `en`, `es` and `zh` are required; `fr` is optional so a tool can ship
+ * before its French copy exists. Always read it with `pickLocale`, never with `map[locale]`.
+ */
+export type Localized<T> = Record<CoreLocale, T> & Partial<Record<AppLocale, T>>;
+
+export function pickLocale<M extends Readonly<Record<CoreLocale, unknown>>>(
+  map: M,
+  locale: AppLocale,
+): M[CoreLocale];
+export function pickLocale<M extends Readonly<Record<CoreLocale, unknown>>>(
+  map: M | undefined,
+  locale: AppLocale,
+): M[CoreLocale] | undefined;
+export function pickLocale(
+  map: Partial<Record<AppLocale, unknown>> | undefined,
+  locale: AppLocale,
+): unknown {
+  return map?.[locale] ?? map?.en;
+}
 
 export const defaultLocale: AppLocale = 'en';
 
@@ -40,7 +64,21 @@ export const localeMetadata: Record<
     openGraphLocale: 'zh_CN',
     label: '中文',
   },
+  fr: {
+    htmlLang: 'fr',
+    hreflang: 'fr',
+    openGraphLocale: 'fr_FR',
+    label: 'Français',
+  },
 };
+
+/** Inline `locale === 'en' ? … : <portuguese>` branches must also send French to the English copy. */
+export const usesEnglishCopy = (locale: AppLocale): locale is 'en' | 'fr' =>
+  locale === 'en' || locale === 'fr';
+
+/** Same as `usesEnglishCopy`, for copy that has no Chinese version either. */
+export const fallsBackToEnglish = (locale: AppLocale): locale is 'en' | 'fr' | 'zh' =>
+  usesEnglishCopy(locale) || locale === 'zh';
 
 export const isValidLocale = (value: string): value is AppLocale =>
   locales.includes(value as AppLocale);
@@ -62,6 +100,10 @@ export const normalizeLocaleToken = (value: string): AppLocale | null => {
 
   if (normalized.startsWith('zh')) {
     return 'zh';
+  }
+
+  if (normalized.startsWith('fr')) {
+    return 'fr';
   }
 
   return null;
@@ -138,4 +180,5 @@ export const buildLocalePathMap = (
   en: localizePath('en', path),
   es: localizePath('es', path),
   zh: localizePath('zh', path),
+  fr: localizePath('fr', path),
 });

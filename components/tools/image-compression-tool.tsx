@@ -7,7 +7,7 @@ import { ImageViewer } from '@/components/shared/image-viewer';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Select } from '@/components/ui/select';
-import { type AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import {
   compressImageFile,
   estimateCompressedImageSize,
@@ -68,7 +68,7 @@ type ImageCompressionUi = {
   genericError: string;
 };
 
-const uiByLocale: Record<AppLocale, ImageCompressionUi> = {
+const uiByLocale: Localized< ImageCompressionUi> = {
   'pt-br': {
     title: 'Compressor de imagem em lote',
     intro:
@@ -144,15 +144,15 @@ const uiByLocale: Record<AppLocale, ImageCompressionUi> = {
     genericError: 'Could not compress this image.',
   },
   es: {
-    title: 'Compresor de imagenes por lote',
+    title: 'Compresor de imágenes por lote',
     intro:
-      'Reduce el tamano de varias imagenes a la vez, ajusta el nivel de compresion y previsualiza antes de descargar.',
-    filesLabel: 'Imagenes para comprimir',
-    filesHint: 'Agrega varias imagenes. El procesamiento se hace localmente en el navegador.',
+      'Reduce el tamaño de varias imágenes a la vez, ajusta el nivel de compresión y previsualiza antes de descargar.',
+    filesLabel: 'Imágenes para comprimir',
+    filesHint: 'Agrega varias imágenes. El procesamiento se hace localmente en el navegador.',
     outputFormatLabel: 'Formato de salida',
-    compressionLevelLabel: 'Nivel de compresion',
+    compressionLevelLabel: 'Nivel de compresión',
     compressionLevelHint:
-      'Un nivel mas alto suele reducir mas el archivo, con mayor perdida de calidad.',
+      'Un nivel más alto suele reducir más el archivo, con mayor perdida de calidad.',
     compressionLevelBadge: (value) => `${value}%`,
     compressAll: 'Comprimir todas',
     compressingAll: 'Comprimiendo...',
@@ -160,13 +160,13 @@ const uiByLocale: Record<AppLocale, ImageCompressionUi> = {
     downloadAll: 'Descargar todas',
     sourcePreview: 'Original',
     resultPreview: 'Comprimida',
-    waitingCompression: 'Esperando compresion.',
+    waitingCompression: 'Esperando compresión.',
     processing: 'Procesando...',
-    noFilesHint: 'Agrega imagenes para iniciar la compresion por lote.',
+    noFilesHint: 'Agrega imágenes para iniciar la compresión por lote.',
     estimatedSizeLabel: 'Estimado',
-    currentSizeLabel: 'Tamano actual',
-    finalSizeLabel: 'Tamano final',
-    savingsLabel: (value) => `Reduccion: ${value.toFixed(1)}%`,
+    currentSizeLabel: 'Tamaño actual',
+    finalSizeLabel: 'Tamaño final',
+    savingsLabel: (value) => `Reducción: ${value.toFixed(1)}%`,
     outputFormatSame: 'Mantener formato original',
     outputFormatJpeg: 'Convertir a JPEG',
     outputFormatWebp: 'Convertir a WEBP',
@@ -177,7 +177,7 @@ const uiByLocale: Record<AppLocale, ImageCompressionUi> = {
     compressButton: 'Comprimir',
     downloadButton: 'Descargar',
     processingLocalNote:
-      'Ninguna imagen se envia al servidor por defecto. La compresion ocurre localmente en tu navegador.',
+      'Ninguna imagen se envía al servidor por defecto. La compresión ocurre localmente en tu navegador.',
     genericError: 'No fue posible comprimir esta imagen.',
   },
   zh: {
@@ -261,7 +261,7 @@ const getStatusLabel = (ui: ImageCompressionUi, status: ItemStatus): string => {
 };
 
 export function ImageCompressionTool({ locale = 'pt-br' }: ImageCompressionToolProps) {
-  const ui = uiByLocale[locale];
+  const ui = pickLocale(uiByLocale, locale);
   const [items, setItems] = useState<ImageCompressionItem[]>([]);
   const [compressionLevel, setCompressionLevel] = useState(56);
   const [outputFormat, setOutputFormat] = useState<ImageCompressionOutputFormat>('same');

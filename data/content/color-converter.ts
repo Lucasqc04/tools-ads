@@ -1,4 +1,4 @@
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import type { ContentBlock, FaqItem } from '@/types/content';
 
 export const colorConverterIntro =
@@ -79,7 +79,7 @@ type ColorConverterLocaleContent = {
   faq: FaqItem[];
 };
 
-const contentByLocale: Record<AppLocale, ColorConverterLocaleContent> = {
+const contentByLocale: Localized< ColorConverterLocaleContent> = {
   'pt-br': {
     name: 'Conversor HEX, RGB e HSL',
     shortDescription: colorConverterIntro,
@@ -322,5 +322,5 @@ const contentByLocale: Record<AppLocale, ColorConverterLocaleContent> = {
 };
 
 export function getColorConverterContent(locale: AppLocale): ColorConverterLocaleContent {
-  return contentByLocale[locale];
+  return pickLocale(contentByLocale, locale);
 }

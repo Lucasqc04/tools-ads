@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
-import { Check, Copy, Search, Shuffle, Sparkles, Trash2 } from 'lucide-react';
+import { Check, ChevronDown, Copy, Search, Shuffle, Trash2 } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 import { trackEvent, TOOL_ID } from '@/lib/analytics';
 import {
   buildNicknameSymbolVariants,
@@ -18,7 +19,9 @@ import {
   type NicknameSymbolCategoryId,
   type NicknameTextStyleId,
 } from '@/lib/nickname-symbol-generator';
-import type { AppLocale } from '@/lib/i18n/config';
+import { cn } from '@/lib/cn';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
+import { getNicknameNameLimit } from '@/lib/nickname-limits';
 
 type NicknameSymbolGeneratorToolProps = {
   locale?: AppLocale;
@@ -29,19 +32,20 @@ type UiCopy = {
   platformLabel: string;
   nameLabel: string;
   namePlaceholder: string;
-  nameHint: string;
   styleLabel: string;
-  previewTitle: string;
-  previewDescription: string;
   characters: string;
+  withinLimit: (length: number, limit: number) => string;
+  overLimit: (length: number, limit: number) => string;
+  showMore: (count: number) => string;
+  showLess: string;
+  tapInsert: string;
+  tapCopy: string;
+  tapInsertHint: string;
+  tapCopyHint: string;
   copyNickname: string;
   copied: string;
   shuffle: string;
-  recommendedTitle: string;
-  recommendedDescription: string;
-  usePreset: string;
   symbolLibraryTitle: string;
-  symbolLibraryDescription: string;
   allSymbols: string;
   searchSymbols: string;
   searchPlaceholder: string;
@@ -63,24 +67,25 @@ type UiCopy = {
   error: string;
 };
 
-const uiByLocale: Record<AppLocale, UiCopy> = {
+const uiByLocale: Localized< UiCopy> = {
   'pt-br': {
+    withinLimit: (length, limit) => `${length} de ${limit} caracteres (limite comum neste jogo)`,
+    overLimit: (length, limit) => `${length} caracteres: passa do limite comum de ${limit} neste jogo`,
+    showMore: (count) => `Ver mais ${count}`,
+    showLess: 'Ver menos',
+    tapInsert: 'Inserir',
+    tapCopy: 'Copiar',
+    tapInsertHint: 'Toque para colocar o símbolo no nome, onde está o cursor.',
+    tapCopyHint: 'Toque para copiar só o símbolo.',
     platformLabel: 'Jogo ou plataforma',
     nameLabel: 'Nickname em edição',
     namePlaceholder: 'Ex: Shadow',
-    nameHint: 'Digite seu nome. Clique em um símbolo para inserir onde está o cursor.',
     styleLabel: 'Estilo das letras (12)',
-    previewTitle: 'Preview personalizado',
-    previewDescription: 'Veja a montagem completa e confira o tamanho antes de copiar.',
     characters: 'caracteres',
     copyNickname: 'Copiar nickname',
     copied: 'Copiado',
     shuffle: 'Surpreenda-me',
-    recommendedTitle: 'Molduras recomendadas',
-    recommendedDescription: 'Comece por opções curtas e ajuste depois se precisar.',
-    usePreset: 'Usar preset',
     symbolLibraryTitle: 'Catálogo de símbolos',
-    symbolLibraryDescription: 'Deslize a grade para os lados para trocar de categoria; role para explorar símbolos e emojis. Toque para inserir ou copie.',
     allSymbols: 'Todos',
     searchSymbols: 'Buscar símbolos',
     searchPlaceholder: 'Buscar por símbolo ou categoria',
@@ -96,28 +101,29 @@ const uiByLocale: Record<AppLocale, UiCopy> = {
     leftLabel: 'Prefixo esquerdo',
     rightLabel: 'Sufixo direito',
     variantsTitle: 'Nicknames prontos para copiar',
-    variantsDescription: 'Variações ordenadas pelo jogo selecionado e pelo estilo atual.',
+    variantsDescription: 'Escolha o estilo das letras e toque em um nome para copiar.',
     copyAll: 'Copiar todos',
     localNotice: 'Geração local no navegador. Teste o resultado dentro do jogo antes de salvar.',
     error: 'Não foi possível copiar agora.',
   },
   en: {
+    withinLimit: (length, limit) => `${length} of ${limit} characters (usual limit in this game)`,
+    overLimit: (length, limit) => `${length} characters: over the usual limit of ${limit} in this game`,
+    showMore: (count) => `Show ${count} more`,
+    showLess: 'Show less',
+    tapInsert: 'Insert',
+    tapCopy: 'Copy',
+    tapInsertHint: 'Tap to add the symbol to the name, where the cursor is.',
+    tapCopyHint: 'Tap to copy just the symbol.',
     platformLabel: 'Game or platform',
     nameLabel: 'Nickname editor',
     namePlaceholder: 'Example: Shadow',
-    nameHint: 'Type your name. Select a symbol to insert it where your cursor is.',
     styleLabel: 'Letter style (12)',
-    previewTitle: 'Custom preview',
-    previewDescription: 'Review the complete name and its length before copying.',
     characters: 'characters',
     copyNickname: 'Copy nickname',
     copied: 'Copied',
     shuffle: 'Surprise me',
-    recommendedTitle: 'Recommended frames',
-    recommendedDescription: 'Start with short options and customize only when needed.',
-    usePreset: 'Use preset',
     symbolLibraryTitle: 'Symbol catalog',
-    symbolLibraryDescription: 'Swipe the grid sideways to switch categories, then scroll to explore symbols and emojis. Tap to insert or copy.',
     allSymbols: 'All',
     searchSymbols: 'Search symbols',
     searchPlaceholder: 'Search by symbol or category',
@@ -133,65 +139,67 @@ const uiByLocale: Record<AppLocale, UiCopy> = {
     leftLabel: 'Left prefix',
     rightLabel: 'Right suffix',
     variantsTitle: 'Copy-ready gaming names',
-    variantsDescription: 'Variations ordered for the selected game and current letter style.',
+    variantsDescription: 'Pick a letter style, then tap a name to copy it.',
     copyAll: 'Copy all',
     localNotice: 'Local browser generation. Test the result inside the game before saving.',
     error: 'Could not copy right now.',
   },
   es: {
+    withinLimit: (length, limit) => `${length} de ${limit} caracteres (límite habitual en este juego)`,
+    overLimit: (length, limit) => `${length} caracteres: supera el límite habitual de ${limit} en este juego`,
+    showMore: (count) => `Ver ${count} más`,
+    showLess: 'Ver menos',
+    tapInsert: 'Insertar',
+    tapCopy: 'Copiar',
+    tapInsertHint: 'Toca para poner el símbolo en el nombre, donde está el cursor.',
+    tapCopyHint: 'Toca para copiar solo el símbolo.',
     platformLabel: 'Juego o plataforma',
-    nameLabel: 'Nickname en edicion',
+    nameLabel: 'Nickname en edición',
     namePlaceholder: 'Ejemplo: Shadow',
-    nameHint: 'Escribe tu nombre. Elige un simbolo para insertarlo donde esta el cursor.',
     styleLabel: 'Estilo de letras (12)',
-    previewTitle: 'Preview personalizado',
-    previewDescription: 'Revisa el nombre completo y su longitud antes de copiar.',
     characters: 'caracteres',
     copyNickname: 'Copiar nickname',
     copied: 'Copiado',
     shuffle: 'Sorprendeme',
-    recommendedTitle: 'Marcos recomendados',
-    recommendedDescription: 'Empieza con opciones cortas y personaliza solo si hace falta.',
-    usePreset: 'Usar preset',
-    symbolLibraryTitle: 'Catalogo de simbolos',
-    symbolLibraryDescription: 'Desliza la cuadrícula hacia los lados para cambiar de categoría y baja para explorar símbolos y emojis. Toca para insertar o copiar.',
+    symbolLibraryTitle: 'Catalogo de símbolos',
     allSymbols: 'Todos',
-    searchSymbols: 'Buscar simbolos',
-    searchPlaceholder: 'Buscar por simbolo o categoria',
-    insertSymbol: 'Insertar simbolo',
+    searchSymbols: 'Buscar símbolos',
+    searchPlaceholder: 'Buscar por símbolo o categoría',
+    insertSymbol: 'Insertar símbolo',
     clearName: 'Borrar nombre',
-    noSymbols: 'No se encontraron simbolos.',
+    noSymbols: 'No se encontraron símbolos.',
     mobileGames: 'Juegos mobile',
     pcGames: 'Juegos para PC',
     crossPlatformGames: 'Mobile y PC',
-    copySymbol: 'Copiar simbolo',
+    copySymbol: 'Copiar símbolo',
     customTitle: 'Ajuste manual',
-    customDescription: 'Puedes pegar cualquier simbolo Unicode en los campos.',
+    customDescription: 'Puedes pegar cualquier símbolo Unicode en los campos.',
     leftLabel: 'Prefijo izquierdo',
     rightLabel: 'Sufijo derecho',
     variantsTitle: 'Nicknames listos para copiar',
-    variantsDescription: 'Variaciones ordenadas para el juego y el estilo seleccionados.',
+    variantsDescription: 'Elige el estilo de letras y toca un nombre para copiarlo.',
     copyAll: 'Copiar todos',
-    localNotice: 'Generacion local. Prueba el resultado dentro del juego antes de guardarlo.',
+    localNotice: 'Generación local. Prueba el resultado dentro del juego antes de guardarlo.',
     error: 'No fue posible copiar ahora.',
   },
   zh: {
+    withinLimit: (length, limit) => `${length}/${limit} 个字符（该游戏的常见上限）`,
+    overLimit: (length, limit) => `${length} 个字符：超过该游戏常见的 ${limit} 个上限`,
+    showMore: (count) => `再显示 ${count} 个`,
+    showLess: '收起',
+    tapInsert: '插入',
+    tapCopy: '复制',
+    tapInsertHint: '点按即可把符号插入到名字的光标处。',
+    tapCopyHint: '点按只复制该符号。',
     platformLabel: '游戏或平台',
     nameLabel: '正在编辑的昵称',
     namePlaceholder: '例如:Shadow',
-    nameHint: '输入昵称。选择一个符号,它会插入到光标所在的位置。',
     styleLabel: '字体风格(12种)',
-    previewTitle: '自定义预览',
-    previewDescription: '复制前查看完整组合结果和字符长度。',
     characters: '个字符',
     copyNickname: '复制昵称',
     copied: '已复制',
     shuffle: '给我惊喜',
-    recommendedTitle: '推荐边框',
-    recommendedDescription: '先从简短的选项开始,有需要时再调整。',
-    usePreset: '使用预设',
     symbolLibraryTitle: '符号目录',
-    symbolLibraryDescription: '左右滑动网格切换分类,向下滚动浏览符号和表情。点击即可插入或复制。',
     allSymbols: '全部',
     searchSymbols: '搜索符号',
     searchPlaceholder: '按符号或分类搜索',
@@ -207,10 +215,48 @@ const uiByLocale: Record<AppLocale, UiCopy> = {
     leftLabel: '左侧前缀',
     rightLabel: '右侧后缀',
     variantsTitle: '可直接复制的昵称',
-    variantsDescription: '根据所选游戏和当前字体风格排序的变体。',
+    variantsDescription: '选择字体风格，然后点按名字即可复制。',
     copyAll: '全部复制',
     localNotice: '在浏览器本地生成。保存前请先在游戏内测试结果。',
     error: '暂时无法复制。',
+  },
+  fr: {
+    withinLimit: (length, limit) => `${length} caractères sur ${limit} (limite habituelle dans ce jeu)`,
+    overLimit: (length, limit) => `${length} caractères : au-delà de la limite habituelle de ${limit} dans ce jeu`,
+    showMore: (count) => `Afficher ${count} de plus`,
+    showLess: 'Afficher moins',
+    tapInsert: 'Insérer',
+    tapCopy: 'Copier',
+    tapInsertHint: 'Touchez un symbole pour l’ajouter au pseudo, à l’endroit du curseur.',
+    tapCopyHint: 'Touchez un symbole pour le copier seul.',
+    platformLabel: 'Jeu ou plateforme',
+    nameLabel: 'Votre pseudo',
+    namePlaceholder: 'Exemple : Shadow',
+    styleLabel: 'Style de lettres (12)',
+    characters: 'caractères',
+    copyNickname: 'Copier le pseudo',
+    copied: 'Copié',
+    shuffle: 'Au hasard',
+    symbolLibraryTitle: 'Catalogue de symboles',
+    allSymbols: 'Tous',
+    searchSymbols: 'Rechercher un symbole',
+    searchPlaceholder: 'Symbole ou catégorie',
+    insertSymbol: 'Insérer le symbole',
+    clearName: 'Effacer le pseudo',
+    noSymbols: 'Aucun symbole trouvé.',
+    mobileGames: 'Jeux mobiles',
+    pcGames: 'Jeux PC',
+    crossPlatformGames: 'Mobile et PC',
+    copySymbol: 'Copier le symbole',
+    customTitle: 'Réglage manuel',
+    customDescription: 'Collez n’importe quel symbole Unicode avant ou après le pseudo.',
+    leftLabel: 'Avant le pseudo',
+    rightLabel: 'Après le pseudo',
+    variantsTitle: 'Pseudos prêts à copier',
+    variantsDescription: 'Choisissez un style de lettres, puis touchez un pseudo pour le copier.',
+    copyAll: 'Tout copier',
+    localNotice: 'Tout est généré dans votre navigateur. Testez le pseudo dans le jeu avant de l’enregistrer.',
+    error: 'Impossible de copier pour le moment.',
   },
 };
 
@@ -233,7 +279,7 @@ export function NicknameSymbolGeneratorTool({
   locale = 'pt-br',
   initialPlatformId,
 }: Readonly<NicknameSymbolGeneratorToolProps>) {
-  const ui = uiByLocale[locale];
+  const ui = pickLocale(uiByLocale, locale);
   const defaultPlatform =
     getNicknameSymbolPlatformById(initialPlatformId ?? 'cod-mobile') ?? nicknameSymbolPlatforms[0];
 
@@ -244,7 +290,9 @@ export function NicknameSymbolGeneratorTool({
   const [rightSymbol, setRightSymbol] = useState('');
   const [categoryId, setCategoryId] = useState<NicknameSymbolCategoryId | 'all'>('popular');
   const [symbolSearch, setSymbolSearch] = useState('');
-  const [selectedSymbol, setSelectedSymbol] = useState('');
+  const [lastSymbol, setLastSymbol] = useState('');
+  const [tapAction, setTapAction] = useState<'insert' | 'copy'>('insert');
+  const [showAllVariants, setShowAllVariants] = useState(false);
   const [copiedId, setCopiedId] = useState('');
   const [feedback, setFeedback] = useState('');
   const baseNameInputRef = useRef<HTMLInputElement>(null);
@@ -257,9 +305,11 @@ export function NicknameSymbolGeneratorTool({
   const hasCompletedRef = useRef(false);
 
   useEffect(() => {
-    categoryNavigationRef.current
-      ?.querySelector<HTMLButtonElement>('[aria-pressed="true"]')
-      ?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    // Scroll only the category strip. scrollIntoView would also move the whole page on load.
+    const strip = categoryNavigationRef.current;
+    const active = strip?.querySelector<HTMLButtonElement>('[aria-pressed="true"]');
+    if (!strip || !active) return;
+    strip.scrollTo({ left: active.offsetLeft - strip.offsetLeft - (strip.clientWidth - active.clientWidth) / 2, behavior: 'smooth' });
   }, [categoryId]);
 
   const trackStarted = () => {
@@ -294,7 +344,7 @@ export function NicknameSymbolGeneratorTool({
         if (!uniqueSymbols.has(symbol)) {
           uniqueSymbols.set(symbol, {
             symbol,
-            categoryName: category.labelByLocale[locale],
+            categoryName: pickLocale(category.labelByLocale, locale),
           });
         }
       });
@@ -476,12 +526,10 @@ export function NicknameSymbolGeneratorTool({
     });
     setLeftSymbol(frame.left);
     setRightSymbol(frame.right);
-    setSelectedSymbol(frame.left || frame.right || selectedSymbol);
   };
 
   const applySymbol = (symbol: string) => {
     trackStarted();
-    setSelectedSymbol(symbol);
     const selection = baseNameSelectionRef.current;
     const edit = insertNicknameTextAtSelection(
       baseName,
@@ -512,10 +560,15 @@ export function NicknameSymbolGeneratorTool({
     }
   };
 
+  const nameLimit = getNicknameNameLimit(platformId);
+  const previewLength = countNicknameCharacters(preview);
+  const overLimit = nameLimit !== null && previewLength > nameLimit;
+  const visibleVariants = showAllVariants ? variants : variants.slice(0, 12);
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card">
-      <section className="border-b border-slate-200 p-4 sm:p-5 md:p-6">
+    <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-card">
+      <section className="space-y-4 p-4 md:p-5">
+        <div className="grid gap-4 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         <label className="block min-w-0 space-y-2">
           <span className="text-sm font-semibold text-slate-800">{ui.nameLabel}</span>
           <div className="flex gap-2">
@@ -528,7 +581,6 @@ export function NicknameSymbolGeneratorTool({
               onKeyUp={(event) => rememberBaseNameSelection(event.currentTarget)}
               onBlur={(event) => rememberBaseNameSelection(event.currentTarget)}
               placeholder={ui.namePlaceholder}
-              aria-describedby="nickname-editor-hint"
               autoComplete="off"
               spellCheck={false}
               className="min-h-12 min-w-0 flex-1 rounded-xl border border-slate-300 px-3 py-2.5 text-base text-slate-900 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-200"
@@ -538,65 +590,154 @@ export function NicknameSymbolGeneratorTool({
               onClick={clearName}
               aria-label={ui.clearName}
               title={ui.clearName}
-              className="inline-flex min-h-12 min-w-12 items-center justify-center rounded-xl border border-slate-300 text-slate-600 transition hover:border-red-300 hover:bg-red-50 hover:text-red-700"
+              className="inline-flex min-h-12 min-w-12 items-center justify-center rounded-xl border border-slate-300 text-slate-600 transition hover:border-rose-300 hover:bg-rose-50 hover:text-rose-700"
             >
               <Trash2 className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
-          <span id="nickname-editor-hint" className="block text-xs leading-5 text-slate-500">
-            {ui.nameHint}
-          </span>
         </label>
-      </section>
+        <label className="block min-w-0 space-y-2">
+          <span className="text-sm font-semibold text-slate-800">{ui.platformLabel}</span>
+          <select
+            value={platformId}
+            onChange={(event) => selectPlatform(event.target.value)}
+            className="min-h-12 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-900 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-200"
+          >
+            {platformGroups.map((group) => (
+              <optgroup key={group.category} label={group.label}>
+                {group.platforms.map((platform) => (
+                  <option key={platform.id} value={platform.id}>
+                    {platform.name}
+                  </option>
+                ))}
+              </optgroup>
+            ))}
+          </select>
+        </label>
+        </div>
 
-      <section className="border-b border-slate-200 bg-slate-950 px-4 py-6 text-white sm:px-5 md:px-6">
-        <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-          <div className="min-w-0 space-y-3">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sky-300">
-                {selectedPlatform?.name}
-              </p>
-              <h3 className="mt-1 text-lg font-semibold">{ui.previewTitle}</h3>
-              <p className="mt-1 text-sm leading-6 text-slate-300">{ui.previewDescription}</p>
-            </div>
-            <p
-              className="max-w-full break-all text-3xl font-bold tracking-wide text-white md:text-4xl"
-              aria-live="polite"
-            >
-              {preview || baseName}
+        <div className="flex flex-col gap-3 rounded-xl border border-brand-200 bg-brand-50 p-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="min-w-0">
+            <p className="break-all text-2xl font-bold leading-tight text-slate-900 md:text-3xl" aria-live="polite">
+              {preview || ui.namePlaceholder}
             </p>
-            <p className="text-xs text-slate-400">
-              {countNicknameCharacters(preview)} {ui.characters}
+            <p className={cn('mt-1 text-xs font-medium', overLimit ? 'text-rose-700' : 'text-slate-600')}>
+              {nameLimit === null
+                ? `${previewLength} ${ui.characters}`
+                : overLimit
+                  ? ui.overLimit(previewLength, nameLimit)
+                  : ui.withinLimit(previewLength, nameLimit)}
             </p>
           </div>
-
-          <div className="flex shrink-0 flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={() => copyText(preview, 'preview')}
-              aria-live="polite"
-              className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-brand-500 px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-400"
-            >
-              {copiedId === 'preview' ? (
-                <Check className="h-4 w-4" aria-hidden="true" />
-              ) : (
-                <Copy className="h-4 w-4" aria-hidden="true" />
-              )}
+          <div className="flex shrink-0 gap-2">
+            <Button variant="secondary" onClick={shufflePreset} className="h-11 flex-1 sm:flex-none">
+              <Shuffle className="mr-1.5 h-4 w-4" aria-hidden="true" />
+              {ui.shuffle}
+            </Button>
+            <Button onClick={() => void copyText(preview, 'preview')} disabled={!preview} aria-live="polite" className="h-11 flex-1 sm:flex-none">
+              {copiedId === 'preview' ? <Check className="mr-1.5 h-4 w-4" aria-hidden="true" /> : <Copy className="mr-1.5 h-4 w-4" aria-hidden="true" />}
               {copiedId === 'preview' ? ui.copied : ui.copyNickname}
-            </button>
+            </Button>
           </div>
         </div>
-        {feedback ? (
-          <p role="status" aria-live="polite" className="mt-3 text-sm font-medium text-red-200">
-            {feedback}
-          </p>
-        ) : null}
+        {feedback ? <p role="alert" className="text-sm font-medium text-rose-700">{feedback}</p> : null}
+        <p className="text-sm leading-6 text-slate-600">{pickLocale(selectedPlatform?.guidanceByLocale, locale)}</p>
       </section>
 
-      <section className="space-y-4 border-b border-slate-200 p-4 sm:p-5 md:p-6">
+      <section className="space-y-3 border-t border-slate-200 p-4 md:p-5">
         <div>
-          <h3 className="text-lg font-semibold text-slate-900">{ui.symbolLibraryTitle}</h3>
-          <p className="mt-1 text-sm leading-6 text-slate-600">{ui.symbolLibraryDescription}</p>
+          <h3 className="text-lg font-semibold text-slate-900">{ui.variantsTitle}</h3>
+          <p className="mt-0.5 text-sm leading-6 text-slate-600">{ui.variantsDescription}</p>
+        </div>
+
+        <div role="group" aria-label={ui.styleLabel} className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] md:mx-0 md:flex-wrap md:px-0">
+          {nicknameTextStyles.map((style) => (
+            <button
+              key={style.id}
+              type="button"
+              aria-pressed={styleId === style.id}
+              aria-label={pickLocale(style.labelByLocale, locale)}
+              title={pickLocale(style.labelByLocale, locale)}
+              onClick={() => {
+                trackStarted();
+                setStyleId(style.id);
+              }}
+              className={cn(
+                'min-h-10 shrink-0 whitespace-nowrap rounded-full border px-3 py-1.5 text-sm font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500',
+                styleId === style.id
+                  ? 'border-brand-300 bg-brand-50 text-brand-800'
+                  : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50',
+              )}
+            >
+              {composeSymbolNickname(limitNicknameCharacters(baseName, 10) || 'Shadow', '', '', style.id)}
+            </button>
+          ))}
+        </div>
+
+        <div className="grid grid-cols-2 gap-2 lg:grid-cols-3">
+          {visibleVariants.map((variant) => {
+            const length = countNicknameCharacters(variant.value);
+            const tooLong = nameLimit !== null && length > nameLimit;
+            return (
+              <button
+                key={variant.id}
+                type="button"
+                onClick={() => {
+                  applyFrame(variant.frameId);
+                  void copyText(variant.value, variant.id);
+                }}
+                aria-label={`${ui.copyNickname}: ${variant.value}`}
+                className="group flex min-h-14 min-w-0 items-center justify-between gap-2 rounded-xl border border-slate-200 px-3 py-2.5 text-left transition hover:border-brand-300 hover:bg-brand-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+              >
+                <span className="min-w-0">
+                  <span className="block break-all text-base font-semibold leading-6 text-slate-900">{variant.value}</span>
+                  <span className={cn('block text-xs', tooLong ? 'text-rose-700' : 'text-slate-500')}>
+                    {nameLimit === null ? length : `${length}/${nameLimit}`}
+                  </span>
+                </span>
+                {copiedId === variant.id ? (
+                  <Check className="h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
+                ) : (
+                  <Copy className="h-4 w-4 shrink-0 text-slate-400 transition group-hover:text-brand-600" aria-hidden="true" />
+                )}
+              </button>
+            );
+          })}
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {variants.length > 12 ? (
+            <Button variant="secondary" onClick={() => setShowAllVariants((value) => !value)}>
+              {showAllVariants ? ui.showLess : ui.showMore(variants.length - 12)}
+            </Button>
+          ) : null}
+          <Button variant="ghost" onClick={() => void copyText(variants.map((variant) => variant.value).join('\n'), 'all')}>
+            {copiedId === 'all' ? ui.copied : ui.copyAll}
+          </Button>
+        </div>
+      </section>
+
+      <section className="space-y-3 border-t border-slate-200 p-4 md:p-5">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h3 className="text-lg font-semibold text-slate-900">{ui.symbolLibraryTitle}</h3>
+            <p className="mt-0.5 text-sm leading-6 text-slate-600">{tapAction === 'insert' ? ui.tapInsertHint : ui.tapCopyHint}</p>
+          </div>
+          <div role="group" aria-label={ui.symbolLibraryTitle} className="inline-flex shrink-0 self-start rounded-lg border border-slate-300 p-0.5">
+            {(['insert', 'copy'] as const).map((action) => (
+              <button
+                key={action}
+                type="button"
+                aria-pressed={tapAction === action}
+                onClick={() => setTapAction(action)}
+                className={cn(
+                  'h-9 rounded-md px-3 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500',
+                  tapAction === action ? 'bg-brand-50 text-brand-800' : 'text-slate-600 hover:bg-slate-50',
+                )}
+              >
+                {action === 'insert' ? ui.tapInsert : ui.tapCopy}
+              </button>
+            ))}
+          </div>
         </div>
 
         <label className="relative block">
@@ -618,7 +759,7 @@ export function NicknameSymbolGeneratorTool({
           ref={categoryNavigationRef}
           role="group"
           aria-label={ui.symbolLibraryTitle}
-          className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-2"
+          className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:-mx-1 sm:px-1"
         >
           <button
             type="button"
@@ -627,8 +768,8 @@ export function NicknameSymbolGeneratorTool({
             className={
               'min-h-10 shrink-0 rounded-full px-3 py-1.5 text-sm font-semibold transition ' +
               (categoryId === 'all'
-                ? 'bg-slate-900 text-white'
-                : 'bg-slate-100 text-slate-700 hover:bg-slate-200')
+                ? 'border border-brand-300 bg-brand-50 text-brand-800'
+                : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50')
             }
           >
             <span className="mr-1" aria-hidden="true">✦</span>
@@ -643,12 +784,12 @@ export function NicknameSymbolGeneratorTool({
               className={
                 'min-h-10 shrink-0 rounded-full px-3 py-1.5 text-sm font-semibold transition ' +
                 (categoryId === category.id
-                  ? 'bg-slate-900 text-white'
-                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200')
+                  ? 'border border-brand-300 bg-brand-50 text-brand-800'
+                  : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50')
               }
             >
               <span className="mr-1" aria-hidden="true">{category.symbols[0]}</span>
-              {category.labelByLocale[locale]}
+              {pickLocale(category.labelByLocale, locale)}
             </button>
           ))}
         </div>
@@ -660,52 +801,33 @@ export function NicknameSymbolGeneratorTool({
             onPointerCancel={() => {
               catalogSwipeStartRef.current = null;
             }}
-            className="grid max-h-[min(60vh,28rem)] touch-pan-y select-none grid-cols-3 gap-2 overflow-y-auto pr-1 sm:grid-cols-5 md:grid-cols-8 lg:grid-cols-10"
+            className="grid max-h-[min(60vh,26rem)] touch-pan-y select-none grid-cols-6 gap-1.5 overflow-y-auto pr-1 sm:grid-cols-10 lg:grid-cols-[repeat(14,minmax(0,1fr))]"
           >
-            {symbolEntries.map(({ symbol }) => (
-              <div
-                key={symbol}
-                className="flex min-w-0 items-stretch overflow-hidden rounded-xl border border-slate-200 bg-white hover:border-brand-300"
-              >
+            {symbolEntries.map(({ symbol }) => {
+              const active = lastSymbol === symbol;
+              return (
                 <button
+                  key={symbol}
                   type="button"
                   onClick={() => {
                     if (suppressCatalogClickRef.current) {
                       suppressCatalogClickRef.current = false;
                       return;
                     }
-                    applySymbol(symbol);
+                    setLastSymbol(symbol);
+                    if (tapAction === 'insert') applySymbol(symbol);
+                    else void copyText(symbol, 'symbol');
                   }}
-                  aria-label={ui.insertSymbol + ': ' + symbol}
-                  aria-pressed={selectedSymbol === symbol}
-                  className={
-                    'flex min-h-12 min-w-0 flex-1 items-center justify-center text-2xl text-slate-900 transition hover:bg-brand-50 ' +
-                    (selectedSymbol === symbol ? 'bg-brand-50 text-brand-800' : '')
-                  }
-                >
-                  {symbol}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (suppressCatalogClickRef.current) {
-                      suppressCatalogClickRef.current = false;
-                      return;
-                    }
-                    void copyText(symbol, 'symbol');
-                  }}
-                  aria-label={ui.copySymbol + ': ' + symbol}
-                  title={ui.copySymbol}
-                  className="inline-flex min-h-12 w-10 shrink-0 items-center justify-center border-l border-slate-200 text-slate-500 transition hover:bg-slate-50 hover:text-brand-700"
-                >
-                  {copiedId === 'symbol' ? (
-                    <Check className="h-4 w-4" aria-hidden="true" />
-                  ) : (
-                    <Copy className="h-4 w-4" aria-hidden="true" />
+                  aria-label={`${tapAction === 'insert' ? ui.insertSymbol : ui.copySymbol}: ${symbol}`}
+                  className={cn(
+                    'flex aspect-square min-h-11 min-w-0 items-center justify-center overflow-hidden rounded-lg border text-xl transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500',
+                    active ? 'border-brand-300 bg-brand-50 text-brand-800' : 'border-slate-200 bg-white text-slate-900 hover:border-brand-300 hover:bg-brand-50',
                   )}
+                >
+                  {active && tapAction === 'copy' && copiedId === 'symbol' ? <Check className="h-4 w-4 text-emerald-600" aria-hidden="true" /> : symbol}
                 </button>
-              </div>
-            ))}
+              );
+            })}
           </div>
         ) : (
           <p className="rounded-xl bg-slate-50 px-4 py-6 text-center text-sm text-slate-600">
@@ -714,112 +836,15 @@ export function NicknameSymbolGeneratorTool({
         )}
       </section>
 
-      <section className="space-y-4 border-b border-slate-200 p-4 sm:p-5 md:p-6">
-        <label className="block max-w-xl space-y-2">
-          <span className="text-sm font-semibold text-slate-800">{ui.platformLabel}</span>
-          <select
-            value={platformId}
-            onChange={(event) => selectPlatform(event.target.value)}
-            className="min-h-12 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-900 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-200"
-          >
-            {platformGroups.map((group) => (
-              <optgroup key={group.category} label={group.label}>
-                {group.platforms.map((platform) => (
-                  <option key={platform.id} value={platform.id}>
-                    {platform.name}
-                  </option>
-                ))}
-              </optgroup>
-            ))}
-          </select>
-        </label>
-
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <h3 className="text-lg font-semibold text-slate-900">{ui.recommendedTitle}</h3>
-            <p className="mt-1 text-sm leading-6 text-slate-600">{ui.recommendedDescription}</p>
-          </div>
-          <button
-            type="button"
-            onClick={shufflePreset}
-            className="inline-flex min-h-11 shrink-0 items-center gap-2 self-start rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-700 transition hover:border-brand-300 hover:bg-brand-50 sm:self-auto"
-          >
-            <Shuffle className="h-4 w-4" aria-hidden="true" />
-            {ui.shuffle}
-          </button>
-        </div>
-
-        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-          {selectedPlatform?.recommendedFrameIds.map((frameId) => {
-            const frame = getNicknameFrameById(frameId);
-            if (!frame) {
-              return null;
-            }
-
-            const value = composeSymbolNickname(baseName, frame.left, frame.right, styleId);
-            const selected = leftSymbol === frame.left && rightSymbol === frame.right;
-
-            return (
-              <button
-                key={frame.id}
-                type="button"
-                onClick={() => applyFrame(frame.id)}
-                aria-pressed={selected}
-                className={
-                  'min-h-16 min-w-0 rounded-xl border px-3 py-3 text-left transition ' +
-                  (selected
-                    ? 'border-brand-500 bg-brand-50 ring-2 ring-brand-100'
-                    : 'border-slate-200 hover:border-brand-300 hover:bg-slate-50')
-                }
-              >
-                <span className="block break-all text-base font-semibold text-slate-900">
-                  {value}
-                </span>
-                <span className="mt-1 block text-xs text-slate-500">
-                  {frame.labelByLocale[locale]} · {ui.usePreset}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-        <p className="rounded-xl bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-900">
-          {selectedPlatform?.guidanceByLocale[locale]}
-        </p>
-      </section>
-
-      <details className="group border-b border-slate-200">
-        <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 px-4 py-4 marker:content-none sm:px-5 md:px-6 [&::-webkit-details-marker]:hidden">
+      <details className="group border-t border-slate-200">
+        <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-4 py-3 md:px-5 [&::-webkit-details-marker]:hidden">
           <span className="min-w-0">
-            <span className="block text-lg font-semibold text-slate-900">{ui.customTitle}</span>
-            <span className="mt-1 block text-sm leading-6 text-slate-600">
-              {ui.customDescription}
-            </span>
+            <span className="block text-base font-semibold text-slate-900">{ui.customTitle}</span>
+            <span className="block text-sm text-slate-600">{ui.customDescription}</span>
           </span>
-          <span
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-100 text-xl font-medium text-slate-700 transition group-open:rotate-45"
-            aria-hidden="true"
-          >
-            +
-          </span>
+          <ChevronDown className="h-5 w-5 shrink-0 text-slate-400 transition-transform group-open:rotate-180" aria-hidden="true" />
         </summary>
-        <div className="grid gap-4 px-4 pb-5 sm:grid-cols-2 sm:px-5 md:px-6 md:pb-6">
-          <label className="space-y-2 sm:col-span-2">
-            <span className="text-sm font-semibold text-slate-800">{ui.styleLabel}</span>
-            <select
-              value={styleId}
-              onChange={(event) => {
-                trackStarted();
-                setStyleId(event.target.value as NicknameTextStyleId);
-              }}
-              className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-900 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-200"
-            >
-              {nicknameTextStyles.map((style) => (
-                <option key={style.id} value={style.id}>
-                  {style.labelByLocale[locale]}
-                </option>
-              ))}
-            </select>
-          </label>
+        <div className="grid gap-4 px-4 pb-4 sm:grid-cols-2 md:px-5 md:pb-5">
           <label className="space-y-2">
             <span className="text-sm font-semibold text-slate-800">{ui.leftLabel}</span>
             <input
@@ -847,65 +872,7 @@ export function NicknameSymbolGeneratorTool({
         </div>
       </details>
 
-      <section className="space-y-4 p-4 sm:p-5 md:p-6">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <h3 className="text-lg font-semibold text-slate-900">{ui.variantsTitle}</h3>
-            <p className="mt-1 text-sm leading-6 text-slate-600">{ui.variantsDescription}</p>
-          </div>
-          <button
-            type="button"
-            onClick={() => copyText(variants.map((variant) => variant.value).join('\n'), 'all')}
-            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-brand-300 hover:text-brand-700"
-          >
-            {copiedId === 'all' ? (
-              <Check className="h-4 w-4" aria-hidden="true" />
-            ) : (
-              <Copy className="h-4 w-4" aria-hidden="true" />
-            )}
-            {copiedId === 'all' ? ui.copied : ui.copyAll}
-          </button>
-        </div>
-
-        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-          {variants.map((variant) => {
-            const frame = getNicknameFrameById(variant.frameId);
-
-            return (
-              <button
-                key={variant.id}
-                type="button"
-                onClick={() => copyText(variant.value, variant.id)}
-                className="group min-h-14 min-w-0 rounded-xl border border-slate-200 px-4 py-3 text-left transition hover:border-brand-300 hover:bg-brand-50/40"
-              >
-                <span className="flex min-w-0 items-center justify-between gap-3">
-                  <span className="min-w-0 break-all text-base font-semibold text-slate-900">
-                    {variant.value}
-                  </span>
-                  {copiedId === variant.id ? (
-                    <Check className="h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
-                  ) : (
-                    <Copy
-                      className="h-4 w-4 shrink-0 text-slate-400 transition group-hover:text-brand-600"
-                      aria-hidden="true"
-                    />
-                  )}
-                </span>
-                <span className="mt-1 block text-xs text-slate-500">
-                  {frame?.labelByLocale[locale]} · {countNicknameCharacters(variant.value)}{' '}
-                  {ui.characters}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        <p className="flex items-start gap-2 rounded-xl bg-sky-50 px-4 py-3 text-sm leading-6 text-sky-900">
-          <Sparkles className="mt-1 h-4 w-4 shrink-0" aria-hidden="true" />
-          <span>{ui.localNotice}</span>
-        </p>
-      </section>
+      <p className="border-t border-slate-200 px-4 py-3 text-xs leading-5 text-slate-600 md:px-5">{ui.localNotice}</p>
     </div>
   );
-
 }

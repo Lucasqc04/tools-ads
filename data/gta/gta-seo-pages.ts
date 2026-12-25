@@ -1,4 +1,4 @@
-import { localizePath, locales, type AppLocale } from '@/lib/i18n/config';
+import { localizePath, locales, type AppLocale, type Localized, pickLocale, fallsBackToEnglish } from '@/lib/i18n/config';
 import { gtaCheats, gtaGameNames, type GtaCheatCategory, type GtaGameId } from '@/data/gta/gta-cheats';
 import { filterGtaCheats, getCheatPrimaryCode } from '@/lib/gta/cheats';
 import type { ContentBlock, FaqItem } from '@/types/content';
@@ -8,12 +8,12 @@ export type GtaToolPageType = 'game' | 'intent';
 export type GtaSeoPage = {
   id: string;
   type: GtaToolPageType;
-  slugs: Record<AppLocale, string>;
+  slugs: Localized< string>;
   game?: GtaGameId;
   category?: GtaCheatCategory;
 };
 
-export const gtaToolSlugByLocale: Record<AppLocale, string> = {
+export const gtaToolSlugByLocale: Localized< string> = {
   'pt-br': 'codigos-gta',
   en: 'gta-cheat-codes',
   es: 'codigos-gta',
@@ -177,7 +177,7 @@ const bySlug = new Map<string, GtaSeoPage>(
   gtaSeoPages.flatMap((item) => Object.values(item.slugs).map((slug) => [slug, item] as const)),
 );
 
-export const getGtaToolSlugForLocale = (locale: AppLocale): string => gtaToolSlugByLocale[locale];
+export const getGtaToolSlugForLocale = (locale: AppLocale): string => pickLocale(gtaToolSlugByLocale, locale);
 
 export const getGtaToolBasePathForLocale = (locale: AppLocale): string =>
   `/tools/${getGtaToolSlugForLocale(locale)}`;
@@ -185,7 +185,7 @@ export const getGtaToolBasePathForLocale = (locale: AppLocale): string =>
 export const getGtaToolPathForLocale = (locale: AppLocale): string =>
   localizePath(locale, getGtaToolBasePathForLocale(locale));
 
-export const getGtaToolLocalePathMap = (): Record<AppLocale, string> => ({
+export const getGtaToolLocalePathMap = (): Localized< string> => ({
   'pt-br': getGtaToolPathForLocale('pt-br'),
   en: getGtaToolPathForLocale('en'),
   es: getGtaToolPathForLocale('es'),
@@ -195,9 +195,9 @@ export const getGtaToolLocalePathMap = (): Record<AppLocale, string> => ({
 export const getGtaSeoPageBySlug = (slug: string): GtaSeoPage | undefined => bySlug.get(slug);
 
 export const getGtaSeoPathByLocale = (page: GtaSeoPage, locale: AppLocale): string =>
-  localizePath(locale, `/${page.slugs[locale]}`);
+  localizePath(locale, `/${pickLocale(page.slugs, locale)}`);
 
-export const getGtaSeoLocalePathMap = (page: GtaSeoPage): Record<AppLocale, string> => ({
+export const getGtaSeoLocalePathMap = (page: GtaSeoPage): Localized< string> => ({
   'pt-br': getGtaSeoPathByLocale(page, 'pt-br'),
   en: getGtaSeoPathByLocale(page, 'en'),
   es: getGtaSeoPathByLocale(page, 'es'),
@@ -208,11 +208,11 @@ export const getGtaSeoStaticParamsByLocale = (
   locale: AppLocale,
 ): Array<{ platformPageSlug: string }> => {
   return gtaSeoPages.map((page) => ({
-    platformPageSlug: page.slugs[locale],
+    platformPageSlug: pickLocale(page.slugs, locale),
   }));
 };
 
-const categoryLabelByLocale: Record<AppLocale, Record<GtaCheatCategory, string>> = {
+const categoryLabelByLocale: Localized< Record<GtaCheatCategory, string>> = {
   'pt-br': {
     armas: 'armas',
     'vida-armadura': 'vida e armadura',
@@ -256,9 +256,9 @@ const categoryLabelByLocale: Record<AppLocale, Record<GtaCheatCategory, string>>
   es: {
     armas: 'armas',
     'vida-armadura': 'vida y armadura',
-    policia: 'policia y busqueda',
-    veiculos: 'vehiculos',
-    'spawn-veiculos': 'generacion de vehiculos',
+    policia: 'policía y búsqueda',
+    veiculos: 'vehículos',
+    'spawn-veiculos': 'generación de vehículos',
     clima: 'clima',
     mundo: 'efectos del mundo',
     npc: 'NPC y peatones',
@@ -270,8 +270,8 @@ const categoryLabelByLocale: Record<AppLocale, Record<GtaCheatCategory, string>>
     habilidade: 'habilidad',
     equipamento: 'equipo',
     player: 'jugador',
-    musica: 'musica',
-    episodes: 'episodes',
+    musica: 'música',
+    episodes: 'episodios',
   },
   zh: {
     armas: 'weapons',
@@ -309,15 +309,15 @@ export type GtaSeoLocalizedContent = {
 const getIntentKeyword = (locale: AppLocale, page: GtaSeoPage): string => {
   if (page.type === 'game' && page.game) {
     if (locale === 'pt-br') return `códigos ${gtaGameNames[page.game]['pt-br']}`;
-    if (locale === 'en') return `${gtaGameNames[page.game].en} cheat codes`;
-    return `codigos ${gtaGameNames[page.game].es}`;
+    if (fallsBackToEnglish(locale)) return `${gtaGameNames[page.game].en} cheat codes`;
+    return `códigos ${gtaGameNames[page.game].es}`;
   }
 
-  const category = page.category ? categoryLabelByLocale[locale][page.category] : 'cheats';
+  const category = page.category ? pickLocale(categoryLabelByLocale, locale)[page.category] : 'cheats';
 
   if (locale === 'pt-br') return `códigos GTA de ${category}`;
-  if (locale === 'en') return `GTA ${category} cheats`;
-  return `codigos GTA de ${category}`;
+  if (fallsBackToEnglish(locale)) return `GTA ${category} cheats`;
+  return `códigos GTA de ${category}`;
 };
 
 const ptIntentLabelById: Record<string, string> = {
@@ -325,6 +325,10 @@ const ptIntentLabelById: Record<string, string> = {
   tank: 'tanque',
   helicopter: 'helicóptero',
 };
+
+// Three pages share the vehicle category; each needs its own title.
+const enIntentLabelById: Record<string, string> = { cars: 'cars', tank: 'tank', helicopter: 'helicopter' };
+const esIntentLabelById: Record<string, string> = { cars: 'coches', tank: 'tanque', helicopter: 'helicóptero' };
 
 const plural = (total: number, singular: string, pluralForm: string): string =>
   `${total} ${total === 1 ? singular : pluralForm}`;
@@ -417,8 +421,8 @@ export const getLocalizedGtaSeoContent = (
   locale: AppLocale,
 ): GtaSeoLocalizedContent => {
   const keyword = getIntentKeyword(locale, page);
-  const gameLabel = page.game ? gtaGameNames[page.game][locale] : null;
-  const categoryLabel = page.category ? categoryLabelByLocale[locale][page.category] : null;
+  const gameLabel = page.game ? pickLocale(gtaGameNames[page.game], locale) : null;
+  const categoryLabel = page.category ? pickLocale(categoryLabelByLocale, locale)[page.category] : null;
 
   if (locale === 'pt-br') {
     const coverage = describeGtaCoveragePtBr(page, gameLabel, categoryLabel);
@@ -455,7 +459,7 @@ export const getLocalizedGtaSeoContent = (
           paragraphs: coverage.paragraphs,
         },
         {
-          title: 'Como usar os códigos GTA com segurança',
+          title: 'Cómo usar os códigos GTA com segurança',
           paragraphs: [
             'Esta página organiza cheats para GTA San Andreas, GTA V, GTA IV, GTA III e GTA Vice City com foco em uso rápido no modo história. Cada item mostra o código, a plataforma e, quando existe, uma observação de versão.',
             'Use os filtros para reduzir erros: escolha jogo, categoria e plataforma antes de copiar. No GTA V, quando houver número de telefone, você pode discar pelo celular do jogo em vez de digitar o código de PC.',
@@ -491,21 +495,21 @@ export const getLocalizedGtaSeoContent = (
           answer: coverage.faqAnswer,
         },
         {
-          question: 'Esses códigos funcionam no GTA Online?',
+          question: '¿Esses códigos funcionam no GTA Online?',
           answer: 'Não. Eles são voltados para single-player/story mode e não devem ser usados no GTA Online.',
         },
         {
-          question: 'Cheats podem desativar conquistas?',
+          question: '¿Cheats podem desativar conquistas?',
           answer:
             'Sim, em muitos casos os cheats desativam achievements/troféus para a sessão atual. Salve manualmente antes de testar.',
         },
         {
-          question: 'Posso buscar por termos como tanque e helicóptero?',
+          question: '¿Posso buscar por termos como tanque e helicóptero?',
           answer:
             'Sim. A busca entende sinônimos e localiza cheats por jogo, categoria e plataforma.',
         },
         {
-          question: 'Quais plataformas estão cobertas?',
+          question: '¿Quais plataformas estão cobertas?',
           answer:
             'A lista tem códigos de PC e números de telefone. Combinações de botões para PlayStation, Xbox e Switch ainda não foram cadastradas, então esses filtros não retornam resultados.',
         },
@@ -513,19 +517,19 @@ export const getLocalizedGtaSeoContent = (
     };
   }
 
-  if (locale === 'en') {
+  if (fallsBackToEnglish(locale)) {
     const title = gameLabel
       ? `${gameLabel} cheat codes`
-      : `GTA cheats: ${categoryLabel ?? 'filtered intent'}`;
+      : `GTA cheats: ${enIntentLabelById[page.id] ?? categoryLabel ?? 'full list'}`;
 
     return {
       title,
       intro: gameLabel
-        ? `Copy ${gameLabel} cheats with PC-first coverage and phone numbers when available. Filter by category and search terms like tank, helicopter, police, health, and weapons.`
-        : `Find GTA cheats in the ${categoryLabel} category. Filter by game and platform to copy the right story-mode code faster.`,
+        ? `Copy ${gameLabel} cheats for PC, with phone numbers when the game has them. Filter by category or search for tank, helicopter, police, health, or weapons.`
+        : `Find GTA cheats for ${enIntentLabelById[page.id] ?? categoryLabel}. Filter by game and platform to copy the right story-mode code.`,
       seoTitle: `${title} | PC and Phone Codes`,
       seoDescription:
-        'Structured GTA cheat code list for story mode/single-player with smart search, game/platform filters, and compatibility warnings.',
+        `${title}: codes for story mode, with search, filters by game and platform, and one-tap copy. Not for GTA Online.`,
       primaryKeyword: keyword,
       secondaryKeywords: [
         'gta pc cheats',
@@ -563,40 +567,40 @@ export const getLocalizedGtaSeoContent = (
       ],
       faq: [
         {
-          question: 'Do these cheats work in GTA Online?',
+          question: '¿Do these cheats work in GTA Online?',
           answer: 'No. They are designed for single-player/story mode and should not be used in GTA Online.',
         },
         {
-          question: 'Can cheats disable achievements?',
+          question: '¿Can cheats disable achievements?',
           answer:
             'Yes, often for the current session. Keep a manual save before activating cheats if you are progressing campaign content.',
         },
         {
-          question: 'Can I search with terms like tank or helicopter?',
+          question: '¿Can I search with terms like tank or helicopter?',
           answer:
             'Yes. The search supports common terms and multilingual synonyms, then filters by game and platform.',
         },
         {
-          question: 'Which platforms are included?',
+          question: '¿Which platforms are included?',
           answer:
-            'The seed prioritizes PC text codes and phone numbers where available. Extra console button combos can be added in the same data model.',
+            'The list has PC codes and phone numbers. Button combos for PlayStation, Xbox, and Switch are not available yet, so those filters return no results.',
         },
       ],
     };
   }
 
   const title = gameLabel
-    ? `Codigos de ${gameLabel}`
-    : `Codigos GTA: ${categoryLabel ?? 'busqueda especifica'}`;
+    ? `Códigos de ${gameLabel}`
+    : `Códigos GTA: ${esIntentLabelById[page.id] ?? categoryLabel ?? 'lista completa'}`;
 
   return {
     title,
     intro: gameLabel
-      ? `Copia codigos de ${gameLabel} con enfoque en PC y numeros de telefono cuando existan. Filtra por categoria y busca terminos como tanque, helicoptero, policia, vida y armas.`
-      : `Encuentra codigos GTA de la categoria ${categoryLabel}. Usa filtros por juego y plataforma para copiar mas rapido el cheat correcto en modo historia.`,
-    seoTitle: `${title} | Codigos PC y telefono`,
+      ? `Copia códigos de ${gameLabel} con enfoque en PC y números de teléfono cuando existan. Filtra por categoría y busca términos como tanque, helicóptero, policía, vida y armas.`
+      : `Encuentra códigos GTA de ${esIntentLabelById[page.id] ?? categoryLabel}. Usa filtros por juego y plataforma para copiar más rápido el cheat correcto en modo historia.`,
+    seoTitle: `${title} | PC y teléfono`,
     seoDescription:
-      'Listado estructurado de codigos GTA para modo historia/single-player con busqueda inteligente, filtros por juego/plataforma y avisos de compatibilidad.',
+      `${title}: códigos para el modo historia con búsqueda, filtros por juego y plataforma, y copia con un toque. No sirven en GTA Online.`,
     primaryKeyword: keyword,
     secondaryKeywords: [
       'codigos gta pc',
@@ -606,51 +610,51 @@ export const getLocalizedGtaSeoContent = (
     ],
     contentBlocks: [
       {
-        title: 'Como usar codigos GTA con menos errores',
+        title: 'Cómo usar códigos GTA con menos errores',
         paragraphs: [
-          'La pagina agrupa cheats de GTA San Andreas, GTA V, GTA IV, GTA III y GTA Vice City con formato claro por plataforma y categoria.',
-          'Primero filtra por juego/categoria/plataforma y despues usa la busqueda por intencion para evitar mezclar codigos similares entre titulos distintos.',
+          'La página agrupa cheats de GTA San Andreas, GTA V, GTA IV, GTA III y GTA Vice City con formato claro por plataforma y categoría.',
+          'Primero filtra por juego, categoría y plataforma y después usa la búsqueda por intención para evitar mezclar códigos similares entre títulos distintos.',
         ],
       },
       {
         title: 'Solo modo historia y advertencia de logros',
         paragraphs: [
-          'Estos codigos son para single-player/story mode. En muchos casos, activar cheats deshabilita logros/trofeos durante la sesion actual.',
+          'Estos códigos son para single-player/story mode. En muchos casos, activar cheats deshabilita logros o trofeos durante la sesión actual.',
           'Guarda partida manual antes de probar combinaciones de caos, spawns o cambios de mundo para evitar perder progreso deseado.',
         ],
         list: [
           'No funciona en GTA Online.',
-          'Puede desactivar logros/trofeos en la sesion.',
-          'Algunos codigos dependen de desbloqueos previos.',
+          'Puede desactivar logros o trofeos en la sesión.',
+          'Algunos códigos dependen de desbloqueos previos.',
         ],
       },
       {
-        title: 'Busqueda inteligente con sinonimos',
+        title: 'Búsqueda inteligente con sinónimos',
         paragraphs: [
-          'El indice acepta consultas en portugues, ingles y espanol con normalizacion y sinonimos como coche/car/carro, police/policia, tank/rhino y health/vida.',
-          'Asi puedes encontrar codigos aunque tu termino no coincida exactamente con el nombre visible del cheat.',
+          'El índice acepta consultas en portugués, inglés y español con normalización y sinónimos como coche/car/carro, police/policia, tank/rhino y health/vida.',
+          'Así puedes encontrar códigos aunque tu término no coincida exactamente con el nombre visible del cheat.',
         ],
       },
     ],
     faq: [
       {
-        question: 'Estos codigos funcionan en GTA Online?',
-        answer: 'No. Estan pensados para single-player/story mode y no deben usarse en GTA Online.',
+        question: '¿Estos códigos funcionan en GTA Online?',
+        answer: 'No. Están pensados para single-player/story mode y no deben usarse en GTA Online.',
       },
       {
-        question: 'Los cheats pueden desactivar logros?',
+        question: '¿Los cheats pueden desactivar logros?',
         answer:
-          'Si, en muchos casos para la sesion actual. Haz guardado manual antes de activar codigos.',
+          'Sí, en muchos casos para la sesión actual. Haz guardado manual antes de activar códigos.',
       },
       {
-        question: 'Puedo buscar por tanque, helicoptero o armas?',
+        question: '¿Puedo buscar por tanque, helicóptero o armas?',
         answer:
-          'Si. La busqueda acepta sinonimos y se combina con filtros de juego, categoria y plataforma.',
+          'Sí. La búsqueda acepta sinónimos y se combina con filtros de juego, categoría y plataforma.',
       },
       {
-        question: 'Que plataformas estan cubiertas?',
+        question: '¿Qué plataformas están cubiertas?',
         answer:
-          'La base prioriza codigos de PC y telefono cuando existen. Tambien hay campos preparados para PlayStation, Xbox y Switch.',
+          'La lista tiene códigos de PC y números de teléfono. Las combinaciones de botones para PlayStation, Xbox y Switch aún no están disponibles, así que esos filtros no muestran resultados.',
       },
     ],
   };
@@ -661,7 +665,7 @@ export const getAllGtaSeoSlugs = (): string[] => {
 
   gtaSeoPages.forEach((page) => {
     locales.forEach((locale) => {
-      slugs.add(page.slugs[locale]);
+      slugs.add(pickLocale(page.slugs, locale));
     });
   });
 
@@ -669,8 +673,8 @@ export const getAllGtaSeoSlugs = (): string[] => {
 };
 
 export const getLocalizedGtaSeoLabel = (page: GtaSeoPage, locale: AppLocale): string => {
-  const gameLabel = page.game ? gtaGameNames[page.game][locale] : undefined;
-  const categoryLabel = page.category ? categoryLabelByLocale[locale][page.category] : undefined;
+  const gameLabel = page.game ? pickLocale(gtaGameNames[page.game], locale) : undefined;
+  const categoryLabel = page.category ? pickLocale(categoryLabelByLocale, locale)[page.category] : undefined;
 
   if (locale === 'pt-br') {
     const intentLabel = ptIntentLabelById[page.id] ?? categoryLabel;
@@ -679,7 +683,7 @@ export const getLocalizedGtaSeoLabel = (page: GtaSeoPage, locale: AppLocale): st
       : `Códigos GTA ${intentLabel ? `de ${intentLabel}` : 'por intenção'}`;
   }
 
-  if (locale === 'en') {
+  if (fallsBackToEnglish(locale)) {
     return gameLabel
       ? `${gameLabel} cheat codes`
       : `GTA ${categoryLabel ?? 'intent'} cheats`;
@@ -687,7 +691,7 @@ export const getLocalizedGtaSeoLabel = (page: GtaSeoPage, locale: AppLocale): st
 
   return gameLabel
     ? `Codigos de ${gameLabel}`
-    : `Codigos GTA ${categoryLabel ? `de ${categoryLabel}` : 'por intencion'}`;
+    : `Códigos GTA ${categoryLabel ? `de ${categoryLabel}` : 'por intencion'}`;
 };
 
 export const getRelatedGtaSeoPages = (

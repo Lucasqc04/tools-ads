@@ -3,7 +3,7 @@ import {
   symbolCategories,
   type SymbolCategory,
 } from '@/lib/symbols-to-copy';
-import { localizePath, type AppLocale } from '@/lib/i18n/config';
+import { localizePath, type AppLocale, type Localized, pickLocale, usesEnglishCopy } from '@/lib/i18n/config';
 import type { ContentBlock, FaqItem } from '@/types/content';
 
 export type SymbolCategoryPage = {
@@ -64,7 +64,7 @@ const buildPage = (category: SymbolCategory): SymbolCategoryPage => ({
 
 export const symbolCategoryPages: SymbolCategoryPage[] = symbolCategories.map(buildPage);
 
-const pageMaps: Record<AppLocale, Map<string, SymbolCategoryPage>> = {
+const pageMaps: Localized< Map<string, SymbolCategoryPage>> = {
   'pt-br': new Map(symbolCategoryPages.map((page) => [page.slugPtBr, page])),
   en: new Map(symbolCategoryPages.map((page) => [page.slugEn, page])),
   es: new Map(symbolCategoryPages.map((page) => [page.slugEs, page])),
@@ -88,7 +88,7 @@ export const getSymbolCategorySlugByLocale = (
   page: SymbolCategoryPage,
   locale: AppLocale,
 ): string => {
-  if (locale === 'en') {
+  if (usesEnglishCopy(locale)) {
     return page.slugEn;
   }
 
@@ -110,11 +110,12 @@ export const getSymbolCategoryPathByLocale = (
 
 export const getSymbolCategoryLocalePathMap = (
   page: SymbolCategoryPage,
-): Record<AppLocale, string> => ({
+): Localized< string> => ({
   'pt-br': getSymbolCategoryPathByLocale(page, 'pt-br'),
   en: getSymbolCategoryPathByLocale(page, 'en'),
   es: getSymbolCategoryPathByLocale(page, 'es'),
   zh: getSymbolCategoryPathByLocale(page, 'zh'),
+  fr: getSymbolCategoryPathByLocale(page, 'fr'),
 });
 
 const ptCategoryNotes: Record<string, string> = {
@@ -154,9 +155,9 @@ const toEnglishPhrase = (word: string): string =>
     .join(' ');
 
 const buildKeywords = (locale: AppLocale, category: SymbolCategory): string[] => {
-  const word = category.slugWordByLocale[locale];
+  const word = pickLocale(category.slugWordByLocale, locale);
 
-  if (locale === 'en') {
+  if (usesEnglishCopy(locale)) {
     return [
       `${word} symbols`,
       `${word} symbols copy and paste`,
@@ -168,11 +169,11 @@ const buildKeywords = (locale: AppLocale, category: SymbolCategory): string[] =>
 
   if (locale === 'es') {
     return [
-      `simbolos de ${word}`,
-      `simbolos ${word} copiar y pegar`,
-      `simbolo de ${word} para copiar`,
-      `copiar y pegar simbolos de ${word}`,
-      'simbolos para copiar y pegar',
+      `símbolos de ${word}`,
+      `símbolos ${word} copiar y pegar`,
+      `símbolo de ${word} para copiar`,
+      `copiar y pegar símbolos de ${word}`,
+      'símbolos para copiar y pegar',
     ];
   }
 
@@ -188,18 +189,18 @@ const buildKeywords = (locale: AppLocale, category: SymbolCategory): string[] =>
 
   return [
     `simbolos de ${word}`,
-    `simbolos ${word} copiar e colar`,
+    `símbolos ${word} copiar e colar`,
     `simbolo de ${word} para copiar`,
-    `copiar e colar simbolos de ${word}`,
-    'simbolos para copiar e colar',
+    `copiar e colar símbolos de ${word}`,
+    'símbolos para copiar e colar',
   ];
 };
 
 const buildContentBlocks = (locale: AppLocale, category: SymbolCategory): ContentBlock[] => {
-  const label = locale === 'pt-br' ? getPtLabel(category) : category.labelByLocale[locale];
+  const label = locale === 'pt-br' ? getPtLabel(category) : pickLocale(category.labelByLocale, locale);
   const sampleSymbols = category.symbols.slice(0, 8).join(' ');
 
-  if (locale === 'en') {
+  if (usesEnglishCopy(locale)) {
     const enPhrase = toEnglishPhrase(category.slugWordByLocale.en);
 
     return [
@@ -346,9 +347,9 @@ const buildContentBlocks = (locale: AppLocale, category: SymbolCategory): Conten
 };
 
 const buildFaq = (locale: AppLocale, category: SymbolCategory): FaqItem[] => {
-  const label = locale === 'pt-br' ? getPtLabel(category) : category.labelByLocale[locale];
+  const label = locale === 'pt-br' ? getPtLabel(category) : pickLocale(category.labelByLocale, locale);
 
-  if (locale === 'en') {
+  if (usesEnglishCopy(locale)) {
     const enPhrase = toEnglishPhrase(category.slugWordByLocale.en);
 
     return [
@@ -438,7 +439,7 @@ const buildFaq = (locale: AppLocale, category: SymbolCategory): FaqItem[] => {
 };
 
 const buildFallbackContent = (locale: AppLocale): LocalizedSymbolCategoryContent => {
-  const fallback = {
+  const fallback = pickLocale({
     'pt-br': {
       title: 'Símbolos para Copiar e Colar',
       intro: 'Copie símbolos Unicode organizados por categoria.',
@@ -463,7 +464,7 @@ const buildFallbackContent = (locale: AppLocale): LocalizedSymbolCategoryContent
       seoTitle: '可复制符号大全',
       seoDescription: '复制现成的 Unicode 符号,随时粘贴到任何地方。',
     },
-  }[locale];
+  }, locale);
 
   return { ...fallback, keywords: [], contentBlocks: [], faq: [] };
 };
@@ -477,10 +478,10 @@ export const getLocalizedSymbolCategoryContent = (
     return buildFallbackContent(locale);
   }
 
-  const label = locale === 'pt-br' ? getPtLabel(category) : category.labelByLocale[locale];
+  const label = locale === 'pt-br' ? getPtLabel(category) : pickLocale(category.labelByLocale, locale);
   const keywords = buildKeywords(locale, category);
 
-  if (locale === 'en') {
+  if (usesEnglishCopy(locale)) {
     const enPhrase = toEnglishPhrase(category.slugWordByLocale.en);
 
     return {
@@ -537,14 +538,14 @@ export const toLocalizedSymbolCategoryLink = (
   const label =
     locale === 'pt-br' && category
       ? getPtLabel(category)
-      : (category?.labelByLocale[locale] ?? page.categoryLabel);
+      : (pickLocale(category?.labelByLocale, locale) ?? page.categoryLabel);
 
   return {
     slug: getSymbolCategorySlugByLocale(page, locale),
     path: getSymbolCategoryPathByLocale(page, locale),
     name: label,
     description:
-      locale === 'en'
+      usesEnglishCopy(locale)
         ? `Browse and copy ${label.toLowerCase()} symbols.`
         : locale === 'es'
           ? `Explora y copia símbolos de ${label.toLowerCase()}.`

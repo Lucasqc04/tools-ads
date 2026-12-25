@@ -140,7 +140,7 @@ export const tempEmailStore = {
       const value = await redis.get<T>(key);
       return value ?? null;
     } catch (error: unknown) {
-      throw new TempEmailStoreUnavailableError('Redis/KV indisponivel no momento.', error);
+      throw new TempEmailStoreUnavailableError('Redis/KV indisponível no momento.', error);
     }
   },
 
@@ -156,7 +156,7 @@ export const tempEmailStore = {
     try {
       await redis.set(key, value, { ex: safeTtl });
     } catch (error: unknown) {
-      throw new TempEmailStoreUnavailableError('Redis/KV indisponivel no momento.', error);
+      throw new TempEmailStoreUnavailableError('Redis/KV indisponível no momento.', error);
     }
   },
 
@@ -172,7 +172,7 @@ export const tempEmailStore = {
       const result = await redis.set(key, value, { ex: safeTtl, nx: true });
       return result === 'OK';
     } catch (error: unknown) {
-      throw new TempEmailStoreUnavailableError('Redis/KV indisponivel no momento.', error);
+      throw new TempEmailStoreUnavailableError('Redis/KV indisponível no momento.', error);
     }
   },
 
@@ -187,7 +187,7 @@ export const tempEmailStore = {
     try {
       await redis.del(key);
     } catch (error: unknown) {
-      throw new TempEmailStoreUnavailableError('Redis/KV indisponivel no momento.', error);
+      throw new TempEmailStoreUnavailableError('Redis/KV indisponível no momento.', error);
     }
   },
 
@@ -201,7 +201,7 @@ export const tempEmailStore = {
     try {
       return await redis.ttl(key);
     } catch (error: unknown) {
-      throw new TempEmailStoreUnavailableError('Redis/KV indisponivel no momento.', error);
+      throw new TempEmailStoreUnavailableError('Redis/KV indisponível no momento.', error);
     }
   },
 };

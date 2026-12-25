@@ -1,4 +1,4 @@
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import type { ContentBlock, FaqItem } from '@/types/content';
 
 export type UrlEncoderDecoderLocaleContent = {
@@ -15,7 +15,7 @@ export type UrlEncoderDecoderLocaleContent = {
   faq: FaqItem[];
 };
 
-const contentByLocale: Record<AppLocale, UrlEncoderDecoderLocaleContent> = {
+const contentByLocale: Localized< UrlEncoderDecoderLocaleContent> = {
   'pt-br': {
     name: 'URL Encoder e Decoder',
     shortDescription: 'Codifique e decodifique uma URL inteira ou só o valor de um parâmetro, veja os query params em tabela e reconstrua o link.',
@@ -98,42 +98,42 @@ const contentByLocale: Record<AppLocale, UrlEncoderDecoderLocaleContent> = {
   },
   es: {
     name: 'URL Encoder y Decoder',
-    shortDescription: 'Codifica y decodifica URLs y parametros con soporte para caracteres especiales y query string.',
+    shortDescription: 'Codifica y decodifica URLs y parámetros con soporte para caracteres especiales y query string.',
     primaryKeyword: 'url encoder decoder online',
     secondaryKeywords: ['encode url', 'decode url', 'parametro url encode', 'query string decode', 'utm encoder'],
-    searchIntent: 'Usuarios tecnicos y marketing que necesitan manipular URLs y parametros de forma segura.',
+    searchIntent: 'Usuarios técnicos y marketing que necesitan manipular URLs y parámetros de forma segura.',
     seoTitle: 'URL Encoder y Decoder Online | Codificar y Decodificar URL',
-    seoDescription: 'Codifica y decodifica URL completa o parametros. Incluye parser de query params y reconstruccion de enlace.',
+    seoDescription: 'Codifica y decodifica URL completa o parámetros. Incluye parser de query params y reconstrucción de enlace.',
     h1: 'URL Encoder y Decoder Online',
     intro: 'Convierte texto y enlaces para uso seguro en APIs, redirects, query params y campanas.',
     contentBlocks: [
       {
         title: 'Para que sirve encode/decode',
         paragraphs: [
-          'URL encode protege espacios, acentos y simbolos en enlaces y parametros.',
+          'URL encode protege espacios, acentos y símbolos en enlaces y parámetros.',
           'URL decode facilita lectura de links codificados durante pruebas y debugging.',
         ],
       },
       {
-        title: 'Edicion de query params',
+        title: 'Edición de query params',
         paragraphs: [
-          'Puedes separar parametros en tabla, editar nombre/valor y reconstruir URL final.',
-          'Es util para UTM, links de redireccion y validacion de integraciones.',
+          'Puedes separar parámetros en tabla, editar nombre/valor y reconstruir URL final.',
+          'Es útil para UTM, links de redirección y validación de integraciones.',
         ],
       },
       {
         title: 'Cuidados importantes',
         paragraphs: [
-          'No siempre debes usar la misma funcion para URL completa y valor individual de parametro.',
-          'Valida el resultado final para evitar enlaces invalidos.',
+          'No siempre debes usar la misma función para URL completa y valor individual de parámetro.',
+          'Valida el resultado final para evitar enlaces inválidos.',
         ],
       },
     ],
     faq: [
-      { question: 'Diferencia entre encodeURI y encodeURIComponent?', answer: 'encodeURI para URL completa; encodeURIComponent para valor de parametro.' },
-      { question: 'Puedo parsear query string?', answer: 'Si. Puedes extraer y editar parametros.' },
-      { question: 'Detecta texto ya codificado?', answer: 'Si. Muestra alerta cuando parece codificado.' },
-      { question: 'Se procesa localmente?', answer: 'Si. Todo corre en el navegador.' },
+      { question: '¿Diferencia entre encodeURI y encodeURIComponent?', answer: 'encodeURI para URL completa; encodeURIComponent para valor de parámetro.' },
+      { question: '¿Puedo parsear query string?', answer: 'Sí. Puedes extraer y editar parámetros.' },
+      { question: '¿Detecta texto ya codificado?', answer: 'Sí. Muestra alerta cuando parece codificado.' },
+      { question: '¿Se procesa localmente?', answer: 'Sí. Todo corre en el navegador.' },
     ],
   },
   zh: {
@@ -179,7 +179,7 @@ const contentByLocale: Record<AppLocale, UrlEncoderDecoderLocaleContent> = {
 };
 
 export const getUrlEncoderDecoderContent = (locale: AppLocale): UrlEncoderDecoderLocaleContent =>
-  contentByLocale[locale] ?? contentByLocale['pt-br'];
+  pickLocale(contentByLocale, locale) ?? contentByLocale['pt-br'];
 
 export const urlEncoderDecoderIntro = contentByLocale['pt-br'].intro;
 export const urlEncoderDecoderContentBlocks = contentByLocale['pt-br'].contentBlocks;

@@ -18,7 +18,7 @@ import {
   type ProjectionRow,
   type RateFrequency,
 } from '@/lib/compound-interest';
-import { type AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import { trackEvent, TOOL_ID } from '@/lib/analytics';
 
 type CompoundInterestToolProps = Readonly<{
@@ -92,7 +92,7 @@ type Ui = {
   shareError: string;
 };
 
-const uiByLocale: Record<AppLocale, Ui> = {
+const uiByLocale: Localized< Ui> = {
   'pt-br': {
     title: 'Calculadora de Juros Compostos Online',
     intro:
@@ -227,9 +227,9 @@ const uiByLocale: Record<AppLocale, Ui> = {
     shareError: 'Could not generate shareable link on this device.',
   },
   es: {
-    title: 'Calculadora de Interes Compuesto Online',
+    title: 'Calculadora de Interés Compuesto Online',
     intro:
-      'Simula inversion con aporte mensual, calcula el aporte para una meta y encuentra la tasa necesaria para llegar a un valor final.',
+      'Simula inversión con aporte mensual, calcula el aporte para una meta y encuentra la tasa necesaria para llegar a un valor final.',
     tabs: {
       invest: 'Invertir',
       goal: 'Alcanzar meta',
@@ -238,7 +238,7 @@ const uiByLocale: Record<AppLocale, Ui> = {
     initialAmount: 'Valor inicial',
     monthlyContribution: 'Aporte mensual',
     targetAmount: 'Valor final objetivo',
-    rateLabel: 'Tasa de interes',
+    rateLabel: 'Tasa de interés',
     rateFrequency: 'Frecuencia de tasa',
     periodLabel: 'Plazo',
     periodFrequency: 'Frecuencia del plazo',
@@ -246,27 +246,27 @@ const uiByLocale: Record<AppLocale, Ui> = {
     timingEnd: 'Aporte al final del periodo',
     timingStart: 'Aporte al inicio del periodo',
     frequencyMonthly: 'Al mes',
-    frequencyYearly: 'Al ano',
+    frequencyYearly: 'Al año',
     periodMonths: 'Meses',
-    periodYears: 'Anos',
-    compareSimple: 'Comparar con interes simple',
-    inflationLabel: 'Inflacion anual (opcional)',
+    periodYears: 'Años',
+    compareSimple: 'Comparar con interés simple',
+    inflationLabel: 'Inflación anual (opcional)',
     calculate: 'Calcular',
     clear: 'Limpiar campos',
     example: 'Ejemplo rapido: $1,000 inicial + $300/mes por 5 anos al 1% mensual',
     conversionHint:
       'Si tasa y plazo usan unidades distintas, la herramienta convierte a tasa mensual equivalente.',
-    resultTitle: 'Resultado de la simulacion',
+    resultTitle: 'Resultado de la simulación',
     finalAmount: 'Valor final',
     totalInvested: 'Total invertido',
     totalInterest: 'Total en intereses',
     profitability: 'Rentabilidad',
-    realValue: 'Valor real (descontando inflacion)',
-    simpleComparisonTitle: 'Comparacion con interes simple',
+    realValue: 'Valor real (descontando inflación)',
+    simpleComparisonTitle: 'Comparación con interés simple',
     simpleFinalAmount: 'Valor final simple',
-    simpleInterest: 'Interes simple',
+    simpleInterest: 'Interés simple',
     simpleGap: 'Diferencia vs compuesto',
-    chartTitle: 'Evolucion del patrimonio',
+    chartTitle: 'Evolución del patrimonio',
     chartLegendInvested: 'Total aportado',
     chartLegendAccumulated: 'Patrimonio acumulado',
     tableTitle: 'Tabla detallada',
@@ -275,7 +275,7 @@ const uiByLocale: Record<AppLocale, Ui> = {
     tablePeriod: 'Periodo',
     tableOpening: 'Saldo inicial',
     tableContribution: 'Aporte',
-    tableInterest: 'Interes',
+    tableInterest: 'Interés',
     tableClosing: 'Saldo final',
     tableInvested: 'Total invertido',
     showAllRows: 'Mostrar todas las filas',
@@ -285,8 +285,8 @@ const uiByLocale: Record<AppLocale, Ui> = {
     downloadCsv: 'Descargar CSV',
     shareLink: 'Copiar enlace compartible',
     copied: 'Copiado',
-    localNote: 'Calculo local en navegador. No se envian datos al servidor por defecto.',
-    invalidInput: 'Completa valores validos para calcular.',
+    localNote: 'Cálculo local en navegador. No se envían datos al servidor por defecto.',
+    invalidInput: 'Completa valores válidos para calcular.',
     goalResult: 'Aporte mensual necesario para alcanzar la meta',
     rateResult: 'Tasa necesaria para alcanzar la meta',
     copyError: 'No fue posible copiar ahora. Intentalo de nuevo.',
@@ -366,14 +366,14 @@ const chartPadding = 32;
 const defaultRowLimit = 24;
 const storageKey = 'tool:compound-interest:v1';
 
-const localeToIntl: Record<AppLocale, string> = {
+const localeToIntl: Localized< string> = {
   'pt-br': 'pt-BR',
   en: 'en-US',
   es: 'es-ES',
   zh: 'en-US',
 };
 
-const localeToCurrency: Record<AppLocale, string> = {
+const localeToCurrency: Localized< string> = {
   'pt-br': 'BRL',
   en: 'USD',
   es: 'EUR',
@@ -434,19 +434,19 @@ const parsePositiveIntInput = (value: string): number | null => {
 };
 
 const formatCurrency = (value: number, locale: AppLocale): string =>
-  new Intl.NumberFormat(localeToIntl[locale], {
+  new Intl.NumberFormat(pickLocale(localeToIntl, locale), {
     style: 'currency',
-    currency: localeToCurrency[locale],
+    currency: pickLocale(localeToCurrency, locale),
     maximumFractionDigits: 2,
   }).format(value);
 
 const formatPercent = (value: number, locale: AppLocale, digits = 2): string =>
-  new Intl.NumberFormat(localeToIntl[locale], {
+  new Intl.NumberFormat(pickLocale(localeToIntl, locale), {
     minimumFractionDigits: digits,
     maximumFractionDigits: digits,
   }).format(value) + '%';
 
-const csvFileNameByLocale: Record<AppLocale, string> = {
+const csvFileNameByLocale: Localized< string> = {
   'pt-br': 'simulacao-juros-compostos.csv',
   en: 'compound-interest-simulation.csv',
   es: 'simulacion-interes-compuesto.csv',
@@ -558,7 +558,7 @@ const tabClassName = (active: boolean): string =>
   ].join(' ');
 
 export function CompoundInterestTool({ locale = 'pt-br' }: CompoundInterestToolProps) {
-  const ui = uiByLocale[locale];
+  const ui = pickLocale(uiByLocale, locale);
   const [activeTab, setActiveTab] = useState<TabId>('invest');
 
   const [initialAmountInput, setInitialAmountInput] = useState('1000');
@@ -1436,7 +1436,7 @@ export function CompoundInterestTool({ locale = 'pt-br' }: CompoundInterestToolP
                 variant="secondary"
                 onClick={() => {
                   downloadText(
-                    csvFileNameByLocale[locale],
+                    pickLocale(csvFileNameByLocale, locale),
                     buildProjectionCsv(projectionResult.rows, ui),
                     'text/csv;charset=utf-8;',
                   );

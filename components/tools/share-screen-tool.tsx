@@ -50,7 +50,7 @@ import { ChatContextMenu } from '@/components/tools/share-screen/chat-context-me
 import { Whiteboard, type BoardMessageHandlerRef } from '@/components/tools/share-screen/whiteboard';
 import { DevicePicker } from '@/components/tools/share-screen/device-picker';
 import { CelularComoWebcamTool } from '@/components/tools/celular-como-webcam-tool';
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 
 type Props = { locale?: AppLocale; initialRoomId?: string };
 type ApiError = Error & { code?: string };
@@ -173,7 +173,7 @@ function CallAudio({ stream, muted, volume = 1, playSignal = 0, sinkId = '', onB
   return <audio ref={ref} autoPlay playsInline className="hidden" />;
 }
 
-const extra: Record<AppLocale, ExtendedCopy> = {
+const extra: Localized< ExtendedCopy> = {
   'pt-br': {
     warningTitle: 'Sua transmissão pode consumir bastante internet',
     warningBody: 'A conexão P2P envia uma cópia do vídeo para cada espectador. Mais pessoas significam mais upload e mais dados móveis, se a rede usar uma franquia.',
@@ -200,27 +200,27 @@ const extra: Record<AppLocale, ExtendedCopy> = {
     economyViewer: 'Prefer data saver', autoViewer: 'Automatic quality', askEconomy: 'Request economy quality', viewerData: 'Data received this session', networkType: 'Network reported by browser', usageEstimate: 'Upload estimate', overhead: 'estimated overhead', profileEconomy: 'Economy · 480p / 30 FPS', profileBalanced: 'Balanced · 720p / 30 FPS', profileHigh: 'High quality · 1080p / 30 FPS', profileFluid: 'Fluid · 720p / 60 FPS', profileMaximum: 'Maximum · 1080p / 60 FPS', budgetShort: 'The budget is below the minimum per viewer.', supportedCodecs: 'Video codecs supported by this browser', effectiveTypeNote: 'effective type; does not confirm cellular', downlinkLabel: 'browser downlink estimate', networkRttLabel: 'browser RTT estimate', hotspotNotice: 'Wi-Fi can also be a metered mobile hotspot.',
   },
   es: {
-    warningTitle: 'La transmisión puede consumir muchos datos', warningBody: 'P2P envía una copia del vídeo a cada espectador. Más personas implican más subida y más datos móviles si la red tiene límite.',
+    warningTitle: 'La transmisión puede consumir muchos datos', warningBody: 'P2P envía una copia del video a cada espectador. Más personas implican más subida y más datos móviles si la red tiene límite.',
     dataUseNotice: 'Estimación de medios por hora según el perfil y el límite de espectadores. El overhead se muestra por separado; el bitrate real varía.', cellularRisk: 'El navegador informa una conexión celular. Comprueba tu franquicia antes de transmitir.', unknownRisk: 'El navegador no informa el tipo de red, así que no podemos confirmar si usa datos móviles.',
     startEconomy: 'Iniciar en modo ahorro', adjustSettings: 'Ajustar configuración', continueChosen: 'Continuar con esta calidad', rememberChoice: 'Recordar esta confirmación para esta configuración',
-    network: 'Tipo de conexión', wifi: 'Wi-Fi detectado', cellular: 'Red celular detectada', ethernet: 'Ethernet detectada', unknown: 'Tipo de conexión desconocido', browserNoNetworkInfo: 'El navegador no proporciona el tipo de red.', saveData: 'El navegador sugirió ahorrar datos.', limitedConnection: 'Estoy usando una conexión con límite de datos', dataSaver: 'Ahorrar datos automáticamente', contentType: 'Tipo de contenido', automatic: 'Automático', textWork: 'Texto y trabajo', videoGames: 'Vídeos y juegos',
+    network: 'Tipo de conexión', wifi: 'Wi-Fi detectado', cellular: 'Red celular detectada', ethernet: 'Ethernet detectada', unknown: 'Tipo de conexión desconocido', browserNoNetworkInfo: 'El navegador no proporciona el tipo de red.', saveData: 'El navegador sugirió ahorrar datos.', limitedConnection: 'Estoy usando una conexión con límite de datos', dataSaver: 'Ahorrar datos automáticamente', contentType: 'Tipo de contenido', automatic: 'Automático', textWork: 'Texto y trabajo', videoGames: 'Videos y juegos',
     uploadBudget: 'Presupuesto total de subida', budgetEconomy: 'Económico · 3 Mbps', budgetModerate: 'Moderado · 10 Mbps', budgetBalanced: 'Equilibrado · 20 Mbps', budgetHigh: 'Alto rendimiento · 50 Mbps', budgetCustom: 'Personalizado', viewerLimit: 'Límite de espectadores', maximumViewers: 'máx.', sessionDataLimit: 'Límite de datos de sesión', unlimited: 'Sin límite', custom: 'Personalizado', alertPolicy: 'Al alcanzar el límite', warnOnly: 'Solo avisar', reduceQuality: 'Reducir calidad automáticamente', stopAtLimit: 'Finalizar transmisión',
     currentRate: 'Subida actual', dataSent: 'Datos enviados en esta sesión', averageMinute: 'Promedio por minuto', projectedHour: 'Proyección por hora', budgetTarget: 'Objetivo de subida', estimated: 'estimado', measured: 'medido por WebRTC', mediaOnly: 'Cuenta solo los bytes multimedia observados por la aplicación, no el total del operador ni otras aplicaciones.', qualityMode: 'Modo de calidad', contentHintNote: 'La preferencia orienta el encoder; no detecta perfectamente el contenido de pantalla.', budgetWarning: 'El presupuesto no permite la calidad mínima para todos. Reduce el perfil o el límite de espectadores.', viewerJoined: 'Nuevo espectador conectado', qualityReduced: 'La calidad se redujo para respetar la protección de datos.', limitReached: 'Se alcanzó el límite de datos de sesión.', limitProgress: 'Límite usado', budgetExceeded: 'La calidad elegida supera el presupuesto de subida. El bitrate individual se redujo para ajustarse al objetivo.', limitedRisk: 'Has indicado que esta conexión puede tener límite de datos, incluso mediante un hotspot.',
-    economyViewer: 'Preferir ahorro de datos', autoViewer: 'Calidad automática', askEconomy: 'Solicitar calidad económica', viewerData: 'Datos recibidos en esta sesión', networkType: 'Red indicada por el navegador', usageEstimate: 'Estimación de subida', overhead: 'overhead estimado', profileEconomy: 'Económico · 480p / 30 FPS', profileBalanced: 'Equilibrado · 720p / 30 FPS', profileHigh: 'Alta calidad · 1080p / 30 FPS', profileFluid: 'Fluidez · 720p / 60 FPS', profileMaximum: 'Máxima calidad · 1080p / 60 FPS', budgetShort: 'El presupuesto está por debajo del mínimo por espectador.', supportedCodecs: 'Códecs de vídeo compatibles con el navegador', effectiveTypeNote: 'tipo efectivo; no confirma una red celular', downlinkLabel: 'descarga estimada por el navegador', networkRttLabel: 'RTT estimado por el navegador', hotspotNotice: 'La conexión Wi-Fi también puede ser un hotspot móvil con límite de datos.',
+    economyViewer: 'Preferir ahorro de datos', autoViewer: 'Calidad automática', askEconomy: 'Solicitar calidad económica', viewerData: 'Datos recibidos en esta sesión', networkType: 'Red indicada por el navegador', usageEstimate: 'Estimación de subida', overhead: 'overhead estimado', profileEconomy: 'Económico · 480p / 30 FPS', profileBalanced: 'Equilibrado · 720p / 30 FPS', profileHigh: 'Alta calidad · 1080p / 30 FPS', profileFluid: 'Fluidez · 720p / 60 FPS', profileMaximum: 'Máxima calidad · 1080p / 60 FPS', budgetShort: 'El presupuesto está por debajo del mínimo por espectador.', supportedCodecs: 'Códecs de video compatibles con el navegador', effectiveTypeNote: 'tipo efectivo; no confirma una red celular', downlinkLabel: 'descarga estimada por el navegador', networkRttLabel: 'RTT estimado por el navegador', hotspotNotice: 'La conexión Wi-Fi también puede ser un hotspot móvil con límite de datos.',
   },
   zh: {
     warningTitle: '直播可能消耗较多流量', warningBody: 'P2P 会为每位观众单独发送视频。观众越多，上传和移动数据消耗越大。', dataUseNotice: '根据所选画质和观众上限估算每小时媒体流量。网络开销单独显示，实际码率会变化。', cellularRisk: '浏览器报告当前为蜂窝网络，请先确认流量套餐。', unknownRisk: '浏览器未提供网络类型，无法确认是否正在使用移动数据。', startEconomy: '以省流模式开始', adjustSettings: '调整设置', continueChosen: '按当前画质继续', rememberChoice: '记住此设置下的确认', network: '连接类型', wifi: '检测到 Wi-Fi', cellular: '检测到蜂窝网络', ethernet: '检测到以太网', unknown: '未知连接类型', browserNoNetworkInfo: '浏览器未提供网络类型。', saveData: '浏览器建议节省流量。', limitedConnection: '我正在使用流量有限的连接', dataSaver: '自动节省流量', contentType: '内容类型', automatic: '自动', textWork: '文字与办公', videoGames: '视频与游戏', uploadBudget: '总上传预算', budgetEconomy: '省流 · 3 Mbps', budgetModerate: '适中 · 10 Mbps', budgetBalanced: '均衡 · 20 Mbps', budgetHigh: '高性能 · 50 Mbps', budgetCustom: '自定义', viewerLimit: '观众上限', maximumViewers: '最大', sessionDataLimit: '本次流量上限', unlimited: '不限', custom: '自定义', alertPolicy: '达到上限时', warnOnly: '仅提醒', reduceQuality: '自动降低画质', stopAtLimit: '结束直播', currentRate: '当前上传', dataSent: '本次已发送', averageMinute: '每分钟平均', projectedHour: '每小时预计', budgetTarget: '上传目标', estimated: '估算', measured: 'WebRTC 测量', mediaOnly: '只统计应用观察到的媒体字节，不包括运营商总流量或其他应用。', qualityMode: '画质模式', contentHintNote: '内容偏好会指导编码器，但无法准确识别所有屏幕内容。', budgetWarning: '预算不足以为所有观众维持最低画质，请降低画质或观众上限。', viewerJoined: '新观众已连接', qualityReduced: '已降低画质以遵循流量保护设置。', limitReached: '已达到本次流量上限。', limitProgress: '已使用上限', economyViewer: '优先节省流量', autoViewer: '自动画质', askEconomy: '请求省流画质', viewerData: '本次接收数据', networkType: '浏览器报告的网络', usageEstimate: '上传估算', overhead: '估算开销', profileEconomy: '省流 · 480p / 30 FPS', profileBalanced: '均衡 · 720p / 30 FPS', profileHigh: '高清 · 1080p / 30 FPS', profileFluid: '流畅 · 720p / 60 FPS', profileMaximum: '最高 · 1080p / 60 FPS', budgetShort: '预算低于每位观众的最低值。', supportedCodecs: '浏览器支持的视频编码', budgetExceeded: '所选画质超过上传预算，已降低每位观众的码率。', limitedRisk: '你已说明此连接可能使用有限流量，包括手机热点。', effectiveTypeNote: '有效类型；不能确认蜂窝网络', downlinkLabel: '浏览器估算下载速率', networkRttLabel: '浏览器估算 RTT', hotspotNotice: 'Wi-Fi 也可能是使用移动流量套餐的手机热点。',
   },
 };
 
-const budgetEstimateNotice: Record<AppLocale, string> = {
+const budgetEstimateNotice: Localized< string> = {
   'pt-br': 'A estimativa excede o orçamento escolhido. O controlador tentará reduzir os bitrates por espectador dentro das limitações do navegador.',
   en: 'The estimate exceeds the selected budget. The controller will try to lower per-viewer bitrates within browser limits.',
   es: 'La estimación supera el presupuesto elegido. El controlador intentará reducir los bitrates por espectador dentro de los límites del navegador.',
   zh: '估算值超过所选预算。控制器会在浏览器能力范围内尝试降低每位观众的码率。',
 };
 
-const audioEstimateNotice: Record<AppLocale, string> = {
+const audioEstimateNotice: Localized< string> = {
   'pt-br': 'A estimativa inicial não inclui áudio opcional. Se o navegador capturar áudio, ela passa a incluir até 128 kbps por espectador.',
   en: 'The initial estimate excludes optional audio. If the browser captures audio, it includes up to 128 kbps per viewer.',
   es: 'La estimación inicial no incluye audio opcional. Si el navegador captura audio, suma hasta 128 kbps por espectador.',
@@ -314,7 +314,7 @@ const parseChatMessage = (value: unknown): CallChatMessage | null => {
 export function ShareScreenTool({ locale = 'pt-br', initialRoomId }: Props) {
   const ui = getShareScreenUi(locale);
   const callCopy = getShareScreenCallCopy(locale);
-  const x = extra[locale];
+  const x = pickLocale(extra, locale);
   const hostVideoRef = useRef<HTMLVideoElement>(null);
   const pipVideoRef = useRef<HTMLVideoElement>(null);
   const pipRequestRef = useRef<Promise<boolean> | null>(null);
@@ -3460,7 +3460,7 @@ export function ShareScreenTool({ locale = 'pt-br', initialRoomId }: Props) {
           </Card>
           <Card><h3 className="flex items-center gap-2 font-bold text-slate-900"><UsersRound size={17} />{ui.viewers}</h3><div className="mt-3 space-y-2">{peers.length ? peers.map((peer, index) => <div key={peer.id} className="flex items-center justify-between gap-2 rounded-lg bg-slate-50 px-3 py-2 text-sm"><span className="text-slate-700">{ui.spectator} {index + 1}</span><span className="text-xs text-slate-600">{peer.state === 'connected' ? (peer.metrics ? classifyConnection(peer.metrics) : ui.waiting) : ui.connecting}</span></div>) : <p className="text-sm text-slate-600">{ui.waitingViewers}</p>}<p className="border-t border-slate-100 pt-2 text-xs text-slate-500">{negotiatingCount} {ui.negotiating}</p></div></Card>
         </div>
-        {budgetExceeded ? <div role="status" className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950"><AlertTriangle size={18} className="mt-0.5 shrink-0" />{budgetEstimateNotice[locale]}</div> : null}
+        {budgetExceeded ? <div role="status" className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950"><AlertTriangle size={18} className="mt-0.5 shrink-0" />{pickLocale(budgetEstimateNotice, locale)}</div> : null}
         {budgetShortfall ? <div role="alert" className="flex flex-wrap items-start gap-2 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950"><AlertTriangle size={18} className="mt-0.5 shrink-0" /><span className="min-w-0 flex-1">{x.budgetWarning}</span><Button variant="secondary" className="shrink-0" onClick={() => { setPreference('dataSaver', true); void changeQuality('economy'); }}>{ui.qualityEconomy}</Button><Button variant="ghost" className="shrink-0" onClick={() => void changeViewerLimit(Math.max(1, connectedCount))}>{x.viewerLimit}</Button></div> : null}
         {hostReconnectText ? <p role="status" className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">{hostReconnectText}</p> : null}
         {settingsOpen ? <Card><h3 className="mb-3 font-bold text-slate-900">{ui.settings}</h3>{renderPreferences(true)}</Card> : null}

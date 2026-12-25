@@ -9,7 +9,7 @@ import {
   hasAnyPasswordOptionSelected,
   type PasswordOptions,
 } from '@/lib/password-generator';
-import { type AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import { trackEvent, TOOL_ID } from '@/lib/analytics';
 
 type PasswordGeneratorToolProps = Readonly<{
@@ -39,7 +39,7 @@ type PasswordUi = {
   copyError: string;
 };
 
-const uiByLocale: Record<AppLocale, PasswordUi> = {
+const uiByLocale: Localized< PasswordUi> = {
   'pt-br': {
     title: 'Gerador de senha forte',
     intro:
@@ -57,7 +57,7 @@ const uiByLocale: Record<AppLocale, PasswordUi> = {
     symbols: 'Símbolos',
     generatedPasswordTitle: 'Senha gerada',
     emptyPassword: 'Selecione pelo menos um tipo de caractere para gerar a senha.',
-    noneOptionError: 'Marque ao menos uma opcao de caractere.',
+    noneOptionError: 'Marque ao menos uma opção de caractere.',
     copy: 'Copiar',
     copied: 'Copiado',
     regenerate: 'Regenerar',
@@ -92,29 +92,29 @@ const uiByLocale: Record<AppLocale, PasswordUi> = {
     copyError: 'Could not copy right now. Please try again.',
   },
   es: {
-    title: 'Generador de contrasena segura',
+    title: 'Generador de contraseña segura',
     intro:
-      'Crea contrasenas seguras automaticamente con control total de longitud y tipos de caracteres.',
-    lengthLabel: 'Numero de caracteres de la contrasena',
+      'Crea contraseñas seguras automáticamente con control total de longitud y tipos de caracteres.',
+    lengthLabel: 'Número de caracteres de la contraseña',
     lengthHint:
-      'Sin limite fijo en este campo. Longitudes muy altas pueden tardar mas segun tu dispositivo.',
-    sliderLabel: 'Ajuste rapido con slider (1 a 200)',
+      'Sin límite fijo en este campo. Longitudes muy altas pueden tardar más según tu dispositivo.',
+    sliderLabel: 'Ajuste rápido con slider (1 a 200)',
     sliderHint:
-      'El slider facilita cambios rapidos. Para valores mayores a 200, usa el campo numerico.',
+      'El slider facilita cambios rápidos. Para valores mayores a 200, usa el campo numérico.',
     usedCharsTitle: 'Caracteres utilizados',
-    uppercase: 'Letras mayusculas',
-    lowercase: 'Letras minusculas',
-    numbers: 'Numeros',
+    uppercase: 'Letras mayúsculas',
+    lowercase: 'Letras minúsculas',
+    numbers: 'Números',
     symbols: 'Simbolos',
-    generatedPasswordTitle: 'Contrasena generada',
-    emptyPassword: 'Selecciona al menos un tipo de caracter para generar la contrasena.',
-    noneOptionError: 'Marca al menos una opcion de caracteres.',
+    generatedPasswordTitle: 'Contraseña generada',
+    emptyPassword: 'Selecciona al menos un tipo de carácter para generar la contraseña.',
+    noneOptionError: 'Marca al menos una opción de caracteres.',
     copy: 'Copiar',
     copied: 'Copiado',
     regenerate: 'Regenerar',
     clear: 'Limpiar',
     processingNote:
-      'La contrasena se genera localmente en tu navegador y no se envia al servidor por defecto.',
+      'La contraseña se genera localmente en tu navegador y no se envía al servidor por defecto.',
     copyError: 'No fue posible copiar ahora. Intentalo de nuevo.',
   },
   zh: {
@@ -161,7 +161,7 @@ const SLIDER_MIN_LENGTH = 1;
 const SLIDER_MAX_LENGTH = 200;
 
 export function PasswordGeneratorTool({ locale = 'pt-br' }: PasswordGeneratorToolProps) {
-  const ui = uiByLocale[locale];
+  const ui = pickLocale(uiByLocale, locale);
 
   const [lengthInput, setLengthInput] = useState('12');
   const [options, setOptions] = useState<PasswordOptions>({

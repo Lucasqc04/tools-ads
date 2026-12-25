@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Check, Copy } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { trackEvent, TOOL_ID } from '@/lib/analytics';
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import { cn } from '@/lib/cn';
 import {
   getShortcutAppById,
@@ -27,7 +27,7 @@ type UiCopy = {
   privacy: string;
 };
 
-const uiByLocale: Record<AppLocale, UiCopy> = {
+const uiByLocale: Localized< UiCopy> = {
   'pt-br': {
     searchPlaceholder: 'Buscar atalho por ação (ex: copiar, comentário)',
     os: 'Sistema',
@@ -66,7 +66,7 @@ export function KeyboardShortcutsTool({
   locale = 'pt-br',
   initialAppId,
 }: KeyboardShortcutsToolProps) {
-  const ui = uiByLocale[locale];
+  const ui = pickLocale(uiByLocale, locale);
   const defaultAppId = initialAppId ?? shortcutApps[0]?.id ?? '';
 
   const [activeAppId, setActiveAppId] = useState(defaultAppId);
@@ -142,7 +142,7 @@ export function KeyboardShortcutsTool({
                 : 'bg-slate-100 text-slate-700 hover:bg-slate-200',
             )}
           >
-            {app.labelByLocale[locale]}
+            {pickLocale(app.labelByLocale, locale)}
           </button>
         ))}
       </div>
@@ -193,7 +193,7 @@ export function KeyboardShortcutsTool({
           {filteredCategories.map((category) => (
             <div key={category.id} className="space-y-2">
               <h3 className="text-sm font-semibold text-slate-700">
-                {category.labelByLocale[locale]}
+                {pickLocale(category.labelByLocale, locale)}
               </h3>
               <div className="overflow-hidden rounded-xl border border-slate-200">
                 {category.shortcuts.map((shortcut) => {
@@ -210,7 +210,7 @@ export function KeyboardShortcutsTool({
                       className="flex w-full items-center justify-between gap-3 border-b border-slate-100 bg-white px-4 py-2.5 text-left transition last:border-b-0 hover:bg-slate-50"
                     >
                       <span className="text-sm text-slate-700">
-                        {shortcut.actionByLocale[locale]}
+                        {pickLocale(shortcut.actionByLocale, locale)}
                       </span>
                       <span className="flex shrink-0 items-center gap-2">
                         <kbd className="rounded border border-slate-300 bg-slate-100 px-2 py-1 font-mono text-xs text-slate-800">

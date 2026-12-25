@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { trackEvent, TOOL_ID } from '@/lib/analytics';
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import {
   getNowTimestamp,
   parseTimestampInput,
@@ -34,7 +34,7 @@ type UnixUi = {
   liveNowLabel: string;
 };
 
-const uiByLocale: Record<AppLocale, UnixUi> = {
+const uiByLocale: Localized< UnixUi> = {
   'pt-br': {
     localNote: 'Conversão local no navegador. Ideal para logs, API, JWT e banco de dados.',
     forwardTitle: 'Timestamp -> Data',
@@ -74,7 +74,7 @@ const uiByLocale: Record<AppLocale, UnixUi> = {
     liveNowLabel: 'Current timestamp (real-time):',
   },
   es: {
-    localNote: 'Conversion local en el navegador. Ideal para logs, API, JWT y base de datos.',
+    localNote: 'Conversión local en el navegador. Ideal para logs, API, JWT y base de datos.',
     forwardTitle: 'Timestamp -> Fecha',
     forwardPlaceholder: 'Ej.: 1716890240 o 1716890240000',
     localLabel: 'Local',
@@ -114,12 +114,12 @@ const uiByLocale: Record<AppLocale, UnixUi> = {
 };
 
 export function UnixTimestampConverterTool({ locale = 'pt-br' }: UnixTimestampConverterToolProps) {
-  const ui = uiByLocale[locale];
+  const ui = pickLocale(uiByLocale, locale);
 
   const [timestampInput, setTimestampInput] = useState('');
   const [dateInput, setDateInput] = useState('');
   const [timeInput, setTimeInput] = useState('');
-  const [liveNow, setLiveNow] = useState(getNowTimestamp());
+  const [liveNow, setLiveNow] = useState<ReturnType<typeof getNowTimestamp> | null>(null);
   const [copied, setCopied] = useState('');
 
   useEffect(() => {
@@ -279,7 +279,7 @@ export function UnixTimestampConverterTool({ locale = 'pt-br' }: UnixTimestampCo
         <p>
           {ui.liveNowLabel}
           {' '}
-          {liveNow.seconds} / {liveNow.ms}
+          {liveNow ? `${liveNow.seconds} / ${liveNow.ms}` : '…'}
         </p>
       </section>
     </Card>

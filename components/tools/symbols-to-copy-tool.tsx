@@ -5,7 +5,7 @@ import { Check, Copy, Star } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { trackEvent, TOOL_ID } from '@/lib/analytics';
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import { cn } from '@/lib/cn';
 import {
   formatSymbol,
@@ -46,7 +46,7 @@ type UiCopy = {
   privacy: string;
 };
 
-const uiByLocale: Record<AppLocale, UiCopy> = {
+const uiByLocale: Localized< UiCopy> = {
   'pt-br': {
     searchPlaceholder: 'Buscar categoria (ex: seta, coração, matemática)',
     format: 'Formato ao copiar',
@@ -139,7 +139,7 @@ export function SymbolsToCopyTool({
   locale = 'pt-br',
   initialCategoryId,
 }: SymbolsToCopyToolProps) {
-  const ui = uiByLocale[locale];
+  const ui = pickLocale(uiByLocale, locale);
   const defaultCategoryId = initialCategoryId ?? symbolCategories[0]?.id ?? '';
 
   const [query, setQuery] = useState('');
@@ -450,7 +450,7 @@ export function SymbolsToCopyTool({
                   : 'bg-slate-100 text-slate-700 hover:bg-slate-200',
               )}
             >
-              {category.labelByLocale[locale]}
+              {pickLocale(category.labelByLocale, locale)}
             </button>
           ))}
         </div>

@@ -1,5 +1,7 @@
 "use client";
 
+
+import { type Localized, pickLocale } from '@/lib/i18n/config';
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -87,7 +89,7 @@ type Ui = {
   teamResult: string;
 };
 
-const uiByLocale: Record<AppLocale, Ui> = {
+const uiByLocale: Localized< Ui> = {
   "pt-br": {
     tabNames: "Sorteio de Nomes",
     tabNumbers: "Sorteio de Números",
@@ -124,7 +126,7 @@ const uiByLocale: Record<AppLocale, Ui> = {
     },
     dedupe: "Remover itens repetidos da lista",
     orderResults: "Ordenar resultados em ordem crescente",
-    countdownToggle: "Adicionar contagem regressiva (mais emocao)",
+    countdownToggle: "Adicionar contagem regressiva (mais emoção)",
     countdownTimeLabel: "Tempo de contagem regressiva:",
     countdownStageLabel: "Contagem regressiva",
     countdownDisabled: "Sem contagem",
@@ -136,8 +138,8 @@ const uiByLocale: Record<AppLocale, Ui> = {
     separationCriteria: "Qual o critério de separação",
     drawButton: "SORTEAR AGORA",
     drawingButton: "Sorteando...",
-    invalidDraw: "Adicione pelo menos um item valido para sortear.",
-    parsedSummary: "itens validos na lista",
+    invalidDraw: "Adicione pelo menos um item válido para sortear.",
+    parsedSummary: "itens válidos na lista",
     resultTitle: "Resultado do Sorteio",
     winnerLabel: "Sorteado",
     copyResult: "Copiar resultado",
@@ -234,18 +236,18 @@ const uiByLocale: Record<AppLocale, Ui> = {
   },
   es: {
     tabNames: "Sorteo de Nombres",
-    tabNumbers: "Sorteo de Numeros",
+    tabNumbers: "Sorteo de Números",
     tabTeams: "Sorteo de Equipos",
     namesTitle: "Sorteo de Nombres y Listas",
     namesPlaceholder: "Juan\nMaria\nPedro\nAna\nCarlos\nBeatriz",
-    numbersTitle: "Sorteo de Numeros",
-    numbersDescription: "Define el rango de numeros para el sorteo.",
+    numbersTitle: "Sorteo de Números",
+    numbersDescription: "Define el rango de números para el sorteo.",
     rangeStartLabel: "Desde",
     rangeEndLabel: "Hasta",
     teamsTitle: "Sorteo de Equipos",
     teamsDescription: "Ingresa abajo la lista de participantes:",
     teamsPlaceholder:
-      "Un participante por linea. Ej.:\nParticipante 1\nParticipante 2\nParticipante 3...",
+      "Un participante por línea. Ej.:\nParticipante 1\nParticipante 2\nParticipante 3...",
     teamsDivideInto: "Dividir aleatoriamente los participantes en:",
     teamsLabel: "Equipos",
     groupsLabel: "Grupos",
@@ -253,10 +255,10 @@ const uiByLocale: Record<AppLocale, Ui> = {
     drawCountSuffix: "item(s) de la lista:",
     drawCountNumbers: "numero(s)",
     optionsTitle: "Opciones del Sorteo",
-    separatorLabel: "Criterio de separacion",
-    autoSeparator: "Detectar automaticamente",
+    separatorLabel: "Criterio de separación",
+    autoSeparator: "Detectar automáticamente",
     separatorNames: {
-      newline: "Salto de linea",
+      newline: "Salto de línea",
       comma: "Coma",
       space: "Espacio",
       tab: "Tab",
@@ -267,7 +269,7 @@ const uiByLocale: Record<AppLocale, Ui> = {
     },
     dedupe: "No repetir nombres ya sorteados",
     orderResults: "Ordenar resultados ascendente",
-    countdownToggle: "Agregar cuenta regresiva (mas emocion)",
+    countdownToggle: "Agregar cuenta regresiva (más emoción)",
     countdownTimeLabel: "Tiempo de cuenta regresiva:",
     countdownStageLabel: "Cuenta regresiva",
     countdownDisabled: "Sin cuenta regresiva",
@@ -276,11 +278,11 @@ const uiByLocale: Record<AppLocale, Ui> = {
     weightedToggle: "Usar pesos en el sorteo",
     shuffleBeforeDraw: "Mezclar antes de sortear",
     avoidPreviousWinners: "No repetir nombres ya sorteados",
-    separationCriteria: "Criterio de separacion",
+    separationCriteria: "Criterio de separación",
     drawButton: "SORTEAR AHORA",
     drawingButton: "Sorteando...",
-    invalidDraw: "Agrega al menos un item valido.",
-    parsedSummary: "items validos en lista",
+    invalidDraw: "Agrega al menos un item válido.",
+    parsedSummary: "items válidos en lista",
     resultTitle: "Resultado del Sorteo",
     winnerLabel: "Ganador",
     copyResult: "Copiar resultado",
@@ -292,12 +294,12 @@ const uiByLocale: Record<AppLocale, Ui> = {
     fairnessTitle: "Transparencia y Justicia",
     fairnessSeed: "Seed",
     fairnessAlgorithm: "Algoritmo",
-    simulationTitle: "Simulacion (1000 sorteos)",
-    simulationDescription: "Valida distribucion y verifica pesos.",
-    simulateButton: "Ejecutar simulacion",
+    simulationTitle: "Simulación (1000 sorteos)",
+    simulationDescription: "Valida distribución y verifica pesos.",
+    simulateButton: "Ejecutar simulación",
     simulationHits: "Veces",
     simulationShare: "%",
-    localNote: "Procesamiento 100% local. No se envian datos al servidor.",
+    localNote: "Procesamiento 100% local. No se envían datos al servidor.",
     copyError: "No fue posible copiar.",
     shareError: "No fue posible generar enlace.",
     teamResult: "Equipo",
@@ -431,7 +433,7 @@ const downloadText = (
   URL.revokeObjectURL(url);
 };
 
-const csvFileNameByLocale: Record<AppLocale, string> = {
+const csvFileNameByLocale: Localized< string> = {
   "pt-br": "resultado-sorteio.csv",
   en: "draw-results.csv",
   es: "resultado-sorteo.csv",
@@ -460,7 +462,7 @@ const toResultsCsv = (
 const toOrderedText = (results: ParsedPickerItem[]): string =>
   results.map((item, index) => `${index + 1}. ${item.label}`).join("\n");
 
-const fairnessAlgorithmByLocale: Record<AppLocale, string> = {
+const fairnessAlgorithmByLocale: Localized< string> = {
   "pt-br":
     "crypto.getRandomValues + rejection sampling + pesos opcionais",
   en: "crypto.getRandomValues + rejection sampling + optional weights",
@@ -564,7 +566,7 @@ const formatWheelLabelLines = (
 };
 
 export function SorteadorTool({ locale = "pt-br" }: SorteadorToolProps) {
-  const ui = uiByLocale[locale];
+  const ui = pickLocale(uiByLocale, locale);
 
   const [activeTab, setActiveTab] = useState<DrawTab>("names");
   const [sourceInput, setSourceInput] = useState(defaultSourceInput);
@@ -858,7 +860,7 @@ export function SorteadorTool({ locale = "pt-br" }: SorteadorToolProps) {
       setResultItems(draw.results);
       setResultSeed(draw.seed);
       setResultAlgorithm(
-        fairnessAlgorithmByLocale[locale] || draw.algorithm,
+        pickLocale(fairnessAlgorithmByLocale, locale) || draw.algorithm,
       );
 
       if (countdownEnabled) {
@@ -896,7 +898,7 @@ export function SorteadorTool({ locale = "pt-br" }: SorteadorToolProps) {
     setResultItems(results);
     setResultSeed(draw.seed);
     setResultAlgorithm(
-      fairnessAlgorithmByLocale[locale] || draw.algorithm,
+      pickLocale(fairnessAlgorithmByLocale, locale) || draw.algorithm,
     );
     const winnerLabel = results[0]?.label ?? "";
 
@@ -1570,7 +1572,7 @@ export function SorteadorTool({ locale = "pt-br" }: SorteadorToolProps) {
                 className="text-xs"
                 onClick={() => {
                   downloadText(
-                    csvFileNameByLocale[locale],
+                    pickLocale(csvFileNameByLocale, locale),
                     toResultsCsv(resultItems, locale),
                     "text/csv;charset=utf-8;",
                   );

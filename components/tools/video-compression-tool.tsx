@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { FileUploadDropzone } from '@/components/shared/file-upload-dropzone';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { type AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import {
   compressVideoFile,
   estimateCompressedVideoSize,
@@ -84,7 +84,7 @@ type VideoCompressionUi = {
   largeProcessingError: string;
 };
 
-const uiByLocale: Record<AppLocale, VideoCompressionUi> = {
+const uiByLocale: Localized< VideoCompressionUi> = {
   'pt-br': {
     title: 'Compressor de vídeo online',
     intro:
@@ -188,13 +188,13 @@ const uiByLocale: Record<AppLocale, VideoCompressionUi> = {
   es: {
     title: 'Compresor de video online',
     intro:
-      'Comprime varios videos en el navegador, ajusta el nivel de compresion y previsualiza antes de descargar.',
+      'Comprime varios videos en el navegador, ajusta el nivel de compresión y previsualiza antes de descargar.',
     filesLabel: 'Videos para comprimir',
     filesHint:
-      'Admite cargas por lote de hasta 10 GB. Todos los videos se procesan en el navegador y no se envian al servidor del sitio.',
-    compressionLevelLabel: 'Nivel de compresion',
+      'Admite cargas por lote de hasta 10 GB. Todos los videos se procesan en el navegador y no se envían al servidor del sitio.',
+    compressionLevelLabel: 'Nivel de compresión',
     compressionLevelHint:
-      'Un nivel mayor suele reducir mas el tamano, con mayor impacto en calidad y resolucion.',
+      'Un nivel mayor suele reducir más el tamaño, con mayor impacto en calidad y resolución.',
     compressionLevelBadge: (value) => `${value}%`,
     compressAll: 'Comprimir todos',
     compressingAll: 'Comprimiendo...',
@@ -202,19 +202,19 @@ const uiByLocale: Record<AppLocale, VideoCompressionUi> = {
     downloadAll: 'Descargar todos',
     sourcePreview: 'Original',
     resultPreview: 'Comprimido',
-    waitingCompression: 'Esperando compresion.',
+    waitingCompression: 'Esperando compresión.',
     processing: 'Procesando...',
-    noFilesHint: 'Agrega videos para iniciar la compresion.',
+    noFilesHint: 'Agrega videos para iniciar la compresión.',
     estimatedSizeLabel: 'Estimado',
-    currentSizeLabel: 'Tamano actual',
-    finalSizeLabel: 'Tamano final',
-    durationLabel: 'Duracion',
-    resolutionLabel: 'Resolucion',
-    savingsLabel: (value) => `Reduccion: ${value.toFixed(1)}%`,
+    currentSizeLabel: 'Tamaño actual',
+    finalSizeLabel: 'Tamaño final',
+    durationLabel: 'Duración',
+    resolutionLabel: 'Resolución',
+    savingsLabel: (value) => `Reducción: ${value.toFixed(1)}%`,
     ffmpegWarmupNote:
-      'En el primer uso, el motor de compresion puede descargar recursos e iniciar mas lento.',
+      'En el primer uso, el motor de compresión puede descargar recursos e iniciar más lento.',
     processingLocalNote:
-      'Todos los videos permanecen en el dispositivo y se procesan en el navegador. Los archivos de mas de 512 MB usan procesamiento local en flujo.',
+      'Todos los videos permanecen en el dispositivo y se procesan en el navegador. Los archivos de más de 512 MB usan procesamiento local en flujo.',
     done: 'Listo',
     pending: 'Pendiente',
     error: 'Error',
@@ -222,18 +222,18 @@ const uiByLocale: Record<AppLocale, VideoCompressionUi> = {
     downloadButton: 'Descargar',
     genericError: 'No fue posible comprimir este video.',
     largeFileHint:
-      'Los archivos de mas de 512 MB usan procesamiento local en flujo. Un video de 5 GB puede tardar bastante y depende de los codecs del navegador y del espacio libre del dispositivo.',
+      'Los archivos de más de 512 MB usan procesamiento local en flujo. Un video de 5 GB puede tardar bastante y depende de los codecs del navegador y del espacio libre del dispositivo.',
     largeFileNotice:
-      'Video grande: el procesamiento se ejecuta en una tarea separada para mantener la pagina activa e intenta mantener la pantalla encendida. Deja esta pagina abierta; cambiar de aplicacion o bloquear el celular puede pausar la conversion.',
+      'Video grande: el procesamiento se ejecuta en una tarea separada para mantener la página activa e intenta mantener la pantalla encendida. Deja esta página abierta; cambiar de aplicación o bloquear el celular puede pausar la conversión.',
     elapsedLabel: (value) => `Tiempo: ${value}`,
     largeCodecError:
       'Este navegador o dispositivo no ofrece los codecs necesarios para comprimir este video. Prueba un navegador actualizado en una computadora.',
     largeStorageError:
-      'El almacenamiento local del navegador no esta disponible para guardar el video comprimido.',
+      'El almacenamiento local del navegador no está disponible para guardar el video comprimido.',
     largeQuotaError:
-      'No hay suficiente espacio libre en el almacenamiento del navegador para terminar esta compresion.',
+      'No hay suficiente espacio libre en el almacenamiento del navegador para terminar esta compresión.',
     largeProcessingError:
-      'No se pudo procesar este video grande. Deja la pagina abierta e intenta de nuevo en un navegador actualizado.',
+      'No se pudo procesar este video grande. Deja la página abierta e intenta de nuevo en un navegador actualizado.',
   },
   zh: {
     title: 'Online video compressor',
@@ -380,7 +380,7 @@ const getStatusLabel = (ui: VideoCompressionUi, status: ItemStatus): string => {
 };
 
 export function VideoCompressionTool({ locale = 'pt-br' }: VideoCompressionToolProps) {
-  const ui = uiByLocale[locale];
+  const ui = pickLocale(uiByLocale, locale);
   const [items, setItems] = useState<VideoCompressionItem[]>([]);
   const [compressionLevel, setCompressionLevel] = useState(58);
   const [isCompressing, setIsCompressing] = useState(false);
@@ -877,7 +877,8 @@ export function VideoCompressionTool({ locale = 'pt-br' }: VideoCompressionToolP
                       </p>
                     )}
 
-                    {item.logs && item.logs.length ? (
+                    {/* Raw ffmpeg output only helps when something went wrong. */}
+                    {item.status === 'error' && item.logs?.length ? (
                       <div className="mt-2 rounded-md border border-slate-100 bg-slate-50 p-2 text-xs text-slate-600">
                         <strong className="font-semibold">Logs:</strong>
                         <ul className="mt-1 list-inside list-disc space-y-1">

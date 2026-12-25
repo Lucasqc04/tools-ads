@@ -4,7 +4,7 @@ import {
   nicknameSymbolPlatforms,
   type NicknameSymbolPlatform,
 } from '@/lib/nickname-symbol-generator';
-import { localizePath, type AppLocale } from '@/lib/i18n/config';
+import { localizePath, type AppLocale, type Localized, pickLocale, fallsBackToEnglish } from '@/lib/i18n/config';
 import type { ContentBlock, FaqItem } from '@/types/content';
 
 export type GamerUsernamePlatformPage = {
@@ -56,7 +56,7 @@ const buildPage = (platform: NicknameSymbolPlatform): GamerUsernamePlatformPage 
 export const gamerUsernamePlatformPages: GamerUsernamePlatformPage[] =
   nicknameSymbolPlatforms.map(buildPage);
 
-const pageMaps: Record<AppLocale, Map<string, GamerUsernamePlatformPage>> = {
+const pageMaps: Localized< Map<string, GamerUsernamePlatformPage>> = {
   'pt-br': new Map(gamerUsernamePlatformPages.map((page) => [page.slugPtBr, page])),
   en: new Map(gamerUsernamePlatformPages.map((page) => [page.slugEn, page])),
   es: new Map(gamerUsernamePlatformPages.map((page) => [page.slugEs, page])),
@@ -80,7 +80,7 @@ export const getGamerUsernamePlatformSlugByLocale = (
   page: GamerUsernamePlatformPage,
   locale: AppLocale,
 ): string => {
-  if (locale === 'en') {
+  if (fallsBackToEnglish(locale)) {
     return page.slugEn;
   }
 
@@ -98,7 +98,7 @@ export const getGamerUsernamePlatformPathByLocale = (
 
 export const getGamerUsernamePlatformLocalePathMap = (
   page: GamerUsernamePlatformPage,
-): Record<AppLocale, string> => ({
+): Localized< string> => ({
   'pt-br': getGamerUsernamePlatformPathByLocale(page, 'pt-br'),
   en: getGamerUsernamePlatformPathByLocale(page, 'en'),
   es: getGamerUsernamePlatformPathByLocale(page, 'es'),
@@ -108,7 +108,7 @@ export const getGamerUsernamePlatformLocalePathMap = (
 const buildKeywords = (locale: AppLocale, gameName: string): string[] => {
   const name = gameName.toLowerCase();
 
-  if (locale === 'en') {
+  if (fallsBackToEnglish(locale)) {
     return [
       `${name} username generator`,
       `${name} name generator`,
@@ -131,7 +131,7 @@ const buildKeywords = (locale: AppLocale, gameName: string): string[] => {
   return [
     `gerador de nick ${name}`,
     `gerador de nome ${name}`,
-    `nome aleatorio ${name}`,
+    `nome aleatório ${name}`,
     `gerador de nickname ${name}`,
     'gerador de nick para jogos',
   ];
@@ -143,7 +143,7 @@ const buildContentBlocks = (
 ): ContentBlock[] => {
   const sample = generateUsername({ gameId: platform.id });
 
-  if (locale === 'en') {
+  if (fallsBackToEnglish(locale)) {
     return [
       {
         title: `${platform.name} username generator`,
@@ -237,7 +237,7 @@ const buildContentBlocks = (
 };
 
 const buildFaq = (locale: AppLocale, platform: NicknameSymbolPlatform): FaqItem[] => {
-  if (locale === 'en') {
+  if (fallsBackToEnglish(locale)) {
     return [
       {
         question: `Does this check name availability in ${platform.name}?`,
@@ -288,7 +288,7 @@ const buildFaq = (locale: AppLocale, platform: NicknameSymbolPlatform): FaqItem[
 };
 
 const buildFallbackContent = (locale: AppLocale): LocalizedGamerUsernamePlatformContent => {
-  const fallback = {
+  const fallback = pickLocale({
     'pt-br': {
       title: 'Gerador de Nick para Jogos',
       intro: 'Gere um nickname aleatório para o seu jogo.',
@@ -313,7 +313,7 @@ const buildFallbackContent = (locale: AppLocale): LocalizedGamerUsernamePlatform
       seoTitle: 'Gamer Username Generator',
       seoDescription: 'Generate random usernames ready to copy.',
     },
-  }[locale];
+  }, locale);
 
   return { ...fallback, keywords: [], contentBlocks: [], faq: [] };
 };
@@ -329,7 +329,7 @@ export const getLocalizedGamerUsernamePlatformContent = (
 
   const keywords = buildKeywords(locale, platform.name);
 
-  if (locale === 'en') {
+  if (fallsBackToEnglish(locale)) {
     return {
       title: `${platform.name} Username Generator`,
       intro: `Generate random ${platform.name} usernames with a game-themed word bank, classic/leet/symbol styles, and one-click copy.`,
@@ -372,7 +372,7 @@ export const toLocalizedGamerUsernamePlatformLink = (
   path: getGamerUsernamePlatformPathByLocale(page, locale),
   name: page.gameName,
   description:
-    locale === 'en'
+    fallsBackToEnglish(locale)
       ? `Generate random usernames for ${page.gameName}.`
       : locale === 'es'
         ? `Genera nombres aleatorios para ${page.gameName}.`

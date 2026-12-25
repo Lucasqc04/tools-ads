@@ -1,4 +1,4 @@
-import type { AppLocale } from '@/lib/i18n/config';
+import type { Localized } from '@/lib/i18n/config';
 import type { TranscriptionLanguageOption, WhisperLanguageCode } from './transcription-types';
 
 export const SUPPORTED_LANGUAGE_CODES: WhisperLanguageCode[] = [
@@ -28,7 +28,7 @@ export const WHISPER_LANGUAGE_NAME: Record<WhisperLanguageCode, string> = {
   ru: 'russian',
 };
 
-export const LANGUAGE_OPTION_LABELS: Record<AppLocale, Record<TranscriptionLanguageOption, string>> = {
+export const LANGUAGE_OPTION_LABELS: Localized< Record<TranscriptionLanguageOption, string>> = {
   'pt-br': {
     auto: 'Detectar automaticamente',
     pt: 'Português',
@@ -56,10 +56,10 @@ export const LANGUAGE_OPTION_LABELS: Record<AppLocale, Record<TranscriptionLangu
     ru: 'Russian',
   },
   es: {
-    auto: 'Detectar automaticamente',
+    auto: 'Detectar automáticamente',
     pt: 'Portugues',
     en: 'Ingles',
-    es: 'Espanol',
+    es: 'Español',
     fr: 'Frances',
     de: 'Aleman',
     it: 'Italiano',

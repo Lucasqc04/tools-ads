@@ -20,6 +20,16 @@ export const frontOnlyToolSoftwareCategory = {
   'bitcoin-fee-calculator': 'FinanceApplication',
   'bitcoin-address-tx-decoder': 'FinanceApplication',
   'sql-formatter': 'DeveloperApplication',
+  'fancy-text-generator': 'UtilitiesApplication',
+  'glitch-text-generator': 'UtilitiesApplication',
+  'kaomoji-copy-paste': 'UtilitiesApplication',
+  'discord-timestamp-generator': 'UtilitiesApplication',
+  'sensitivity-converter': 'GameApplication',
+  'cps-test': 'GameApplication',
+  'reaction-time-test': 'GameApplication',
+  'slowed-reverb-generator': 'MultimediaApplication',
+  'video-to-gif': 'MultimediaApplication',
+  'video-trimmer': 'MultimediaApplication',
 } satisfies Record<FrontOnlyToolId, string>;
 
 export const isFrontOnlyToolSlug = (slug: string): slug is FrontOnlyToolId =>

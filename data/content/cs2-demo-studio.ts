@@ -1,5 +1,5 @@
 import type { ContentBlock, FaqItem } from '@/types/content';
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 
 export interface Cs2DemoStudioContent {
   name: string;
@@ -394,9 +394,9 @@ const zh: Cs2DemoStudioContent = {
   ],
 };
 
-const contentByLocale: Record<AppLocale, Cs2DemoStudioContent> = { 'pt-br': ptBr, en, es, zh };
+const contentByLocale: Localized< Cs2DemoStudioContent> = { 'pt-br': ptBr, en, es, zh };
 
-export const getCs2DemoStudioContent = (locale: AppLocale): Cs2DemoStudioContent => contentByLocale[locale];
+export const getCs2DemoStudioContent = (locale: AppLocale): Cs2DemoStudioContent => pickLocale(contentByLocale, locale);
 
 const ptBrCopy: Cs2DemoStudioCopy = {
   tabs: { library: 'Biblioteca', explore: 'Explorar demos', replay: 'Replay', compare: 'MultiView', statistics: 'Estatísticas', playlists: 'Playlists', strategy: 'Quadro tático' },
@@ -520,7 +520,7 @@ const esCopy: Cs2DemoStudioCopy = {
   roundFinderTitle: 'Buscar una ronda', roundFinderHint: 'Filtra rondas por el texto de la línea de tiempo o por tipo de evento.',
   playlistsTitle: 'Listas de entrenamiento', playlistNamePlaceholder: 'Nombre de la lista', createPlaylist: 'Crear lista', selectPlaylist: 'Elegir lista', addClip: 'Añadir momento',
   clipLength: 'Duración del clip', clipComment: 'Comentario del entrenador', playClip: 'Reproducir momento', playPlaylist: 'Reproducir secuencia', moveClipUp: 'Mover momento arriba', moveClipDown: 'Mover momento abajo',
-  removeClip: 'Eliminar momento', deletePlaylist: 'Eliminar lista', exportPlaylist: 'Exportar lista', playlistEmpty: 'Crea una lista para reunir momentos de varias demos.', playlistNoClips: 'Esta lista aún no tiene momentos.', playlistSaved: 'Lista guardada.', clipAdded: 'Momento añadido a la lista.', playlistError: 'No se pudo guardar la lista.', clipDemoMissing: 'Importa la demo de esta lista para reproducir el momento.',
+  removeClip: 'Eliminar momento', deletePlaylist: 'Eliminar lista', exportPlaylist: 'Exportar lista', playlistEmpty: 'Crea una lista para reunir momentos de varias demos.', playlistNoClips: 'Está lista aún no tiene momentos.', playlistSaved: 'Lista guardada.', clipAdded: 'Momento añadido a la lista.', playlistError: 'No se pudo guardar la lista.', clipDemoMissing: 'Importa la demo de está lista para reproducir el momento.',
   strategyNew: 'Nueva estrategia', strategyName: 'Nombre de la estrategia', strategyMap: 'Mapa', strategySide: 'Lado', strategyCT: 'CT', strategyT: 'TR', strategyPlayer: 'Jugador', strategyRole: 'Función',
   strategyRoles: { entry: 'Entry', support: 'Apoyo', lurk: 'Lurker', awper: 'AWPer', caller: 'IGL' }, strategyPlaceHint: 'Elige un jugador y haz clic en el mapa para colocarlo. Activa una ruta y haz clic en el mapa para planear el camino.',
   strategyRouteMode: 'Dibujar ruta', strategyFinishRoute: 'Guardar ruta', strategyCancelRoute: 'Cancelar ruta', strategyClear: 'Limpiar el cuadro', strategySave: 'Guardar estrategia', strategyDelete: 'Eliminar estrategia', strategyNotes: 'Notas',
@@ -622,6 +622,6 @@ const zhCopy: Cs2DemoStudioCopy = {
   storageUsed: '已使用的存储空间', close: '关闭',
 };
 
-const copyByLocale: Record<AppLocale, Cs2DemoStudioCopy> = { 'pt-br': ptBrCopy, en: enCopy, es: esCopy, zh: zhCopy };
+const copyByLocale: Localized< Cs2DemoStudioCopy> = { 'pt-br': ptBrCopy, en: enCopy, es: esCopy, zh: zhCopy };
 
-export const getCs2DemoStudioCopy = (locale: AppLocale): Cs2DemoStudioCopy => copyByLocale[locale];
+export const getCs2DemoStudioCopy = (locale: AppLocale): Cs2DemoStudioCopy => pickLocale(copyByLocale, locale);

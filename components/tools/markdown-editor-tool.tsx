@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEventHandler, type MouseEvent as ReactMouseEvent } from 'react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/cn';
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import {
   buildMarkdownHtmlDocument,
   downloadTextFile,
@@ -105,7 +105,7 @@ type SelectionMutation = {
 const STORAGE_KEY = 'md-editor-content';
 const STORAGE_FILENAME_KEY = 'md-editor-filename';
 
-const uiByLocale: Record<AppLocale, ToolUi> = {
+const uiByLocale: Localized< ToolUi> = {
   'pt-br': {
     editorPlaceholder: '# Seu documento\n\nComece a escrever aqui...',
     previewEmpty: 'Digite ou envie um arquivo Markdown para visualizar aqui.',
@@ -262,7 +262,7 @@ const uiByLocale: Record<AppLocale, ToolUi> = {
   },
   es: {
     editorPlaceholder: '# Tu documento\n\nEmpieza a escribir aqui...',
-    previewEmpty: 'Escribe o sube un archivo Markdown para verlo aqui.',
+    previewEmpty: 'Escribe o sube un archivo Markdown para verlo aquí.',
     splitView: 'Dividido',
     editorOnly: 'Editor',
     previewOnly: 'Preview',
@@ -277,21 +277,21 @@ const uiByLocale: Record<AppLocale, ToolUi> = {
     localProcessingNote: 'Todo procesado localmente en tu navegador.',
     wordsLabel: 'Palabras',
     charsLabel: 'Caracteres',
-    linesLabel: 'Lineas',
+    linesLabel: 'Líneas',
     readingTimeLabel: 'Lectura',
     minutesSuffix: 'min',
     statusFileLoaded: 'Archivo cargado correctamente.',
     statusFileReadError: 'No fue posible leer el archivo.',
     statusNoContentToExport: 'Agrega contenido antes de exportar.',
-    statusExportDone: 'Exportacion completada.',
-    statusExportDoneTruncated: 'Exportacion completada. Salida limitada por rendimiento.',
-    statusExportDoneExternalImages: 'Exportacion completada. Imagenes externas reemplazadas.',
+    statusExportDone: 'Exportación completada.',
+    statusExportDoneTruncated: 'Exportación completada. Salida limitada por rendimiento.',
+    statusExportDoneExternalImages: 'Exportación completada. Imágenes externas reemplazadas.',
     statusHtmlCopied: 'HTML copiado al portapapeles.',
     statusHtmlCopyError: 'No fue posible copiar. Revisa permisos.',
     statusExportError: 'Fallo al exportar. Intentalo de nuevo.',
     uploadFile: 'Abrir .md',
     placeholders: {
-      heading: 'Titulo',
+      heading: 'Título',
       listItem: 'Elemento',
       taskItem: 'Tarea',
       quote: 'Cita',
@@ -335,7 +335,7 @@ const uiByLocale: Record<AppLocale, ToolUi> = {
       { value: 'pdf', label: 'PDF (.pdf)' },
       { value: 'docx', label: 'Word (.docx)' },
     ],
-    sampleMarkdown: '# Guia rapido de Markdown\n\n## Que puedes editar\n\n- Titulos\n- Listas\n- Enlaces e imagenes\n- Tablas\n- Bloques de codigo\n\n> Consejo: usa pantalla completa para mas espacio.\n\n### Tabla de ejemplo\n\n| Recurso | Estado |\n| --- | --- |\n| Carga .md | OK |\n| Preview en tiempo real | OK |\n| Exportacion PDF/PNG | OK |\n\n### Codigo de ejemplo\n\n```ts\nconst mensaje = \'Markdown listo para publicar\';\nconsole.log(mensaje);\n```\n',
+    sampleMarkdown: '# Guía rápido de Markdown\n\n## Que puedes editar\n\n- Títulos\n- Listas\n- Enlaces e imágenes\n- Tablas\n- Bloques de código\n\n> Consejo: usa pantalla completa para más espacio.\n\n### Tabla de ejemplo\n\n| Recurso | Estado |\n| --- | --- |\n| Carga .md | OK |\n| Preview en tiempo real | OK |\n| Exportación PDF/PNG | OK |\n\n### Código de ejemplo\n\n```ts\nconst mensaje = \'Markdown listo para publicar\';\nconsole.log(mensaje);\n```\n',
   },
   zh: {
     editorPlaceholder: '# Your document\n\nStart writing here...',
@@ -430,7 +430,7 @@ const createLineListFromSelection = (selected: string, fallback: string): string
 };
 
 export function MarkdownEditorTool({ locale = 'pt-br' }: MarkdownEditorToolProps) {
-  const ui = uiByLocale[locale];
+  const ui = pickLocale(uiByLocale, locale);
   const editorRef = useRef<HTMLTextAreaElement | null>(null);
   const previewContainerRef = useRef<HTMLDivElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);

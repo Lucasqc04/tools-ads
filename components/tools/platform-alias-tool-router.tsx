@@ -84,6 +84,10 @@ const toolComponents: Record<string, PlatformAliasToolComponent> = {
     () => import('@/components/tools/instagram-image-optimizer-tool').then((mod) => mod.InstagramImageOptimizerTool),
     { ssr: false },
   ),
+  'simulador-post-instagram': dynamic(
+    () => import('@/components/tools/instagram-post-simulator/instagram-post-simulator-tool').then((mod) => mod.InstagramPostSimulatorTool),
+    { ssr: false },
+  ),
   'remover-fundo-imagem': dynamic(
     () => import('@/components/tools/chroma-background-remover-tool').then((mod) => mod.ChromaBackgroundRemoverTool),
     { ssr: false },

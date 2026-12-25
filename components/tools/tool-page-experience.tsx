@@ -156,16 +156,17 @@ export function ToolPageExperience({
     >
       <div hidden={isFocusMode}>
         {breadcrumbs}
-        <div className="mt-4 flex flex-col gap-4 sm:mt-6 sm:flex-row sm:items-end sm:justify-between">
+        <div className="mt-3 flex flex-col gap-4 sm:mt-5 sm:flex-row sm:items-end sm:justify-between">
           {header}
           {enableFocusMode ? (
             <Button
               id="tool-focus-open"
               type="button"
+              variant="secondary"
               aria-controls="tool-interface"
               aria-expanded={isFocusMode}
               onClick={openFocusMode}
-              className="w-full shrink-0 sm:w-auto"
+              className="shrink-0 max-sm:hidden"
             >
               <Maximize2 size={16} className="mr-2" aria-hidden="true" />
               {expandLabel}
@@ -179,7 +180,7 @@ export function ToolPageExperience({
         className={
           isFocusMode
             ? 'mx-auto flex min-h-dvh w-full max-w-7xl flex-col px-3 sm:px-4 md:px-6'
-            : 'mt-6 md:mt-8'
+            : 'mt-4 md:mt-6'
         }
       >
         {isFocusMode ? (

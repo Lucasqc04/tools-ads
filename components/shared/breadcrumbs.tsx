@@ -11,13 +11,14 @@ type BreadcrumbsProps = {
 
 export function Breadcrumbs({ items }: BreadcrumbsProps) {
   return (
-    <nav aria-label="Breadcrumb" className="mb-3 text-sm text-slate-600 md:mb-5">
+    <nav aria-label="Breadcrumb" className="mb-2 text-sm text-slate-600 md:mb-4">
       <ol className="flex flex-wrap items-center gap-2">
         {items.map((item, index) => {
           const isLast = index === items.length - 1;
 
           return (
-            <li key={item.name} className="flex items-center gap-2">
+            <li key={item.name} className={`items-center gap-2 ${isLast && index > 0 ? 'hidden sm:flex' : 'flex'}`}>
+              {index > 0 ? <span aria-hidden="true" className="text-slate-400">/</span> : null}
               {item.href && !isLast ? (
                 <Link href={item.href} className="hover:text-slate-900">
                   {item.name}
@@ -27,7 +28,6 @@ export function Breadcrumbs({ items }: BreadcrumbsProps) {
                   {item.name}
                 </span>
               )}
-              {!isLast ? <span className="text-slate-400">/</span> : null}
             </li>
           );
         })}

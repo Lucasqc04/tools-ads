@@ -1,4 +1,4 @@
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 
 export interface Cs2DemoExplorerCopy {
   title: string;
@@ -233,7 +233,7 @@ const es: Cs2DemoExplorerCopy = {
   noResults: 'Esta fuente no encontró resultados para esa búsqueda.',
   searchError: 'No se pudo completar la búsqueda. Inténtalo de nuevo o importa un archivo local.',
   rateLimited: 'Se alcanzó el límite temporal de búsquedas. Espera y vuelve a intentarlo.',
-  noMatches: 'No hay partidas disponibles en esta lista.',
+  noMatches: 'No hay partidas disponibles en está lista.',
   noTournaments: 'FACEIT no tiene torneos listados para este equipo.',
   loadMatches: 'Ver partidas',
   loadTournaments: 'Ver torneos',
@@ -310,6 +310,6 @@ const zh: Cs2DemoExplorerCopy = {
   openFaceitProfile: '打开 FACEIT 个人资料', sourceFaceit: 'FACEIT', sourceHltv: 'HLTV', nextPage: '下一页', previousPage: '上一页', pageNumber: '页码', providerName: '元数据来源',
 };
 
-const byLocale: Record<AppLocale, Cs2DemoExplorerCopy> = { 'pt-br': ptBr, en, es, zh };
+const byLocale: Localized< Cs2DemoExplorerCopy> = { 'pt-br': ptBr, en, es, zh };
 
-export const getCs2DemoExplorerCopy = (locale: AppLocale): Cs2DemoExplorerCopy => byLocale[locale];
+export const getCs2DemoExplorerCopy = (locale: AppLocale): Cs2DemoExplorerCopy => pickLocale(byLocale, locale);

@@ -1,4 +1,4 @@
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import type { ContentBlock, FaqItem } from '@/types/content';
 
 export type SlugGeneratorLocaleContent = {
@@ -15,13 +15,13 @@ export type SlugGeneratorLocaleContent = {
   faq: FaqItem[];
 };
 
-const contentByLocale: Record<AppLocale, SlugGeneratorLocaleContent> = {
+const contentByLocale: Localized< SlugGeneratorLocaleContent> = {
   'pt-br': {
     name: 'Gerador de Slug para URL',
     shortDescription: 'Transforme títulos e frases em slugs limpos para URL, com opção de separador, limite de tamanho e sugestões.',
     primaryKeyword: 'gerador de slug para url',
     secondaryKeywords: ['slug generator', 'criar slug online', 'url amigavel', 'slug para wordpress', 'slug para nextjs'],
-    searchIntent: 'Criadores e devs que precisam gerar URLs amigaveis para blog, e-commerce e CMS.',
+    searchIntent: 'Criadores e devs que precisam gerar URLs amigáveis para blog, e-commerce e CMS.',
     seoTitle: 'Gerador de Slug para URL Online | Criar Slug Amigável',
     seoDescription: 'Gere o slug de um título: a ferramenta tira acentos e símbolos, escolhe hífen ou underscore, limita o tamanho e monta a URL completa com prefixo.',
     h1: 'Gerador de Slug para URL',
@@ -103,42 +103,42 @@ const contentByLocale: Record<AppLocale, SlugGeneratorLocaleContent> = {
   },
   es: {
     name: 'Generador de Slug para URL',
-    shortDescription: 'Convierte titulos y frases en slugs limpios para URL con separador, longitud y sugerencias.',
+    shortDescription: 'Convierte títulos y frases en slugs limpios para URL con separador, longitud y sugerencias.',
     primaryKeyword: 'generador de slug para url',
     secondaryKeywords: ['slug generator', 'crear slug online', 'url amigable', 'slug para wordpress', 'slug para nextjs'],
     searchIntent: 'Creadores y developers que necesitan slugs limpios para contenido y catalogos.',
     seoTitle: 'Generador de Slug para URL Online | URL Limpia y Amigable',
     seoDescription: 'Transforma texto en slug con control de separador, limpieza de acentos y preview de URL final.',
     h1: 'Generador de Slug para URL Online',
-    intro: 'Crea slugs claros para posts, productos y paginas con opciones de formato y limpieza.',
+    intro: 'Crea slugs claros para posts, productos y páginas con opciones de formato y limpieza.',
     contentBlocks: [
       {
         title: 'Que es un slug',
         paragraphs: [
-          'Slug es la parte legible de la URL. Un buen slug facilita navegacion y organizacion de contenido.',
+          'Slug es la parte legible de la URL. Un buen slug facilita navegación y organización de contenido.',
           'La herramienta convierte texto en formato amigable eliminando ruido innecesario.',
         ],
       },
       {
-        title: 'Opciones de personalizacion',
+        title: 'Opciones de personalización',
         paragraphs: [
           'Puedes elegir separador, limitar longitud, remover palabras comunes y mantener corte por palabra.',
-          'Tambien puedes agregar prefijo para previsualizar URL final.',
+          'También puedes agregar prefijo para previsualizar URL final.',
         ],
       },
       {
         title: 'Recomendaciones',
         paragraphs: [
           'Mantener slugs cortos y semanticos mejora lectura y mantenimiento.',
-          'La herramienta automatiza, pero la eleccion final del texto sigue siendo editorial.',
+          'La herramienta automatiza, pero la elección final del texto sigue siendo editorial.',
         ],
       },
     ],
     faq: [
-      { question: 'Puedo elegir guion o underscore?', answer: 'Si. Puedes definir el separador.' },
-      { question: 'Quita acentos y emojis?', answer: 'Si. Incluye opciones de limpieza.' },
-      { question: 'Puedo limitar sin cortar palabras?', answer: 'Si. Hay opcion para respetar palabras.' },
-      { question: 'Puedo copiar URL completa con prefijo?', answer: 'Si. Puedes copiar el preview final.' },
+      { question: '¿Puedo elegir guion o underscore?', answer: 'Sí. Puedes definir el separador.' },
+      { question: '¿Quita acentos y emojis?', answer: 'Sí. Incluye opciones de limpieza.' },
+      { question: '¿Puedo limitar sin cortar palabras?', answer: 'Sí. Hay opción para respetar palabras.' },
+      { question: '¿Puedo copiar URL completa con prefijo?', answer: 'Sí. Puedes copiar el preview final.' },
     ],
   },
   zh: {
@@ -184,7 +184,7 @@ const contentByLocale: Record<AppLocale, SlugGeneratorLocaleContent> = {
 };
 
 export const getSlugGeneratorContent = (locale: AppLocale): SlugGeneratorLocaleContent =>
-  contentByLocale[locale] ?? contentByLocale['pt-br'];
+  pickLocale(contentByLocale, locale) ?? contentByLocale['pt-br'];
 
 export const slugGeneratorIntro = contentByLocale['pt-br'].intro;
 export const slugGeneratorContentBlocks = contentByLocale['pt-br'].contentBlocks;

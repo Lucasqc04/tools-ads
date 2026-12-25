@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { trackEvent, TOOL_ID } from '@/lib/analytics';
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale, fallsBackToEnglish } from '@/lib/i18n/config';
 import { cn } from '@/lib/cn';
 import {
   buildMultiplicationTable,
@@ -64,7 +64,7 @@ type UiCopy = {
   privacy: string;
 };
 
-const uiByLocale: Record<AppLocale, UiCopy> = {
+const uiByLocale: Localized< UiCopy> = {
   'pt-br': {
     tableTab: 'Ver tabuada',
     quizTab: 'Quiz',
@@ -197,7 +197,7 @@ export function MultiplicationTableQuizTool({
   locale = 'pt-br',
   initialTableNumber,
 }: MultiplicationTableQuizToolProps) {
-  const ui = uiByLocale[locale];
+  const ui = pickLocale(uiByLocale, locale);
   const defaultNumber = initialTableNumber ?? 2;
 
   const [viewMode, setViewMode] = useState<ViewMode>('table');
@@ -547,7 +547,7 @@ export function MultiplicationTableQuizTool({
                     <li key={`${mistake.a}x${mistake.b}`} className="font-mono text-sm text-slate-700">
                       {mistake.a} x {mistake.b} = {mistake.correct}{' '}
                       <span className="text-xs text-slate-400">
-                        ({mistake.count}x, {locale === 'en' ? 'last try' : locale === 'es' ? 'último intento' : 'última tentativa'}: {mistake.lastGiven})
+                        ({mistake.count}x, {fallsBackToEnglish(locale) ? 'last try' : locale === 'es' ? 'último intento' : 'última tentativa'}: {mistake.lastGiven})
                       </span>
                     </li>
                   ))}

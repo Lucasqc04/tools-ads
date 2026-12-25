@@ -34,7 +34,7 @@ import {
 } from '@/lib/instagram-image-optimizer';
 import { formatBytes } from '@/lib/file-size';
 import { downloadBlob } from '@/lib/image-conversion';
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 
 type InstagramImageOptimizerToolProps = Readonly<{
   locale?: AppLocale;
@@ -105,8 +105,7 @@ const TEST_HISTORY_KEY = 'adtools.instagram-image-optimizer.tests.v1';
 
 const acceptedImageTypes = 'image/*,.heic,.heif';
 
-const uiByLocale: Record<
-  AppLocale,
+const uiByLocale: Localized<
   {
     uploadTitle: string;
     uploadHint: string;
@@ -793,7 +792,7 @@ const optimizeItem = async (
 };
 
 const getStatusLabel = (
-  ui: (typeof uiByLocale)[AppLocale],
+  ui: (typeof uiByLocale)['en'],
   status: ItemStatus,
 ): string => {
   if (status === 'processing') return ui.processing;
@@ -811,7 +810,7 @@ const getLocalDateString = (): string => {
 export function InstagramImageOptimizerTool({
   locale = 'pt-br',
 }: InstagramImageOptimizerToolProps) {
-  const ui = uiByLocale[locale];
+  const ui = pickLocale(uiByLocale, locale);
   const [items, setItems] = useState<OptimizerItem[]>([]);
   const itemsRef = useRef(items);
   const [activeId, setActiveId] = useState<string | null>(null);

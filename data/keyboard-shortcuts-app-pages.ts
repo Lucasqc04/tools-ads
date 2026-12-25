@@ -4,7 +4,7 @@ import {
   shortcutApps,
   type ShortcutApp,
 } from '@/lib/keyboard-shortcuts';
-import { localizePath, type AppLocale } from '@/lib/i18n/config';
+import { localizePath, type AppLocale, type Localized, pickLocale, fallsBackToEnglish } from '@/lib/i18n/config';
 import type { ContentBlock, FaqItem } from '@/types/content';
 
 export type KeyboardShortcutsAppPage = {
@@ -61,7 +61,7 @@ const buildPage = (app: ShortcutApp): KeyboardShortcutsAppPage => ({
 export const keyboardShortcutsAppPages: KeyboardShortcutsAppPage[] =
   shortcutApps.map(buildPage);
 
-const pageMaps: Record<AppLocale, Map<string, KeyboardShortcutsAppPage>> = {
+const pageMaps: Localized< Map<string, KeyboardShortcutsAppPage>> = {
   'pt-br': new Map(keyboardShortcutsAppPages.map((page) => [page.slugPtBr, page])),
   en: new Map(keyboardShortcutsAppPages.map((page) => [page.slugEn, page])),
   es: new Map(keyboardShortcutsAppPages.map((page) => [page.slugEs, page])),
@@ -85,7 +85,7 @@ export const getKeyboardShortcutsAppSlugByLocale = (
   page: KeyboardShortcutsAppPage,
   locale: AppLocale,
 ): string => {
-  if (locale === 'en') {
+  if (fallsBackToEnglish(locale)) {
     return page.slugEn;
   }
 
@@ -103,7 +103,7 @@ export const getKeyboardShortcutsAppPathByLocale = (
 
 export const getKeyboardShortcutsAppLocalePathMap = (
   page: KeyboardShortcutsAppPage,
-): Record<AppLocale, string> => ({
+): Localized< string> => ({
   'pt-br': getKeyboardShortcutsAppPathByLocale(page, 'pt-br'),
   en: getKeyboardShortcutsAppPathByLocale(page, 'en'),
   es: getKeyboardShortcutsAppPathByLocale(page, 'es'),
@@ -111,9 +111,9 @@ export const getKeyboardShortcutsAppLocalePathMap = (
 });
 
 const buildKeywords = (locale: AppLocale, app: ShortcutApp): string[] => {
-  const label = app.labelByLocale[locale];
+  const label = pickLocale(app.labelByLocale, locale);
 
-  if (locale === 'en') {
+  if (fallsBackToEnglish(locale)) {
     return [
       `${label} keyboard shortcuts`,
       `${label} shortcuts`,
@@ -143,11 +143,11 @@ const buildKeywords = (locale: AppLocale, app: ShortcutApp): string[] => {
 };
 
 const buildContentBlocks = (locale: AppLocale, app: ShortcutApp): ContentBlock[] => {
-  const label = app.labelByLocale[locale];
+  const label = pickLocale(app.labelByLocale, locale);
   const total = countShortcuts(app);
   const osNote = app.hasOsVariants;
 
-  if (locale === 'en') {
+  if (fallsBackToEnglish(locale)) {
     return [
       {
         title: `${label} keyboard shortcuts, organized by category`,
@@ -234,9 +234,9 @@ const buildContentBlocks = (locale: AppLocale, app: ShortcutApp): ContentBlock[]
 };
 
 const buildFaq = (locale: AppLocale, app: ShortcutApp): FaqItem[] => {
-  const label = app.labelByLocale[locale];
+  const label = pickLocale(app.labelByLocale, locale);
 
-  if (locale === 'en') {
+  if (fallsBackToEnglish(locale)) {
     return [
       {
         question: `Does this cover ${label} shortcuts for both Windows and Mac?`,
@@ -293,7 +293,7 @@ const buildFaq = (locale: AppLocale, app: ShortcutApp): FaqItem[] => {
 };
 
 const buildFallbackContent = (locale: AppLocale): LocalizedKeyboardShortcutsAppContent => {
-  const fallback = {
+  const fallback = pickLocale({
     'pt-br': {
       title: 'Central de Atalhos de Teclado',
       intro: 'Consulte atalhos de teclado por aplicativo.',
@@ -318,7 +318,7 @@ const buildFallbackContent = (locale: AppLocale): LocalizedKeyboardShortcutsAppC
       seoTitle: 'Keyboard Shortcuts Hub',
       seoDescription: 'Look up keyboard shortcuts organized by app.',
     },
-  }[locale];
+  }, locale);
 
   return { ...fallback, keywords: [], contentBlocks: [], faq: [] };
 };
@@ -332,10 +332,10 @@ export const getLocalizedKeyboardShortcutsAppContent = (
     return buildFallbackContent(locale);
   }
 
-  const label = app.labelByLocale[locale];
+  const label = pickLocale(app.labelByLocale, locale);
   const keywords = buildKeywords(locale, app);
 
-  if (locale === 'en') {
+  if (fallsBackToEnglish(locale)) {
     return {
       title: `${label} Keyboard Shortcuts`,
       intro: `Browse ${label} keyboard shortcuts by category, search by action, and switch between Windows and Mac when they differ.`,
@@ -375,14 +375,14 @@ export const toLocalizedKeyboardShortcutsAppLink = (
   locale: AppLocale,
 ): KeyboardShortcutsAppLinkItem => {
   const app = getShortcutAppById(page.appId);
-  const label = app?.labelByLocale[locale] ?? page.appLabel;
+  const label = pickLocale(app?.labelByLocale, locale) ?? page.appLabel;
 
   return {
     slug: getKeyboardShortcutsAppSlugByLocale(page, locale),
     path: getKeyboardShortcutsAppPathByLocale(page, locale),
     name: label,
     description:
-      locale === 'en'
+      fallsBackToEnglish(locale)
         ? `Browse ${label} keyboard shortcuts.`
         : locale === 'es'
           ? `Explora los atajos de teclado de ${label}.`

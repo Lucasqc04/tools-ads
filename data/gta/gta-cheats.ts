@@ -1,4 +1,4 @@
-import type { AppLocale } from '@/lib/i18n/config';
+import type { AppLocale, Localized } from '@/lib/i18n/config';
 
 export type GtaGameId =
   | 'gta-san-andreas'
@@ -69,7 +69,7 @@ export type GtaCheatEntry = {
   sources?: GtaCheatSource[];
 };
 
-export const gtaGameNames: Record<GtaGameId, Record<AppLocale, string>> = {
+export const gtaGameNames: Record<GtaGameId, Localized< string>> = {
   'gta-san-andreas': {
     'pt-br': 'GTA San Andreas',
     en: 'GTA San Andreas',
@@ -102,7 +102,7 @@ export const gtaGameNames: Record<GtaGameId, Record<AppLocale, string>> = {
   },
 };
 
-export const gtaCategoryNames: Record<GtaCheatCategory, Record<AppLocale, string>> = {
+export const gtaCategoryNames: Record<GtaCheatCategory, Localized< string>> = {
   armas: { 'pt-br': 'Armas', en: 'Weapons', es: 'Armas',
   zh: 'Weapons', },
   'vida-armadura': { 'pt-br': 'Vida e armadura', en: 'Health and armor', es: 'Vida y armadura',

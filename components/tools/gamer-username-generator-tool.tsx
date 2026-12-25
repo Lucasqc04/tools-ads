@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { trackEvent, TOOL_ID } from '@/lib/analytics';
 import { generateUsernameBatch, type UsernameStyle } from '@/lib/gamer-username-generator';
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import { cn } from '@/lib/cn';
 import { nicknameSymbolPlatforms } from '@/lib/nickname-symbol-generator';
 
@@ -38,7 +38,7 @@ type UiCopy = {
   privacy: string;
 };
 
-const uiByLocale: Record<AppLocale, UiCopy> = {
+const uiByLocale: Localized< UiCopy> = {
   'pt-br': {
     gameLabel: 'Jogo',
     anyGame: 'Genérico (qualquer jogo)',
@@ -119,7 +119,7 @@ export function GamerUsernameGeneratorTool({
   locale = 'pt-br',
   initialGameId,
 }: GamerUsernameGeneratorToolProps) {
-  const ui = uiByLocale[locale];
+  const ui = pickLocale(uiByLocale, locale);
 
   const [gameId, setGameId] = useState(initialGameId ?? '');
   const [style, setStyle] = useState<UsernameStyle>('classic');

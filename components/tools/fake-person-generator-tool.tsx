@@ -24,7 +24,7 @@ import {
   type FakePerson,
   type FakeStateMode,
 } from '@/lib/fake-person';
-import { type AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import { trackEvent, TOOL_ID } from '@/lib/analytics';
 
 type FakePersonGeneratorToolProps = Readonly<{
@@ -265,7 +265,7 @@ const enUi: Ui = {
 const esUi: Ui = {
   title: 'Generador de Persona Fake para Pruebas (Brasil)',
   intro:
-    'Genera perfiles ficticios coherentes con CPF valido, RG, nacimiento, signo, direccion, DDD, codigo postal, email y telefono para QA y automatizacion.',
+    'Genera perfiles ficticios coherentes con CPF válido, RG, nacimiento, signo, dirección, DDD, código postal, email y teléfono para QA y automatización.',
   warning: 'Los datos generados son ficticios y deben usarse solo para pruebas.',
   quantityLabel: 'Cantidad (1 a 30)',
   genderLabel: 'Sexo',
@@ -284,8 +284,8 @@ const esUi: Ui = {
   stateLabel: 'Estado (UF)',
   cityHintLabel: 'Ciudades posibles del estado',
   cpfFormatLabel: 'Formato de CPF',
-  cpfWithMask: 'Con puntuacion',
-  cpfWithoutMask: 'Sin puntuacion',
+  cpfWithMask: 'Con puntuación',
+  cpfWithoutMask: 'Sin puntuación',
   emailDomainLabel: 'Dominio de email',
   domainRandom: 'Populares aleatorio (gmail/hotmail/outlook/yahoo)',
   nameLanguageLabel: 'Idioma del nombre',
@@ -300,7 +300,7 @@ const esUi: Ui = {
   outputPresetCpfs: 'Solo CPF/RG',
   outputPresetPhones: 'Solo telefonos',
   includeParents: 'Generar nombre de madre y padre',
-  inheritFatherSurname: 'Heredar ultimo apellido del padre',
+  inheritFatherSurname: 'Heredar último apellido del padre',
   includeExtras: 'Generar extras (sangre, altura, peso, color favorita)',
   includeLandline: 'Generar telefono fijo',
   includePassword: 'Generar contrasena',
@@ -313,13 +313,13 @@ const esUi: Ui = {
   generateButton: 'Generar personas',
   generateMoreButton: 'Generar mas',
   clearButton: 'Limpiar',
-  invalidInput: 'Revisa cantidad, edad y configuracion de contrasena.',
+  invalidInput: 'Revisa cantidad, edad y configuración de contraseña.',
   generatedCount: (count) => `${count} persona(s) generada(s).`,
   copyField: 'Copiar',
   copiedField: 'Copiado',
   copyCard: 'Copiar card',
   regenerateCard: 'Regenerar persona',
-  noResults: 'Todavia no hay personas generadas. Configura y pulsa generar.',
+  noResults: 'Todavía no hay personas generadas. Configura y pulsa generar.',
   outputsTitle: 'Salidas para pruebas (texto, JSON, CSV, SQL)',
   outputTabText: 'Texto',
   outputTabJson: 'JSON',
@@ -335,11 +335,11 @@ const esUi: Ui = {
   historyTitle: 'Historial reciente',
   historyEmpty: 'Sin historial por ahora.',
   historyItem: (count, stamp) => `${count} persona(s) en ${stamp}`,
-  localNote: 'Procesamiento local en navegador. Cuando esta disponible, ViaCEP enriquece codigo postal y direccion.',
+  localNote: 'Procesamiento local en navegador. Cuando esta disponible, ViaCEP enriquece código postal y dirección.',
   copyError: 'No fue posible copiar ahora. Intentalo de nuevo.',
 };
 
-const uiByLocale: Record<AppLocale, Ui> = {
+const uiByLocale: Localized< Ui> = {
   'pt-br': ptUi,
   en: enUi,
   es: esUi,
@@ -371,7 +371,7 @@ const downloadFile = (filename: string, content: string, mimeType: string): void
   URL.revokeObjectURL(url);
 };
 
-const localeToIntl: Record<AppLocale, string> = {
+const localeToIntl: Localized< string> = {
   'pt-br': 'pt-BR',
   en: 'en-US',
   es: 'es-ES',
@@ -379,7 +379,7 @@ const localeToIntl: Record<AppLocale, string> = {
 };
 
 const nowStamp = (locale: AppLocale): string =>
-  new Date().toLocaleString(localeToIntl[locale], {
+  new Date().toLocaleString(pickLocale(localeToIntl, locale), {
     day: '2-digit',
     month: '2-digit',
     year: 'numeric',
@@ -388,7 +388,7 @@ const nowStamp = (locale: AppLocale): string =>
   });
 
 export function FakePersonGeneratorTool({ locale = 'pt-br' }: FakePersonGeneratorToolProps) {
-  const ui = uiByLocale[locale];
+  const ui = pickLocale(uiByLocale, locale);
 
   const [quantityInput, setQuantityInput] = useState(String(fakePersonDefaultOptions.quantity));
   const [genderMode, setGenderMode] = useState<FakeGenderMode>(fakePersonDefaultOptions.genderMode);

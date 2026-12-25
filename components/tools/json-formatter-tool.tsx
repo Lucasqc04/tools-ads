@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
 import { formatJsonText, type JsonFormatterMessages } from '@/lib/json-formatter';
-import { type AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import { trackEvent, TOOL_ID } from '@/lib/analytics';
 
 type JsonFormatterToolProps = {
@@ -26,7 +26,7 @@ type JsonFormatterUi = {
   messages: JsonFormatterMessages;
 };
 
-const uiByLocale: Record<AppLocale, JsonFormatterUi> = {
+const uiByLocale: Localized< JsonFormatterUi> = {
   'pt-br': {
     title: 'JSON Formatter e Minifier',
     intro:
@@ -102,7 +102,7 @@ const uiByLocale: Record<AppLocale, JsonFormatterUi> = {
 };
 
 export function JsonFormatterTool({ locale = 'pt-br' }: JsonFormatterToolProps) {
-  const ui = uiByLocale[locale];
+  const ui = pickLocale(uiByLocale, locale);
 
   const [input, setInput] = useState('');
   const [result, setResult] = useState('');

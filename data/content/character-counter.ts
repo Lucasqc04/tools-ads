@@ -1,4 +1,4 @@
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import type { ContentBlock, FaqItem } from '@/types/content';
 import type {
   CharacterCounterMode,
@@ -56,7 +56,7 @@ export type CharacterCounterUiCopy = {
   statusDetailOk: string;
 };
 
-const contentByLocale: Record<AppLocale, CharacterCounterLocaleContent> = {
+const contentByLocale: Localized< CharacterCounterLocaleContent> = {
   'pt-br': {
     name: 'Contador de Caracteres e Palavras Online',
     shortDescription:
@@ -73,7 +73,7 @@ const contentByLocale: Record<AppLocale, CharacterCounterLocaleContent> = {
       'detector de caracteres invisiveis',
     ],
     searchIntent:
-      'Usuarios que precisam analisar texto de forma completa para SEO, social media, estudos, redacao e tarefas tecnicas.',
+      'Usuários que precisam analisar texto de forma completa para SEO, social media, estudos, redação e tarefas técnicas.',
     seoTitle: 'Contador de Caracteres e Palavras Online | Limites por Rede',
     seoDescription:
       'Conte caracteres, palavras, linhas, frases, emojis e hashtags, veja se o texto cabe nos limites de SEO, Instagram, X e WhatsApp e exporte as métricas.',
@@ -215,7 +215,7 @@ const contentByLocale: Record<AppLocale, CharacterCounterLocaleContent> = {
   es: {
     name: 'Contador de Caracteres y Palabras Online',
     shortDescription:
-      'Cuenta caracteres, palabras, lineas, frases, parrafos, emojis y limites para SEO, redes sociales, redaccion y programacion.',
+      'Cuenta caracteres, palabras, líneas, frases, párrafos, emojis y limites para SEO, redes sociales, redacción y programación.',
     primaryKeyword: 'contador de caracteres y palabras online',
     secondaryKeywords: [
       'contador de caracteres',
@@ -228,59 +228,59 @@ const contentByLocale: Record<AppLocale, CharacterCounterLocaleContent> = {
       'detector de caracteres invisibles',
     ],
     searchIntent:
-      'Usuarios que necesitan analisis completo de texto para SEO, social media, redaccion y trabajo tecnico.',
+      'Usuarios que necesitan análisis completo de texto para SEO, social media, redacción y trabajo técnico.',
     seoTitle:
-      'Contador de Caracteres y Palabras Online | SEO, Instagram, X, YouTube y Redaccion',
+      'Contador de Caracteres y Palabras Online | SEO, Instagram, X, YouTube y Redacción',
     seoDescription:
-      'Herramienta completa para contar caracteres, palabras, lineas, emojis, hashtags y limites por plataforma con exportacion.',
+      'Herramienta completa para contar caracteres, palabras, líneas, emojis, hashtags y limites por plataforma con exportación.',
     h1: 'Contador de Caracteres y Palabras Online',
     intro:
-      'Cuenta caracteres, palabras, lineas, frases, parrafos, emojis y valida limites para SEO, redes sociales, redaccion y programacion.',
+      'Cuenta caracteres, palabras, líneas, frases, párrafos, emojis y valida limites para SEO, redes sociales, redacción y programación.',
     contentBlocks: [
       {
-        title: 'Mas que un contador: analisis, limpieza y adaptacion',
+        title: 'Más que un contador: análisis, limpieza y adaptación',
         paragraphs: [
-          'Esta herramienta va mas alla del numero de caracteres. Incluye palabras, frases, parrafos, links, hashtags, menciones, emails, telefonos, fechas y bytes UTF-8.',
-          'Con presets por objetivo puedes validar textos para SEO, redes sociales, redaccion y uso tecnico sin cambiar de pagina.',
+          'Esta herramienta va más allá del número de caracteres. Incluye palabras, frases, párrafos, links, hashtags, menciones, emails, teléfonos, fechas y bytes UTF-8.',
+          'Con presets por objetivo puedes validar textos para SEO, redes sociales, redacción y uso técnico sin cambiar de página.',
         ],
       },
       {
-        title: 'Modos para SEO, social, redaccion y programacion',
+        title: 'Modos para SEO, social, redacción y programación',
         paragraphs: [
           'El modo SEO ayuda con title y meta description usando alertas de rango aproximadas. El modo social ofrece presets para Instagram, X, YouTube, LinkedIn, WhatsApp y SMS.',
-          'El modo redaccion destaca repeticiones y frases largas. El modo programacion muestra lineas vacias, comentarios, tabs, trailing spaces y tamano de payload.',
+          'El modo redacción destaca repeticiones y frases largas. El modo programación muestra líneas vacias, comentarios, tabs, trailing spaces y tamaño de payload.',
         ],
       },
       {
         title: 'Privacidad con procesamiento local',
         paragraphs: [
-          'El analisis ocurre localmente en tu navegador. No necesitas subir texto a un servidor para contar, transformar o exportar.',
-          'Esto mejora privacidad y mantiene una experiencia rapida en movil y desktop.',
+          'El análisis ocurre localmente en tu navegador. No necesitas subir texto a un servidor para contar, transformar o exportar.',
+          'Esto mejora privacidad y mantiene una experiencia rápida en móvil y desktop.',
         ],
       },
     ],
     faq: [
       {
-        question: 'Cual es la diferencia entre caracteres con y sin espacios?',
+        question: '¿Cuál es la diferencia entre caracteres con y sin espacios?',
         answer:
-          'Con espacios cuenta todo. Sin espacios elimina espacios, tabs y saltos de linea de la metrica.',
+          'Con espacios cuenta todo. Sin espacios elimina espacios, tabs y saltos de línea de la métrica.',
       },
       {
-        question: 'Detecta emojis y hashtags?',
+        question: '¿Detecta emojis y hashtags?',
         answer:
-          'Si. El panel avanzado detecta emojis, hashtags, menciones, links, emails y mas estructuras.',
+          'Sí. El panel avanzado detecta emojis, hashtags, menciones, links, emails y más estructuras.',
       },
       {
-        question: 'Sirve para validar title y meta description?',
-        answer: 'Si. Incluye presets SEO con alertas de rango para facilitar revision de snippets.',
+        question: '¿Sirve para validar title y meta description?',
+        answer: 'Sí. Incluye presets SEO con alertas de rango para facilitar revisión de snippets.',
       },
       {
-        question: 'Mi texto se envia al servidor?',
+        question: '¿Mi texto se envía al servidor?',
         answer: 'No por defecto. El procesamiento principal es local en el navegador.',
       },
       {
-        question: 'Puedo exportar resultados?',
-        answer: 'Si. Puedes exportar en TXT, JSON y CSV.',
+        question: '¿Puedo exportar resultados?',
+        answer: 'Sí. Puedes exportar en TXT, JSON y CSV.',
       },
     ],
   },
@@ -360,7 +360,7 @@ const contentByLocale: Record<AppLocale, CharacterCounterLocaleContent> = {
   },
 };
 
-const uiByLocale: Record<AppLocale, CharacterCounterUiCopy> = {
+const uiByLocale: Localized< CharacterCounterUiCopy> = {
   'pt-br': {
     textInputLabel: 'Texto para análise',
     textInputPlaceholder: 'Cole ou digite seu texto aqui...',
@@ -445,7 +445,7 @@ const uiByLocale: Record<AppLocale, CharacterCounterUiCopy> = {
   },
   es: {
     textInputLabel: 'Texto para analizar',
-    textInputPlaceholder: 'Pega o escribe tu texto aqui...',
+    textInputPlaceholder: 'Pega o escribe tu texto aquí...',
     modeLabel: 'Modo',
     presetLabel: 'Preset de limite',
     targetLabel: 'Meta personalizada (max caracteres)',
@@ -462,26 +462,26 @@ const uiByLocale: Record<AppLocale, CharacterCounterUiCopy> = {
     splitText: 'Dividir texto',
     splitResultTitle: 'Texto dividido',
     splitLimitLabel: 'Limite por parte',
-    splitNumberedLabel: 'Numerar partes automaticamente',
+    splitNumberedLabel: 'Numerar partes automáticamente',
     metricsTitle: 'Panel de metricas',
     qualityTitle: 'Calidad del texto',
     topWordsTitle: 'Top palabras',
     repeatedWordsTitle: 'Palabras repetidas',
     alertsTitle: 'Alertas inteligentes',
-    transformsTitle: 'Acciones rapidas de texto',
+    transformsTitle: 'Acciones rápidas de texto',
     privacyTitle: 'Privacidad',
-    privacyText: 'Tu texto se procesa localmente en el navegador. Nada se envia al servidor por defecto.',
+    privacyText: 'Tu texto se procesa localmente en el navegador. Nada se envía al servidor por defecto.',
     statusByLimit: {
       'too-short': 'Muy corto',
       ideal: 'Rango ideal',
-      'near-limit': 'Cerca del limite',
-      'over-limit': 'Supero el limite',
+      'near-limit': 'Cerca del límite',
+      'over-limit': 'Supero el límite',
       ok: 'OK',
     },
     statusDetailIdeal: 'Dentro del rango recomendado para este preset.',
     statusDetailOver: 'Reduce texto para evitar truncamiento o limite estricto.',
     statusDetailShort: 'Texto corto para este objetivo.',
-    statusDetailNear: 'Cerca del limite maximo. Revisa para evitar corte.',
+    statusDetailNear: 'Cerca del límite máximo. Revisa para evitar corte.',
     statusDetailOk: 'Sin alerta critica para el preset actual.',
   },
   zh: {
@@ -527,7 +527,7 @@ const uiByLocale: Record<AppLocale, CharacterCounterUiCopy> = {
   },
 };
 
-const presetsByLocale: Record<AppLocale, CharacterCounterPreset[]> = {
+const presetsByLocale: Localized< CharacterCounterPreset[]> = {
   'pt-br': [
     { id: 'general', mode: 'simple', label: 'Geral' },
     { id: 'seo-title', mode: 'seo', label: 'SEO - Title tag', idealMin: 40, idealMax: 60, max: 70 },
@@ -583,7 +583,7 @@ const presetsByLocale: Record<AppLocale, CharacterCounterPreset[]> = {
     { id: 'seo-h1', mode: 'seo', label: 'SEO - H1', idealMin: 20, idealMax: 70, max: 90 },
     { id: 'instagram-caption', mode: 'social', label: 'Instagram - Leyenda', idealMin: 80, idealMax: 400, max: 2200 },
     { id: 'x-post', mode: 'social', label: 'X/Twitter - Post', idealMin: 40, idealMax: 240, max: 280 },
-    { id: 'youtube-description', mode: 'social', label: 'YouTube - Descripcion', idealMin: 200, idealMax: 1200, max: 5000 },
+    { id: 'youtube-description', mode: 'social', label: 'YouTube - Descripción', idealMin: 200, idealMax: 1200, max: 5000 },
     { id: 'linkedin-post', mode: 'social', label: 'LinkedIn - Post', idealMin: 150, idealMax: 900, max: 3000 },
     { id: 'whatsapp-message', mode: 'social', label: 'WhatsApp - Mensaje', idealMin: 60, idealMax: 600, max: 4096 },
     { id: 'sms', mode: 'social', label: 'SMS', idealMin: 40, idealMax: 140, max: 160 },
@@ -610,7 +610,7 @@ const presetsByLocale: Record<AppLocale, CharacterCounterPreset[]> = {
   ],
 };
 
-const modesByLocale: Record<AppLocale, Array<{ id: CharacterCounterMode; label: string }>> = {
+const modesByLocale: Localized< Array<{ id: CharacterCounterMode; label: string }>> = {
   'pt-br': [
     { id: 'simple', label: 'Simples' },
     { id: 'advanced', label: 'Avançado' },
@@ -630,10 +630,10 @@ const modesByLocale: Record<AppLocale, Array<{ id: CharacterCounterMode; label: 
   es: [
     { id: 'simple', label: 'Simple' },
     { id: 'advanced', label: 'Avanzado' },
-    { id: 'programming', label: 'Programacion' },
+    { id: 'programming', label: 'Programación' },
     { id: 'seo', label: 'SEO' },
     { id: 'social', label: 'Redes sociales' },
-    { id: 'writing', label: 'Redaccion' },
+    { id: 'writing', label: 'Redacción' },
   ],
   zh: [
     { id: 'simple', label: 'Simple' },
@@ -646,16 +646,16 @@ const modesByLocale: Record<AppLocale, Array<{ id: CharacterCounterMode; label: 
 };
 
 export const getCharacterCounterContent = (locale: AppLocale): CharacterCounterLocaleContent =>
-  contentByLocale[locale];
+  pickLocale(contentByLocale, locale);
 
 export const getCharacterCounterUiCopy = (locale: AppLocale): CharacterCounterUiCopy =>
-  uiByLocale[locale];
+  pickLocale(uiByLocale, locale);
 
 export const getCharacterCounterPresets = (locale: AppLocale): CharacterCounterPreset[] =>
-  presetsByLocale[locale];
+  pickLocale(presetsByLocale, locale);
 
 export const getCharacterCounterModes = (locale: AppLocale): Array<{ id: CharacterCounterMode; label: string }> =>
-  modesByLocale[locale];
+  pickLocale(modesByLocale, locale);
 
 export const characterCounterIntro = contentByLocale['pt-br'].intro;
 export const characterCounterFaq = contentByLocale['pt-br'].faq;

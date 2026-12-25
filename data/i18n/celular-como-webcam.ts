@@ -1,4 +1,4 @@
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 
 export type WebcamQualityPreset = 'economy' | 'balanced' | 'high' | 'fluid' | 'ultra';
 
@@ -101,7 +101,7 @@ export type CelularWebcamUiCopy = {
   close: string;
 };
 
-const copy: Record<AppLocale, CelularWebcamUiCopy> = {
+const copy: Localized< CelularWebcamUiCopy> = {
   'pt-br': {
     createSession: 'Criar conexão', creatingSession: 'Criando conexão…', startNewSession: 'Nova conexão',
     copyLink: 'Copiar link', linkCopied: 'Link copiado', scanQr: 'Escaneie com o celular', qrAlt: 'QR Code para conectar o celular como webcam',
@@ -161,4 +161,4 @@ const copy: Record<AppLocale, CelularWebcamUiCopy> = {
   },
 };
 
-export const getCelularWebcamUiCopy = (locale: AppLocale): CelularWebcamUiCopy => copy[locale];
+export const getCelularWebcamUiCopy = (locale: AppLocale): CelularWebcamUiCopy => pickLocale(copy, locale);

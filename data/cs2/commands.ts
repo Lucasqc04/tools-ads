@@ -1,4 +1,4 @@
-import type { AppLocale } from '@/lib/i18n/config';
+import type { Localized } from '@/lib/i18n/config';
 
 export type Cs2CommandCategory =
   | 'practice'
@@ -64,10 +64,10 @@ export type Cs2Command = {
 type CommandLocaleCopy = Cs2Command['locales'];
 
 type CommandSeed = Omit<Cs2Command, 'locales'> & {
-  name: Record<AppLocale, string>;
-  description: Record<AppLocale, string>;
-  exampleUse?: Record<AppLocale, string>;
-  warning?: Record<AppLocale, string>;
+  name: Localized< string>;
+  description: Localized< string>;
+  exampleUse?: Localized< string>;
+  warning?: Localized< string>;
 };
 
 const automationWarning = {
@@ -76,10 +76,10 @@ const automationWarning = {
   en:
     'Official servers can block automation that combines movement or attack actions on one input. Prefer one-action binds.',
   es:
-    'Los servidores oficiales pueden bloquear automatizaciones que combinan movimiento o ataque en una entrada. Prefiere binds de una sola accion.',
+    'Los servidores oficiales pueden bloquear automatizaciones que combinan movimiento o ataque en una entrada. Prefiere binds de una sola acción.',
   zh:
     '官方服务器可能会屏蔽将移动和攻击组合在同一按键上的自动化操作。建议使用只执行单一动作的绑定。',
-} satisfies Record<AppLocale, string>;
+} satisfies Localized< string>;
 
 const localCheatWarning = {
   'pt-br':
@@ -87,10 +87,10 @@ const localCheatWarning = {
   en:
     'This command requires sv_cheats 1 and should only be used on local practice, private lobbies, or servers you control.',
   es:
-    'Este comando requiere sv_cheats 1 y debe usarse solo en practica local, lobby privado o servidores que controles.',
+    'Este comando requiere sv_cheats 1 y debe usarse solo en práctica local, lobby privado o servidores que controles.',
   zh:
     '此指令需要 sv_cheats 1,仅应在本地训练、私人房间或你自己控制的服务器上使用。',
-} satisfies Record<AppLocale, string>;
+} satisfies Localized< string>;
 
 const localCopy = (seed: CommandSeed): CommandLocaleCopy => ({
   'pt-br': {
@@ -174,7 +174,7 @@ const currentBuildCommandAdditions: Cs2Command[] = [
     name: {
       'pt-br': 'Pausar o cronômetro do aquecimento',
       en: 'Pause the warmup timer',
-      es: 'Pausar el cronometro del calentamiento',
+      es: 'Pausar el cronómetro del calentamiento',
       zh: '暂停热身计时器',
     },
     description: {
@@ -243,7 +243,7 @@ const currentBuildCommandAdditions: Cs2Command[] = [
     description: {
       'pt-br': 'Define o máximo de rounds em uma partida controlada por você.',
       en: 'Sets the maximum number of rounds in a match you control.',
-      es: 'Define el maximo de rondas en una partida que controlas.',
+      es: 'Define el máximo de rondas en una partida que controlas.',
       zh: '设置你控制的比赛中的最大回合数。',
     },
   }),
@@ -327,7 +327,7 @@ const currentBuildCommandAdditions: Cs2Command[] = [
     description: {
       'pt-br': 'Define o limite de pausas táticas por equipe em partidas privadas.',
       en: 'Sets the number of team timeouts allowed in a private match.',
-      es: 'Define el limite de tiempos muertos por equipo en partidas privadas.',
+      es: 'Define el límite de tiempos muertos por equipo en partidas privadas.',
       zh: '设置私人比赛中每队可使用的暂停次数。',
     },
   }),
@@ -348,7 +348,7 @@ const currentBuildCommandAdditions: Cs2Command[] = [
     description: {
       'pt-br': 'Ajusta a duração de cada pausa tática em partidas privadas.',
       en: 'Sets the length of each team timeout in a private match.',
-      es: 'Ajusta la duracion de cada tiempo muerto en una partida privada.',
+      es: 'Ajusta la duración de cada tiempo muerto en una partida privada.',
       zh: '设置私人比赛中每次团队暂停的时长。',
     },
   }),
@@ -391,7 +391,7 @@ const currentBuildCommandAdditions: Cs2Command[] = [
     description: {
       'pt-br': 'Permite causar dano a aliados em um servidor privado, útil para treinar disciplina de tiro.',
       en: 'Allows damage to teammates on a private server, useful for practicing shot discipline.',
-      es: 'Permite hacer dano a companeros en un servidor privado, util para practicar disciplina de tiro.',
+      es: 'Permite hacer daño a compañeros en un servidor privado, útil para practicar disciplina de tiro.',
       zh: '允许在私人服务器中伤害队友,可用于练习射击纪律。',
     },
   }),
@@ -406,7 +406,7 @@ const currentBuildCommandAdditions: Cs2Command[] = [
     name: {
       'pt-br': 'Tratar aliados como inimigos',
       en: 'Treat teammates as enemies',
-      es: 'Tratar a los companeros como enemigos',
+      es: 'Tratar a los compañeros como enemigos',
       zh: '将队友视为敌人',
     },
     description: {
@@ -510,7 +510,7 @@ const currentBuildCommandAdditions: Cs2Command[] = [
     name: {
       'pt-br': 'Liberar câmera de espectador',
       en: 'Allow free spectator camera',
-      es: 'Permitir camara libre de espectador',
+      es: 'Permitir cámara libre de espectador',
       zh: '允许自由观战视角',
     },
     description: {
@@ -600,7 +600,7 @@ const currentBuildCommandAdditions: Cs2Command[] = [
     description: {
       'pt-br': 'Permite que bots selecionem armas de todas as categorias no servidor local.',
       en: 'Allows bots to choose weapons from all categories on a local server.',
-      es: 'Permite que los bots elijan armas de todas las categorias en un servidor local.',
+      es: 'Permite que los bots elijan armas de todas las categorías en un servidor local.',
       zh: '允许本地服务器中的 Bot 选择所有类别的武器。',
     },
   }),
@@ -621,7 +621,7 @@ const currentBuildCommandAdditions: Cs2Command[] = [
     description: {
       'pt-br': 'Permite que bots comprem e usem granadas em treinos locais.',
       en: 'Allows bots to buy and use grenades in local practice.',
-      es: 'Permite que los bots compren y usen granadas en practicas locales.',
+      es: 'Permite que los bots compren y usen granadas en prácticas locales.',
       zh: '允许 Bot 在本地训练中购买和使用投掷物。',
     },
   }),
@@ -642,7 +642,7 @@ const currentBuildCommandAdditions: Cs2Command[] = [
     description: {
       'pt-br': 'Mantém bots agachados para praticar alinhamentos de mira em alvos baixos.',
       en: 'Keeps bots crouched for practicing crosshair placement on lower targets.',
-      es: 'Mantiene a los bots agachados para practicar la colocacion de la mira en objetivos bajos.',
+      es: 'Mantiene a los bots agachados para practicar la colocación de la mira en objetivos bajos.',
       zh: '让 Bot 保持蹲姿,用于练习瞄准较低目标。',
     },
   }),
@@ -658,13 +658,13 @@ const currentBuildCommandAdditions: Cs2Command[] = [
     name: {
       'pt-br': 'Mostrar impactos de penetração',
       en: 'Show penetration impacts',
-      es: 'Mostrar impactos de penetracion',
+      es: 'Mostrar impactos de penetración',
       zh: '显示穿透命中效果',
     },
     description: {
       'pt-br': 'Exibe informação visual de penetração para analisar tiros em paredes no treino local.',
       en: 'Displays penetration feedback for reviewing wallbangs in local practice.',
-      es: 'Muestra informacion de penetracion para revisar disparos a traves de paredes en practica local.',
+      es: 'Muestra información de penetración para revisar disparos a través de paredes en práctica local.',
       zh: '显示穿透反馈,用于分析本地训练中的穿墙射击。',
     },
     warning: localCheatWarning,
@@ -741,7 +741,7 @@ const currentBuildCommandAdditions: Cs2Command[] = [
     description: {
       'pt-br': 'Faz a mira acompanhar o recuo da arma como recurso visual de treino; não reduz o recoil.',
       en: 'Makes the crosshair follow weapon recoil as a visual training aid; it does not reduce recoil.',
-      es: 'Hace que la mira siga el retroceso como ayuda visual de practica; no reduce el recoil.',
+      es: 'Hace que la mira siga el retroceso como ayuda visual de práctica; no reduce el recoil.',
       zh: '让准星跟随武器后坐力以辅助训练;它不会降低后坐力。',
     },
   }),
@@ -760,7 +760,7 @@ const currentBuildCommandAdditions: Cs2Command[] = [
     description: {
       'pt-br': 'Oculta o aviso visual de aliado sob a mira. A comunicação e a identificação continuam importantes.',
       en: 'Hides the teammate indicator under the crosshair. Team awareness still matters.',
-      es: 'Oculta el indicador de companero bajo la mira. La comunicacion y la identificacion siguen siendo importantes.',
+      es: 'Oculta el indicador de compañero bajo la mira. La comunicación y la identificación siguen siendo importantes.',
       zh: '隐藏准星下方的队友提示。仍需保持队伍意识并确认目标。',
     },
   }),
@@ -779,7 +779,7 @@ const currentBuildCommandAdditions: Cs2Command[] = [
     description: {
       'pt-br': 'Ativa o formato T, que remove a linha superior da mira estática.',
       en: 'Enables the T shape by removing the top bar from a static crosshair.',
-      es: 'Activa la forma de T al quitar la linea superior de una mira estatica.',
+      es: 'Activa la forma de T al quitar la línea superior de una mira estática.',
       zh: '启用 T 形准星,移除静态准星的上方线段。',
     },
   }),
@@ -798,7 +798,7 @@ const currentBuildCommandAdditions: Cs2Command[] = [
     description: {
       'pt-br': 'Ajusta a largura das linhas da mira telescópica.',
       en: 'Adjusts the line width of the sniper scope crosshair.',
-      es: 'Ajusta el ancho de las lineas de la mira telescopica.',
+      es: 'Ajusta el ancho de las líneas de la mira telescópica.',
       zh: '调整狙击镜准星线条的宽度。',
     },
   }),
@@ -919,13 +919,13 @@ const currentBuildCommandAdditions: Cs2Command[] = [
     name: {
       'pt-br': 'Gráfico de margem de recebimento do servidor',
       en: 'Server receive-margin graph',
-      es: 'Grafico del margen de recepcion del servidor',
+      es: 'Gráfico del margen de recepción del servidor',
       zh: '服务器接收延迟图表',
     },
     description: {
       'pt-br': 'Exibe o gráfico de margem de recebimento para investigar variações de rede durante a partida.',
       en: 'Shows the server receive-margin graph to inspect network variation during a match.',
-      es: 'Muestra el grafico del margen de recepcion para revisar variaciones de red durante la partida.',
+      es: 'Muestra el gráfico del margen de recepción para revisar variaciones de red durante la partida.',
       zh: '显示服务器接收延迟图表,用于观察比赛中的网络波动。',
     },
   }),
@@ -963,7 +963,7 @@ const currentBuildCommandAdditions: Cs2Command[] = [
     description: {
       'pt-br': 'Remove o desfoque do fundo do radar para deixar o mapa mais nítido.',
       en: 'Removes blur from the radar background for a sharper map.',
-      es: 'Quita el desenfoque del fondo del radar para que el mapa se vea mas nitido.',
+      es: 'Quita el desenfoque del fondo del radar para que el mapa se vea más nítido.',
       zh: '移除雷达背景模糊,让地图更清晰。',
     },
   }),
@@ -995,13 +995,13 @@ const currentBuildCommandAdditions: Cs2Command[] = [
     name: {
       'pt-br': 'Escala dinâmica do radar',
       en: 'Dynamic radar scale',
-      es: 'Escala dinamica del radar',
+      es: 'Escala dinámica del radar',
       zh: '动态雷达缩放',
     },
     description: {
       'pt-br': 'Ativa o ajuste dinâmico da escala do radar quando o modo atual oferece suporte.',
       en: 'Enables dynamic radar scaling when the current mode supports it.',
-      es: 'Activa el ajuste dinamico de escala del radar cuando el modo actual lo admite.',
+      es: 'Activa el ajuste dinámico de escala del radar cuando el modo actual lo admite.',
       zh: '在当前模式支持时启用雷达动态缩放。',
     },
   }),
@@ -1035,7 +1035,7 @@ const currentBuildCommandAdditions: Cs2Command[] = [
     name: {
       'pt-br': 'Duração da trajetória para espectadores',
       en: 'Spectator grenade-trajectory duration',
-      es: 'Duracion de trayectoria para espectadores',
+      es: 'Duración de trayectoria para espectadores',
       zh: '观战者手雷轨迹显示时长',
     },
     description: {
@@ -1076,7 +1076,7 @@ export const cs2Commands: Cs2Command[] = [
     exampleUse: {
       'pt-br': 'Use no início do treino antes de noclip, rethrow e impactos.',
       en: 'Use at practice start before noclip, rethrow and impacts.',
-      es: 'Usalo al inicio antes de noclip, rethrow e impactos.',
+      es: 'Úsalo al inicio antes de noclip, rethrow e impactos.',
       zh: '在使用 noclip、重抛道具和弹道显示前,先在训练开始时执行。',
     },
     warning: localCheatWarning,
@@ -1129,7 +1129,7 @@ export const cs2Commands: Cs2Command[] = [
     description: {
       'pt-br': 'Pula o warmup e inicia rapidamente a sessão de treino.',
       en: 'Skips warmup and starts practice quickly.',
-      es: 'Salta el warmup e inicia la practica rapido.',
+      es: 'Salta el warmup e inicia la practica rápido.',
       zh: '跳过热身,快速开始训练。',
     },
   }),
@@ -1155,7 +1155,7 @@ export const cs2Commands: Cs2Command[] = [
     description: {
       'pt-br': 'Remove espera no spawn para acelerar repetição de treino.',
       en: 'Removes spawn waiting time for faster repetitions.',
-      es: 'Quita la espera en spawn para repetir mas rapido.',
+      es: 'Quita la espera en spawn para repetir más rápido.',
       zh: '取消出生点等待时间,加快重复训练。',
     },
   }),
@@ -1207,7 +1207,7 @@ export const cs2Commands: Cs2Command[] = [
     description: {
       'pt-br': 'Define 60 minutos para mapas competitivos de defuse.',
       en: 'Sets 60-minute timer on defuse maps.',
-      es: 'Define 60 minutos en mapas de desactivacion.',
+      es: 'Define 60 minutos en mapas de desactivación.',
       zh: '在拆弹地图上设置60分钟计时。',
     },
   }),
@@ -1331,7 +1331,7 @@ export const cs2Commands: Cs2Command[] = [
     name: {
       'pt-br': 'Dinheiro máximo alto',
       en: 'High max money',
-      es: 'Dinero maximo alto',
+      es: 'Dinero máximo alto',
       zh: '提高最高金钱上限',
     },
     description: {
@@ -1363,7 +1363,7 @@ export const cs2Commands: Cs2Command[] = [
     description: {
       'pt-br': 'Define economia inicial para comprar tudo no começo da sessão.',
       en: 'Sets high starting economy for instant loadout setup.',
-      es: 'Define economia inicial alta para comprar utilitarios rapido.',
+      es: 'Define economía inicial alta para comprar utilitarios rápido.',
       zh: '设置较高的起始经济,便于立即配装。',
     },
   }),
@@ -1383,13 +1383,13 @@ export const cs2Commands: Cs2Command[] = [
     name: {
       'pt-br': 'Dinheiro por fim de rodada alto',
       en: 'High after-round money',
-      es: 'Dinero alto despues de ronda',
+      es: 'Dinero alto después de ronda',
       zh: '提高回合结束后金钱',
     },
     description: {
       'pt-br': 'Mantém dinheiro após cada rodada em treino longo.',
       en: 'Keeps funds high after each round during practice.',
-      es: 'Mantiene dinero alto tras cada ronda de practica.',
+      es: 'Mantiene dinero alto tras cada ronda de práctica.',
       zh: '训练期间每回合结束后保持资金充裕。',
     },
   }),
@@ -1435,13 +1435,13 @@ export const cs2Commands: Cs2Command[] = [
     name: {
       'pt-br': 'Desativar auto balanceamento',
       en: 'Disable auto team balance',
-      es: 'Desactivar balanceo automatico',
+      es: 'Desactivar balanceo automático',
       zh: '关闭自动队伍平衡',
     },
     description: {
       'pt-br': 'Evita troca automática de bots entre times durante o treino.',
       en: 'Prevents automatic bot balancing between teams.',
-      es: 'Evita balanceo automatico entre equipos.',
+      es: 'Evita balanceo automático entre equipos.',
       zh: '阻止系统自动在两队之间平衡 Bot。',
     },
   }),
@@ -1473,7 +1473,7 @@ export const cs2Commands: Cs2Command[] = [
     warning: {
       'pt-br': 'Use apenas em um servidor personalizado que você administra. Isso não altera as partidas oficiais.',
       en: 'Use only on a custom server you administer. This does not change official matchmaking.',
-      es: 'Usalo solo en un servidor personalizado que administres. No cambia el emparejamiento oficial.',
+      es: 'Úsalo solo en un servidor personalizado que administres. No cambia el emparejamiento oficial.',
       zh: '仅在你管理的自定义服务器上使用,不会更改官方匹配。',
     },
   }),
@@ -1499,7 +1499,7 @@ export const cs2Commands: Cs2Command[] = [
     description: {
       'pt-br': 'Aplica vários comandos e reinicia rapidamente para entrar no estado correto.',
       en: 'Quickly restarts match after applying practice settings.',
-      es: 'Reinicia rapido la partida tras aplicar configuraciones.',
+      es: 'Reinicia rápido la partida tras aplicar configuraciones.',
       zh: '应用训练设置后快速重启比赛。',
     },
   }),
@@ -1546,7 +1546,7 @@ export const cs2Commands: Cs2Command[] = [
     name: {
       'pt-br': 'Munição infinita (modo 1)',
       en: 'Infinite ammo (mode 1)',
-      es: 'Municion infinita (modo 1)',
+      es: 'Munición infinita (modo 1)',
       zh: '无限弹药(模式1)',
     },
     description: {
@@ -1599,7 +1599,7 @@ export const cs2Commands: Cs2Command[] = [
     name: {
       'pt-br': 'Ativar preview/rastro de granada',
       en: 'Enable grenade preview trajectory',
-      es: 'Activar previsualizacion de trayectoria',
+      es: 'Activar previsualización de trayectoria',
       zh: '开启投掷物弹道预览',
     },
     description: {
@@ -1626,7 +1626,7 @@ export const cs2Commands: Cs2Command[] = [
     name: {
       'pt-br': 'Desativar preview/rastro de granada',
       en: 'Disable grenade preview trajectory',
-      es: 'Desactivar previsualizacion de trayectoria',
+      es: 'Desactivar previsualización de trayectoria',
       zh: '关闭投掷物弹道预览',
     },
     description: {
@@ -1660,7 +1660,7 @@ export const cs2Commands: Cs2Command[] = [
     description: {
       'pt-br': 'Usa o cvar atual de treino para deixar a trajetória visível após o arremesso.',
       en: 'Uses the current practice cvar to keep the trajectory visible after the throw.',
-      es: 'Usa el cvar actual de practica para mantener la trayectoria visible tras lanzar.',
+      es: 'Usa el cvar actual de práctica para mantener la trayectoria visible tras lanzar.',
       zh: '使用当前训练变量,让投掷后的弹道轨迹保留可见。',
     },
     warning: localCheatWarning,
@@ -1681,13 +1681,13 @@ export const cs2Commands: Cs2Command[] = [
     name: {
       'pt-br': 'Repetir última granada',
       en: 'Rethrow last grenade',
-      es: 'Repetir ultima granada',
+      es: 'Repetir última granada',
       zh: '重新投掷上一个道具',
     },
     description: {
       'pt-br': 'Reexecuta a última granada para comparar lineup e timing.',
       en: 'Rethrows previous grenade for lineup comparisons.',
-      es: 'Repite la ultima granada para comparar lineup.',
+      es: 'Repite la última granada para comparar lineup.',
       zh: '重新投掷上一个道具,便于对比点位。',
     },
     warning: localCheatWarning,
@@ -1763,13 +1763,13 @@ export const cs2Commands: Cs2Command[] = [
     name: {
       'pt-br': 'Aumentar tempo de exibição dos impactos',
       en: 'Increase impact marker duration',
-      es: 'Aumentar duracion de marcadores',
+      es: 'Aumentar duración de marcadores',
       zh: '延长弹着点标记显示时间',
     },
     description: {
       'pt-br': 'Mantém marcas de impacto por mais tempo para análise.',
       en: 'Keeps impact markers visible longer for review.',
-      es: 'Mantiene impactos visibles por mas tiempo.',
+      es: 'Mantiene impactos visibles por más tiempo.',
       zh: '让弹着点标记保持更久,便于复盘。',
     },
     warning: localCheatWarning,
@@ -1823,7 +1823,7 @@ export const cs2Commands: Cs2Command[] = [
     description: {
       'pt-br': 'Atalho rápido para ativar/desativar voo no treino local.',
       en: 'Fast toggle for noclip in local practice.',
-      es: 'Atajo rapido para noclip en practica local.',
+      es: 'Atajo rápido para noclip en practica local.',
       zh: '在本地训练中快速切换穿墙模式。',
     },
     warning: localCheatWarning,
@@ -1906,7 +1906,7 @@ export const cs2Commands: Cs2Command[] = [
     description: {
       'pt-br': 'Comando útil para resetar treino de flash rapidamente.',
       en: 'Useful command to reset flash practice quickly.',
-      es: 'Comando util para resetear practica de flash.',
+      es: 'Comando útil para resetear practica de flash.',
       zh: '用于快速重置闪光弹训练的实用指令。',
     },
     warning: localCheatWarning,
@@ -2043,7 +2043,7 @@ export const cs2Commands: Cs2Command[] = [
     description: {
       'pt-br': 'Deixa strafe aéreo muito mais permissivo para treino fun.',
       en: 'Makes air strafe much more permissive in fun sessions.',
-      es: 'Vuelve el strafe aereo muy permisivo en sesiones fun.',
+      es: 'Vuelve el strafe aéreo muy permisivo en sesiones fun.',
       zh: '让空中变向在娱乐场景中更加宽松。',
     },
     warning: localCheatWarning,
@@ -2070,7 +2070,7 @@ export const cs2Commands: Cs2Command[] = [
     description: {
       'pt-br': 'Restaura gravidade comum após testes em modo fun.',
       en: 'Restores normal gravity after fun tests.',
-      es: 'Restaura gravedad normal despues de pruebas fun.',
+      es: 'Restaura gravedad normal después de pruebas fun.',
       zh: '在娱乐测试后恢复正常重力。',
     },
     warning: localCheatWarning,
@@ -2145,13 +2145,13 @@ export const cs2Commands: Cs2Command[] = [
     name: {
       'pt-br': 'Adicionar bot automático',
       en: 'Add automatic bot',
-      es: 'Agregar bot automatico',
+      es: 'Agregar bot automático',
       zh: '自动添加 Bot',
     },
     description: {
       'pt-br': 'Inclui bot automaticamente no time disponível.',
       en: 'Adds a bot to available team automatically.',
-      es: 'Agrega bot automaticamente al equipo disponible.',
+      es: 'Agrega bot automáticamente al equipo disponible.',
       zh: '自动为可用队伍添加一个 Bot。',
     },
   }),
@@ -2306,7 +2306,7 @@ export const cs2Commands: Cs2Command[] = [
       zh: 'Bot 下蹲(开启)',
     },
     description: {
-      'pt-br': 'Forca bots a permanecer agachados para treino de head-level.',
+      'pt-br': 'Força bots a permanecer agachados para treino de head-level.',
       en: 'Forces bots to crouch for head-level adjustments.',
       es: 'Fuerza bots agachados para ajustar altura de mira.',
       zh: '强制 Bot 下蹲,用于调整头部高度训练。',
@@ -2492,7 +2492,7 @@ export const cs2Commands: Cs2Command[] = [
     description: {
       'pt-br': 'Preenche times automaticamente até atingir bot_quota.',
       en: 'Auto-fills teams until bot_quota is reached.',
-      es: 'Rellena equipos automaticamente hasta bot_quota.',
+      es: 'Rellena equipos automáticamente hasta bot_quota.',
       zh: '自动填充队伍,直到达到 bot_quota 设置的数量。',
     },
   }),
@@ -2512,13 +2512,13 @@ export const cs2Commands: Cs2Command[] = [
     name: {
       'pt-br': 'Dificuldade bot: fácil',
       en: 'Bot difficulty: easy',
-      es: 'Dificultad bot: facil',
+      es: 'Dificultad bot: fácil',
       zh: 'Bot 难度:简单',
     },
     description: {
       'pt-br': 'Define bots iniciantes para treino de fundamentos.',
       en: 'Sets beginner bots for fundamental practice.',
-      es: 'Define bots faciles para fundamentos.',
+      es: 'Define bots fáciles para fundamentos.',
       zh: '设置初级 Bot,用于基础训练。',
     },
   }),
@@ -2564,7 +2564,7 @@ export const cs2Commands: Cs2Command[] = [
     name: {
       'pt-br': 'Dificuldade bot: difícil',
       en: 'Bot difficulty: hard',
-      es: 'Dificultad bot: dificil',
+      es: 'Dificultad bot: difícil',
       zh: 'Bot 难度:困难',
     },
     description: {
@@ -2596,7 +2596,7 @@ export const cs2Commands: Cs2Command[] = [
     description: {
       'pt-br': 'Configura bots no nível máximo para treino intenso.',
       en: 'Sets bots to max difficulty for intense drills.',
-      es: 'Configura bots al maximo para entrenamiento intenso.',
+      es: 'Configura bots al máximo para entrenamiento intenso.',
       zh: '将 Bot 设为最高难度,进行高强度训练。',
     },
   }),
@@ -2616,13 +2616,13 @@ export const cs2Commands: Cs2Command[] = [
     name: {
       'pt-br': 'Respawn automático CT',
       en: 'Auto-respawn CT',
-      es: 'Respawn automatico CT',
+      es: 'Respawn automático CT',
       zh: 'CT 方自动重生',
     },
     description: {
       'pt-br': 'Reaparece automaticamente ao morrer no lado CT.',
       en: 'Auto respawn after death on CT side.',
-      es: 'Respawn automatico al morir en CT.',
+      es: 'Respawn automático al morir en CT.',
       zh: 'CT 方死亡后自动重生。',
     },
   }),
@@ -2642,13 +2642,13 @@ export const cs2Commands: Cs2Command[] = [
     name: {
       'pt-br': 'Respawn automático TR',
       en: 'Auto-respawn T',
-      es: 'Respawn automatico T',
+      es: 'Respawn automático T',
       zh: 'T 方自动重生',
     },
     description: {
       'pt-br': 'Reaparece automaticamente ao morrer no lado TR.',
       en: 'Auto respawn after death on T side.',
-      es: 'Respawn automatico al morir en T.',
+      es: 'Respawn automático al morir en T.',
       zh: 'T 方死亡后自动重生。',
     },
   }),
@@ -2700,7 +2700,7 @@ export const cs2Commands: Cs2Command[] = [
     description: {
       'pt-br': 'Mostra mais área do mapa, comum em configuração competitiva.',
       en: 'Shows more map area, common in competitive configs.',
-      es: 'Muestra mas area del mapa, comun en competitivo.',
+      es: 'Muestra más área del mapa, común en competitivo.',
       zh: '显示更大范围的地图区域,常用于竞技配置。',
     },
   }),
@@ -2746,13 +2746,13 @@ export const cs2Commands: Cs2Command[] = [
     name: {
       'pt-br': 'Radar fixo (sem rotação)',
       en: 'Static radar (no rotation)',
-      es: 'Radar fijo (sin rotacion)',
+      es: 'Radar fijo (sin rotación)',
       zh: '雷达不旋转',
     },
     description: {
       'pt-br': 'Mantém orientação fixa para leitura rápida do mapa.',
       en: 'Keeps fixed orientation for quick map reading.',
-      es: 'Mantiene orientacion fija para lectura rapida.',
+      es: 'Mantiene orientación fija para lectura rápida.',
       zh: '保持固定方向,便于快速读图。',
     },
   }),
@@ -2778,7 +2778,7 @@ export const cs2Commands: Cs2Command[] = [
     description: {
       'pt-br': 'Gira radar conforme direção do jogador.',
       en: 'Rotates radar with player direction.',
-      es: 'Gira radar segun direccion del jugador.',
+      es: 'Gira radar según dirección del jugador.',
       zh: '雷达随玩家朝向旋转。',
     },
   }),
@@ -2804,7 +2804,7 @@ export const cs2Commands: Cs2Command[] = [
     description: {
       'pt-br': 'Zoom mais aberto para enxergar mais mapa.',
       en: 'Lower zoom to display larger map area.',
-      es: 'Zoom mas abierto para ver mas mapa.',
+      es: 'Zoom más abierto para ver más mapa.',
       zh: '缩小比例以显示更大范围的地图。',
     },
   }),
@@ -2830,7 +2830,7 @@ export const cs2Commands: Cs2Command[] = [
     description: {
       'pt-br': 'Valor equilibrado entre detalhes locais e visão geral.',
       en: 'Balanced value between local detail and map overview.',
-      es: 'Valor equilibrado entre detalle y vision general.',
+      es: 'Valor equilibrado entre detalle y visión general.',
       zh: '在局部细节和整体视野之间取得平衡的数值。',
     },
   }),
@@ -2876,13 +2876,13 @@ export const cs2Commands: Cs2Command[] = [
     name: {
       'pt-br': 'Tamanho do radar HUD 1.0',
       en: 'HUD radar size 1.0',
-      es: 'Tamano radar HUD 1.0',
+      es: 'Tamaño radar HUD 1.0',
       zh: 'HUD 雷达大小 1.0',
     },
     description: {
       'pt-br': 'Mantém tamanho padrão do radar na interface.',
       en: 'Keeps standard radar size on HUD.',
-      es: 'Mantiene tamano estandar del radar.',
+      es: 'Mantiene tamaño estandar del radar.',
       zh: '保持雷达在 HUD 上的标准大小。',
     },
   }),
@@ -2902,7 +2902,7 @@ export const cs2Commands: Cs2Command[] = [
     name: {
       'pt-br': 'Tamanho do radar HUD 1.15',
       en: 'HUD radar size 1.15',
-      es: 'Tamano radar HUD 1.15',
+      es: 'Tamaño radar HUD 1.15',
       zh: 'HUD 雷达大小 1.15',
     },
     description: {
@@ -2928,13 +2928,13 @@ export const cs2Commands: Cs2Command[] = [
     name: {
       'pt-br': 'Tamanho do radar HUD 1.2',
       en: 'HUD radar size 1.2',
-      es: 'Tamano radar HUD 1.2',
+      es: 'Tamaño radar HUD 1.2',
       zh: 'HUD 雷达大小 1.2',
     },
     description: {
       'pt-br': 'Valor comum para destaque maior do minimapa.',
       en: 'Common value for a more prominent minimap.',
-      es: 'Valor comun para minimizar perdida visual del radar.',
+      es: 'Valor común para minimizar perdida visual del radar.',
       zh: '常用数值,让小地图更醒目。',
     },
   }),
@@ -2954,13 +2954,13 @@ export const cs2Commands: Cs2Command[] = [
     name: {
       'pt-br': 'Ícones de radar menores',
       en: 'Smaller radar icons',
-      es: 'Iconos de radar mas pequenos',
+      es: 'Iconos de radar más pequeños',
       zh: '缩小雷达图标',
     },
     description: {
       'pt-br': 'Reduz tamanho mínimo dos ícones para radar mais limpo.',
       en: 'Reduces minimum icon size for cleaner radar.',
-      es: 'Reduce tamano minimo de iconos para radar limpio.',
+      es: 'Reduce tamaño mínimo de iconos para radar limpio.',
       zh: '降低图标最小尺寸,让雷达更简洁。',
     },
   }),
@@ -2980,7 +2980,7 @@ export const cs2Commands: Cs2Command[] = [
     name: {
       'pt-br': 'Ícones de radar maiores',
       en: 'Larger radar icons',
-      es: 'Iconos de radar mas grandes',
+      es: 'Iconos de radar más grandes',
       zh: '放大雷达图标',
     },
     description: {
@@ -3032,13 +3032,13 @@ export const cs2Commands: Cs2Command[] = [
     name: {
       'pt-br': 'Mostrar cores de companheiros (modo 1)',
       en: 'Show teammate colors (mode 1)',
-      es: 'Mostrar colores de companeros (modo 1)',
+      es: 'Mostrar colores de compañeros (modo 1)',
       zh: '显示队友颜色(模式1)',
     },
     description: {
       'pt-br': 'Ativa identificação de aliados por cor no HUD/radar.',
       en: 'Enables teammate color identification on HUD/radar.',
-      es: 'Activa identificacion por color de aliados.',
+      es: 'Activa identificación por color de aliados.',
       zh: '在 HUD/雷达上启用队友颜色识别。',
     },
   }),
@@ -3058,7 +3058,7 @@ export const cs2Commands: Cs2Command[] = [
     name: {
       'pt-br': 'Mostrar cores de companheiros (modo 2)',
       en: 'Show teammate colors (mode 2)',
-      es: 'Mostrar colores de companeros (modo 2)',
+      es: 'Mostrar colores de compañeros (modo 2)',
       zh: '显示队友颜色(模式2)',
     },
     description: {
@@ -3090,7 +3090,7 @@ export const cs2Commands: Cs2Command[] = [
     description: {
       'pt-br': 'HUD mais compacto para liberar área de visão.',
       en: 'Makes HUD compact to free screen space.',
-      es: 'HUD mas compacto para liberar pantalla.',
+      es: 'HUD más compacto para liberar pantalla.',
       zh: '让 HUD 更紧凑,释放屏幕空间。',
     },
   }),
@@ -3169,7 +3169,7 @@ export const cs2Commands: Cs2Command[] = [
       description: {
         'pt-br': 'Troca a paleta da HUD por valor numérico suportado pelo cliente.',
         en: 'Switches HUD palette using client-side numeric value.',
-        es: 'Cambia la paleta HUD con valor numerico del cliente.',
+        es: 'Cambia la paleta HUD con valor numérico del cliente.',
         zh: '使用客户端支持的数值切换 HUD 配色方案。',
       },
       needsValidation: false,
@@ -3249,7 +3249,7 @@ export const cs2Commands: Cs2Command[] = [
     description: {
       'pt-br': 'Útil para gravação/análise visual durante treino.',
       en: 'Useful for recording and visual analysis sessions.',
-      es: 'Util para grabacion y analisis visual.',
+      es: 'Útil para grabación y análisis visual.',
       zh: '适用于录像和画面分析场景。',
     },
   }),
@@ -3275,7 +3275,7 @@ export const cs2Commands: Cs2Command[] = [
     description: {
       'pt-br': 'Restaura informações completas de interface.',
       en: 'Restores full interface information.',
-      es: 'Restaura informacion completa de HUD.',
+      es: 'Restaura información completa de HUD.',
       zh: '恢复完整的界面信息。',
     },
   }),
@@ -3295,13 +3295,13 @@ export const cs2Commands: Cs2Command[] = [
     name: {
       'pt-br': 'Ocultar informações de build',
       en: 'Hide build info',
-      es: 'Ocultar informacion de build',
+      es: 'Ocultar información de build',
       zh: '隐藏构建信息',
     },
     description: {
       'pt-br': 'Remove texto técnico da tela para visual mais limpo.',
       en: 'Hides technical build text from screen.',
-      es: 'Oculta texto tecnico de compilacion en pantalla.',
+      es: 'Oculta texto técnico de compilación en pantalla.',
       zh: '隐藏屏幕上的技术性构建文本。',
     },
   }),
@@ -3321,13 +3321,13 @@ export const cs2Commands: Cs2Command[] = [
     name: {
       'pt-br': 'Mostrar informações de build',
       en: 'Show build info',
-      es: 'Mostrar informacion de build',
+      es: 'Mostrar información de build',
       zh: '显示构建信息',
     },
     description: {
       'pt-br': 'Exibe dados técnicos útil para depuração local.',
       en: 'Displays technical build data for local debugging.',
-      es: 'Muestra datos tecnicos utiles para depuracion local.',
+      es: 'Muestra datos técnicos útiles para depuración local.',
       zh: '显示技术性构建数据,便于本地调试。',
     },
   }),
@@ -3516,7 +3516,7 @@ export const cs2Commands: Cs2Command[] = [
       description: {
         'pt-br': 'Aplica preset rápido de posição da arma.',
         en: 'Applies quick preset weapon position.',
-        es: 'Aplica preset rapido de posicion de arma.',
+        es: 'Aplica preset rápido de posición de arma.',
         zh: '快速应用一套武器位置预设。',
       },
     }),
@@ -3547,14 +3547,14 @@ export const cs2Commands: Cs2Command[] = [
         en:
           'Adjusts in-game FPS cap. Real gains still depend on hardware and overall settings.',
         es:
-          'Ajusta limite de FPS en juego. La mejora real depende del hardware y configuracion global.',
+          'Ajusta límite de FPS en juego. La mejora real depende del hardware y configuración global.',
         zh:
           '调整游戏内的 FPS 上限,实际提升效果仍取决于硬件和整体设置。',
       },
       exampleUse: {
         'pt-br': 'Use 0 para sem limite ou valor fixo alinhado com seu monitor.',
         en: 'Use 0 for uncapped FPS or set a fixed value matching your monitor.',
-        es: 'Usa 0 para ilimitado o un valor fijo segun tu monitor.',
+        es: 'Usa 0 para ilimitado o un valor fijo según tu monitor.',
         zh: '设为 0 表示不限制,或设置与显示器刷新率匹配的固定数值。',
       },
     }),
@@ -3576,7 +3576,7 @@ export const cs2Commands: Cs2Command[] = [
       name: {
         'pt-br': `Limite FPS do menu ${value}`,
         en: `Menu FPS cap ${value}`,
-        es: `Limite FPS del menu ${value}`,
+        es: `Límite FPS del menu ${value}`,
         zh: `菜单 FPS 上限 ${value}`,
       },
       description: {
@@ -3610,7 +3610,7 @@ export const cs2Commands: Cs2Command[] = [
       description: {
         'pt-br': 'Alterna exibição de FPS no HUD para monitorar desempenho.',
         en: 'Toggles FPS display modes on HUD.',
-        es: 'Alterna modos de visualizacion FPS en HUD.',
+        es: 'Alterna modos de visualización FPS en HUD.',
         zh: '切换 HUD 上 FPS 显示的不同模式,便于监控性能。',
       },
     }),
@@ -3639,7 +3639,7 @@ export const cs2Commands: Cs2Command[] = [
       description: {
         'pt-br': 'Mostra/oculta telemetria de rede e desempenho.',
         en: 'Shows/hides network and performance telemetry.',
-        es: 'Muestra/oculta telemetria de red y rendimiento.',
+        es: 'Muestra/oculta telemetría de red y rendimiento.',
         zh: '显示或隐藏网络与性能相关的调试信息。',
       },
     }),
@@ -3696,7 +3696,7 @@ export const cs2Commands: Cs2Command[] = [
       description: {
         'pt-br': 'Parâmetro avançado de latência com efeito variável por hardware.',
         en: 'Advanced latency parameter with hardware-dependent impact.',
-        es: 'Parametro avanzado de latencia con impacto variable.',
+        es: 'Parámetro avanzado de latencia con impacto variable.',
         zh: '高级延迟参数,效果因硬件而异。',
       },
       warning: {
@@ -3819,7 +3819,7 @@ export const cs2Commands: Cs2Command[] = [
     description: {
       'pt-br': 'Restaura voz global da partida.',
       en: 'Restores global voice communication.',
-      es: 'Restaura comunicacion de voz global.',
+      es: 'Restaura comunicación de voz global.',
       zh: '恢复全局语音通讯。',
     },
     warning: {
@@ -3851,7 +3851,7 @@ export const cs2Commands: Cs2Command[] = [
     description: {
       'pt-br': 'Bind comum é seguro para consistência de bunnyhop manual.',
       en: 'Common safe bind for consistent manual jump timing.',
-      es: 'Bind comun y seguro para consistencia de salto manual.',
+      es: 'Bind común y seguro para consistencia de salto manual.',
       zh: '常见的安全绑定,可实现稳定的手动跳跃节奏。',
     },
   }),
@@ -3877,7 +3877,7 @@ export const cs2Commands: Cs2Command[] = [
     description: {
       'pt-br': 'Outra variação segura para pulo no scroll.',
       en: 'Alternative safe scroll jump bind.',
-      es: 'Variacion segura para salto en rueda.',
+      es: 'Variación segura para salto en rueda.',
       zh: '另一种安全的滚轮跳跃绑定方式。',
     },
   }),
@@ -3955,7 +3955,7 @@ export const cs2Commands: Cs2Command[] = [
     description: {
       'pt-br': 'Atalho de utilitário sem automação.',
       en: 'Utility shortcut without automation.',
-      es: 'Atajo de utilidad sin automatizacion.',
+      es: 'Atajo de utilidad sin automatización.',
       zh: '无自动化脚本的道具快捷键。',
     },
   }),
@@ -4027,13 +4027,13 @@ export const cs2Commands: Cs2Command[] = [
     name: {
       'pt-br': 'Q para última arma',
       en: 'Q to last weapon',
-      es: 'Q para ultima arma',
+      es: 'Q para última arma',
       zh: 'Q 键切换上一把武器',
     },
     description: {
       'pt-br': 'Volta para arma anterior rapidamente.',
       en: 'Quick switch back to previously used weapon.',
-      es: 'Regresa rapido al arma anterior.',
+      es: 'Regresa rápido al arma anterior.',
       zh: '快速切回上一次使用的武器。',
     },
   }),
@@ -4059,7 +4059,7 @@ export const cs2Commands: Cs2Command[] = [
     description: {
       'pt-br': 'Atalho visual sem impacto competitivo injusto.',
       en: 'Visual shortcut without unfair automation impact.',
-      es: 'Atajo visual sin impacto de automatizacion injusta.',
+      es: 'Atajo visual sin impacto de automatización injusta.',
       zh: '不涉及不公平自动化的视觉快捷键。',
     },
   }),
@@ -4079,7 +4079,7 @@ export const cs2Commands: Cs2Command[] = [
     name: {
       'pt-br': 'Salvar configuração atual',
       en: 'Write current config',
-      es: 'Guardar configuracion actual',
+      es: 'Guardar configuración actual',
       zh: '写入当前配置',
     },
     description: {
@@ -4111,7 +4111,7 @@ export const cs2Commands: Cs2Command[] = [
     description: {
       'pt-br': 'Carrega configurações gerais do jogador no client.',
       en: 'Loads general player configuration on client.',
-      es: 'Carga configuracion general del jugador en cliente.',
+      es: 'Carga configuración general del jugador en cliente.',
       zh: '在客户端加载通用玩家配置。',
     },
   }),
@@ -4137,7 +4137,7 @@ export const cs2Commands: Cs2Command[] = [
     description: {
       'pt-br': 'Carrega comandos de treino local em arquivo separado.',
       en: 'Loads local practice commands from dedicated file.',
-      es: 'Carga comandos de practica local desde archivo separado.',
+      es: 'Carga comandos de práctica local desde archivo separado.',
       zh: '从专用文件加载本地训练指令。',
     },
   }),
@@ -4189,7 +4189,7 @@ export const cs2Commands: Cs2Command[] = [
     description: {
       'pt-br': 'Entrega uma smoke imediatamente no treino local, sem precisar voltar ao menu de compra.',
       en: 'Gives you a smoke immediately in local practice without returning to the buy menu.',
-      es: 'Entrega un smoke al instante en practica local sin volver al menu de compra.',
+      es: 'Entrega un smoke al instante en práctica local sin volver al menu de compra.',
       zh: '在本地训练中立即获得烟雾弹,无需返回购买菜单。',
     },
     warning: localCheatWarning,
@@ -4216,7 +4216,7 @@ export const cs2Commands: Cs2Command[] = [
     description: {
       'pt-br': 'Reabastece uma flash para repetir pop flashes e timings no treino local.',
       en: 'Restocks one flashbang for repeating pop flashes and timing drills locally.',
-      es: 'Repone una flash para repetir pop flashes y timings en practica local.',
+      es: 'Repone una flash para repetir pop flashes y timings en práctica local.',
       zh: '补充一枚闪光弹,便于本地重复练习出弹和计时。',
     },
     warning: localCheatWarning,
@@ -4243,7 +4243,7 @@ export const cs2Commands: Cs2Command[] = [
     description: {
       'pt-br': 'Mostra dano causado e recebido no console para revisar duelos de treino.',
       en: 'Prints dealt and received damage in console for reviewing practice duels.',
-      es: 'Muestra dano hecho y recibido en consola para revisar duelos de practica.',
+      es: 'Muestra daño hecho y recibido en consola para revisar duelos de práctica.',
       zh: '在控制台打印造成和受到的伤害,便于复盘训练对枪。',
     },
   }),
@@ -4263,7 +4263,7 @@ export const cs2Commands: Cs2Command[] = [
     name: {
       'pt-br': 'Regeneração de vida no treino',
       en: 'Practice health regeneration',
-      es: 'Regeneracion de vida en practica',
+      es: 'Regeneración de vida en práctica',
       zh: '训练用生命值回复',
     },
     description: {
@@ -4290,13 +4290,13 @@ export const cs2Commands: Cs2Command[] = [
     name: {
       'pt-br': 'Contagem numérica de jogadores vivos',
       en: 'Numeric alive-player count',
-      es: 'Conteo numerico de jugadores vivos',
+      es: 'Conteo numérico de jugadores vivos',
       zh: '数字显示存活人数',
     },
     description: {
       'pt-br': 'Troca avatares pela contagem de vivos, deixando a leitura do placar mais direta.',
       en: 'Uses an alive-player count instead of avatars for a quicker scoreboard read.',
-      es: 'Cambia avatares por conteo de vivos para leer el marcador mas rapido.',
+      es: 'Cambia avatares por conteo de vivos para leer el marcador más rápido.',
       zh: '用数字代替头像显示存活人数,便于更快读取计分板。',
     },
   }),
@@ -4322,7 +4322,7 @@ export const cs2Commands: Cs2Command[] = [
     description: {
       'pt-br': 'Exibe identificação e equipamento dos companheiros para leitura rápida de retakes e drops.',
       en: 'Shows teammate identification and equipment for quicker retake and drop decisions.',
-      es: 'Muestra identificacion y equipo de companeros para decisiones rapidas de retake y drops.',
+      es: 'Muestra identificación y equipo de compañeros para decisiones rápidas de retake y drops.',
       zh: '显示队友身份和装备信息,便于更快做出反打和丢枪决策。',
     },
   }),
@@ -4348,7 +4348,7 @@ export const cs2Commands: Cs2Command[] = [
     description: {
       'pt-br': 'Mantém a comunicação do seu time e reduz mensagens adversárias durante a partida.',
       en: 'Keeps your team communication while reducing opponent messages during a match.',
-      es: 'Mantiene comunicacion de tu equipo y reduce mensajes rivales durante la partida.',
+      es: 'Mantiene comunicación de tu equipo y reduce mensajes rivales durante la partida.',
       zh: '保留己方沟通的同时,减少对局中敌方消息的干扰。',
     },
   }),
@@ -4420,7 +4420,7 @@ export const cs2Commands: Cs2Command[] = [
     name: {
       'pt-br': 'Telemetria de frame time quando houver problema',
       en: 'Show frame-time telemetry when needed',
-      es: 'Mostrar telemetria de frame time cuando sea necesario',
+      es: 'Mostrar telemetría de frame time cuando sea necesario',
       zh: '仅在需要时显示帧时间遥测',
     },
     description: {
@@ -4452,7 +4452,7 @@ export const cs2Commands: Cs2Command[] = [
     description: {
       'pt-br': 'Evita HUD permanente e revela latência quando o jogo identifica conexão ruim.',
       en: 'Avoids a permanent HUD while revealing latency when the game identifies poor connectivity.',
-      es: 'Evita HUD permanente y muestra latencia cuando el juego detecta conexion deficiente.',
+      es: 'Evita HUD permanente y muestra latencia cuando el juego detecta conexión deficiente.',
       zh: '避免常驻显示,仅在游戏识别到网络状况不佳时显示延迟。',
     },
   }),
@@ -4478,7 +4478,7 @@ export const cs2Commands: Cs2Command[] = [
     description: {
       'pt-br': 'Exibe a telemetria de perda e pacotes fora de ordem apenas em condições ruins.',
       en: 'Shows loss and out-of-order packet telemetry only under poor conditions.',
-      es: 'Muestra telemetria de perdida y paquetes fuera de orden solo en malas condiciones.',
+      es: 'Muestra telemetría de perdida y paquetes fuera de orden solo en malas condiciones.',
       zh: '仅在网络状况不佳时显示丢包和乱序数据包的遥测信息。',
     },
   }),
@@ -4498,13 +4498,13 @@ export const cs2Commands: Cs2Command[] = [
     name: {
       'pt-br': 'Gráfico de qualidade da rede quando necessário',
       en: 'Show network-quality graph when needed',
-      es: 'Mostrar grafico de calidad de red cuando sea necesario',
+      es: 'Mostrar gráfico de calidad de red cuando sea necesario',
       zh: '按需显示网络质量图表',
     },
     description: {
       'pt-br': 'Ajuda a investigar jitter, perda e reordenação de pacotes sem manter o gráfico sempre visível.',
       en: 'Helps investigate jitter, loss, and packet reordering without keeping the graph visible all the time.',
-      es: 'Ayuda a investigar jitter, perdida y reordenacion de paquetes sin dejar el grafico siempre visible.',
+      es: 'Ayuda a investigar jitter, perdida y reordenación de paquetes sin dejar el gráfico siempre visible.',
       zh: '有助于排查抖动、丢包和乱序问题,而无需一直显示图表。',
     },
   }),
@@ -4530,7 +4530,7 @@ export const cs2Commands: Cs2Command[] = [
     description: {
       'pt-br': 'Alterna a mão do viewmodel com uma única ação, sem script de automação.',
       en: 'Switches the viewmodel hand with one action and no automation script.',
-      es: 'Cambia la mano del viewmodel con una sola accion y sin automatizacion.',
+      es: 'Cambia la mano del viewmodel con una sola acción y sin automatización.',
       zh: '一键切换持枪视角,不涉及自动化脚本。',
     },
   }),
@@ -4582,7 +4582,7 @@ export const cs2Commands: Cs2Command[] = [
     description: {
       'pt-br': 'Marca o ponto que você está mirando para comunicação rápida com o time.',
       en: 'Marks the point you are aiming at for quick team communication.',
-      es: 'Marca el punto al que apuntas para comunicacion rapida con el equipo.',
+      es: 'Marca el punto al que apuntas para comunicación rápida con el equipo.',
       zh: '标记你瞄准的位置,便于快速团队沟通。',
     },
   }),
@@ -4608,7 +4608,7 @@ export const cs2Commands: Cs2Command[] = [
     description: {
       'pt-br': 'Seleciona diretamente o slot da granada incendiária em uma única ação.',
       en: 'Directly selects the incendiary-grenade slot with one action.',
-      es: 'Selecciona directamente el slot de granada incendiaria con una accion.',
+      es: 'Selecciona directamente el slot de granada incendiaria con una acción.',
       zh: '一键直接选择燃烧类道具槽位。',
     },
   }),
@@ -4711,13 +4711,13 @@ export const cs2Commands: Cs2Command[] = [
     name: {
       'pt-br': 'Timescale 0.5 (lento)',
       en: 'Timescale 0.5 (slow motion)',
-      es: 'Timescale 0.5 (camara lenta)',
+      es: 'Timescale 0.5 (cámara lenta)',
       zh: '时间倍率0.5(慢动作)',
     },
     description: {
       'pt-br': 'Modo fun para estudar trajetórias em velocidade reduzida.',
       en: 'Fun mode to review mechanics in slow motion.',
-      es: 'Modo fun para estudiar mecanicas en camara lenta.',
+      es: 'Modo fun para estudiar mecanicas en cámara lenta.',
       zh: '娱乐模式,用于在慢动作下复盘操作。',
     },
     warning: localCheatWarning,
@@ -4800,7 +4800,7 @@ export const cs2Commands: Cs2Command[] = [
     description: {
       'pt-br': 'Evite scripts de automação de múltiplas ações em um único input.',
       en: 'Avoid multi-action automation scripts on single input.',
-      es: 'Evita scripts de automatizacion con multiples acciones.',
+      es: 'Evita scripts de automatización con multiples acciones.',
       zh: '请避免在单一按键上使用多动作自动化脚本。',
     },
     warning: automationWarning,
@@ -4827,7 +4827,7 @@ export const cs2Commands: Cs2Command[] = [
     description: {
       'pt-br': 'Não recomendamos binds com automação de movimento simultâneo.',
       en: 'We do not recommend movement automation null binds.',
-      es: 'No recomendamos null binds con automatizacion de movimiento.',
+      es: 'No recomendamos null binds con automatización de movimiento.',
       zh: '我们不建议使用移动自动化的空绑定。',
     },
     warning: automationWarning,
@@ -4854,7 +4854,7 @@ export const cs2Commands: Cs2Command[] = [
     description: {
       'pt-br': 'Recursos de automação de entrada podem ser inválidos em servidores oficiais.',
       en: 'Input automation features may be invalid on official servers.',
-      es: 'Funciones de automatizacion de entrada pueden ser invalidas.',
+      es: 'Funciones de automatización de entrada pueden ser invalidas.',
       zh: '输入自动化功能在官方服务器上可能被判定为无效。',
     },
     warning: automationWarning,

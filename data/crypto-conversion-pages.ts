@@ -4,7 +4,7 @@ import {
   type CryptoAssetId,
   type UnitDefinition,
 } from '@/lib/crypto-units';
-import { localizePath, type AppLocale } from '@/lib/i18n/config';
+import { localizePath, type AppLocale, type Localized } from '@/lib/i18n/config';
 import type { ContentBlock, FaqItem } from '@/types/content';
 
 type CryptoConversionSeed = {
@@ -291,7 +291,7 @@ const buildConversionPage = (seed: CryptoConversionSeed): CryptoConversionPage |
   const pathTechnical = `${BASE_PATH}/${slugTechnical}`;
   const pathPtBr = `${BASE_PATH}/${slugPtBr}`;
 
-  const seoTitle = `${fromUnit.label} para ${toUnit.label} (${asset.id}) | Conversor Online`;
+  const seoTitle = `${fromUnit.label} para ${toUnit.label} | ${asset.name}`;
   const seoDescription = `Converta ${fromUnit.label} para ${toUnit.label} no ativo ${asset.name} com cálculo local, sem API externa e com precisão técnica de unidades.`;
 
   const normalizedFrom = sanitizeSlugToken(fromUnit.label);
@@ -416,7 +416,7 @@ export const getCryptoConversionPathByLocale = (
 
 export const getCryptoConversionLocalePathMap = (
   page: CryptoConversionPage,
-): Record<AppLocale, string> => ({
+): Localized< string> => ({
   'pt-br': getCryptoConversionPathByLocale(page, 'pt-br'),
   en: getCryptoConversionPathByLocale(page, 'en'),
   es: getCryptoConversionPathByLocale(page, 'es'),
@@ -598,7 +598,7 @@ export const getLocalizedCryptoConversionContent = (
     return {
       title: `Conversor de ${fromUnit.label} para ${toUnit.label}`,
       intro: `Faça a conversão de ${fromUnit.label} para ${toUnit.label} em ${asset.name} com atualização em tempo real, processamento local e sem depender de cotação.`,
-      seoTitle: `${fromUnit.label} para ${toUnit.label} (${asset.id}) | Conversor Online`,
+      seoTitle: `${fromUnit.label} para ${toUnit.label} | ${asset.name}`,
       seoDescription: `Converta ${fromUnit.label} para ${toUnit.label} no ativo ${asset.name} com cálculo local, sem API externa e com precisão técnica de unidades.`,
       keywords: [
         `${normalizedFrom} para ${normalizedTo}`,
@@ -621,7 +621,7 @@ export const getLocalizedCryptoConversionContent = (
     return {
       title: `Conversor de ${fromUnit.label} a ${toUnit.label}`,
       intro: `Convierte ${fromUnit.label} a ${toUnit.label} en ${asset.name} en tiempo real, con procesamiento local y sin depender de cotizaciones.`,
-      seoTitle: `${fromUnit.label} a ${toUnit.label} (${asset.id}) | Conversor Online`,
+      seoTitle: `${fromUnit.label} a ${toUnit.label} | ${asset.name}`,
       seoDescription: `Convierte ${fromUnit.label} a ${toUnit.label} en ${asset.name} con cálculo local, sin API externa y con precisión técnica de unidades.`,
       keywords: [
         `${normalizedFrom} a ${normalizedTo}`,
@@ -643,7 +643,7 @@ export const getLocalizedCryptoConversionContent = (
   return {
     title: `${fromUnit.label} to ${toUnit.label} Converter`,
     intro: `Convert ${fromUnit.label} to ${toUnit.label} in ${asset.name} with real-time local processing and no market-rate dependency.`,
-    seoTitle: `${fromUnit.label} to ${toUnit.label} (${asset.id}) | Online Converter`,
+    seoTitle: `${fromUnit.label} to ${toUnit.label} | ${asset.name}`,
     seoDescription: `Convert ${fromUnit.label} to ${toUnit.label} in ${asset.name} with local calculation, no external API, and precise unit math.`,
     keywords: [
       `${normalizedFrom} to ${normalizedTo}`,

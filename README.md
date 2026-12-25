@@ -107,9 +107,9 @@ types/                  contratos TypeScript
 
 - metadata dinâmica por rota;
 - URLs canônicas e localizadas;
-- suporte a conteúdo em português, inglês e espanhol;
+- conteúdo em português, inglês e espanhol, com chinês e francês nas páginas traduzidas;
 - dados estruturados com JSON-LD;
-- sitemap gerado automaticamente;
+- sitemap gerado automaticamente, com as versões de cada idioma;
 - `robots.txt` e páginas institucionais;
 - FAQs e links internos entre ferramentas relacionadas;
 - arquitetura preparada para páginas long-tail.
@@ -151,6 +151,13 @@ NEXT_PUBLIC_GTM_ID=GTM-XXXXXXX
 
 Em produção, cadastre a mesma variável em **Vercel → Project Settings → Environment Variables** e faça um novo deploy. O código não usa o Measurement ID do GA4 no repositório: ele deve ser configurado dentro do container GTM, para que eventos da `dataLayer` sejam encaminhados ao GA4.
 
+### Desligar rotas que buscam links externos
+
+| Variável | Efeito |
+|---|---|
+| `DISABLE_EXTERNAL_URL_FETCH=1` | desliga o Open Graph Preview, que abre qualquer endereço |
+| `DISABLE_VIDEO_EXTRACTOR=1` | desliga o Video Downloader, que só acessa X, Pinterest e os domínios de mídia deles |
+
 ### Verificações de qualidade
 
 ```bash
@@ -168,6 +175,10 @@ npm run build
 | `npm run start` | executa o build gerado |
 | `npm run lint` | executa o ESLint |
 | `npm run typecheck` | valida os tipos sem emitir arquivos |
+| `npm run test` | executa os testes |
+| `npm run build:vinext` | gera o build para a Cloudflare |
+| `npm run deploy:vinext` | publica na Cloudflare |
+| `npm run indexnow` | avisa Bing e outros buscadores sobre as páginas do sitemap (rode depois do deploy) |
 
 ## Roadmap
 

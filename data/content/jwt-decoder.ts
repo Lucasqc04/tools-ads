@@ -1,4 +1,4 @@
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import type { ContentBlock, FaqItem } from '@/types/content';
 
 export type JwtDecoderLocaleContent = {
@@ -15,7 +15,7 @@ export type JwtDecoderLocaleContent = {
   faq: FaqItem[];
 };
 
-const contentByLocale: Record<AppLocale, JwtDecoderLocaleContent> = {
+const contentByLocale: Localized< JwtDecoderLocaleContent> = {
   'pt-br': {
     name: 'JWT Decoder Online',
     shortDescription: 'Cole um JWT e veja header, payload e assinatura em JSON legível, com as datas de exp, iat e nbf convertidas. Não valida a assinatura.',
@@ -98,42 +98,42 @@ const contentByLocale: Record<AppLocale, JwtDecoderLocaleContent> = {
   },
   es: {
     name: 'JWT Decoder Online',
-    shortDescription: 'Decodifica JWT y visualiza header, payload y firma con JSON legible, claims destacadas y conversion de fechas.',
+    shortDescription: 'Decodifica JWT y visualiza header, payload y firma con JSON legible, claims destacadas y conversión de fechas.',
     primaryKeyword: 'jwt decoder online',
     secondaryKeywords: ['decodificar jwt', 'ver payload jwt', 'inspector jwt', 'claims jwt', 'jwt exp iat nbf'],
-    searchIntent: 'Developers y equipos tecnicos que necesitan inspeccionar tokens JWT para pruebas y debug de autenticacion.',
+    searchIntent: 'Developers y equipos técnicos que necesitan inspeccionar tokens JWT para pruebas y debug de autenticación.',
     seoTitle: 'JWT Decoder Online | Header, Payload y Signature',
     seoDescription: 'Pega un JWT y revisa header, payload y firma con JSON formateado y lectura de claims comunes.',
     h1: 'JWT Decoder Online para Inspeccionar Claims',
-    intro: 'Decodifica JWT en el navegador y analiza claims comunes con mensajes claros para debugging rapido.',
+    intro: 'Decodifica JWT en el navegador y analiza claims comunes con mensajes claros para debugging rápido.',
     contentBlocks: [
       {
         title: 'Que hace este decoder JWT',
         paragraphs: [
           'Un JWT tiene tres partes separadas por puntos. Esta herramienta separa header, payload y signature, y formatea header/payload para lectura inmediata.',
-          'Es util para validar integraciones, sesiones y respuestas de API cuando necesitas inspeccionar el token sin instalar software.',
+          'Es útil para validar integraciones, sesiones y respuestas de API cuando necesitas inspeccionar el token sin instalar software.',
         ],
       },
       {
         title: 'Claims comunes y fechas legibles',
         paragraphs: [
-          'Campos como exp, iat y nbf suelen estar en timestamp Unix. La herramienta muestra fecha legible local y UTC para facilitar la revision.',
-          'Tambien destacamos iss, aud, sub y role para apoyar la verificacion manual de contexto.',
+          'Campos como exp, iat y nbf suelen estar en timestamp Unix. La herramienta muestra fecha legible local y UTC para facilitar la revisión.',
+          'También destacamos iss, aud, sub y role para apoyar la verificación manual de contexto.',
         ],
       },
       {
         title: 'Limites y privacidad',
         paragraphs: [
-          'Decodificar no significa validar firma. Un token decodificado no es automaticamente seguro o autentico.',
+          'Decodificar no significa validar firma. Un token decodificado no es automáticamente seguro o autentico.',
           'El procesamiento se realiza localmente en tu navegador por defecto.',
         ],
       },
     ],
     faq: [
-      { question: 'Esta herramienta valida la firma del JWT?', answer: 'No. Solo decodifica y muestra las partes del token.' },
-      { question: 'Puedo ver si el token expiro?', answer: 'Si. Cuando existe exp mostramos fecha y estado de expiracion.' },
-      { question: 'Se envian mis datos al servidor?', answer: 'No por defecto. El procesamiento ocurre localmente en el navegador.' },
-      { question: 'Funciona en celular?', answer: 'Si. La interfaz es responsiva.' },
+      { question: '¿Esta herramienta valida la firma del JWT?', answer: 'No. Solo decodifica y muestra las partes del token.' },
+      { question: '¿Puedo ver si el token expiro?', answer: 'Sí. Cuando existe exp mostramos fecha y estado de expiración.' },
+      { question: '¿Se envían mis datos al servidor?', answer: 'No por defecto. El procesamiento ocurre localmente en el navegador.' },
+      { question: '¿Funciona en celular?', answer: 'Sí. La interfaz es responsiva.' },
     ],
   },
   zh: {
@@ -179,7 +179,7 @@ const contentByLocale: Record<AppLocale, JwtDecoderLocaleContent> = {
 };
 
 export const getJwtDecoderContent = (locale: AppLocale): JwtDecoderLocaleContent =>
-  contentByLocale[locale] ?? contentByLocale['pt-br'];
+  pickLocale(contentByLocale, locale) ?? contentByLocale['pt-br'];
 
 export const jwtDecoderIntro = contentByLocale['pt-br'].intro;
 export const jwtDecoderContentBlocks = contentByLocale['pt-br'].contentBlocks;

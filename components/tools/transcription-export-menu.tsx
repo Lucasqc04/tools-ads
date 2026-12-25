@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { Check, Copy, Download } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { type AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import { downloadBlob } from '@/lib/image-conversion';
 import {
   buildExportFileName,
@@ -34,7 +34,7 @@ type ExportUi = {
   downloadJson: string;
 };
 
-const uiByLocale: Record<AppLocale, ExportUi> = {
+const uiByLocale: Localized< ExportUi> = {
   'pt-br': {
     copyText: 'Copiar texto',
     copyTimestamped: 'Copiar com timestamps',
@@ -78,7 +78,7 @@ const uiByLocale: Record<AppLocale, ExportUi> = {
 };
 
 export function TranscriptionExportMenu({ result, locale, onCopy, onDownload }: TranscriptionExportMenuProps) {
-  const ui = uiByLocale[locale];
+  const ui = pickLocale(uiByLocale, locale);
   const [copiedKind, setCopiedKind] = useState<'text' | 'timestamped' | null>(null);
 
   const handleCopy = async (kind: 'text' | 'timestamped') => {

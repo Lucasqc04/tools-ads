@@ -7,7 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Select } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { trackEvent, TOOL_ID } from '@/lib/analytics';
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import {
   decodeFullUrl,
   decodeQueryValue,
@@ -38,11 +38,11 @@ type UrlUi = {
   examplesTitle: string;
 };
 
-const uiByLocale: Record<AppLocale, UrlUi> = {
+const uiByLocale: Localized< UrlUi> = {
   'pt-br': {
     localNote: 'Codificação e decodificação locais no navegador. Sem login e sem envio ao servidor.',
     sourceLabel: 'Texto ou URL original',
-    encodedHint: 'O texto parece ja estar codificado.',
+    encodedHint: 'O texto parece já estar codificado.',
     encodeError: 'Falha ao codificar.',
     decodeError: 'Falha ao decodificar o valor informado.',
     copied: 'Copiado',
@@ -98,14 +98,14 @@ const uiByLocale: Record<AppLocale, UrlUi> = {
 };
 
 const examples = [
-  'https://site.com/produto especial?utm_source=google ads&utm_campaign=lancamento',
+  'https://site.com/produto especial?utm_source=google ads&utm_campaign=lançamento',
   'https%3A%2F%2Fsite.com%2Fbusca%3Fq%3Dcamisa%2520azul',
   'redirect=https://dominio.com/pagamento?order=123&ref=abc',
   'nome=João da Silva&cidade=São Paulo',
 ];
 
 export function UrlEncoderDecoderTool({ locale = 'pt-br' }: UrlEncoderDecoderToolProps) {
-  const ui = uiByLocale[locale];
+  const ui = pickLocale(uiByLocale, locale);
 
   const [mode, setMode] = useState<Mode>('full');
   const [source, setSource] = useState('');

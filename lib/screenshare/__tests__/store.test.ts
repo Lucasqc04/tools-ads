@@ -3,7 +3,12 @@ import type { ScreenShareRoomRecord } from '../protocol';
 
 const redisMocks = vi.hoisted(() => ({ eval: vi.fn(), get: vi.fn(), ttl: vi.fn() }));
 
-vi.mock('@upstash/redis', () => ({ Redis: vi.fn(() => redisMocks) }));
+vi.mock('@upstash/redis', () => ({
+  // A regular function: mocks called with `new` cannot be arrow functions.
+  Redis: vi.fn(function Redis() {
+    return redisMocks;
+  }),
+}));
 
 const makeRoom = (): ScreenShareRoomRecord => ({
   id: 'a'.repeat(48), hostTokenHash: 'b'.repeat(64), status: 'active', createdAt: 1_000,

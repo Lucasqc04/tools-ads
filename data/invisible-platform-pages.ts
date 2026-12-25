@@ -5,10 +5,11 @@ import {
   invisiblePlatforms,
   type InvisiblePlatform,
 } from '@/lib/invisible-character';
-import { localizePath, type AppLocale } from '@/lib/i18n/config';
+import { buildFrInvisiblePlatformContent } from '@/data/i18n/fr/landing-pages';
+import { localizePath, type AppLocale, type Localized, pickLocale, usesEnglishCopy } from '@/lib/i18n/config';
 import type { ContentBlock, FaqItem } from '@/types/content';
 
-export type InvisiblePlatformSlugVariant = 'ptBr' | 'en' | 'es' | 'zh';
+export type InvisiblePlatformSlugVariant = 'ptBr' | 'en' | 'es' | 'zh' | 'fr';
 
 export type InvisiblePlatformPage = {
   slug: string;
@@ -23,10 +24,12 @@ export type InvisiblePlatformPage = {
   slugEn: string;
   slugEs: string;
   slugZh: string;
+  slugFr: string;
   pathPtBr: string;
   pathEn: string;
   pathEs: string;
   pathZh: string;
+  pathFr: string;
 };
 
 export type LocalizedInvisiblePlatformContent = {
@@ -55,11 +58,14 @@ const toEsSlug = (platformSlug: string): string => `caracter-invisible-${platfor
 
 const toZhSlug = (platformSlug: string): string => `invisible-character-${platformSlug}`;
 
+const toFrSlug = (platformSlug: string): string => `caractere-invisible-${platformSlug}`;
+
 const buildPage = (platform: InvisiblePlatform): InvisiblePlatformPage => {
   const slugPtBr = toPtBrSlug(platform.slug);
   const slugEn = toEnSlug(platform.slug);
   const slugEs = toEsSlug(platform.slug);
   const slugZh = toZhSlug(platform.slug);
+  const slugFr = toFrSlug(platform.slug);
 
   return {
     slug: slugPtBr,
@@ -74,10 +80,12 @@ const buildPage = (platform: InvisiblePlatform): InvisiblePlatformPage => {
     slugEn,
     slugEs,
     slugZh,
+    slugFr,
     pathPtBr: `/${slugPtBr}`,
     pathEn: `/${slugEn}`,
     pathEs: `/${slugEs}`,
     pathZh: `/${slugZh}`,
+    pathFr: `/${slugFr}`,
   };
 };
 
@@ -92,6 +100,8 @@ const ptBrSlugMap = new Map(
 const enSlugMap = new Map(invisiblePlatformPages.map((page) => [page.slugEn, page]));
 
 const esSlugMap = new Map(invisiblePlatformPages.map((page) => [page.slugEs, page]));
+
+const frSlugMap = new Map(invisiblePlatformPages.map((page) => [page.slugFr, page]));
 
 const zhSlugMap = new Map(invisiblePlatformPages.map((page) => [page.slugZh, page]));
 
@@ -111,6 +121,11 @@ export const getInvisiblePlatformResolutionBySlug = (
   const es = esSlugMap.get(slug);
   if (es) {
     return { page: es, variant: 'es' };
+  }
+
+  const fr = frSlugMap.get(slug);
+  if (fr) {
+    return { page: fr, variant: 'fr' };
   }
 
   const zh = zhSlugMap.get(slug);
@@ -141,13 +156,21 @@ export const getInvisiblePlatformPathByVariant = (
     return page.pathZh;
   }
 
+  if (variant === 'fr') {
+    return page.pathFr;
+  }
+
   return page.pathPtBr;
 };
 
 export const getPreferredInvisiblePlatformSlugVariant = (
   locale: AppLocale,
 ): InvisiblePlatformSlugVariant => {
-  if (locale === 'en') {
+  if (locale === 'fr') {
+    return 'fr';
+  }
+
+  if (usesEnglishCopy(locale)) {
     return 'en';
   }
 
@@ -180,6 +203,10 @@ export const getInvisiblePlatformSlugByLocale = (
     return page.slugZh;
   }
 
+  if (variant === 'fr') {
+    return page.slugFr;
+  }
+
   return page.slugPtBr;
 };
 
@@ -190,14 +217,15 @@ export const getInvisiblePlatformPathByLocale = (
 
 export const getInvisiblePlatformLocalePathMap = (
   page: InvisiblePlatformPage,
-): Record<AppLocale, string> => ({
+): Localized< string> => ({
   'pt-br': getInvisiblePlatformPathByLocale(page, 'pt-br'),
   en: getInvisiblePlatformPathByLocale(page, 'en'),
   zh: getInvisiblePlatformPathByLocale(page, 'zh'),
+  fr: getInvisiblePlatformPathByLocale(page, 'fr'),
   es: getInvisiblePlatformPathByLocale(page, 'es'),
 });
 
-const categoryLabelByLocale: Record<AppLocale, Record<InvisiblePlatform['category'], string>> = {
+const categoryLabelByLocale: Localized< Record<InvisiblePlatform['category'], string>> = {
   'pt-br': {
     game: 'Jogo online',
     social: 'Rede social',
@@ -214,6 +242,10 @@ const categoryLabelByLocale: Record<AppLocale, Record<InvisiblePlatform['categor
     game: '在线游戏',
     social: '社交平台',
   },
+  fr: {
+    game: 'Jeu en ligne',
+    social: 'Réseau social',
+  },
 };
 
 const buildKeywords = (
@@ -222,7 +254,7 @@ const buildKeywords = (
 ): string[] => {
   const localizedHints = platform.seoKeywordHints?.[locale] ?? [];
 
-  if (locale === 'en') {
+  if (usesEnglishCopy(locale)) {
     return [
       ...localizedHints,
       `invisible character ${platform.name.toLowerCase()}`,
@@ -235,10 +267,10 @@ const buildKeywords = (
   if (locale === 'es') {
     return [
       ...localizedHints,
-      `caracter invisible ${platform.name.toLowerCase()}`,
+      `carácter invisible ${platform.name.toLowerCase()}`,
       `nombre invisible ${platform.name.toLowerCase()}`,
       'letra invisible copiar',
-      'caracter invisible para juegos',
+      'carácter invisible para juegos',
     ];
   }
 
@@ -256,7 +288,7 @@ const buildKeywords = (
     ...localizedHints,
     `caractere invisivel ${platform.name.toLowerCase()}`,
     `espaco invisivel ${platform.name.toLowerCase()}`,
-    `nome invisivel ${platform.name.toLowerCase()}`,
+    `nome invisível ${platform.name.toLowerCase()}`,
     'letra invisivel copiar',
     'caractere invisivel para jogos',
   ];
@@ -268,11 +300,10 @@ const buildContentBlocks = (
 ): ContentBlock[] => {
   const recommended = getInvisibleCombinationById(platform.recommendedCombinationId);
   const recommendedLabel = recommended?.label ?? 'Combinação recomendada';
-  const compatibilityLabel = compatibilityLabelByLocale[locale][platform.compatibility];
-  const categoryLabel = categoryLabelByLocale[locale][platform.category];
-  const platformHint = platform.validationHint[locale];
+  const compatibilityLabel = pickLocale(compatibilityLabelByLocale, locale)[platform.compatibility];
+  const platformHint = pickLocale(platform.validationHint, locale);
 
-  if (locale === 'en') {
+  if (usesEnglishCopy(locale)) {
     return [
       {
         title: `Invisible character for ${platform.name}: what works best`,
@@ -284,21 +315,21 @@ const buildContentBlocks = (
       {
         title: 'How to test safely before finalizing your nickname',
         paragraphs: [
-          `This page is optimized for ${categoryLabel} workflows. Start with the recommended pattern, then use the 20 ready-to-copy variants if validation fails.`,
+          `Start with the option recommended for ${platform.name}, which comes first in the list. If the name field rejects it, tap another of the 20 options.`,
           platformHint,
         ],
         list: [
-          'Copy a predefined invisible sequence.',
-          'Generate variants before, after, between, around, or without a visible nickname.',
-          'Paste into the target profile field and validate.',
-          'If blocked, switch to another sequence and retry.',
+          'Copy the recommended option.',
+          'Add it before, after, or inside your nickname, or use it alone.',
+          'Paste it into the name field and check the result.',
+          'If it is blocked, copy another option and try again.',
         ],
       },
       {
-        title: 'Why this page is different from generic lists',
+        title: 'Check a name for hidden characters',
         paragraphs: [
-          'Instead of showing only one blank character, this page combines game-specific recommendations, nickname generation, a Unicode matrix, and invisible character detection.',
-          'Use the detector to inspect incoming text, confirm whether hidden Unicode characters are present, and copy a cleaned version before you save your profile name.',
+          'Paste a name into the detector to see which hidden characters it has, where they are, and a clean version to copy.',
+          'Everything runs in your browser. The text you type or paste is not sent to a server.',
         ],
       },
     ];
@@ -307,30 +338,30 @@ const buildContentBlocks = (
   if (locale === 'es') {
     return [
       {
-        title: `Caracter invisible para ${platform.name}: que suele funcionar`,
+        title: `Carácter invisible para ${platform.name}: qué suele funcionar`,
         paragraphs: [
-          `${platform.name} aplica validaciones propias para nombre de usuario y nombre visible. El resultado puede cambiar por region, cuenta y actualizaciones.`,
-          `Estado actual: ${compatibilityLabel}. Patron recomendado: ${recommendedLabel}.`,
+          `${platform.name} aplica validaciones propias para nombre de usuario y nombre visible. El resultado puede cambiar por región, cuenta y actualizaciones.`,
+          `Estado actual: ${compatibilityLabel}. Patrón recomendado: ${recommendedLabel}.`,
         ],
       },
       {
-        title: 'Como probar sin perder tiempo',
+        title: 'Cómo probar sin perder tiempo',
         paragraphs: [
-          `Esta pagina esta orientada a ${categoryLabel}. Empieza con el patron recomendado y usa las 20 variantes listas si la validacion falla.`,
+          `Empieza con la opción recomendada para ${platform.name}, que aparece primero. Si el campo de nombre la rechaza, toca otra de las 20 opciones.`,
           platformHint,
         ],
         list: [
-          'Copia una secuencia invisible de la lista.',
-          'Genera variantes antes, despues, entre letras, alrededor o sin nickname visible.',
-          'Pega en el campo del juego o red social y valida.',
-          'Si bloquea, cambia de secuencia y vuelve a intentar.',
+          'Copia la opción recomendada.',
+          'Ponla antes, después o dentro de tu apodo, o úsala sola.',
+          'Pégala en el campo de nombre y revisa el resultado.',
+          'Si la bloquean, copia otra opción e inténtalo de nuevo.',
         ],
       },
       {
-        title: 'Ventajas practicas frente a una lista generica',
+        title: 'Revisa si un nombre tiene caracteres ocultos',
         paragraphs: [
-          'En lugar de mostrar un solo espacio en blanco, esta pagina combina contexto de la plataforma, recomendaciones, matriz Unicode, generador de variantes y detector de caracteres invisibles.',
-          'Asi puedes probar alternativas, limpiar texto oculto y reducir intentos fallidos al editar tu perfil.',
+          'Pega un nombre en el detector para ver qué caracteres ocultos tiene, dónde están y una versión limpia para copiar.',
+          'Todo ocurre en tu navegador. El texto que escribes o pegas no se envía a un servidor.',
         ],
       },
     ];
@@ -348,21 +379,21 @@ const buildContentBlocks = (
       {
         title: '如何安全测试后再确定昵称',
         paragraphs: [
-          `本页面已针对${categoryLabel}场景优化。先使用推荐组合,如果验证失败,可以尝试下方20个现成的隐藏字符变体。`,
+          `先使用排在最前面的 ${platform.name} 推荐选项。如果名称栏不接受，请点击 20 个选项中的其他选项。`,
           platformHint,
         ],
         list: [
-          '复制一个现成的隐藏字符组合。',
-          '在昵称前面、后面、中间或完全替代昵称,生成不同的变体。',
-          '粘贴到目标资料字段中并进行验证。',
+          '复制推荐选项。',
+          '把它放在昵称的前面、后面或中间，也可以单独使用。',
+          '粘贴到名称栏并查看结果。',
           '如果被拦截,更换另一种组合再次尝试。',
         ],
       },
       {
-        title: '为什么这个页面比普通列表更实用',
+        title: '检查名称中是否有隐藏字符',
         paragraphs: [
-          '这里不只是提供一个空白字符,而是结合了针对具体游戏或平台的建议、昵称生成器、Unicode 字符表以及隐藏字符检测工具。',
-          '你可以用检测工具查看文本中是否包含隐藏的 Unicode 字符,并在保存昵称前先复制一份清理后的版本。',
+          '把名称粘贴到检测工具中，即可查看其中有哪些隐藏字符、所在位置，并复制清理后的版本。',
+          '所有操作都在你的浏览器中完成，输入或粘贴的文本不会发送到服务器。',
         ],
       },
     ];
@@ -381,11 +412,11 @@ const buildContentBlocks = (
     {
       title: `Como testar no ${platform.name}`,
       paragraphs: [
-        `Esta página abre a ferramenta com ${platform.name} selecionado e o padrão recomendado já carregado. Se o campo de nome recusar o resultado, passe para as 20 variantes prontas, que combinam 4 padrões com 5 posições do invisível.`,
+        `Esta página abre a ferramenta com ${platform.name} selecionado e o padrão recomendado já carregado. Se o campo de nome recusar o resultado, toque em outra das 20 opções da lista.`,
       ],
       list: [
         'Copie o padrão recomendado e cole no campo de nome.',
-        'Se aparecer erro, copie uma variante com outra posição ou outro padrão.',
+        'Se aparecer erro, copie outra opção ou mude a posição do invisível.',
         'Confira como o nome aparece no perfil e no jogo antes de confirmar.',
         'Se o nome já foi salvo e aparece estranho, cole no detector para ver e remover os caracteres ocultos.',
       ],
@@ -401,7 +432,7 @@ const buildContentBlocks = (
 };
 
 const buildFaq = (locale: AppLocale, platform: InvisiblePlatform): FaqItem[] => {
-  if (locale === 'en') {
+  if (usesEnglishCopy(locale)) {
     return [
       {
         question: `Does invisible nickname work on ${platform.name}?`,
@@ -410,7 +441,7 @@ const buildFaq = (locale: AppLocale, platform: InvisiblePlatform): FaqItem[] => 
       {
         question: 'Why does one invisible character fail but multiple can pass?',
         answer:
-          'Many validators enforce minimum length or block specific Unicode points. Testing multiple ready variants can bypass strict single-char checks.',
+          'Many validators enforce minimum length or block specific Unicode points. A longer combination or another position may be accepted, but there is no guarantee.',
       },
       {
         question: 'Is this tool free?',
@@ -428,20 +459,20 @@ const buildFaq = (locale: AppLocale, platform: InvisiblePlatform): FaqItem[] => 
     return [
       {
         question: `¿Funciona nombre invisible en ${platform.name}?`,
-        answer: `Puede funcionar segun reglas actuales. Nivel de compatibilidad para ${platform.name}: ${compatibilityLabelByLocale.es[platform.compatibility]}.`,
+        answer: `Puede funcionar según reglas actuales. Nivel de compatibilidad para ${platform.name}: ${compatibilityLabelByLocale.es[platform.compatibility]}.`,
       },
       {
-        question: '¿Por que 1 caracter falla y 2 o 3 pueden pasar?',
+        question: '¿Por qué 1 carácter falla y 2 o 3 pueden pasar?',
         answer:
-          'Muchos validadores exigen longitud minima o bloquean puntos Unicode especificos. Probar varias variantes listas suele mejorar el resultado.',
+          'Muchos validadores exigen longitud mínima o bloquean puntos Unicode específicos. Una combinación más larga u otra posición puede ser aceptada, pero no hay garantía.',
       },
       {
         question: '¿La herramienta es gratis?',
-        answer: 'Si. Puedes copiar y generar caracteres invisibles gratis y sin registro obligatorio.',
+        answer: 'Sí. Puedes copiar y generar caracteres invisibles gratis y sin registro obligatorio.',
       },
       {
-        question: '¿Los datos se envian al servidor?',
-        answer: 'No por defecto. La deteccion y generacion ocurren localmente en el navegador.',
+        question: '¿Los datos se envían al servidor?',
+        answer: 'No por defecto. La detección y generación ocurren localmente en el navegador.',
       },
     ];
   }
@@ -475,7 +506,7 @@ const buildFaq = (locale: AppLocale, platform: InvisiblePlatform): FaqItem[] => 
     },
     {
       question: `O que fazer se o ${platform.name} recusar o nome?`,
-      answer: `${platform.validationHint['pt-br']} Troque o padrão, mude a posição do invisível ou use outra das 20 variantes prontas.`,
+      answer: `${platform.validationHint['pt-br']} Troque o padrão, mude a posição do invisível ou use outra das 20 opções da lista.`,
     },
     {
       question: 'Por que 1 caractere invisível falha e 2 ou 3 podem passar?',
@@ -497,7 +528,7 @@ const buildFaq = (locale: AppLocale, platform: InvisiblePlatform): FaqItem[] => 
 const buildFallbackLocalizedContent = (
   locale: AppLocale,
 ): LocalizedInvisiblePlatformContent => {
-  if (locale === 'en') {
+  if (usesEnglishCopy(locale)) {
     return {
       title: 'Invisible Character Generator',
       intro: 'Copy and generate invisible text for games and social networks.',
@@ -512,11 +543,11 @@ const buildFallbackLocalizedContent = (
 
   if (locale === 'es') {
     return {
-      title: 'Generador de Caracter Invisible',
+      title: 'Generador de Carácter Invisible',
       intro: 'Copia y genera texto invisible para juegos y redes sociales.',
-      seoTitle: 'Caracter Invisible Copiar y Pegar',
+      seoTitle: 'Carácter Invisible Copiar y Pegar',
       seoDescription:
-        'Genera nombres invisibles con multiples patrones Unicode para juegos y redes sociales.',
+        'Genera nombres invisibles con múltiples patrones Unicode para juegos y redes sociales.',
       keywords: [],
       contentBlocks: [],
       faq: [],
@@ -552,14 +583,12 @@ const buildLocalizedContentForPlatform = (
   platform: InvisiblePlatform,
   keywords: string[],
 ): LocalizedInvisiblePlatformContent => {
-  const compatibilityLabel = compatibilityLabelByLocale[locale][platform.compatibility];
-
-  if (locale === 'en') {
+  if (usesEnglishCopy(locale)) {
     return {
       title: `Invisible Character for ${platform.name} (Copy and Paste)`,
-      intro: `Copy and generate invisible nicknames for ${platform.name} with 20 ready variants, Unicode options, detector, and compatibility testing flows.`,
+      intro: `Copy an invisible character for ${platform.name} with one tap. If the name is rejected, there are 20 options to try.`,
       seoTitle: `Invisible Character for ${platform.name} | Copy and Paste`,
-      seoDescription: `Copy invisible character for ${platform.name}, generate 20 nickname variants, inspect Unicode, and test patterns that may pass validation. Current compatibility: ${compatibilityLabel}.`,
+      seoDescription: `Copy an invisible character for ${platform.name} with one tap. 20 options to try, an invisible nickname builder, and a detector. Free, no sign-up.`,
       keywords,
       contentBlocks: buildContentBlocks('en', platform),
       faq: buildFaq('en', platform),
@@ -568,10 +597,10 @@ const buildLocalizedContentForPlatform = (
 
   if (locale === 'es') {
     return {
-      title: `Caracter Invisible para ${platform.name} (Copiar y Pegar)`,
-      intro: `Copia y genera nombres invisibles para ${platform.name} con 20 variantes listas, patrones Unicode, detector y pruebas por validacion.`,
-      seoTitle: `Caracter Invisible para ${platform.name} | Copiar y Pegar`,
-      seoDescription: `Copia caracter invisible para ${platform.name}, genera 20 variantes de nickname, inspecciona Unicode y prueba patrones que pueden pasar validacion. Compatibilidad actual: ${compatibilityLabel}.`,
+      title: `Carácter Invisible para ${platform.name} (Copiar y Pegar)`,
+      intro: `Copia un carácter invisible para ${platform.name} con un toque. Si rechazan el nombre, hay 20 opciones para probar.`,
+      seoTitle: `Carácter Invisible para ${platform.name} | Copiar y Pegar`,
+      seoDescription: `Copia un carácter invisible para ${platform.name} con un toque. 20 opciones para probar, apodo invisible y detector. Gratis y sin registro.`,
       keywords,
       contentBlocks: buildContentBlocks('es', platform),
       faq: buildFaq('es', platform),
@@ -581,9 +610,9 @@ const buildLocalizedContentForPlatform = (
   if (locale === 'zh') {
     return {
       title: `${platform.name} 隐藏字符(复制粘贴)`,
-      intro: `为 ${platform.name} 复制或生成隐藏昵称,提供20个现成变体、Unicode 选项、检测工具和兼容性测试流程。`,
+      intro: `一键复制适用于 ${platform.name} 的隐藏字符。如果名称被拒绝，还有 20 个选项可以尝试。`,
       seoTitle: `${platform.name} 隐藏字符 | 复制粘贴`,
-      seoDescription: `复制适用于 ${platform.name} 的隐藏字符,生成20个昵称变体,查看 Unicode 字符,并测试可能通过验证的组合。当前兼容情况:${compatibilityLabel}。`,
+      seoDescription: `一键复制适用于 ${platform.name} 的隐藏字符。提供 20 个选项、隐藏昵称组合和检测工具，免费且无需注册。`,
       keywords,
       contentBlocks: buildContentBlocks('zh', platform),
       faq: buildFaq('zh', platform),
@@ -592,9 +621,9 @@ const buildLocalizedContentForPlatform = (
 
   return {
     title: `Caractere Invisível para ${platform.name} (Copiar e Colar)`,
-    intro: `Copie e gere nome invisível para ${platform.name} com 20 variantes prontas, padrões Unicode, detector e fluxo de teste por validação.`,
+    intro: `Copie um caractere invisível para ${platform.name} com um toque. Se o nome for recusado, há 20 opções para tentar.`,
     seoTitle: `Caractere Invisível para ${platform.name} | Copiar e Colar`,
-    seoDescription: `Copie caractere invisível para ${platform.name}, gere 20 variantes de nickname, inspecione Unicode e teste combinações que podem passar na validação. Compatibilidade atual: ${compatibilityLabel}.`,
+    seoDescription: `Copie um caractere invisível para ${platform.name} com um toque. 20 opções para testar, nickname invisível e detector. Grátis e sem cadastro.`,
     keywords,
     contentBlocks: buildContentBlocks('pt-br', platform),
     faq: buildFaq('pt-br', platform),
@@ -611,6 +640,14 @@ export const getLocalizedInvisiblePlatformContent = (
     return buildFallbackLocalizedContent(locale);
   }
 
+  if (locale === 'fr') {
+    return buildFrInvisiblePlatformContent(
+      platform,
+      getInvisibleCombinationById(platform.recommendedCombinationId)?.label ?? 'Hangul x2',
+      pickLocale(compatibilityLabelByLocale, locale)[platform.compatibility],
+    );
+  }
+
   return buildLocalizedContentForPlatform(locale, platform, buildKeywords(locale, platform));
 };
 
@@ -621,8 +658,8 @@ export const toLocalizedInvisiblePlatformLink = (
   slug: page.slug,
   path: getInvisiblePlatformPathByLocale(page, locale),
   name: page.platformName,
-  compatibilityLabel: compatibilityLabelByLocale[locale][page.compatibility],
-  categoryLabel: categoryLabelByLocale[locale][page.category],
+  compatibilityLabel: pickLocale(compatibilityLabelByLocale, locale)[page.compatibility],
+  categoryLabel: pickLocale(categoryLabelByLocale, locale)[page.category],
 });
 
 export const getFeaturedInvisiblePlatformPages = (limit = 6): InvisiblePlatformPage[] =>

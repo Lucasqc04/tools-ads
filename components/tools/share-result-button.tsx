@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { LoaderCircle, Share2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/cn';
-import { type AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import { trackEvent } from '@/lib/analytics';
 import type { ToolId } from '@/lib/analytics/tool-ids';
 
@@ -16,7 +16,7 @@ type ShareResultButtonProps = Readonly<{
   className?: string;
 }>;
 
-const copy: Record<AppLocale, { share: string; failed: string }> = {
+const copy: Localized< { share: string; failed: string }> = {
   'pt-br': { share: 'Compartilhar', failed: 'Não foi possível compartilhar este arquivo.' },
   en: { share: 'Share', failed: 'Could not share this file.' },
   es: { share: 'Compartir', failed: 'No se pudo compartir este archivo.' },
@@ -27,7 +27,7 @@ export function ShareResultButton({ file, locale, tool, format, className }: Sha
   const [supported, setSupported] = useState(false);
   const [sharing, setSharing] = useState(false);
   const [error, setError] = useState('');
-  const ui = copy[locale];
+  const ui = pickLocale(copy, locale);
 
   useEffect(() => {
     try {

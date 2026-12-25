@@ -26,7 +26,7 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { transferLinkCopy } from '@/data/content/transfer-link-ui';
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, pickLocale } from '@/lib/i18n/config';
 import { formatBytes } from '@/lib/file-size';
 import { downloadBlob } from '@/lib/qr-code';
 import { trackEvent, TOOL_ID } from '@/lib/analytics';
@@ -159,9 +159,9 @@ function ProgressBar({ value }: Readonly<{ value: number }>) {
 }
 
 export function TransferLinkRoom({ locale, initialRoomId }: Props) {
-  const copy = useMemo(() => transferLinkCopy[locale], [locale]);
+  const copy = useMemo(() => pickLocale(transferLinkCopy, locale), [locale]);
   const [deviceName, setDeviceName] = useState(() => deviceNameFor(
-    transferLinkCopy[locale].deviceNameTemplate,
+    pickLocale(transferLinkCopy, locale).deviceNameTemplate,
     initialRoomId ? 2 : 1,
   ));
   const [nameWasEdited, setNameWasEdited] = useState(false);

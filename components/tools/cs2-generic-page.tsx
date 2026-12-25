@@ -16,7 +16,7 @@ import {
   buildSoftwareApplicationJsonLd,
   buildToolWebPageJsonLd,
 } from '@/lib/json-ld';
-import { localizePath, type AppLocale } from '@/lib/i18n/config';
+import { localizePath, type AppLocale, pickLocale } from '@/lib/i18n/config';
 import { getDictionary } from '@/lib/i18n/dictionary';
 import { buildLocalizedMetadata } from '@/lib/seo';
 import { getCs2ToolConfigById } from '@/data/cs2/tools';
@@ -51,7 +51,7 @@ export function Cs2GenericToolPage({ locale, toolId }: Readonly<{ locale: AppLoc
   const localizedTool: ToolDefinition = {
     ...registryTool,
     ...content,
-    canonicalPath: getCs2ToolLocalePathMap(toolId)[locale],
+    canonicalPath: pickLocale(getCs2ToolLocalePathMap(toolId), locale),
   };
 
   const softwareCategory = getCs2ToolConfigById(toolId).softwareCategory;

@@ -1,6 +1,6 @@
-import type { AppLocale } from '@/lib/i18n/config';
+import type { Localized } from '@/lib/i18n/config';
 
-type LocaleKeywordMap = Partial<Record<AppLocale, string[]>>;
+type LocaleKeywordMap = Partial<Localized< string[]>>;
 type ToolKeywordMap = Record<string, LocaleKeywordMap>;
 
 const baseKeywordsByTool: ToolKeywordMap = {

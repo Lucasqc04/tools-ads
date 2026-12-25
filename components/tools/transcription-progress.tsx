@@ -2,7 +2,7 @@
 
 import type { TranscriptionProgress, TranscriptionStatus } from '@/hooks/use-transcription';
 import { formatClockTime } from '@/lib/transcription/timestamps';
-import { type AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 
 type TranscriptionProgressViewProps = Readonly<{
   status: TranscriptionStatus;
@@ -21,7 +21,7 @@ type ProgressUi = {
   processedOf: (processed: string, total: string) => string;
 };
 
-const uiByLocale: Record<AppLocale, ProgressUi> = {
+const uiByLocale: Localized< ProgressUi> = {
   'pt-br': {
     extractingAudio: 'Extraindo o áudio do arquivo...',
     preparingModel: 'Preparando modelo...',
@@ -43,7 +43,7 @@ const uiByLocale: Record<AppLocale, ProgressUi> = {
   es: {
     extractingAudio: 'Extrayendo audio del archivo...',
     preparingModel: 'Preparando modelo...',
-    downloadingModel: 'Descargando modelo de transcripcion...',
+    downloadingModel: 'Descargando modelo de transcripción...',
     transcribing: 'Transcribiendo...',
     modelCached: 'El modelo ya estaba guardado en el navegador (sin nueva descarga).',
     modelDownloaded: 'Modelo descargado y listo para uso local.',
@@ -88,7 +88,7 @@ export function TranscriptionProgressView({
   modelFromCache,
   locale,
 }: TranscriptionProgressViewProps) {
-  const ui = uiByLocale[locale];
+  const ui = pickLocale(uiByLocale, locale);
 
   if (!ACTIVE_STATUSES.includes(status)) {
     return null;

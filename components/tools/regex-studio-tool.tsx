@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale, fallsBackToEnglish } from '@/lib/i18n/config';
 import { trackEvent, TOOL_ID } from '@/lib/analytics';
 import {
   BUILDER_BLOCKS,
@@ -43,7 +43,7 @@ const TAB_LABELS = {
 
 type TabKey = keyof typeof TAB_LABELS['pt-br'];
 
-const CATEGORY_LABELS: Record<PatternCategory, Record<AppLocale, string>> = {
+const CATEGORY_LABELS: Record<PatternCategory, Localized< string>> = {
   brasil: { 'pt-br': 'Brasil', en: 'Brazil', es: 'Brasil',
   zh: 'Brazil', },
   web: { 'pt-br': 'Web', en: 'Web', es: 'Web',
@@ -65,7 +65,7 @@ const CATEGORY_LABELS: Record<PatternCategory, Record<AppLocale, string>> = {
 type Props = Readonly<{ locale?: AppLocale }>;
 
 export function RegexTesterTool({ locale = 'pt-br' }: Props) {
-  const tabs = TAB_LABELS[locale];
+  const tabs = pickLocale(TAB_LABELS, locale);
 
   // Shared state
   const [activeTab, setActiveTab] = useState<TabKey>('tester');
@@ -139,7 +139,7 @@ export function RegexTesterTool({ locale = 'pt-br' }: Props) {
       {/* Info bar */}
       <section className="rounded-xl border border-emerald-200 bg-emerald-50 p-3">
         <p className="text-xs text-emerald-900">
-          {locale === 'en' ? '🔒 100% local in the browser. Uses JavaScript regex engine.' : locale === 'es' ? '🔒 100% local en el navegador. Usa motor regex de JavaScript.' : '🔒 100% local no navegador. Usa motor de regex do JavaScript.'}
+          {fallsBackToEnglish(locale) ? '🔒 100% local in the browser. Uses JavaScript regex engine.' : locale === 'es' ? '🔒 100% local en el navegador. Usa motor regex de JavaScript.' : '🔒 100% local no navegador. Usa motor de regex do JavaScript.'}
         </p>
       </section>
 
@@ -219,8 +219,8 @@ function TesterPanel({ text, setText, replacement, setReplacement, result, copie
   return (
     <div className="space-y-4">
       <label className="block space-y-1.5">
-        <span className="text-sm font-semibold text-slate-800">{locale === 'en' ? 'Test text' : locale === 'es' ? 'Texto de prueba' : 'Texto de teste'}</span>
-        <Textarea value={text} onChange={e => setText(e.target.value)} className="min-h-[160px] font-mono text-xs" placeholder={locale === 'en' ? 'Paste text to test against...' : 'Cole o texto para testar...'} />
+        <span className="text-sm font-semibold text-slate-800">{fallsBackToEnglish(locale) ? 'Test text' : locale === 'es' ? 'Texto de prueba' : 'Texto de teste'}</span>
+        <Textarea value={text} onChange={e => setText(e.target.value)} className="min-h-[160px] font-mono text-xs" placeholder={fallsBackToEnglish(locale) ? 'Paste text to test against...' : 'Cole o texto para testar...'} />
       </label>
 
       <label className="block space-y-1.5">
@@ -231,27 +231,27 @@ function TesterPanel({ text, setText, replacement, setReplacement, result, copie
       {/* Stats bar */}
       {result.ok && text && (
         <div className="flex flex-wrap gap-3 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-700">
-          <span><strong>{result.totalMatches}</strong> {locale === 'en' ? 'matches' : 'matches'}</span>
+          <span><strong>{result.totalMatches}</strong> {fallsBackToEnglish(locale) ? 'matches' : 'matches'}</span>
           <span className="text-slate-300">|</span>
           <span>{result.executionMs.toFixed(1)}ms</span>
-          {result.executionMs > 100 && <span className="text-amber-600">⚠️ {locale === 'en' ? 'Slow regex' : 'Regex lenta'}</span>}
+          {result.executionMs > 100 && <span className="text-amber-600">⚠️ {fallsBackToEnglish(locale) ? 'Slow regex' : 'Regex lenta'}</span>}
         </div>
       )}
 
       {/* Actions */}
       <div className="flex flex-wrap gap-2">
-        <Button variant="secondary" onClick={() => copyValue('regex', result.regexPreview)}>{copied === 'regex' ? '✓' : locale === 'en' ? 'Copy regex' : 'Copiar regex'}</Button>
-        <Button variant="secondary" onClick={() => { const l = result.matches.map((m, i) => `${i + 1}. ${m.value}`).join('\n'); void copyValue('results', l); }}>{copied === 'results' ? '✓' : locale === 'en' ? 'Copy matches' : 'Copiar matches'}</Button>
+        <Button variant="secondary" onClick={() => copyValue('regex', result.regexPreview)}>{copied === 'regex' ? '✓' : fallsBackToEnglish(locale) ? 'Copy regex' : 'Copiar regex'}</Button>
+        <Button variant="secondary" onClick={() => { const l = result.matches.map((m, i) => `${i + 1}. ${m.value}`).join('\n'); void copyValue('results', l); }}>{copied === 'results' ? '✓' : fallsBackToEnglish(locale) ? 'Copy matches' : 'Copiar matches'}</Button>
         <Button variant="ghost" onClick={exportJSON}>JSON</Button>
         <Button variant="ghost" onClick={exportCSV}>CSV</Button>
         <Button variant="ghost" onClick={exportTXT}>TXT</Button>
-        <Button variant="ghost" onClick={() => { setText(''); setReplacement(''); }}>{locale === 'en' ? 'Clear' : 'Limpar'}</Button>
+        <Button variant="ghost" onClick={() => { setText(''); setReplacement(''); }}>{fallsBackToEnglish(locale) ? 'Clear' : 'Limpar'}</Button>
       </div>
 
       {/* Highlight */}
       {text && (
         <section className="space-y-1.5 rounded-xl border border-slate-200 bg-slate-50 p-4">
-          <h3 className="text-sm font-semibold text-slate-800">{locale === 'en' ? 'Match highlight' : 'Destaque dos matches'}</h3>
+          <h3 className="text-sm font-semibold text-slate-800">{fallsBackToEnglish(locale) ? 'Match highlight' : 'Destaque dos matches'}</h3>
           <div className="max-h-64 overflow-auto whitespace-pre-wrap break-words rounded-lg border border-slate-200 bg-white p-3 font-mono text-xs text-slate-800" dangerouslySetInnerHTML={{ __html: result.highlightedText }} />
         </section>
       )}
@@ -259,11 +259,11 @@ function TesterPanel({ text, setText, replacement, setReplacement, result, copie
       {/* Matches table */}
       {result.matches.length > 0 && (
         <section className="space-y-1.5 rounded-xl border border-slate-200 bg-white p-4">
-          <h3 className="text-sm font-semibold text-slate-800">{locale === 'en' ? 'Matches' : 'Resultados'}: {result.totalMatches}</h3>
+          <h3 className="text-sm font-semibold text-slate-800">{fallsBackToEnglish(locale) ? 'Matches' : 'Resultados'}: {result.totalMatches}</h3>
           <div className="max-h-72 overflow-auto">
             <table className="w-full text-xs">
               <thead className="sticky top-0 bg-slate-50 text-left text-slate-600">
-                <tr><th className="px-2 py-1">#</th><th className="px-2 py-1">Match</th><th className="px-2 py-1">{locale === 'en' ? 'Position' : 'Posição'}</th><th className="px-2 py-1">{locale === 'en' ? 'Line:Col' : 'Lin:Col'}</th><th className="px-2 py-1">{locale === 'en' ? 'Groups' : 'Grupos'}</th><th className="px-2 py-1" /></tr>
+                <tr><th className="px-2 py-1">#</th><th className="px-2 py-1">Match</th><th className="px-2 py-1">{fallsBackToEnglish(locale) ? 'Position' : 'Posição'}</th><th className="px-2 py-1">{fallsBackToEnglish(locale) ? 'Line:Col' : 'Lin:Col'}</th><th className="px-2 py-1">{fallsBackToEnglish(locale) ? 'Groups' : 'Grupos'}</th><th className="px-2 py-1" /></tr>
               </thead>
               <tbody>
                 {result.matches.map((m, i) => (
@@ -286,7 +286,7 @@ function TesterPanel({ text, setText, replacement, setReplacement, result, copie
       {replacement && text && (
         <section className="space-y-1.5 rounded-xl border border-slate-200 bg-slate-50 p-4">
           <div className="flex items-center justify-between">
-            <h3 className="text-sm font-semibold text-slate-800">{locale === 'en' ? 'Replacement preview' : 'Preview de substituição'}</h3>
+            <h3 className="text-sm font-semibold text-slate-800">{fallsBackToEnglish(locale) ? 'Replacement preview' : 'Preview de substituição'}</h3>
             <Button variant="ghost" className="h-6 text-[10px]" onClick={() => void copyValue('replaced', result.replacedText)}>{copied === 'replaced' ? '✓' : '⎘'}</Button>
           </div>
           <pre className="max-h-48 overflow-auto whitespace-pre-wrap break-all rounded-lg border border-slate-200 bg-white p-3 font-mono text-xs text-slate-800">{result.replacedText}</pre>
@@ -319,7 +319,7 @@ function GeneratorPanel({ loadPattern, locale }: { loadPattern: (p: string, f: s
   return (
     <div className="space-y-4">
       <div className="space-y-2">
-        <label className="text-sm font-semibold text-slate-800">{locale === 'en' ? 'What do you want to find?' : 'O que você quer encontrar?'}</label>
+        <label className="text-sm font-semibold text-slate-800">{fallsBackToEnglish(locale) ? 'What do you want to find?' : 'O que você quer encontrar?'}</label>
         <div className="flex flex-wrap gap-1.5">
           {GENERATOR_CONFIGS.map(cfg => (
             <button key={cfg.category} type="button" onClick={() => handleCatChange(cfg.category)} className={`rounded-lg border px-2.5 py-1 text-xs transition-colors ${selectedCat === cfg.category ? 'border-brand-300 bg-brand-50 text-brand-800 font-medium' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`}>
@@ -331,7 +331,7 @@ function GeneratorPanel({ loadPattern, locale }: { loadPattern: (p: string, f: s
 
       {config && (
         <div className="space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-4">
-          <h4 className="text-sm font-semibold text-slate-800">{locale === 'en' ? 'Options' : 'Opções'}: {config.label}</h4>
+          <h4 className="text-sm font-semibold text-slate-800">{fallsBackToEnglish(locale) ? 'Options' : 'Opções'}: {config.label}</h4>
           <div className="flex flex-wrap gap-2">
             {config.options.map(opt => (
               <label key={opt.id} className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs cursor-pointer">
@@ -345,17 +345,17 @@ function GeneratorPanel({ loadPattern, locale }: { loadPattern: (p: string, f: s
 
       {/* Generated result */}
       <section className="space-y-3 rounded-xl border border-slate-200 bg-white p-4">
-        <h4 className="text-sm font-semibold text-slate-800">{locale === 'en' ? 'Generated regex' : 'Regex gerada'}</h4>
+        <h4 className="text-sm font-semibold text-slate-800">{fallsBackToEnglish(locale) ? 'Generated regex' : 'Regex gerada'}</h4>
         <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 font-mono text-xs break-all text-slate-900">/{generated.pattern}/{generated.flags}</div>
         {generated.explanation && <p className="text-xs text-slate-600">{generated.explanation}</p>}
         {generated.limitations && <p className="text-xs text-amber-600">⚠️ {generated.limitations}</p>}
         <div className="rounded-lg border border-slate-100 bg-slate-50 p-2">
-          <span className="text-[10px] uppercase text-slate-500 font-medium">{locale === 'en' ? 'Test text' : 'Texto de teste'}</span>
+          <span className="text-[10px] uppercase text-slate-500 font-medium">{fallsBackToEnglish(locale) ? 'Test text' : 'Texto de teste'}</span>
           <p className="font-mono text-xs text-slate-700 mt-0.5">{generated.testText}</p>
         </div>
         <div className="flex gap-2">
-          <Button onClick={() => loadPattern(generated.pattern, generated.flags, generated.testText)}>{locale === 'en' ? 'Use in tester' : 'Usar no testador'}</Button>
-          <Button variant="secondary" onClick={() => { trackEvent('result_copied', { tool: TOOL_ID.regexTester, locale, field: 'generated_pattern' }); void navigator.clipboard.writeText(generated.pattern); }}>{locale === 'en' ? 'Copy' : 'Copiar'}</Button>
+          <Button onClick={() => loadPattern(generated.pattern, generated.flags, generated.testText)}>{fallsBackToEnglish(locale) ? 'Use in tester' : 'Usar no testador'}</Button>
+          <Button variant="secondary" onClick={() => { trackEvent('result_copied', { tool: TOOL_ID.regexTester, locale, field: 'generated_pattern' }); void navigator.clipboard.writeText(generated.pattern); }}>{fallsBackToEnglish(locale) ? 'Copy' : 'Copiar'}</Button>
         </div>
       </section>
     </div>
@@ -459,15 +459,15 @@ function LibraryPanel({ loadPattern, locale }: { loadPattern: (p: string, f: str
 
   return (
     <div className="space-y-4">
-      <Input value={filter} onChange={e => setFilter(e.target.value)} placeholder={locale === 'en' ? 'Search patterns...' : 'Buscar padrões...'} className="text-sm" />
+      <Input value={filter} onChange={e => setFilter(e.target.value)} placeholder={fallsBackToEnglish(locale) ? 'Search patterns...' : 'Buscar padrões...'} className="text-sm" />
 
       <div className="flex flex-wrap gap-1.5">
         <button type="button" onClick={() => setActiveCat('all')} className={`rounded-lg border px-2.5 py-1 text-xs ${activeCat === 'all' ? 'border-brand-300 bg-brand-50 text-brand-800' : 'border-slate-200 text-slate-600 hover:bg-slate-50'}`}>
-          {locale === 'en' ? 'All' : 'Todos'}
+          {fallsBackToEnglish(locale) ? 'All' : 'Todos'}
         </button>
         {(Object.keys(CATEGORY_LABELS) as PatternCategory[]).map(cat => (
           <button key={cat} type="button" onClick={() => setActiveCat(cat)} className={`rounded-lg border px-2.5 py-1 text-xs ${activeCat === cat ? 'border-brand-300 bg-brand-50 text-brand-800' : 'border-slate-200 text-slate-600 hover:bg-slate-50'}`}>
-            {CATEGORY_LABELS[cat][locale]}
+            {pickLocale(CATEGORY_LABELS[cat], locale)}
           </button>
         ))}
       </div>
@@ -477,7 +477,7 @@ function LibraryPanel({ loadPattern, locale }: { loadPattern: (p: string, f: str
           <PatternCard key={p.id} entry={p} onUse={() => loadPattern(p.pattern, p.flags, p.testText)} locale={locale} />
         ))}
       </div>
-      {filtered.length === 0 && <p className="text-xs text-slate-500">{locale === 'en' ? 'No patterns found.' : 'Nenhum padrão encontrado.'}</p>}
+      {filtered.length === 0 && <p className="text-xs text-slate-500">{fallsBackToEnglish(locale) ? 'No patterns found.' : 'Nenhum padrão encontrado.'}</p>}
     </div>
   );
 }
@@ -488,7 +488,7 @@ function PatternCard({ entry, onUse, locale }: { entry: PatternEntry; onUse: () 
     <div className="rounded-xl border border-slate-200 bg-white p-3 space-y-1.5">
       <div className="flex items-center justify-between">
         <h5 className="text-xs font-semibold text-slate-800">{entry.name}</h5>
-        <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] text-slate-500">{CATEGORY_LABELS[entry.category][locale]}</span>
+        <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] text-slate-500">{pickLocale(CATEGORY_LABELS[entry.category], locale)}</span>
       </div>
       <p className="text-[11px] text-slate-600">{entry.description}</p>
       <div className="rounded-lg bg-slate-50 px-2 py-1 font-mono text-[11px] text-slate-800 break-all">/{entry.pattern}/{entry.flags}</div>
@@ -500,7 +500,7 @@ function PatternCard({ entry, onUse, locale }: { entry: PatternEntry; onUse: () 
         </div>
       )}
       <div className="flex gap-1.5">
-        <Button variant="ghost" className="h-6 text-[10px]" onClick={onUse}>{locale === 'en' ? 'Use' : 'Usar'}</Button>
+        <Button variant="ghost" className="h-6 text-[10px]" onClick={onUse}>{fallsBackToEnglish(locale) ? 'Use' : 'Usar'}</Button>
         <Button variant="ghost" className="h-6 text-[10px]" onClick={() => { trackEvent('result_copied', { tool: TOOL_ID.regexTester, locale, field: 'library_pattern' }); void navigator.clipboard.writeText(entry.pattern); }}>⎘</Button>
         <Button variant="ghost" className="h-6 text-[10px]" onClick={() => setShowDetails(!showDetails)}>{showDetails ? '▲' : '▼'}</Button>
       </div>
@@ -519,7 +519,7 @@ function ValidatePanel({ locale }: { locale: AppLocale }) {
   return (
     <div className="space-y-4">
       <div className="space-y-2">
-        <label className="text-sm font-semibold text-slate-800">{locale === 'en' ? 'Validation type' : 'Tipo de validação'}</label>
+        <label className="text-sm font-semibold text-slate-800">{fallsBackToEnglish(locale) ? 'Validation type' : 'Tipo de validação'}</label>
         <div className="flex flex-wrap gap-1.5">
           {VALIDATION_TYPES.map(t => (
             <button key={t} type="button" onClick={() => { setType(t); setInput(''); }} className={`rounded-lg border px-2.5 py-1 text-xs capitalize ${type === t ? 'border-brand-300 bg-brand-50 text-brand-800' : 'border-slate-200 text-slate-600 hover:bg-slate-50'}`}>
@@ -529,17 +529,17 @@ function ValidatePanel({ locale }: { locale: AppLocale }) {
         </div>
       </div>
 
-      <Input value={input} onChange={e => setInput(e.target.value)} placeholder={locale === 'en' ? 'Type value to validate...' : 'Digite o valor para validar...'} className="font-mono text-sm" />
+      <Input value={input} onChange={e => setInput(e.target.value)} placeholder={fallsBackToEnglish(locale) ? 'Type value to validate...' : 'Digite o valor para validar...'} className="font-mono text-sm" />
 
       {result && (
         <section className={`rounded-xl border p-4 space-y-2 ${result.valid ? 'border-green-200 bg-green-50' : 'border-red-200 bg-red-50'}`}>
           <div className="flex items-center gap-2">
             <span className="text-lg">{result.valid ? '✅' : '❌'}</span>
-            <span className={`text-sm font-semibold ${result.valid ? 'text-green-800' : 'text-red-800'}`}>{result.valid ? (locale === 'en' ? 'Valid' : 'Válido') : (locale === 'en' ? 'Invalid' : 'Inválido')}</span>
+            <span className={`text-sm font-semibold ${result.valid ? 'text-green-800' : 'text-red-800'}`}>{result.valid ? (fallsBackToEnglish(locale) ? 'Valid' : 'Válido') : (fallsBackToEnglish(locale) ? 'Invalid' : 'Inválido')}</span>
           </div>
           <p className="text-xs text-slate-700">{result.reason}</p>
           <div className="text-[11px] text-slate-500 font-mono">Regex: {result.regexUsed}</div>
-          <div className="text-[11px] text-slate-500">{locale === 'en' ? 'Example' : 'Exemplo'}: <span className="font-mono">{result.example}</span></div>
+          <div className="text-[11px] text-slate-500">{fallsBackToEnglish(locale) ? 'Example' : 'Exemplo'}: <span className="font-mono">{result.example}</span></div>
         </section>
       )}
     </div>
@@ -575,14 +575,14 @@ function ExtractPanel({ locale, copied, copyValue }: { locale: AppLocale; copied
     { id: 'cnpjs', label: 'CNPJs' },
     { id: 'hashtags', label: 'Hashtags' },
     { id: 'mencoes', label: 'Menções' },
-    { id: 'datas', label: locale === 'en' ? 'Dates' : 'Datas' },
-    { id: 'numeros', label: locale === 'en' ? 'Numbers' : 'Números' },
-    { id: 'valores-monetarios', label: locale === 'en' ? 'Currency' : 'Valores R$' },
+    { id: 'datas', label: fallsBackToEnglish(locale) ? 'Dates' : 'Datas' },
+    { id: 'numeros', label: fallsBackToEnglish(locale) ? 'Numbers' : 'Números' },
+    { id: 'valores-monetarios', label: fallsBackToEnglish(locale) ? 'Currency' : 'Valores R$' },
   ];
 
   return (
     <div className="space-y-4">
-      <Textarea value={extractText} onChange={e => setExtractText(e.target.value)} className="min-h-[140px] font-mono text-xs" placeholder={locale === 'en' ? 'Paste text to extract from...' : 'Cole o texto para extrair dados...'} />
+      <Textarea value={extractText} onChange={e => setExtractText(e.target.value)} className="min-h-[140px] font-mono text-xs" placeholder={fallsBackToEnglish(locale) ? 'Paste text to extract from...' : 'Cole o texto para extrair dados...'} />
 
       <div className="flex flex-wrap gap-1.5">
         {EXTRACT_TYPES.map(t => (
@@ -595,18 +595,18 @@ function ExtractPanel({ locale, copied, copyValue }: { locale: AppLocale; copied
       <div className="flex gap-3">
         <label className="inline-flex items-center gap-1.5 text-xs cursor-pointer">
           <input type="checkbox" checked={removeDups} onChange={e => setRemoveDups(e.target.checked)} className="rounded" />
-          {locale === 'en' ? 'Remove duplicates' : 'Remover duplicados'}
+          {fallsBackToEnglish(locale) ? 'Remove duplicates' : 'Remover duplicados'}
         </label>
         <label className="inline-flex items-center gap-1.5 text-xs cursor-pointer">
           <input type="checkbox" checked={sortResults} onChange={e => setSortResults(e.target.checked)} className="rounded" />
-          {locale === 'en' ? 'Sort' : 'Ordenar'}
+          {fallsBackToEnglish(locale) ? 'Sort' : 'Ordenar'}
         </label>
       </div>
 
       {results.length > 0 && (
         <section className="space-y-2 rounded-xl border border-slate-200 bg-white p-4">
           <div className="flex items-center justify-between">
-            <h4 className="text-sm font-semibold text-slate-800">{results.length} {locale === 'en' ? 'found' : 'encontrados'}</h4>
+            <h4 className="text-sm font-semibold text-slate-800">{results.length} {fallsBackToEnglish(locale) ? 'found' : 'encontrados'}</h4>
             <div className="flex gap-1.5">
               <Button variant="ghost" className="h-6 text-[10px]" onClick={() => void copyValue('extract', results.join('\n'))}>{copied === 'extract' ? '✓' : '⎘'}</Button>
               <Button variant="ghost" className="h-6 text-[10px]" onClick={() => download('json')}>JSON</Button>
@@ -647,7 +647,7 @@ function ReplacePanel({ text, setText, loadPattern, locale }: { text: string; se
 
   return (
     <div className="space-y-4">
-      <h4 className="text-sm font-semibold text-slate-800">{locale === 'en' ? 'Replacement presets' : 'Presets de substituição'}</h4>
+      <h4 className="text-sm font-semibold text-slate-800">{fallsBackToEnglish(locale) ? 'Replacement presets' : 'Presets de substituição'}</h4>
       <div className="grid gap-1.5 sm:grid-cols-2">
         {REPLACEMENT_PRESETS.map(p => (
           <button key={p.id} type="button" onClick={() => { setActivePreset(p); if (!previewText && text) setPreviewText(text); }} className={`rounded-lg border p-2 text-left text-xs transition-colors ${activePreset?.id === p.id ? 'border-brand-300 bg-brand-50' : 'border-slate-200 bg-white hover:bg-slate-50'}`}>
@@ -664,24 +664,24 @@ function ReplacePanel({ text, setText, loadPattern, locale }: { text: string; se
             <br /><span className="text-slate-500">Replace:</span> {JSON.stringify(activePreset.replacement)}
           </div>
 
-          <Textarea value={previewText} onChange={e => setPreviewText(e.target.value)} className="min-h-[100px] font-mono text-xs" placeholder={locale === 'en' ? 'Paste text to transform...' : 'Cole texto para transformar...'} />
+          <Textarea value={previewText} onChange={e => setPreviewText(e.target.value)} className="min-h-[100px] font-mono text-xs" placeholder={fallsBackToEnglish(locale) ? 'Paste text to transform...' : 'Cole texto para transformar...'} />
 
           {previewText && (
             <>
-              <p className="text-xs text-slate-600">{count} {locale === 'en' ? 'replacements' : 'substituições'}</p>
+              <p className="text-xs text-slate-600">{count} {fallsBackToEnglish(locale) ? 'replacements' : 'substituições'}</p>
               <div className="grid gap-2 lg:grid-cols-2">
                 <div className="space-y-1">
-                  <span className="text-[10px] uppercase text-slate-500 font-medium">{locale === 'en' ? 'Before' : 'Antes'}</span>
+                  <span className="text-[10px] uppercase text-slate-500 font-medium">{fallsBackToEnglish(locale) ? 'Before' : 'Antes'}</span>
                   <pre className="max-h-40 overflow-auto whitespace-pre-wrap rounded-lg border border-slate-200 bg-white p-2 font-mono text-[11px] text-slate-800">{previewText}</pre>
                 </div>
                 <div className="space-y-1">
-                  <span className="text-[10px] uppercase text-slate-500 font-medium">{locale === 'en' ? 'After' : 'Depois'}</span>
+                  <span className="text-[10px] uppercase text-slate-500 font-medium">{fallsBackToEnglish(locale) ? 'After' : 'Depois'}</span>
                   <pre className="max-h-40 overflow-auto whitespace-pre-wrap rounded-lg border border-slate-200 bg-white p-2 font-mono text-[11px] text-slate-800">{preview}</pre>
                 </div>
               </div>
               <div className="flex gap-2">
-                <Button variant="secondary" onClick={() => { trackEvent('result_copied', { tool: TOOL_ID.regexTester, locale, field: 'replaced_text' }); void navigator.clipboard.writeText(preview); }}>{locale === 'en' ? 'Copy result' : 'Copiar resultado'}</Button>
-                <Button variant="ghost" onClick={() => { setText(preview); loadPattern(activePreset.pattern, activePreset.flags, preview, activePreset.replacement); }}>{locale === 'en' ? 'Use in tester' : 'Usar no testador'}</Button>
+                <Button variant="secondary" onClick={() => { trackEvent('result_copied', { tool: TOOL_ID.regexTester, locale, field: 'replaced_text' }); void navigator.clipboard.writeText(preview); }}>{fallsBackToEnglish(locale) ? 'Copy result' : 'Copiar resultado'}</Button>
+                <Button variant="ghost" onClick={() => { setText(preview); loadPattern(activePreset.pattern, activePreset.flags, preview, activePreset.replacement); }}>{fallsBackToEnglish(locale) ? 'Use in tester' : 'Usar no testador'}</Button>
               </div>
             </>
           )}
@@ -700,14 +700,14 @@ function CodePanel({ pattern, flags, locale, copied, copyValue }: { pattern: str
   const snippet = useMemo(() => pattern ? generateCodeSnippet(lang, pattern, flags, mode) : '', [lang, pattern, flags, mode]);
 
   const MODES = [
-    { id: 'test' as const, label: locale === 'en' ? 'Test match' : 'Testar match' },
-    { id: 'extract' as const, label: locale === 'en' ? 'Extract matches' : 'Extrair matches' },
-    { id: 'replace' as const, label: locale === 'en' ? 'Replace' : 'Substituir' },
+    { id: 'test' as const, label: fallsBackToEnglish(locale) ? 'Test match' : 'Testar match' },
+    { id: 'extract' as const, label: fallsBackToEnglish(locale) ? 'Extract matches' : 'Extrair matches' },
+    { id: 'replace' as const, label: fallsBackToEnglish(locale) ? 'Replace' : 'Substituir' },
   ];
 
   return (
     <div className="space-y-4">
-      {!pattern && <p className="text-xs text-slate-500">{locale === 'en' ? 'Write a regex to see code snippets.' : 'Escreva uma regex para ver snippets de código.'}</p>}
+      {!pattern && <p className="text-xs text-slate-500">{fallsBackToEnglish(locale) ? 'Write a regex to see code snippets.' : 'Escreva uma regex para ver snippets de código.'}</p>}
 
       <div className="flex flex-wrap gap-1.5">
         {SNIPPET_LANGUAGES.map(l => (
@@ -729,10 +729,10 @@ function CodePanel({ pattern, flags, locale, copied, copyValue }: { pattern: str
         <div className="space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-4">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-slate-700">{SNIPPET_LANGUAGES.find(l => l.id === lang)?.label} — {MODES.find(m => m.id === mode)?.label}</span>
-            <Button variant="ghost" className="h-6 text-[10px]" onClick={() => void copyValue('snippet', snippet)}>{copied === 'snippet' ? '✓' : locale === 'en' ? 'Copy' : 'Copiar'}</Button>
+            <Button variant="ghost" className="h-6 text-[10px]" onClick={() => void copyValue('snippet', snippet)}>{copied === 'snippet' ? '✓' : fallsBackToEnglish(locale) ? 'Copy' : 'Copiar'}</Button>
           </div>
           <pre className="overflow-auto whitespace-pre-wrap rounded-lg border border-slate-200 bg-white p-3 font-mono text-xs text-slate-800">{snippet}</pre>
-          <p className="text-[10px] text-amber-600">⚠️ {locale === 'en' ? 'Regex may need adaptation depending on the language engine.' : 'A regex pode precisar de adaptação dependendo do motor da linguagem.'}</p>
+          <p className="text-[10px] text-amber-600">⚠️ {fallsBackToEnglish(locale) ? 'Regex may need adaptation depending on the language engine.' : 'A regex pode precisar de adaptação dependendo do motor da linguagem.'}</p>
         </div>
       )}
     </div>

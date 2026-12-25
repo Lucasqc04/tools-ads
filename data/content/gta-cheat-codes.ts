@@ -1,4 +1,4 @@
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import type { ContentBlock, FaqItem } from '@/types/content';
 
 export type GtaCheatsUiCopy = {
@@ -39,7 +39,7 @@ export type GtaCheatsLocaleContent = {
   ui: GtaCheatsUiCopy;
 };
 
-const uiByLocale: Record<AppLocale, GtaCheatsUiCopy> = {
+const uiByLocale: Localized< GtaCheatsUiCopy> = {
   'pt-br': {
     searchLabel: 'Buscar código',
     searchPlaceholder: 'Ex.: tanque, helicóptero, polícia, vida, armas, clima',
@@ -151,24 +151,24 @@ const uiByLocale: Record<AppLocale, GtaCheatsUiCopy> = {
     },
   },
   es: {
-    searchLabel: 'Buscar codigo',
+    searchLabel: 'Buscar código',
     searchPlaceholder: 'Ej.: tanque, helicoptero, policia, vida, armas, clima',
     gameLabel: 'Juego',
-    categoryLabel: 'Categoria',
+    categoryLabel: 'Categoría',
     platformLabel: 'Plataforma',
     gameAll: 'Todos los juegos',
-    categoryAll: 'Todas las categorias',
+    categoryAll: 'Todas las categorías',
     platformAll: 'Todas las plataformas',
-    copyButton: 'Copiar codigo',
+    copyButton: 'Copiar código',
     copiedButton: 'Copiado',
     showMoreButton: 'Cargar más códigos',
     resultCount: 'resultado(s)',
-    noResults: 'No se encontraron codigos con esos filtros.',
+    noResults: 'No se encontraron códigos con esos filtros.',
     warningTitle: 'Aviso de uso',
     warningBody:
-      'Los cheats son para single-player/story mode. Pueden desactivar logros/trofeos en la sesion y no funcionan en GTA Online.',
+      'Los cheats son para single-player/story mode. Pueden desactivar logros/trofeos en la sesión y no funcionan en GTA Online.',
     noteLabel: 'Nota',
-    needsValidationLabel: 'Validacion recomendada',
+    needsValidationLabel: 'Validación recomendada',
     categoryValues: {
       armas: 'Armas',
       'vida-armadura': 'Vida/Armadura',
@@ -186,7 +186,7 @@ const uiByLocale: Record<AppLocale, GtaCheatsUiCopy> = {
       habilidade: 'Habilidad',
       equipamento: 'Equipo',
       player: 'Jugador',
-      musica: 'Musica',
+      musica: 'Música',
       episodes: 'Episodes',
     },
     gameValues: {
@@ -199,7 +199,7 @@ const uiByLocale: Record<AppLocale, GtaCheatsUiCopy> = {
     platformValues: {
       all: 'Todas',
       pc: 'PC',
-      phone: 'Telefono',
+      phone: 'Teléfono',
       playstation: 'PlayStation',
       xbox: 'Xbox',
       switch: 'Switch',
@@ -262,7 +262,7 @@ const uiByLocale: Record<AppLocale, GtaCheatsUiCopy> = {
   },
 };
 
-const contentByLocale: Record<AppLocale, GtaCheatsLocaleContent> = {
+const contentByLocale: Localized< GtaCheatsLocaleContent> = {
   'pt-br': {
     name: 'Códigos GTA (San Andreas, V, IV, III e Vice City)',
     shortDescription:
@@ -407,9 +407,9 @@ const contentByLocale: Record<AppLocale, GtaCheatsLocaleContent> = {
     ui: uiByLocale.en,
   },
   es: {
-    name: 'Codigos GTA (San Andreas, V, IV, III y Vice City)',
+    name: 'Códigos GTA (San Andreas, V, IV, III y Vice City)',
     shortDescription:
-      'Busca y copia codigos GTA por juego, categoria y plataforma con busqueda inteligente multilenguaje.',
+      'Busca y copia códigos GTA por juego, categoría y plataforma con búsqueda inteligente multilenguaje.',
     primaryKeyword: 'codigos gta',
     secondaryKeywords: [
       'codigos gta san andreas',
@@ -419,57 +419,57 @@ const contentByLocale: Record<AppLocale, GtaCheatsLocaleContent> = {
       'codigos tanque gta',
     ],
     searchIntent:
-      'Jugadores que necesitan encontrar cheats por juego e intencion como coche, tanque, helicoptero, policia, vida y armas.',
-    seoTitle: 'Codigos GTA: San Andreas, GTA 5, GTA 4, GTA 3 y Vice City',
+      'Jugadores que necesitan encontrar cheats por juego e intención como coche, tanque, helicóptero, policía, vida y armas.',
+    seoTitle: 'Códigos GTA: San Andreas, GTA 5, GTA 4, GTA 3 y Vice City',
     seoDescription:
-      'Copia codigos GTA con busqueda inteligente, filtros por juego/categoria/plataforma y advertencias de compatibilidad para single-player.',
-    h1: 'Codigos GTA por juego, categoria y plataforma',
+      'Copia códigos GTA con búsqueda inteligente, filtros por juego/categoria/plataforma y advertencias de compatibilidad para single-player.',
+    h1: 'Códigos GTA por juego, categoría y plataforma',
     intro:
-      'Encuentra codigos para GTA San Andreas, GTA V, GTA IV, GTA III y GTA Vice City. Filtra por categoria, busca por intencion y copia el codigo correcto en segundos.',
+      'Encuentra códigos para GTA San Andreas, GTA V, GTA IV, GTA III y GTA Vice City. Filtra por categoría, busca por intención y copia el código correcto en segundos.',
     contentBlocks: [
       {
         title: 'Como usar esta herramienta de cheats GTA',
         paragraphs: [
-          'La herramienta esta orientada a consultas reales: coche, tanque, helicoptero, policia, vida, armas, clima, moto y dinero. Asi encuentras el codigo mas rapido sin revisar listas caoticas.',
-          'La base prioriza codigos de PC y numeros de telefono cuando existen. En GTA V y GTA IV esto acelera mucho el flujo para activar cheats en free roam.',
+          'La herramienta esta orientada a consultas reales: coche, tanque, helicóptero, policía, vida, armas, clima, moto y dinero. Así encuentras el código más rápido sin revisar listas caoticas.',
+          'La base prioriza códigos de PC y números de teléfono cuando existen. En GTA V y GTA IV esto acelera mucho el flujo para activar cheats en free roam.',
         ],
       },
       {
         title: 'Solo single-player y advertencia de logros',
         paragraphs: [
-          'Los cheats son para single-player/story mode. En muchos casos pueden desactivar logros/trofeos en la sesion y no funcionan en GTA Online.',
-          'Guarda partida manual antes de probar combinaciones de spawns o caos, para no afectar una progresion importante.',
+          'Los cheats son para single-player/story mode. En muchos casos pueden desactivar logros/trofeos en la sesión y no funcionan en GTA Online.',
+          'Guarda partida manual antes de probar combinaciones de spawns o caos, para no afectar una progresión importante.',
         ],
         list: [
           'No usar en GTA Online.',
-          'Puede afectar logros/trofeos de la sesion.',
-          'Algunos codigos cambian por version/remaster.',
+          'Puede afectar logros/trofeos de la sesión.',
+          'Algunos códigos cambian por version/remaster.',
         ],
       },
       {
-        title: 'Busqueda inteligente en tres idiomas',
+        title: 'Búsqueda inteligente en tres idiomas',
         paragraphs: [
-          'El buscador normaliza acentos y acepta portugues, ingles y espanol en el mismo indice. Tambien expande sinonimos como coche/car/carro y tanque/tank/rhino.',
-          'Esto mejora resultados cuando el usuario no recuerda el nombre exacto del cheat o mezcla terminos de varios idiomas.',
+          'El buscador normaliza acentos y acepta portugués, inglés y español en el mismo índice. También expande sinónimos como coche/car/carro y tanque/tank/rhino.',
+          'Esto mejora resultados cuando el usuario no recuerda el nombre exacto del cheat o mezcla términos de varios idiomas.',
         ],
       },
     ],
     faq: [
       {
-        question: 'Estos codigos funcionan en GTA Online?',
-        answer: 'No. Esta herramienta esta enfocada en single-player/story mode.',
+        question: '¿Estos códigos funcionan en GTA Online?',
+        answer: 'No. Esta herramienta está enfocada en single-player/story mode.',
       },
       {
-        question: 'Los cheats pueden desactivar logros?',
+        question: '¿Los cheats pueden desactivar logros?',
         answer:
-          'Si, en muchos casos para la sesion actual. Haz guardado manual antes de activar codigos.',
+          'Sí, en muchos casos para la sesión actual. Haz guardado manual antes de activar códigos.',
       },
       {
-        question: 'La busqueda entiende terminos como tanque y helicoptero?',
-        answer: 'Si. Incluye sinonimos multilenguaje para encontrar codigos mas rapido.',
+        question: '¿La búsqueda entiende términos como tanque y helicóptero?',
+        answer: 'Sí. Incluye sinónimos multilenguaje para encontrar códigos más rápido.',
       },
       {
-        question: 'Que juegos incluye?',
+        question: '¿Qué juegos incluye?',
         answer: 'GTA San Andreas, GTA V, GTA IV, GTA III y GTA Vice City.',
       },
     ],
@@ -547,7 +547,7 @@ const contentByLocale: Record<AppLocale, GtaCheatsLocaleContent> = {
 };
 
 export const getGtaCheatsContent = (locale: AppLocale): GtaCheatsLocaleContent =>
-  contentByLocale[locale];
+  pickLocale(contentByLocale, locale);
 
 export const gtaCheatsIntro = contentByLocale['pt-br'].intro;
 export const gtaCheatsFaq = contentByLocale['pt-br'].faq;

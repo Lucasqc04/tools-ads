@@ -56,7 +56,7 @@ export async function POST(request: Request) {
   if (!signingKey) {
     return NextResponse.json(
       {
-        error: 'MAILGUN_WEBHOOK_SIGNING_KEY nao configurado.',
+        error: 'MAILGUN_WEBHOOK_SIGNING_KEY não configurado.',
       },
       {
         status: 503,
@@ -136,7 +136,7 @@ export async function POST(request: Request) {
     if (error instanceof TempEmailStoreUnavailableError) {
       return NextResponse.json(
         {
-          error: 'Servico de inbox temporaria indisponivel no momento.',
+          error: 'Serviço de inbox temporária indisponível no momento.',
         },
         {
           status: 503,

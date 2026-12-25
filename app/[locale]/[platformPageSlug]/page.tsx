@@ -144,7 +144,7 @@ import {
   buildSoftwareApplicationJsonLd,
   buildToolWebPageJsonLd,
 } from '@/lib/json-ld';
-import { buildLocalePathMap, localizePath, locales, type AppLocale } from '@/lib/i18n/config';
+import { buildLocalePathMap, localizePath, locales, type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import { getDictionary } from '@/lib/i18n/dictionary';
 import { resolveLocale } from '@/lib/i18n/resolve-locale';
 import { getInvisiblePlatformById } from '@/lib/invisible-character';
@@ -172,31 +172,31 @@ const baseKeyboardShortcutsToolSlug = 'keyboard-shortcuts';
 const baseGamerUsernameToolSlug = 'gamer-username-generator';
 const credentialGeneratorToolSlug = ['pas', 'sword-generator'].join('');
 
-const localizedSearchIntent: Record<AppLocale, string> = {
+const localizedSearchIntent: Localized< string> = {
   'pt-br':
-    'Pessoas que buscam caractere invisivel por jogo ou rede social para copiar e colar, com mais chance de aprovacao em validadores de nickname.',
+    'Pessoas que buscam caractere invisível por jogo ou rede social para copiar e colar, com mais chance de aprovação em validadores de nickname.',
   en: 'People looking for platform-specific invisible character patterns to copy and paste into nickname fields.',
-  es: 'Personas que buscan patrones de caracter invisible por plataforma para copiar y pegar en campos de nickname.',
+  es: 'Personas que buscan patrones de carácter invisible por plataforma para copiar y pegar en campos de nickname.',
   zh: '希望按游戏或社交平台查找隐藏字符组合并复制粘贴的用户,以提高通过昵称验证的几率。',
 };
 
-const nicknameSymbolSearchIntent: Record<AppLocale, string> = {
+const nicknameSymbolSearchIntent: Localized< string> = {
   'pt-br':
-    'Jogadores que querem criar um nickname com simbolos e estilos Unicode adaptados ao contexto do jogo.',
+    'Jogadores que querem criar um nickname com símbolos e estilos Unicode adaptados ao contexto do jogo.',
   en: 'Players who want to create a gaming name with symbols and Unicode styles for a specific game.',
-  es: 'Jugadores que quieren crear un nickname con simbolos y estilos Unicode para un juego concreto.',
+  es: 'Jugadores que quieren crear un nickname con símbolos y estilos Unicode para un juego concreto.',
   zh: '希望为特定游戏创建带有符号和 Unicode 风格昵称的玩家。',
 };
 
-const symbolCategorySearchIntent: Record<AppLocale, string> = {
+const symbolCategorySearchIntent: Localized< string> = {
   'pt-br':
-    'Pessoas que buscam um simbolo especifico de uma categoria (setas, coracoes, estrelas, etc.) para copiar e colar rapidamente.',
+    'Pessoas que buscam um símbolo específico de uma categoria (setas, corações, estrelas, etc.) para copiar e colar rapidamente.',
   en: 'People looking for a specific symbol from one category (arrows, hearts, stars, etc.) to quickly copy and paste.',
-  es: 'Personas que buscan un simbolo especifico de una categoria (flechas, corazones, estrellas, etc.) para copiar y pegar rapidamente.',
+  es: 'Personas que buscan un símbolo específico de una categoría (flechas, corazones, estrellas, etc.) para copiar y pegar rápidamente.',
   zh: '希望从某个分类(箭头、爱心、星星等)中找到特定符号并快速复制粘贴的用户。',
 };
 
-const symbolCategoryRelatedCopy: Record<AppLocale, { title: string; description: string }> = {
+const symbolCategoryRelatedCopy: Localized< { title: string; description: string }> = {
   'pt-br': {
     title: 'Outras categorias de símbolos',
     description: 'Navegue por outras categorias de símbolos prontos para copiar.',
@@ -215,15 +215,15 @@ const symbolCategoryRelatedCopy: Record<AppLocale, { title: string; description:
   },
 };
 
-const multiplicationTableSearchIntent: Record<AppLocale, string> = {
+const multiplicationTableSearchIntent: Localized< string> = {
   'pt-br':
-    'Estudantes, pais e professores que buscam a tabuada de um numero especifico para consultar ou treinar com quiz.',
+    'Estudantes, pais e professores que buscam a tabuada de um número específico para consultar ou treinar com quiz.',
   en: 'Students, parents, and teachers looking up the times table of a specific number to review or practice with a quiz.',
-  es: 'Estudiantes, padres y docentes que buscan la tabla de multiplicar de un numero especifico para consultar o practicar con un quiz.',
+  es: 'Estudiantes, padres y docentes que buscan la tabla de multiplicar de un número específico para consultar o practicar con un quiz.',
   zh: 'Students, parents, and teachers looking up the times table of a specific number to review or practice with a quiz.',
 };
 
-const multiplicationTableRelatedCopy: Record<AppLocale, { title: string; description: string }> = {
+const multiplicationTableRelatedCopy: Localized< { title: string; description: string }> = {
   'pt-br': {
     title: 'Outras tabuadas',
     description: 'Consulte e treine a tabuada de outros números.',
@@ -242,15 +242,15 @@ const multiplicationTableRelatedCopy: Record<AppLocale, { title: string; descrip
   },
 };
 
-const keyboardShortcutsSearchIntent: Record<AppLocale, string> = {
+const keyboardShortcutsSearchIntent: Localized< string> = {
   'pt-br':
-    'Usuarios que buscam os atalhos de teclado de um aplicativo especifico para consulta rapida.',
+    'Usuários que buscam os atalhos de teclado de um aplicativo específico para consulta rápida.',
   en: 'People looking up the keyboard shortcuts of a specific app for quick reference.',
-  es: 'Personas que buscan los atajos de teclado de una app especifica para consulta rapida.',
+  es: 'Personas que buscan los atajos de teclado de una app específica para consulta rápida.',
   zh: 'People looking up the keyboard shortcuts of a specific app for quick reference.',
 };
 
-const keyboardShortcutsRelatedCopy: Record<AppLocale, { title: string; description: string }> = {
+const keyboardShortcutsRelatedCopy: Localized< { title: string; description: string }> = {
   'pt-br': {
     title: 'Atalhos de outros aplicativos',
     description: 'Consulte atalhos de teclado de outros apps e sistemas.',
@@ -269,18 +269,18 @@ const keyboardShortcutsRelatedCopy: Record<AppLocale, { title: string; descripti
   },
 };
 
-const gamerUsernameSearchIntent: Record<AppLocale, string> = {
+const gamerUsernameSearchIntent: Localized< string> = {
   'pt-br':
-    'Jogadores que querem gerar um nome de usuario aleatorio e tematico para um jogo especifico.',
+    'Jogadores que querem gerar um nome de usuário aleatório e temático para um jogo específico.',
   en: 'Players who want to generate a random, game-themed username for a specific game.',
-  es: 'Jugadores que quieren generar un nombre de usuario aleatorio y tematico para un juego especifico.',
+  es: 'Jugadores que quieren generar un nombre de usuario aleatorio y temático para un juego específico.',
   zh: 'Players who want to generate a random, game-themed username for a specific game.',
 };
 
-const gamerUsernameRelatedCopy: Record<AppLocale, { title: string; description: string }> = {
+const gamerUsernameRelatedCopy: Localized< { title: string; description: string }> = {
   'pt-br': {
     title: 'Gerar nick para outros jogos',
-    description: 'Sorteie nomes tematicos para outros jogos populares.',
+    description: 'Sorteie nomes temáticos para outros jogos populares.',
   },
   en: {
     title: 'Generate usernames for other games',
@@ -296,11 +296,11 @@ const gamerUsernameRelatedCopy: Record<AppLocale, { title: string; description: 
   },
 };
 
-const relatedSectionCopy: Record<AppLocale, { title: string; description: string }> = {
+const relatedSectionCopy: Localized< { title: string; description: string }> = {
   'pt-br': {
-    title: 'Outras paginas de caractere invisivel',
+    title: 'Outras páginas de caractere invisível',
     description:
-      'Navegue entre jogos e redes sociais para testar padroes diferentes de Unicode invisivel.',
+      'Navegue entre jogos e redes sociais para testar padrões diferentes de Unicode invisível.',
   },
   en: {
     title: 'Related invisible character pages',
@@ -308,7 +308,7 @@ const relatedSectionCopy: Record<AppLocale, { title: string; description: string
       'Navigate across games and social platforms to test different hidden Unicode patterns.',
   },
   es: {
-    title: 'Otras paginas de caracter invisible',
+    title: 'Otras páginas de carácter invisible',
     description:
       'Navega por juegos y redes sociales para probar distintos patrones Unicode invisibles.',
   },
@@ -316,32 +316,40 @@ const relatedSectionCopy: Record<AppLocale, { title: string; description: string
     title: '其他隐藏字符页面',
     description: '浏览不同游戏和社交平台,测试各种隐藏 Unicode 组合。',
   },
+  fr: {
+    title: 'Autres pages de caractère invisible',
+    description: 'Parcourez les jeux et les réseaux sociaux pour essayer d’autres caractères.',
+  },
 };
 
-const nicknameSymbolRelatedCopy: Record<AppLocale, { title: string; description: string }> = {
+const nicknameSymbolRelatedCopy: Localized< { title: string; description: string }> = {
   'pt-br': {
-    title: 'Simbolos para outros jogos',
-    description: 'Abra outros presets com molduras e orientacoes proprias de cada jogo.',
+    title: 'Símbolos para outros jogos',
+    description: 'Abra outros presets com molduras e orientações próprias de cada jogo.',
   },
   en: {
     title: 'Name symbols for other games',
     description: 'Open other presets with frames and guidance tailored to each game.',
   },
   es: {
-    title: 'Simbolos para otros juegos',
+    title: 'Símbolos para otros juegos',
     description: 'Abre otros presets con marcos y recomendaciones para cada juego.',
   },
   zh: {
     title: '其他游戏的符号',
     description: '打开其他游戏专属的边框和建议预设。',
   },
+  fr: {
+    title: 'Symboles pour d’autres jeux',
+    description: 'Ouvrez d’autres préréglages, avec des cadres et des conseils propres à chaque jeu.',
+  },
 };
 
-const toolAliasCopy: Record<AppLocale, { title: string; description: string }> = {
+const toolAliasCopy: Localized< { title: string; description: string }> = {
   'pt-br': {
     title: 'Outras formas de usar esta ferramenta',
     description:
-      'Abra versoes focadas em tarefas especificas sem perder os recursos da ferramenta principal.',
+      'Abra versões focadas em tarefas específicas sem perder os recursos da ferramenta principal.',
   },
   en: {
     title: 'More ways to use this tool',
@@ -349,7 +357,7 @@ const toolAliasCopy: Record<AppLocale, { title: string; description: string }> =
       'Open task-focused versions while keeping the complete workflow from the main tool.',
   },
   es: {
-    title: 'Mas formas de usar esta herramienta',
+    title: 'Más formas de usar esta herramienta',
     description:
       'Abre versiones enfocadas en tareas concretas sin perder el flujo de la herramienta principal.',
   },
@@ -357,13 +365,17 @@ const toolAliasCopy: Record<AppLocale, { title: string; description: string }> =
     title: '使用本工具的更多方式',
     description: '打开针对具体任务优化的版本,同时保留主工具的完整功能。',
   },
+  fr: {
+    title: 'D’autres façons d’utiliser cet outil',
+    description: 'Ouvrez une version consacrée à une tâche précise, avec toutes les fonctions de l’outil.',
+  },
 };
 
-const gtaRelatedCopy: Record<AppLocale, { title: string; description: string }> = {
+const gtaRelatedCopy: Localized< { title: string; description: string }> = {
   'pt-br': {
-    title: 'Outras paginas de codigos GTA',
+    title: 'Outras páginas de códigos GTA',
     description:
-      'Acesse listas por jogo e categoria para copiar o cheat certo mais rapido.',
+      'Acesse listas por jogo e categoria para copiar o cheat certo mais rápido.',
   },
   en: {
     title: 'Related GTA cheat pages',
@@ -371,9 +383,9 @@ const gtaRelatedCopy: Record<AppLocale, { title: string; description: string }> 
       'Browse lists by game and category to find the exact cheat faster.',
   },
   es: {
-    title: 'Otras paginas de codigos GTA',
+    title: 'Otras páginas de códigos GTA',
     description:
-      'Navega listas por juego y categoria para encontrar el cheat correcto mas rapido.',
+      'Navega listas por juego y categoría para encontrar el cheat correcto más rápido.',
   },
   zh: {
     title: 'Related GTA cheat pages',
@@ -382,11 +394,11 @@ const gtaRelatedCopy: Record<AppLocale, { title: string; description: string }> 
   },
 };
 
-const imageConversionSectionByLocale: Record<AppLocale, { title: string; description: string }> = {
+const imageConversionSectionByLocale: Localized< { title: string; description: string }> = {
   'pt-br': {
-    title: 'Conversoes populares de imagem e PDF',
+    title: 'Conversões populares de imagem e PDF',
     description:
-      'Atalhos entre formatos com alta recorrencia, como PNG para JPEG, PDF para imagem e JPEG para PDF.',
+      'Atalhos entre formatos com alta recorrência, como PNG para JPEG, PDF para imagem e JPEG para PDF.',
   },
   en: {
     title: 'Popular image and PDF conversions',
@@ -405,11 +417,11 @@ const imageConversionSectionByLocale: Record<AppLocale, { title: string; descrip
   },
 };
 
-const invisibleSectionByLocale: Record<AppLocale, { title: string; description: string }> = {
+const invisibleSectionByLocale: Localized< { title: string; description: string }> = {
   'pt-br': {
-    title: 'Paginas por jogo e rede social',
+    title: 'Páginas por jogo e rede social',
     description:
-      'Links para variacoes por plataforma com recomendacoes de padrao invisivel e compatibilidade.',
+      'Links para variações por plataforma com recomendações de padrão invisível e compatibilidade.',
   },
   en: {
     title: 'Pages by game and social platform',
@@ -417,13 +429,17 @@ const invisibleSectionByLocale: Record<AppLocale, { title: string; description: 
       'Links to platform-specific variations with hidden character compatibility hints.',
   },
   es: {
-    title: 'Paginas por juego y red social',
+    title: 'Páginas por juego y red social',
     description:
       'Enlaces a variaciones por plataforma con recomendaciones de compatibilidad.',
   },
   zh: {
     title: '按游戏和社交平台分类的页面',
     description: '各平台专属版本的链接,包含隐藏字符组合建议和兼容性提示。',
+  },
+  fr: {
+    title: 'Pages par jeu et réseau social',
+    description: 'Une page par plateforme, avec le caractère conseillé et la compatibilité.',
   },
 };
 
@@ -719,7 +735,7 @@ const getContextualLandingContent = (
   locale: AppLocale,
 ): ContextualLandingContent | undefined => {
   if (page.toolSlug === 'cs2-demo-viewer') {
-    const content = getCs2DemoStudioAliasContent(page.slug, locale, page.keywordByLocale[locale]);
+    const content = getCs2DemoStudioAliasContent(page.slug, locale, pickLocale(page.keywordByLocale, locale));
     if (content) return content;
   }
 
@@ -761,6 +777,7 @@ const simpleAliasToolSlugs = new Set([
   'image-to-base64',
   'image-compression',
   'instagram-image-optimizer',
+  'simulador-post-instagram',
   'remover-fundo-imagem',
   'video-compression',
   'video-downloader',
@@ -842,7 +859,7 @@ const resolveImageAliasUi = (
     : getFeaturedImageConversionPages(4)
   ).map((page) => toLocalizedImageConversionLink(page, context.locale));
 
-  const sectionCopy = imageConversionSectionByLocale[context.locale];
+  const sectionCopy = pickLocale(imageConversionSectionByLocale, context.locale);
   const focusedSection = (
     <ImageConversionLinks
       title={sectionCopy.title}
@@ -872,7 +889,7 @@ const resolveInvisibleAliasUi = (
     : getFeaturedInvisiblePlatformPages(4)
   ).map((page) => toLocalizedInvisiblePlatformLink(page, context.locale));
 
-  const sectionCopy = invisibleSectionByLocale[context.locale];
+  const sectionCopy = pickLocale(invisibleSectionByLocale, context.locale);
   const focusedSection = (
     <InvisiblePlatformLinks
       title={sectionCopy.title}
@@ -982,8 +999,8 @@ const buildAfterToolSection = (
       {focusedSection}
       {hasAliasLinks ? (
         <ToolAliasLinks
-          title={toolAliasCopy[locale].title}
-          description={toolAliasCopy[locale].description}
+          title={pickLocale(toolAliasCopy, locale).title}
+          description={pickLocale(toolAliasCopy, locale).description}
           links={aliasLinks}
         />
       ) : null}
@@ -1006,7 +1023,7 @@ const renderGtaLandingPage = (
   const canonicalPath = getGtaSeoPathByLocale(landingPage, context.locale);
 
   const relatedGtaLinks = getRelatedGtaSeoPages(landingPage.id, 4).map((page) => ({
-    slug: page.slugs[context.locale],
+    slug: pickLocale(page.slugs, context.locale),
     path: getGtaSeoPathByLocale(page, context.locale),
     label: getLocalizedGtaSeoLabel(page, context.locale),
   }));
@@ -1068,8 +1085,8 @@ const renderGtaLandingPage = (
         }
         afterToolSection={
           <ToolAliasLinks
-            title={gtaRelatedCopy[context.locale].title}
-            description={gtaRelatedCopy[context.locale].description}
+            title={pickLocale(gtaRelatedCopy, context.locale).title}
+            description={pickLocale(gtaRelatedCopy, context.locale).description}
             links={relatedGtaLinks}
           />
         }
@@ -1106,7 +1123,7 @@ const renderInvisibleLandingPage = (
     canonicalPath,
     primaryKeyword: localizedContent.keywords[0] ?? baseTool.primaryKeyword,
     secondaryKeywords: localizedContent.keywords.slice(1),
-    searchIntent: localizedSearchIntent[context.locale],
+    searchIntent: pickLocale(localizedSearchIntent, context.locale),
     contentBlocks: localizedContent.contentBlocks,
     faq: localizedContent.faq,
   };
@@ -1161,8 +1178,8 @@ const renderInvisibleLandingPage = (
         }
         afterToolSection={
           <InvisiblePlatformLinks
-            title={relatedSectionCopy[context.locale].title}
-            description={relatedSectionCopy[context.locale].description}
+            title={pickLocale(relatedSectionCopy, context.locale).title}
+            description={pickLocale(relatedSectionCopy, context.locale).description}
             links={relatedPlatformPages}
           />
         }
@@ -1205,7 +1222,7 @@ const renderNicknameSymbolLandingPage = (
     canonicalPath,
     primaryKeyword: localizedContent.keywords[0] ?? baseTool.primaryKeyword,
     secondaryKeywords: localizedContent.keywords.slice(1),
-    searchIntent: nicknameSymbolSearchIntent[context.locale],
+    searchIntent: pickLocale(nicknameSymbolSearchIntent, context.locale),
     contentBlocks: localizedContent.contentBlocks,
     faq: localizedContent.faq,
   };
@@ -1257,8 +1274,8 @@ const renderNicknameSymbolLandingPage = (
         }
         afterToolSection={
           <NicknameSymbolPlatformLinks
-            title={nicknameSymbolRelatedCopy[context.locale].title}
-            description={nicknameSymbolRelatedCopy[context.locale].description}
+            title={pickLocale(nicknameSymbolRelatedCopy, context.locale).title}
+            description={pickLocale(nicknameSymbolRelatedCopy, context.locale).description}
             links={relatedPlatformPages}
           />
         }
@@ -1294,7 +1311,7 @@ const renderSymbolCategoryLandingPage = (
     canonicalPath,
     primaryKeyword: localizedContent.keywords[0] ?? baseTool.primaryKeyword,
     secondaryKeywords: localizedContent.keywords.slice(1),
-    searchIntent: symbolCategorySearchIntent[context.locale],
+    searchIntent: pickLocale(symbolCategorySearchIntent, context.locale),
     contentBlocks: localizedContent.contentBlocks,
     faq: localizedContent.faq,
   };
@@ -1346,8 +1363,8 @@ const renderSymbolCategoryLandingPage = (
         }
         afterToolSection={
           <SymbolCategoryLinks
-            title={symbolCategoryRelatedCopy[context.locale].title}
-            description={symbolCategoryRelatedCopy[context.locale].description}
+            title={pickLocale(symbolCategoryRelatedCopy, context.locale).title}
+            description={pickLocale(symbolCategoryRelatedCopy, context.locale).description}
             links={relatedCategoryPages}
           />
         }
@@ -1383,7 +1400,7 @@ const renderMultiplicationTableLandingPage = (
     canonicalPath,
     primaryKeyword: localizedContent.keywords[0] ?? baseTool.primaryKeyword,
     secondaryKeywords: localizedContent.keywords.slice(1),
-    searchIntent: multiplicationTableSearchIntent[context.locale],
+    searchIntent: pickLocale(multiplicationTableSearchIntent, context.locale),
     contentBlocks: localizedContent.contentBlocks,
     faq: localizedContent.faq,
   };
@@ -1435,8 +1452,8 @@ const renderMultiplicationTableLandingPage = (
         }
         afterToolSection={
           <MultiplicationTableLinks
-            title={multiplicationTableRelatedCopy[context.locale].title}
-            description={multiplicationTableRelatedCopy[context.locale].description}
+            title={pickLocale(multiplicationTableRelatedCopy, context.locale).title}
+            description={pickLocale(multiplicationTableRelatedCopy, context.locale).description}
             links={relatedTablePages}
           />
         }
@@ -1472,7 +1489,7 @@ const renderKeyboardShortcutsLandingPage = (
     canonicalPath,
     primaryKeyword: localizedContent.keywords[0] ?? baseTool.primaryKeyword,
     secondaryKeywords: localizedContent.keywords.slice(1),
-    searchIntent: keyboardShortcutsSearchIntent[context.locale],
+    searchIntent: pickLocale(keyboardShortcutsSearchIntent, context.locale),
     contentBlocks: localizedContent.contentBlocks,
     faq: localizedContent.faq,
   };
@@ -1524,8 +1541,8 @@ const renderKeyboardShortcutsLandingPage = (
         }
         afterToolSection={
           <KeyboardShortcutsAppLinks
-            title={keyboardShortcutsRelatedCopy[context.locale].title}
-            description={keyboardShortcutsRelatedCopy[context.locale].description}
+            title={pickLocale(keyboardShortcutsRelatedCopy, context.locale).title}
+            description={pickLocale(keyboardShortcutsRelatedCopy, context.locale).description}
             links={relatedAppPages}
           />
         }
@@ -1561,7 +1578,7 @@ const renderGamerUsernameLandingPage = (
     canonicalPath,
     primaryKeyword: localizedContent.keywords[0] ?? baseTool.primaryKeyword,
     secondaryKeywords: localizedContent.keywords.slice(1),
-    searchIntent: gamerUsernameSearchIntent[context.locale],
+    searchIntent: pickLocale(gamerUsernameSearchIntent, context.locale),
     contentBlocks: localizedContent.contentBlocks,
     faq: localizedContent.faq,
   };
@@ -1613,8 +1630,8 @@ const renderGamerUsernameLandingPage = (
         }
         afterToolSection={
           <GamerUsernamePlatformLinks
-            title={gamerUsernameRelatedCopy[context.locale].title}
-            description={gamerUsernameRelatedCopy[context.locale].description}
+            title={pickLocale(gamerUsernameRelatedCopy, context.locale).title}
+            description={pickLocale(gamerUsernameRelatedCopy, context.locale).description}
             links={relatedGamePages}
           />
         }
@@ -1664,7 +1681,8 @@ const renderToolAliasLandingPage = (
 
   const aliasUi = resolveToolAliasUi(aliasPage, context);
   if (!aliasUi.toolUi) {
-    notFound();
+    // A tool missing from the alias router must not leave a 404 in the sitemap.
+    permanentRedirect(baseTool.canonicalPath);
   }
 
   const aliasLinks = getRelatedToolAliasPages(
@@ -1956,7 +1974,7 @@ export default async function LandingPage({ params }: LandingPageProps) {
   }
 
   if (landing.kind === 'gta-seo-page') {
-    if (platformPageSlug !== landing.page.slugs[locale]) {
+    if (platformPageSlug !== pickLocale(landing.page.slugs, locale)) {
       permanentRedirect(getGtaSeoPathByLocale(landing.page, locale));
     }
 

@@ -1,4 +1,4 @@
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import type { ContentBlock, FaqItem } from '@/types/content';
 
 export type UuidNanoIdLocaleContent = {
@@ -15,13 +15,13 @@ export type UuidNanoIdLocaleContent = {
   faq: FaqItem[];
 };
 
-const contentByLocale: Record<AppLocale, UuidNanoIdLocaleContent> = {
+const contentByLocale: Localized< UuidNanoIdLocaleContent> = {
   'pt-br': {
     name: 'Gerador de UUID, ULID, KSUID, CUID2 e NanoID',
     shortDescription: 'Gere UUID v1 a v7, NanoID, ULID, KSUID, CUID2 e ObjectId em lote, com cópia rápida e exportação em TXT ou CSV.',
     primaryKeyword: 'gerador de uuid ulid ksuid cuid2 e nanoid online',
     secondaryKeywords: ['uuid v7 generator', 'uuid v1 v3 v4 v5 v6 v7', 'gerar nanoid', 'gerar ulid', 'gerar ksuid'],
-    searchIntent: 'Devs que precisam gerar identificadores unicos para API, banco de dados, logs, testes e mocks.',
+    searchIntent: 'Devs que precisam gerar identificadores únicos para API, banco de dados, logs, testes e mocks.',
     seoTitle: 'Gerador de UUID v1-v7, ULID, KSUID, CUID2 e NanoID Online',
     seoDescription: 'Gere até 500 IDs por vez no navegador: UUID v1 a v7, NanoID com alfabeto próprio, ULID, KSUID, CUID2 e ObjectId. Copie ou exporte em TXT e CSV.',
     h1: 'Gerador de UUID, ULID, KSUID, CUID2 e NanoID Online',
@@ -108,7 +108,7 @@ const contentByLocale: Record<AppLocale, UuidNanoIdLocaleContent> = {
     shortDescription: 'Genera UUID v1-v7, NanoID, ULID, KSUID, CUID2 y ObjectId por lotes, y exporta los resultados en TXT o CSV.',
     primaryKeyword: 'generador de uuid ulid ksuid cuid2 y nanoid online',
     secondaryKeywords: ['uuid v7 generator', 'uuid todas las versiones', 'generar nanoid', 'generar ulid', 'generar ksuid'],
-    searchIntent: 'Equipos tecnicos que necesitan identificadores unicos para APIs, logs, eventos y pruebas.',
+    searchIntent: 'Equipos técnicos que necesitan identificadores únicos para APIs, logs, eventos y pruebas.',
     seoTitle: 'Generador de UUID v1-v7, ULID, KSUID, CUID2 y NanoID Online',
     seoDescription: 'Genera hasta 500 identificadores por lote: UUID v1-v7, NanoID, ULID, KSUID, CUID2 y ObjectId. Copia o exporta en TXT y CSV.',
     h1: 'Generador de UUID, ULID, KSUID, CUID2 y NanoID Online',
@@ -192,7 +192,7 @@ const contentByLocale: Record<AppLocale, UuidNanoIdLocaleContent> = {
 };
 
 export const getUuidNanoIdContent = (locale: AppLocale): UuidNanoIdLocaleContent =>
-  contentByLocale[locale] ?? contentByLocale['pt-br'];
+  pickLocale(contentByLocale, locale) ?? contentByLocale['pt-br'];
 
 export const uuidNanoIdIntro = contentByLocale['pt-br'].intro;
 export const uuidNanoIdContentBlocks = contentByLocale['pt-br'].contentBlocks;

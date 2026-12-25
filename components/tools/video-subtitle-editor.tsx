@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Check, Download, Loader2, Play, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { type AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import { formatClockTime } from '@/lib/transcription/timestamps';
 import { buildCaptionSegments } from '@/lib/transcription/caption-segments';
 import { ShareResultButton } from '@/components/tools/share-result-button';
@@ -37,8 +37,7 @@ type ExportResources = {
   frameId: number | null;
 };
 
-const uiByLocale: Record<
-  AppLocale,
+const uiByLocale: Localized<
   {
     title: string;
     intro: string;
@@ -331,7 +330,7 @@ const makeOutputName = (fileName: string, extension: string): string => {
 };
 
 export function VideoSubtitleEditor({ file, mediaUrl, segments, locale, onDownload }: VideoSubtitleEditorProps) {
-  const ui = uiByLocale[locale];
+  const ui = pickLocale(uiByLocale, locale);
   const initialCaptions = useMemo(() => buildCaptionSegments(segments), [segments]);
   const [captions, setCaptions] = useState(initialCaptions);
   const [settings, setSettings] = useState<CaptionSettings>({

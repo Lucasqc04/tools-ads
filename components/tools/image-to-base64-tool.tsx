@@ -19,7 +19,7 @@ import {
   downloadBlob,
   isImageFormatAvailableForOutput,
 } from '@/lib/image-conversion';
-import { type AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import type { RasterImageFormatId } from '@/types/image-conversion';
 
 type ImageToBase64ToolProps = Readonly<{
@@ -52,7 +52,7 @@ type EncoderUi = {
   formatLabels: Record<RasterImageFormatId, string>;
 };
 
-const uiByLocale: Record<AppLocale, EncoderUi> = {
+const uiByLocale: Localized< EncoderUi> = {
   'pt-br': {
     title: 'Gerador de Base64 por imagem',
     intro:
@@ -148,7 +148,7 @@ const uiByLocale: Record<AppLocale, EncoderUi> = {
   es: {
     title: 'Generador de Base64 desde imagen',
     intro:
-      'Sube una imagen y genera Base64 automaticamente. Elige formato de salida y copia en un clic.',
+      'Sube una imagen y genera Base64 automáticamente. Elige formato de salida y copia en un clic.',
     fileLabel: 'Imagen de origen',
     fileHint: 'Se aceptan PNG, JPG, WEBP, GIF, SVG y otros formatos de imagen.',
     outputImageFormatLabel: 'Formato de imagen para codificar',
@@ -166,7 +166,7 @@ const uiByLocale: Record<AppLocale, EncoderUi> = {
     converting: 'Generando Base64...',
     genericError: 'No fue posible generar Base64 para esta imagen.',
     localNote:
-      'La conversion a Base64 se realiza localmente en tu navegador. La imagen no se envia al servidor por defecto.',
+      'La conversión a Base64 se realiza localmente en tu navegador. La imagen no se envía al servidor por defecto.',
     unsupportedOutput: 'El formato de salida seleccionado no es compatible con este navegador.',
     formatLabels: {
       png: 'PNG',
@@ -253,7 +253,7 @@ const buildTextFileName = (sourceName: string): string => {
 };
 
 export function ImageToBase64Tool({ locale = 'pt-br' }: ImageToBase64ToolProps) {
-  const ui = uiByLocale[locale];
+  const ui = pickLocale(uiByLocale, locale);
 
   const [sourceFile, setSourceFile] = useState<File | null>(null);
   const [outputFormat, setOutputFormat] = useState<RasterImageFormatId>('png');

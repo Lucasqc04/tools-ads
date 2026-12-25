@@ -10,7 +10,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { generateJsonCode } from '@/lib/json-codegen';
 import { formatBytes } from '@/lib/file-size';
 import { downloadBlob } from '@/lib/image-conversion';
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import { trackEvent, TOOL_ID } from '@/lib/analytics';
 
 type Notice = { tone: 'info' | 'success' | 'error'; text: string } | null;
@@ -105,16 +105,16 @@ const scannerUi = {
   },
   es: {
     title: 'Scanner y decoder de QR Code',
-    intro: 'Lee QR Code desde camara o imagen, copia contenido y exporta el resultado.',
+    intro: 'Lee QR Code desde cámara o imagen, copia contenido y exporta el resultado.',
     image: 'Imagen con QR Code',
-    startCamera: 'Abrir camara',
-    stopCamera: 'Parar camara',
+    startCamera: 'Abrir cámara',
+    stopCamera: 'Parar cámara',
     scanImage: 'Leer imagen',
     copy: 'Copiar resultado',
     exportTxt: 'TXT',
     exportJson: 'JSON',
     result: 'Resultado',
-    empty: 'El contenido decodificado aparece aqui.',
+    empty: 'El contenido decodificado aparece aquí.',
     copied: 'Copiado.',
   },
   zh: {
@@ -131,10 +131,10 @@ const scannerUi = {
     empty: 'Decoded content appears here.',
     copied: 'Copied.',
   },
-} satisfies Record<AppLocale, Record<string, string>>;
+} satisfies Localized< Record<string, string>>;
 
 export function QrCodeScannerDecoderTool({ locale = 'pt-br' }: Readonly<{ locale?: AppLocale }>) {
-  const ui = scannerUi[locale];
+  const ui = pickLocale(scannerUi, locale);
   const [files, setFiles] = useState<File[]>([]);
   const [result, setResult] = useState('');
   const [notice, setNotice] = useState<Notice>(null);
@@ -335,15 +335,15 @@ const payloadUi = {
     vcard: 'vCard',
     event: 'Evento',
     ssid: 'Nombre de red (SSID)',
-    password: 'Contrasena',
-    noPassword: 'Sin contrasena',
+    password: 'Contraseña',
+    noPassword: 'Sin contraseña',
     hiddenSsid: 'Red oculta',
     name: 'Nombre',
     company: 'Empresa',
-    phone: 'Telefono',
+    phone: 'Teléfono',
     email: 'Email',
     url: 'URL',
-    summary: 'Titulo',
+    summary: 'Título',
     location: 'Local',
     generate: 'Generar QR',
     copyPayload: 'Copiar payload',
@@ -381,7 +381,7 @@ const payloadUi = {
     openQrCustomizer: 'Open QR Code Generator',
     copied: 'Copied.',
   },
-} satisfies Record<AppLocale, Record<string, string>>;
+} satisfies Localized< Record<string, string>>;
 
 type QrPayloadMode = 'wifi' | 'vcard' | 'event';
 
@@ -389,7 +389,7 @@ const escapeWifi = (value: string): string => value.replaceAll(/([\\;,:"])/g, '\
 const toIcsDate = (value: string): string => value.replaceAll(/[-:]/g, '').replace('.000', '');
 
 export function QrPayloadGeneratorTool({ locale = 'pt-br' }: Readonly<{ locale?: AppLocale }>) {
-  const ui = payloadUi[locale];
+  const ui = pickLocale(payloadUi, locale);
   const [mode, setMode] = useState<QrPayloadMode>('wifi');
   const [ssid, setSsid] = useState('Minha Rede');
   const [wifiPassword, setWifiPassword] = useState('');
@@ -560,12 +560,12 @@ const jsonUi = {
   es: {
     title: 'JSON a TypeScript, Zod y JSON Schema',
     intro: 'Pega JSON real y genera tipos TypeScript, schema Zod y JSON Schema exportables.',
-    root: 'Nombre raiz',
-    generate: 'Generar codigo',
+    root: 'Nombre raíz',
+    generate: 'Generar código',
     copy: 'Copiar aba',
     exportAll: 'Exportar ZIP',
     copied: 'Copiado.',
-    invalid: 'JSON invalido.',
+    invalid: 'JSON inválido.',
   },
   zh: {
     title: 'JSON to TypeScript, Zod, and JSON Schema',
@@ -577,10 +577,10 @@ const jsonUi = {
     copied: 'Copied.',
     invalid: 'Invalid JSON.',
   },
-} satisfies Record<AppLocale, Record<string, string>>;
+} satisfies Localized< Record<string, string>>;
 
 export function JsonTypeSchemaGeneratorTool({ locale = 'pt-br' }: Readonly<{ locale?: AppLocale }>) {
-  const ui = jsonUi[locale];
+  const ui = pickLocale(jsonUi, locale);
   const [input, setInput] = useState('{"id":1,"name":"Lucas","active":true,"tags":["dev"]}');
   const [rootName, setRootName] = useState('UserPayload');
   const [tab, setTab] = useState<'typeScript' | 'zod' | 'jsonSchema'>('typeScript');
@@ -685,13 +685,13 @@ const cronUi = {
   },
   es: {
     title: 'Generador y explicador de Cron',
-    intro: 'Crea expresiones cron, lee una descripcion humana y ve proximas ejecuciones con timezone.',
-    expression: 'Expresion',
+    intro: 'Crea expresiones cron, lee una descripción humana y ve proximas ejecuciones con timezone.',
+    expression: 'Expresión',
     timezone: 'Timezone',
     explain: 'Explicar',
     copy: 'Copiar',
     next: 'Proximas ejecuciones',
-    localized: 'Traduccion en espanol',
+    localized: 'Traducción en español',
     copied: 'Copiado.',
   },
   zh: {
@@ -705,12 +705,12 @@ const cronUi = {
     localized: 'Localized explanation',
     copied: 'Copied.',
   },
-} satisfies Record<AppLocale, Record<string, string>>;
+} satisfies Localized< Record<string, string>>;
 
 const cronPresets = ['*/5 * * * *', '0 9 * * 1-5', '0 0 1 * *', '0 3 * * 0', '30 8 15 * *'];
 
 export function CronGeneratorExplainerTool({ locale = 'pt-br' }: Readonly<{ locale?: AppLocale }>) {
-  const ui = cronUi[locale];
+  const ui = pickLocale(cronUi, locale);
   const [expression, setExpression] = useState('*/5 * * * *');
   const [timezone, setTimezone] = useState(Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC');
   const [description, setDescription] = useState('');
@@ -825,10 +825,10 @@ const archiveUi = {
     ready: 'Operation finished.',
   },
   es: {
-    title: 'Gzip, Deflate y ZIP con contrasena',
+    title: 'Gzip, Deflate y ZIP con contraseña',
     intro: 'Comprime/descomprime archivo con gzip/deflate y empaqueta archivos o carpetas en ZIP opcionalmente cifrado.',
     files: 'Archivos',
-    password: 'Contrasena ZIP (opcional)',
+    password: 'Contraseña ZIP (opcional)',
     gzip: 'Gzip',
     gunzip: 'Descomprimir gzip',
     deflate: 'Deflate',
@@ -837,7 +837,7 @@ const archiveUi = {
     unzip: 'Extraer ZIP',
     directory: 'Seleccionar carpeta',
     selectedFiles: 'archivos seleccionados',
-    ready: 'Operacion concluida.',
+    ready: 'Operación concluida.',
   },
   zh: {
     title: 'Gzip, Deflate, and password ZIP',
@@ -854,7 +854,7 @@ const archiveUi = {
     selectedFiles: 'selected files',
     ready: 'Operation finished.',
   },
-} satisfies Record<AppLocale, Record<string, string>>;
+} satisfies Localized< Record<string, string>>;
 
 const streamTransform = async (file: File, mode: 'gzip' | 'deflate' | 'gunzip' | 'inflate') => {
   const isCompress = mode === 'gzip' || mode === 'deflate';
@@ -874,7 +874,7 @@ const resolveFileType = (items: File[]): string => {
 };
 
 export function GzipDeflateZipTool({ locale = 'pt-br' }: Readonly<{ locale?: AppLocale }>) {
-  const ui = archiveUi[locale];
+  const ui = pickLocale(archiveUi, locale);
   const [files, setFiles] = useState<File[]>([]);
   const [password, setPassword] = useState('');
   const [notice, setNotice] = useState<Notice>(null);
@@ -1050,10 +1050,10 @@ const sqlUi = {
     keywordCase: 'Keywords',
     copied: 'Copied.',
   },
-} satisfies Record<AppLocale, Record<string, string>>;
+} satisfies Localized< Record<string, string>>;
 
 export function SqlFormatterTool({ locale = 'pt-br' }: Readonly<{ locale?: AppLocale }>) {
-  const ui = sqlUi[locale];
+  const ui = pickLocale(sqlUi, locale);
   const [input, setInput] = useState('select id,name,email from users where active=true order by created_at desc limit 20;');
   const [output, setOutput] = useState('');
   const [language, setLanguage] = useState('postgresql');

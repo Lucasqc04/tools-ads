@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, pickLocale, fallsBackToEnglish } from '@/lib/i18n/config';
 import {
   CLASSIC_STUDY_TOPICS,
   CODE_EXAMPLES,
@@ -136,7 +136,7 @@ const ui = {
 } as const;
 
 function t(key: keyof typeof ui, locale: AppLocale): string {
-  return ui[key][locale] ?? ui[key]['pt-br'];
+  return pickLocale(ui[key], locale) ?? ui[key]['pt-br'];
 }
 
 // ---------- Component ----------
@@ -392,7 +392,7 @@ export function CodeConverterTool({ locale }: Props) {
             <textarea
               value={sourceCode}
               onChange={(e) => { setSourceCode(e.target.value); setResult(null); reportStartedOnce(e.target.value); }}
-              placeholder={locale === 'en' ? 'Paste your code here...' : locale === 'es' ? 'Pegue su código aquí...' : 'Cole seu código aqui...'}
+              placeholder={fallsBackToEnglish(locale) ? 'Paste your code here...' : locale === 'es' ? 'Pegue su código aquí...' : 'Cole seu código aqui...'}
               className="min-h-[280px] w-full resize-y rounded-xl border border-slate-200 bg-slate-50/80 p-4 font-mono text-xs leading-relaxed text-slate-900 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500"
               spellCheck={false}
             />
@@ -429,7 +429,7 @@ export function CodeConverterTool({ locale }: Props) {
                 ))}
               </div>
             ) : (
-              <span className="text-slate-400">{locale === 'en' ? 'Converted code will appear here' : locale === 'es' ? 'El código convertido aparecerá aquí' : 'O código convertido aparecerá aqui'}</span>
+              <span className="text-slate-400">{fallsBackToEnglish(locale) ? 'Converted code will appear here' : locale === 'es' ? 'El código convertido aparecerá aquí' : 'O código convertido aparecerá aqui'}</span>
             )}
           </div>
         </div>
@@ -518,7 +518,7 @@ export function CodeConverterTool({ locale }: Props) {
           )}
           {!resultStats && (
             <div className="text-[11px] text-slate-500">
-              {locale === 'en' ? 'Convert first to compare source vs result metrics.' : locale === 'es' ? 'Convierta primero para comparar métricas de origen y resultado.' : 'Converta primeiro para comparar métricas da origem e do resultado.'}
+              {fallsBackToEnglish(locale) ? 'Convert first to compare source vs result metrics.' : locale === 'es' ? 'Convierta primero para comparar métricas de origen y resultado.' : 'Converta primeiro para comparar métricas da origem e do resultado.'}
             </div>
           )}
         </section>

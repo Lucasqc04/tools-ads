@@ -1,4 +1,4 @@
-import type { AppLocale } from '@/lib/i18n/config';
+import type { Localized } from '@/lib/i18n/config';
 
 export type TransferLinkCopy = {
   title: string;
@@ -45,7 +45,7 @@ export type TransferLinkCopy = {
   connectionReady: string;
 };
 
-export const transferLinkCopy: Record<AppLocale, TransferLinkCopy> = {
+export const transferLinkCopy: Localized< TransferLinkCopy> = {
   'pt-br': {
     title: 'Transferência por link',
     intro: 'Compartilhe uma sala para enviar e receber arquivos entre todos os dispositivos.',

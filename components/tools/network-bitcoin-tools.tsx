@@ -9,7 +9,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { decodeBitcoinTransaction, inspectBitcoinAddress, type BitcoinReadonlyNetwork, type BitcoinTxDecodeResult } from '@/lib/bitcoin-readonly';
 import { fetchRecommendedFeeRate } from '@/lib/bitcoin/mempool';
 import type { BitcoinNetworkId } from '@/lib/bitcoin/networks';
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import { trackEvent, TOOL_ID, type ToolId } from '@/lib/analytics';
 
 type Notice = { tone: 'info' | 'success' | 'error'; text: string } | null;
@@ -117,7 +117,7 @@ const dnsUi = {
   },
   es: {
     title: 'DNS Lookup via DNS over HTTPS',
-    intro: 'Consulta registros A, AAAA, CNAME, MX, TXT, NS, SOA y CAA usando resolvers DoH publicos.',
+    intro: 'Consulta registros A, AAAA, CNAME, MX, TXT, NS, SOA y CAA usando resolvers DoH públicos.',
     domain: 'Dominio',
     type: 'Tipo',
     resolver: 'Resolver',
@@ -167,7 +167,7 @@ const dnsUi = {
     copyError: 'Could not copy.',
     resolverSummary: 'Resolver and type summary',
   },
-} satisfies Record<AppLocale, Record<string, string>>;
+} satisfies Localized< Record<string, string>>;
 
 type DnsResolver = 'cloudflare' | 'google';
 
@@ -229,7 +229,7 @@ const queryDns = async (resolver: DnsResolver, domain: string, type: string): Pr
 };
 
 export function DnsLookupDohTool({ locale = 'pt-br' }: Readonly<{ locale?: AppLocale }>) {
-  const ui = dnsUi[locale];
+  const ui = pickLocale(dnsUi, locale);
   const [domain, setDomain] = useState('example.com');
   const [recordType, setRecordType] = useState('A');
   const [resolver, setResolver] = useState<DnsResolver>('cloudflare');
@@ -482,30 +482,30 @@ const feeUi = {
     intro: 'Consulta tasas actuales en sat/vB, estima costo por tamaño virtual y compara prioridades.',
     network: 'Red',
     refresh: 'Actualizar mempool',
-    vsize: 'Tamano virtual (vB)',
-    txProfile: 'Tipo de transaccion',
-    simpleSegwit: 'Wallet moderna comun',
+    vsize: 'Tamaño virtual (vB)',
+    txProfile: 'Tipo de transacción',
+    simpleSegwit: 'Wallet moderna común',
     legacy: 'Wallet antigua',
     taproot: 'Taproot simple',
-    customProfile: 'Custom tecnico',
+    customProfile: 'Custom técnico',
     inputs: 'Entradas',
     outputs: 'Salidas',
     sendAmount: 'Valor a enviar (BTC)',
-    recipient: 'Direccion destino (opcional)',
-    simulation: 'Simulacion de envio',
+    recipient: 'Dirección destino (opcional)',
+    simulation: 'Simulación de envío',
     feeFormula: 'Cuenta usada',
     totalDebit: 'Total que sale de la wallet',
     recipientGets: 'Destinatario recibe',
     minerGets: 'Minero recibe',
-    beginnerNote: 'En Bitcoin, la fee depende del tamano de la transaccion en vbytes, no del valor enviado. Una transaccion con muchos inputs cuesta mas aunque envies poco.',
-    timeHint: 'Estimacion practica',
+    beginnerNote: 'En Bitcoin, la fee depende del tamaño de la transacción en vbytes, no del valor enviado. Una transacción con muchos inputs cuesta más aunque envies poco.',
+    timeHint: 'Estimación practica',
     custom: 'Fee custom sat/vB',
     priority: 'Prioridad',
-    fastest: 'Mas rapida',
+    fastest: 'Más rápida',
     halfHour: 'Media hora',
     hour: 'Una hora',
     economy: 'Economica',
-    minimum: 'Minima',
+    minimum: 'Mínima',
     customLabel: 'Custom',
     copied: 'Copiado.',
     copyError: 'No fue posible copiar.',
@@ -547,7 +547,7 @@ const feeUi = {
     copy: 'Copy summary',
     exportJson: 'Export JSON',
   },
-} satisfies Record<AppLocale, Record<string, string>>;
+} satisfies Localized< Record<string, string>>;
 
 const satsToBtc = (sats: number): string => (sats / 100_000_000).toFixed(8);
 const btcToSats = (btc: string): number => Math.max(0, Math.round((Number(btc) || 0) * 100_000_000));
@@ -563,7 +563,7 @@ const estimateBitcoinVsize = (profile: BitcoinFeeProfile, inputs: number, output
 };
 
 export function BitcoinFeeMempoolTool({ locale = 'pt-br' }: Readonly<{ locale?: AppLocale }>) {
-  const ui = feeUi[locale];
+  const ui = pickLocale(feeUi, locale);
   const [network, setNetwork] = useState<BitcoinNetworkId>('mainnet');
   const [profile, setProfile] = useState<BitcoinFeeProfile>('segwit');
   const [inputs, setInputs] = useState('1');
@@ -706,9 +706,9 @@ const decoderUi = {
     title: 'Bitcoin address y TX decoder read-only',
     intro: 'Valida direcciones y decodifica transacciones Bitcoin hex sin firmar, transmitir ni pedir seed.',
     network: 'Red',
-    address: 'Direccion Bitcoin',
-    inspect: 'Validar direccion',
-    tx: 'Transaccion raw hex',
+    address: 'Dirección Bitcoin',
+    inspect: 'Validar dirección',
+    tx: 'Transacción raw hex',
     decode: 'Decodificar TX',
     copyJson: 'Copiar JSON',
     exportJson: 'Exportar JSON',
@@ -728,10 +728,10 @@ const decoderUi = {
     copied: 'Copied.',
     copyError: 'Could not copy.',
   },
-} satisfies Record<AppLocale, Record<string, string>>;
+} satisfies Localized< Record<string, string>>;
 
 export function BitcoinAddressTxDecoderTool({ locale = 'pt-br' }: Readonly<{ locale?: AppLocale }>) {
-  const ui = decoderUi[locale];
+  const ui = pickLocale(decoderUi, locale);
   const [network, setNetwork] = useState<BitcoinReadonlyNetwork>('mainnet');
   const [addressInput, setAddressInput] = useState('bc1qexample');
   const [txHex, setTxHex] = useState('');

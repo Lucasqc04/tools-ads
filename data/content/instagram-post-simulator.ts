@@ -1,4 +1,4 @@
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import type { ContentBlock, FaqItem } from '@/types/content';
 
 export type InstagramPostSimulatorContent = {
@@ -267,7 +267,7 @@ const es: InstagramPostSimulatorContent = {
   ],
 };
 
-const contentByLocale: Record<AppLocale, InstagramPostSimulatorContent> = {
+const contentByLocale: Localized< InstagramPostSimulatorContent> = {
   'pt-br': ptBr,
   en,
   es,
@@ -276,4 +276,4 @@ const contentByLocale: Record<AppLocale, InstagramPostSimulatorContent> = {
 };
 
 export const getInstagramPostSimulatorContent = (locale: AppLocale): InstagramPostSimulatorContent =>
-  contentByLocale[locale];
+  pickLocale(contentByLocale, locale);

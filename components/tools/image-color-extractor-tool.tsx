@@ -4,7 +4,7 @@ import { useCallback, useRef, useState } from 'react';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { FileUploadDropzone } from '@/components/shared/file-upload-dropzone';
-import type { AppLocale } from '@/lib/i18n/config';
+import type { AppLocale, Localized } from '@/lib/i18n/config';
 import {
   extractColorsFromImageData,
   formatHsl,
@@ -19,7 +19,7 @@ type ImageColorExtractorToolProps = Readonly<{
 
 type ExportFormat = 'css' | 'json' | 'tailwind' | 'scss' | 'hex';
 
-const labels: Record<string, Record<AppLocale, string>> = {
+const labels: Record<string, Localized< string>> = {
   dropzone: { 'pt-br': 'Arraste uma imagem aqui ou clique para selecionar', en: 'Drag an image here or click to select', es: 'Arrastra una imagen aquí o haz clic para seleccionar',
   zh: 'Drag an image here or click to select', },
   dropzoneHint: { 'pt-br': 'JPG, PNG, WebP, GIF, SVG, BMP', en: 'JPG, PNG, WebP, GIF, SVG, BMP', es: 'JPG, PNG, WebP, GIF, SVG, BMP',

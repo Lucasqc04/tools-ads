@@ -4,7 +4,8 @@ import {
   nicknameSymbolPlatforms,
   type NicknameSymbolPlatform,
 } from '@/lib/nickname-symbol-generator';
-import { localizePath, type AppLocale } from '@/lib/i18n/config';
+import { buildFrNicknamePlatformContent } from '@/data/i18n/fr/landing-pages';
+import { localizePath, locales, type AppLocale, type Localized, pickLocale, usesEnglishCopy } from '@/lib/i18n/config';
 import type { ContentBlock, FaqItem } from '@/types/content';
 
 export type NicknameSymbolPlatformPage = {
@@ -16,6 +17,7 @@ export type NicknameSymbolPlatformPage = {
   slugEn: string;
   slugEs: string;
   slugZh: string;
+  slugFr: string;
 };
 
 export type NicknameSymbolPlatformResolution = {
@@ -50,6 +52,8 @@ const toEsSlug = (platformSlug: string): string =>
 
 const toZhSlug = (platformSlug: string): string => `${platformSlug}-name-symbols`;
 
+const toFrSlug = (platformSlug: string): string => `symboles-pseudo-${platformSlug}`;
+
 const buildPage = (platform: NicknameSymbolPlatform): NicknameSymbolPlatformPage => ({
   platformId: platform.id,
   platformSlug: platform.slug,
@@ -59,23 +63,25 @@ const buildPage = (platform: NicknameSymbolPlatform): NicknameSymbolPlatformPage
   slugEn: toEnSlug(platform.slug),
   slugEs: toEsSlug(platform.slug),
   slugZh: toZhSlug(platform.slug),
+  slugFr: toFrSlug(platform.slug),
 });
 
 export const nicknameSymbolPlatformPages: NicknameSymbolPlatformPage[] =
   nicknameSymbolPlatforms.map(buildPage);
 
-const pageMaps: Record<AppLocale, Map<string, NicknameSymbolPlatformPage>> = {
+const pageMaps: Localized< Map<string, NicknameSymbolPlatformPage>> = {
   'pt-br': new Map(nicknameSymbolPlatformPages.map((page) => [page.slugPtBr, page])),
   en: new Map(nicknameSymbolPlatformPages.map((page) => [page.slugEn, page])),
   es: new Map(nicknameSymbolPlatformPages.map((page) => [page.slugEs, page])),
   zh: new Map(nicknameSymbolPlatformPages.map((page) => [page.slugZh, page])),
+  fr: new Map(nicknameSymbolPlatformPages.map((page) => [page.slugFr, page])),
 };
 
 export const getNicknameSymbolPlatformResolutionBySlug = (
   slug: string,
 ): NicknameSymbolPlatformResolution | undefined => {
-  for (const sourceLocale of ['pt-br', 'en', 'es', 'zh'] as const) {
-    const page = pageMaps[sourceLocale].get(slug);
+  for (const sourceLocale of locales) {
+    const page = pageMaps[sourceLocale]?.get(slug);
     if (page) {
       return { page, sourceLocale };
     }
@@ -88,7 +94,11 @@ export const getNicknameSymbolPlatformSlugByLocale = (
   page: NicknameSymbolPlatformPage,
   locale: AppLocale,
 ): string => {
-  if (locale === 'en') {
+  if (locale === 'fr') {
+    return page.slugFr;
+  }
+
+  if (usesEnglishCopy(locale)) {
     return page.slugEn;
   }
 
@@ -110,11 +120,12 @@ export const getNicknameSymbolPlatformPathByLocale = (
 
 export const getNicknameSymbolPlatformLocalePathMap = (
   page: NicknameSymbolPlatformPage,
-): Record<AppLocale, string> => ({
+): Localized< string> => ({
   'pt-br': getNicknameSymbolPlatformPathByLocale(page, 'pt-br'),
   en: getNicknameSymbolPlatformPathByLocale(page, 'en'),
   es: getNicknameSymbolPlatformPathByLocale(page, 'es'),
   zh: getNicknameSymbolPlatformPathByLocale(page, 'zh'),
+  fr: getNicknameSymbolPlatformPathByLocale(page, 'fr'),
 });
 
 const buildKeywords = (
@@ -123,7 +134,7 @@ const buildKeywords = (
 ): string[] => {
   const name = platform.name.toLowerCase();
 
-  if (locale === 'en') {
+  if (usesEnglishCopy(locale)) {
     return [
       `${name} name symbols`,
       `${name} symbols copy and paste`,
@@ -135,11 +146,11 @@ const buildKeywords = (
 
   if (locale === 'es') {
     return [
-      `simbolos para nombre ${name}`,
-      `simbolos ${name} copiar y pegar`,
+      `símbolos para nombre ${name}`,
+      `símbolos ${name} copiar y pegar`,
       `generador de nickname ${name}`,
-      `nombre gamer con simbolos ${name}`,
-      'generador de simbolos para juegos',
+      `nombre gamer con símbolos ${name}`,
+      'generador de símbolos para juegos',
     ];
   }
 
@@ -155,9 +166,9 @@ const buildKeywords = (
 
   return [
     `simbolos para nickname ${name}`,
-    `simbolos ${name} copiar e colar`,
+    `símbolos ${name} copiar e colar`,
     `gerador de nick ${name}`,
-    `nome gamer com simbolos ${name}`,
+    `nome gamer com símbolos ${name}`,
     'gerador de simbolos para jogos',
   ];
 };
@@ -168,7 +179,7 @@ const recommendedFrameLabels = (
 ): string =>
   platform.recommendedFrameIds
     .slice(0, 4)
-    .map((frameId) => getNicknameFrameById(frameId)?.labelByLocale[locale])
+    .map((frameId) => pickLocale(getNicknameFrameById(frameId)?.labelByLocale, locale))
     .filter(Boolean)
     .join(', ');
 
@@ -177,10 +188,10 @@ const buildContentBlocks = (
   platform: NicknameSymbolPlatform,
 ): ContentBlock[] => {
   const frames = recommendedFrameLabels(platform, locale);
-  const guidance = platform.guidanceByLocale[locale];
-  const context = platform.contextByLocale[locale];
+  const guidance = pickLocale(platform.guidanceByLocale, locale);
+  const context = pickLocale(platform.contextByLocale, locale);
 
-  if (locale === 'en') {
+  if (usesEnglishCopy(locale)) {
     return [
       {
         title: `${platform.name} name symbols with a live preview`,
@@ -222,36 +233,36 @@ const buildContentBlocks = (
   if (locale === 'es') {
     return [
       {
-        title: `Simbolos para nombre de ${platform.name} con preview`,
+        title: `Símbolos para nombre de ${platform.name} con preview`,
         paragraphs: [
-          `Esta version abre el generador con ${platform.name} seleccionado. Escribe un nombre base y compara los marcos recomendados: ${frames}. ${guidance}`,
-          `${context} Coloca el cursor en cualquier punto y usa el teclado de simbolos para montar el nombre libremente, o combina marcos laterales con un estilo Unicode. La lista preparada ofrece alternativas mas cortas si el resultado queda cargado.`,
+          `Esta versión abre el generador con ${platform.name} seleccionado. Escribe un nombre base y compara los marcos recomendados: ${frames}. ${guidance}`,
+          `${context} Coloca el cursor en cualquier punto y usa el teclado de símbolos para montar el nombre libremente, o combina marcos laterales con un estilo Unicode. La lista preparada ofrece alternativas más cortas si el resultado queda cargado.`,
         ],
       },
       {
         title: `Como crear un nickname legible para ${platform.name}`,
         paragraphs: [
-          'Empieza con un nombre corto y agrega una decoracion cada vez. Compara las letras originales con small caps u otro estilo Unicode y revisa el total de caracteres. Los simbolos de texto cortos suelen ser mas legibles que varios emoji o marcos complejos.',
-          `Copia el resultado y pegalo en el campo real de ${platform.name} antes de confirmar. Si la plataforma lo rechaza o muestra cuadrados vacios, vuelve a las letras originales, elimina un lado del marco o usa un preset minimalista.`,
+          'Empieza con un nombre corto y agrega una decoración cada vez. Compara las letras originales con small caps u otro estilo Unicode y revisa el total de caracteres. Los símbolos de texto cortos suelen ser más legibles que varios emoji o marcos complejos.',
+          `Copia el resultado y pégalo en el campo real de ${platform.name} antes de confirmar. Si la plataforma lo rechaza o muestra cuadrados vacios, vuelve a las letras originales, elimina un lado del marco o usa un preset minimalista.`,
         ],
         list: [
           'Escribe un nickname base en lugar de depender de un nombre aleatorio.',
-          'Prueba primero los presets del juego y despues personaliza ambos lados.',
+          'Prueba primero los presets del juego y después personaliza ambos lados.',
           'Comprueba la lectura donde otros jugadores veran el nombre.',
-          'Guarda una version simple antes de confirmar el cambio.',
+          'Guarda una versión simple antes de confirmar el cambio.',
         ],
       },
       {
-        title: 'Por que puede cambiar el soporte Unicode',
+        title: 'Por qué puede cambiar el soporte Unicode',
         paragraphs: [
-          `El resultado es texto Unicode, no una imagen. ${platform.name}, la cuenta vinculada, el dispositivo y la fuente activa pueden cambiar la aceptacion y visualizacion de cada glifo. Un simbolo visible en el navegador puede convertirse en un cuadrado dentro del juego.`,
-          'Por eso los presets son puntos de partida, no garantias. Las reglas y fuentes pueden cambiar con actualizaciones, y la comprobacion final siempre debe ocurrir dentro del juego.',
+          `El resultado es texto Unicode, no una imagen. ${platform.name}, la cuenta vinculada, el dispositivo y la fuente activa pueden cambiar la aceptación y visualización de cada glifo. Un símbolo visible en el navegador puede convertirse en un cuadrado dentro del juego.`,
+          'Por eso los presets son puntos de partida, no garantías. Las reglas y fuentes pueden cambiar con actualizaciones, y la comprobación final siempre debe ocurrir dentro del juego.',
         ],
       },
       {
-        title: 'Generacion local y privada',
+        title: 'Generación local y privada',
         paragraphs: [
-          'El nombre, la transformacion de letras, la seleccion de simbolos, el preview y las variantes se generan localmente en el navegador. No necesitas conectar una cuenta ni registrarte.',
+          'El nombre, la transformación de letras, la selección de símbolos, el preview y las variantes se generan localmente en el navegador. No necesitas conectar una cuenta ni registrarte.',
           `Esta herramienta independiente no esta afiliada a ${platform.name} ni a su publisher y no puede reservar o comprobar disponibilidad. Respeta las reglas de la comunidad y evita suplantaciones enganosas.`,
         ],
       },
@@ -345,7 +356,7 @@ const buildFaq = (
   locale: AppLocale,
   platform: NicknameSymbolPlatform,
 ): FaqItem[] => {
-  if (locale === 'en') {
+  if (usesEnglishCopy(locale)) {
     return [
       {
         question: `Which symbols work in ${platform.name} names?`,
@@ -369,19 +380,19 @@ const buildFaq = (
   if (locale === 'es') {
     return [
       {
-        question: `¿Que simbolos funcionan en nombres de ${platform.name}?`,
+        question: `¿Qué símbolos funcionan en nombres de ${platform.name}?`,
         answer: `${platform.guidanceByLocale.es} Empieza con marcos cortos y valida el resultado dentro del juego.`,
       },
       {
         question: `¿El generador comprueba disponibilidad en ${platform.name}?`,
-        answer: 'No. Crea variaciones localmente, pero la disponibilidad y aceptacion dependen de la plataforma y de tu cuenta.',
+        answer: 'No. Crea variaciones localmente, pero la disponibilidad y aceptación dependen de la plataforma y de tu cuenta.',
       },
       {
-        question: '¿Por que un simbolo aparece como cuadrado?',
-        answer: 'La fuente del juego o dispositivo puede no incluir ese glifo Unicode. Prueba letras originales y un simbolo mas simple.',
+        question: '¿Por qué un símbolo aparece como cuadrado?',
+        answer: 'La fuente del juego o dispositivo puede no incluir ese glifo Unicode. Prueba letras originales y un símbolo más simple.',
       },
       {
-        question: '¿El nombre se envia a un servidor?',
+        question: '¿El nombre se envía a un servidor?',
         answer: 'No. El generador y el preview funcionan localmente en el navegador.',
       },
     ];
@@ -431,7 +442,7 @@ const buildFaq = (
 const buildFallbackContent = (
   locale: AppLocale,
 ): LocalizedNicknameSymbolPlatformContent => {
-  const fallback = {
+  const fallback = pickLocale({
     'pt-br': {
       title: 'Gerador de Símbolos para Nickname',
       intro: 'Crie um nickname gamer com símbolos e molduras Unicode.',
@@ -445,10 +456,10 @@ const buildFallbackContent = (
       seoDescription: 'Create gaming names with Unicode symbols ready to copy.',
     },
     es: {
-      title: 'Generador de Simbolos para Nombres',
-      intro: 'Crea un nombre gamer con simbolos y marcos Unicode.',
-      seoTitle: 'Generador de Simbolos para Nombres',
-      seoDescription: 'Crea nombres gamer con simbolos Unicode listos para copiar.',
+      title: 'Generador de Símbolos para Nombres',
+      intro: 'Crea un nombre gamer con símbolos y marcos Unicode.',
+      seoTitle: 'Generador de Símbolos para Nombres',
+      seoDescription: 'Crea nombres gamer con símbolos Unicode listos para copiar.',
     },
     zh: {
       title: '游戏昵称符号生成器',
@@ -456,7 +467,7 @@ const buildFallbackContent = (
       seoTitle: '游戏昵称符号生成器',
       seoDescription: '使用现成的 Unicode 符号创建游戏昵称,一键复制。',
     },
-  }[locale];
+  }, locale);
 
   return { ...fallback, keywords: [], contentBlocks: [], faq: [] };
 };
@@ -470,9 +481,13 @@ export const getLocalizedNicknameSymbolPlatformContent = (
     return buildFallbackContent(locale);
   }
 
+  if (locale === 'fr') {
+    return buildFrNicknamePlatformContent(platform, recommendedFrameLabels(platform, locale));
+  }
+
   const keywords = buildKeywords(locale, platform);
 
-  if (locale === 'en') {
+  if (usesEnglishCopy(locale)) {
     return {
       title: `${platform.name} Name Symbols Generator`,
       intro: `Create ${platform.name} names with Unicode symbols, recommended frames, styled letters, a live preview, and copy-ready variations.`,
@@ -486,10 +501,10 @@ export const getLocalizedNicknameSymbolPlatformContent = (
 
   if (locale === 'es') {
     return {
-      title: `Simbolos para Nombre de ${platform.name}`,
-      intro: `Crea nombres de ${platform.name} con simbolos Unicode, marcos recomendados, letras estilizadas, preview y variaciones listas para copiar.`,
-      seoTitle: `Simbolos para Nombre ${platform.name} | Generador Online`,
-      seoDescription: `Genera nombres de ${platform.name} con simbolos, marcos y letras Unicode. Mira el total de caracteres, copia nicknames y prueba presets.`,
+      title: `Símbolos para Nombre de ${platform.name}`,
+      intro: `Crea nombres de ${platform.name} con símbolos Unicode, marcos recomendados, letras estilizadas, preview y variaciones listas para copiar.`,
+      seoTitle: `Símbolos para Nombre ${platform.name} | Generador Online`,
+      seoDescription: `Genera nombres de ${platform.name} con símbolos, marcos y letras Unicode. Mira el total de caracteres, copia nicknames y prueba presets.`,
       keywords,
       contentBlocks: buildContentBlocks(locale, platform),
       faq: buildFaq(locale, platform),
@@ -530,8 +545,8 @@ export const toLocalizedNicknameSymbolPlatformLink = (
     path: getNicknameSymbolPlatformPathByLocale(page, locale),
     name: page.platformName,
     description:
-      platform?.guidanceByLocale[locale] ??
-      (locale === 'en'
+      pickLocale(platform?.guidanceByLocale, locale) ??
+      (usesEnglishCopy(locale)
         ? 'Open the game preset.'
         : locale === 'es'
           ? 'Abre el preset del juego.'

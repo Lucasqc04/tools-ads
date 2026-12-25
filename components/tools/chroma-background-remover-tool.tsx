@@ -50,7 +50,7 @@ import {
   type LoadedImageData,
 } from '@/lib/chroma-background-remover';
 import { formatBytes } from '@/lib/file-size';
-import { type AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import { downloadBlob } from '@/lib/image-conversion';
 import { cn } from '@/lib/cn';
 import { trackEvent, TOOL_ID } from '@/lib/analytics';
@@ -163,7 +163,7 @@ type ChromaToolUi = {
   presetLabels: Record<ChromaPresetId, string>;
 };
 
-const uiByLocale: Record<AppLocale, ChromaToolUi> = {
+const uiByLocale: Localized< ChromaToolUi> = {
   'pt-br': {
     title: 'Removedor de fundo por chroma key',
     intro:
@@ -329,7 +329,7 @@ const uiByLocale: Record<AppLocale, ChromaToolUi> = {
   es: {
     title: 'Removedor de fondo por chroma key',
     intro:
-      'Quita fondos magenta, verde, blanco o de color manual y descarga un PNG transparente en tamano original.',
+      'Quita fondos magenta, verde, blanco o de color manual y descarga un PNG transparente en tamaño original.',
     uploadLabel: 'Imagen con fondo chroma',
     uploadHint:
       'Usa PNG, JPG, JPEG, WEBP o BMP. El procesamiento queda local en el navegador.',
@@ -338,10 +338,10 @@ const uiByLocale: Record<AppLocale, ChromaToolUi> = {
     manualColor: 'Color manual',
     threshold: 'Threshold',
     thresholdHint:
-      'Aumentalo para quitar mas fondo parecido al color elegido.',
+      'Aumentalo para quitar más fondo parecido al color elegido.',
     softness: 'Softness',
     softnessHint:
-      'Aumentalo para bordes mas suaves; reducelo para un corte mas seco.',
+      'Aumentalo para bordes más suaves; reducelo para un corte más seco.',
     despill: 'Despill / suavizar borde',
     despillHint:
       'Reduce el derrame del color chroma en bordes semi-transparentes.',
@@ -364,7 +364,7 @@ const uiByLocale: Record<AppLocale, ChromaToolUi> = {
     cropFree: 'Libre',
     cropSquare: 'Cuadrado',
     cropCircle: 'Redondo',
-    cropSize: 'Tamano',
+    cropSize: 'Tamaño',
     cropWidth: 'Ancho',
     cropHeight: 'Alto',
     cropHorizontal: 'Horizontal',
@@ -373,20 +373,20 @@ const uiByLocale: Record<AppLocale, ChromaToolUi> = {
     cropSourceTitle: 'Encuadre',
     cropOutputTitle: 'Recorte actual',
     cropPending: 'Recorte ajustado. Genera las 3 opciones para aplicarlo al chroma.',
-    cropDragHint: 'Arrastra el area para moverla. Usa las esquinas para redimensionar.',
+    cropDragHint: 'Arrastra el área para moverla. Usa las esquinas para redimensionar.',
     settingsPending: 'Ajuste modificado. Genera las 3 opciones antes de descargar.',
     selectedFile: 'Archivo seleccionado',
-    originalSize: 'Tamano original',
+    originalSize: 'Tamaño original',
     previewSize: 'Preview',
     cropSizeInfo: 'Recorte',
     currentChroma: 'Chroma usado',
     transparentPixels: (value) => `${value}% transparente en preview`,
     outputNote:
-      'El preview se reduce para ir rapido. La descarga repite recorte y chroma sobre el archivo original y guarda PNG sin recompresion JPEG.',
+      'El preview se reduce para ir rápido. La descarga repite recorte y chroma sobre el archivo original y guarda PNG sin recompresión JPEG.',
     localNote:
       'Ninguna imagen se sube al servidor por defecto. El recorte ocurre en tu navegador.',
     loadedOk: 'Imagen cargada. Las 3 opciones iniciales fueron generadas.',
-    previewOk: 'Previews actualizados. Elige la opcion que conserve mejor los detalles.',
+    previewOk: 'Previews actualizados. Elige la opción que conserve mejor los detalles.',
     downloadOk: (fileName) => `${fileName} generado para descarga.`,
     genericError: 'No fue posible procesar esta imagen.',
     optionLabels: {
@@ -396,8 +396,8 @@ const uiByLocale: Record<AppLocale, ChromaToolUi> = {
     },
     optionDescriptions: {
       light: 'Conserva cabello, textura y detalles finos.',
-      balanced: 'Mejor punto inicial para la mayoria de imagenes.',
-      strong: 'Quita mas halo y restos de fondo en bordes.',
+      balanced: 'Mejor punto inicial para la mayoría de imágenes.',
+      strong: 'Quita más halo y restos de fondo en bordes.',
     },
     presetLabels: {
       magenta: 'Magenta #FF00FF',
@@ -725,7 +725,7 @@ const buildSquareResizedCropRect = (
 export function ChromaBackgroundRemoverTool({
   locale = 'pt-br',
 }: ChromaBackgroundRemoverToolProps) {
-  const ui = uiByLocale[locale];
+  const ui = pickLocale(uiByLocale, locale);
   const [source, setSource] = useState<SourceImageState | null>(null);
   const [previews, setPreviews] = useState<OptionPreview[]>([]);
   const [selectedOptionId, setSelectedOptionId] = useState<ChromaOptionId>('balanced');
@@ -1753,7 +1753,7 @@ export function ChromaBackgroundRemoverTool({
         </section>
 
         <section className="space-y-3">
-          <h4 className="text-sm font-semibold text-slate-800">3 opcoes</h4>
+          <h4 className="text-sm font-semibold text-slate-800">3 opções</h4>
           {previews.length ? (
             <div className="grid gap-3">
               {previews.map((preview) => {

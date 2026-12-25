@@ -1,6 +1,8 @@
+import { frVideoDownloaderPlatforms } from '@/data/i18n/fr/video-downloader';
+import { zhVideoDownloaderPlatforms } from '@/data/i18n/zh/video-downloader';
 import type { VideoPlatformId } from '@/lib/video-downloader/types';
 import type { ContentBlock, FaqItem } from '@/types/content';
-import type { AppLocale } from '@/lib/i18n/config';
+import type { Localized } from '@/lib/i18n/config';
 
 export type VideoDownloaderPlatformContent = {
   title: string;
@@ -15,7 +17,7 @@ export type VideoDownloaderPlatformContent = {
   faq: FaqItem[];
 };
 
-type PlatformContentMap = Record<VideoPlatformId, Record<AppLocale, VideoDownloaderPlatformContent>>;
+type PlatformContentMap = Record<VideoPlatformId, Localized< VideoDownloaderPlatformContent>>;
 
 const twitterPt: VideoDownloaderPlatformContent = {
   title: 'Baixar Vídeo do Twitter (X) em MP4',
@@ -77,7 +79,7 @@ const twitterPt: VideoDownloaderPlatformContent = {
 };
 
 const twitterEn: VideoDownloaderPlatformContent = {
-  title: 'Download Twitter (X) Videos as MP4',
+  title: 'Download Twitter (X) Vídeos as MP4',
   intro:
     'Paste the link of a public X or Twitter post and download the video or GIF as MP4, choosing from the qualities the post has. The file comes straight from the platform to your browser.',
   seoTitle: 'Free Twitter (X) Video Downloader | MP4 and MP3',
@@ -324,7 +326,7 @@ const pinterestEs: VideoDownloaderPlatformContent = {
   hint: 'Acepta enlaces de pin de Pinterest y enlaces cortos pin.it.',
   contentBlocks: [
     {
-      title: 'Cómo guardar un video o imagen de un pin',
+      title: 'Cómo guardar un vídeo o imagen de un pin',
       paragraphs: [
         'En Pinterest, abre un pin de video o imagen, pulsa compartir y copia el enlace. Pégalo aquí y pulsa analizar. Cuando la página pública expone varios elementos, aparecen en el orden original del pin y con vistas previas individuales.',
         'Cada elemento se abre en una pestaña nueva. Guarda las imágenes desde el menú del navegador o con clic derecho; guarda los videos desde el menú del reproductor. En el móvil, mantén pulsada la imagen o el video.',
@@ -504,7 +506,7 @@ const directEs: VideoDownloaderPlatformContent = {
 };
 
 export const videoDownloaderPlatformContent: PlatformContentMap = {
-  twitter: { 'pt-br': twitterPt, en: twitterEn, es: twitterEs, zh: twitterEn },
-  pinterest: { 'pt-br': pinterestPt, en: pinterestEn, es: pinterestEs, zh: pinterestEn },
-  direct: { 'pt-br': directPt, en: directEn, es: directEs, zh: directEn },
+  twitter: { 'pt-br': twitterPt, en: twitterEn, es: twitterEs, zh: zhVideoDownloaderPlatforms.twitter, fr: frVideoDownloaderPlatforms.twitter },
+  pinterest: { 'pt-br': pinterestPt, en: pinterestEn, es: pinterestEs, zh: zhVideoDownloaderPlatforms.pinterest, fr: frVideoDownloaderPlatforms.pinterest },
+  direct: { 'pt-br': directPt, en: directEn, es: directEs, zh: zhVideoDownloaderPlatforms.direct, fr: frVideoDownloaderPlatforms.direct },
 };

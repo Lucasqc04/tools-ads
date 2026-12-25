@@ -1,26 +1,26 @@
 import type { ContentBlock, FaqItem } from '@/types/content';
 
 export const invisibleCharacterIntro =
-  'Copie caractere invisível para Fortnite, Free Fire, COD Mobile, Discord e outras plataformas, com gerador de nickname, 20 variantes prontas e detector Unicode.';
+  'Copie um caractere invisível com um toque e cole no Fortnite, Free Fire, Discord e outros. Se o jogo recusar, há 20 opções para tentar.';
 
 export const invisibleCharacterContentBlocks: ContentBlock[] = [
   {
     title: 'Como usar o caractere invisível no Fortnite e em outros jogos',
     paragraphs: [
-      'Escolha a plataforma e copie o padrão recomendado para ela. Se quiser montar um nickname, digite o nome base e defina onde o invisível entra: antes, depois, entre as letras, em volta do nome ou sozinho. O botão de copiar entrega o texto pronto para colar no campo de nome.',
-      'Cada jogo ou rede social valida nomes de um jeito, e o resultado pode mudar por região, versão do app e tipo de conta. Por isso a ferramenta oferece combinações de 2, 3 ou 4 caracteres Unicode, em vez de um único caractere vazio.',
+      'Escolha o jogo ou a rede social e toque em copiar. Depois cole no campo de nome. Para usar com um nickname, digite o nome e escolha onde o invisível fica: antes, depois, no meio, dos dois lados ou sozinho.',
+      'Cada jogo ou rede social valida nomes de um jeito, e o resultado pode mudar por região, versão do app e tipo de conta. Por isso a ferramenta oferece combinações de 2, 3 ou 4 caracteres Unicode, além dos caracteres avulsos.',
     ],
   },
   {
-    title: 'Gerador de nickname e 20 variantes prontas',
+    title: 'As 20 opções para copiar',
     paragraphs: [
-      'As 20 variantes prontas vêm de 4 combinações invisíveis cruzadas com 5 posições (sozinho, antes, depois, entre as letras e em volta). Se o seu nickname base estiver vazio, a ferramenta usa o nome da plataforma escolhida como exemplo.',
-      'Exemplo: para o Free Fire, o padrão recomendado é o "Hangul x2", que repete duas vezes o caractere U+3164. Com o nome "Ana" e a posição "depois", o resultado é "Ana" seguido desses dois caracteres, que não aparecem na tela. O campo de repetições aceita de 1 a 12 vezes.',
+      'São 7 combinações e 13 caracteres avulsos. A opção recomendada para a plataforma aparece primeiro. Se ela for recusada, toque em outra da lista: ela é copiada na hora e passa a valer também para o seu nickname.',
+      'Exemplo: para o Free Fire, o padrão recomendado é o "Hangul x2", que repete duas vezes o caractere U+3164. Com o nome "Ana" e a posição "depois", o resultado é "Ana" seguido desses dois caracteres, que não aparecem na tela. O campo de repetições aumenta essa sequência quando o jogo pede um nome mais longo.',
     ],
     list: [
       'Copiar só o invisível, para testes rápidos.',
       'Gerar o nickname com o invisível antes, depois, entre as letras ou em volta.',
-      'Copiar uma das 20 variantes quando a primeira for recusada.',
+      'Copiar outra das 20 opções quando a primeira for recusada.',
       'Ver a sequência Unicode do resultado antes de colar.',
     ],
   },
@@ -44,17 +44,17 @@ export const invisibleCharacterFaq: FaqItem[] = [
   {
     question: 'Qual caractere invisível funciona melhor no Fortnite?',
     answer:
-      'Não existe garantia fixa. Combinações com Hangul Filler (U+3164), Braille Blank (U+2800) e zero-width são boas primeiras opções. Teste as variantes de 2 a 4 caracteres e valide no campo de nome do jogo.',
+      'Não existe garantia fixa. Combinações com Hangul Filler (U+3164), Braille Blank (U+2800) e zero-width são boas primeiras opções. Teste as combinações de 2 a 4 caracteres e confira no campo de nome do jogo.',
   },
   {
-    question: 'Posso gerar várias variações de nickname invisível?',
+    question: 'O primeiro caractere foi recusado. O que faço?',
     answer:
-      'Sim. Digite um nickname base e use a lista de 20 variantes prontas para copiar opções com o invisível antes, depois, entre as letras, em volta do nome ou sozinho.',
+      'Toque em outra opção da lista, que copia na hora, ou mude a posição do invisível no nickname. As combinações de 2 a 4 caracteres costumam ser as próximas a testar.',
   },
   {
     question: 'Free Fire, COD Mobile, Fortnite e Discord aceitam nome invisível?',
     answer:
-      'Podem aceitar em alguns casos, mas isso depende da validação atual de cada plataforma, da região e da conta. Por isso a ferramenta oferece vários padrões para você testar.',
+      'Podem aceitar em alguns casos, mas isso depende da validação atual de cada plataforma, da região e da conta. Por isso a ferramenta oferece 20 opções para você testar.',
   },
   {
     question: 'Como saber se meu texto tem caractere invisível?',

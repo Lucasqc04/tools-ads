@@ -994,8 +994,8 @@ const prepareRenderedHtmlForCanvasExport = async (
       fallback.className = 'markdown-export-image-fallback';
       const altText = image.getAttribute('alt')?.trim();
       const label = altText
-        ? `Imagem externa nao incorporada no export: ${altText}`
-        : `Imagem externa nao incorporada no export: ${src}`;
+        ? `Imagem externa não incorporada no export: ${altText}`
+        : `Imagem externa não incorporada no export: ${src}`;
       fallback.textContent = label;
       image.replaceWith(fallback);
       omittedExternalImages += 1;
@@ -1052,7 +1052,7 @@ const mountMarkdownExport = ({
   const root = mount.querySelector<HTMLDivElement>('.markdown-export-root');
   if (!root) {
     document.body.removeChild(mount);
-    throw new Error('Nao foi possivel montar o documento para exportacao.');
+    throw new Error('Não foi possível montar o documento para exportação.');
   }
 
   return {
@@ -1155,7 +1155,7 @@ const getCanvasSliceDataUrl = (
   const context = slice.getContext('2d');
 
   if (!context) {
-    throw new Error('Nao foi possivel montar paginas do PDF.');
+    throw new Error('Não foi possível montar páginas do PDF.');
   }
 
   slice.width = source.width;

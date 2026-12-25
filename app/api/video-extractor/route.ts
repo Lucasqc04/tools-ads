@@ -28,6 +28,7 @@ const failure = (code: ExtractionErrorCode, extraHeaders: Record<string, string>
 };
 
 const getClientKey = (request: Request): string =>
+  request.headers.get('cf-connecting-ip') ||
   request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
   request.headers.get('x-real-ip') ||
   'unknown';
@@ -47,7 +48,9 @@ const isSameOrigin = (request: Request): boolean => {
 };
 
 export async function POST(request: Request) {
-  if (process.env.DISABLE_EXTERNAL_URL_FETCH === '1') {
+  // DISABLE_EXTERNAL_URL_FETCH covers routes that open arbitrary user URLs. This one only reaches the
+  // fixed X and Pinterest hosts allowlisted by each provider, so it has its own switch.
+  if (process.env.DISABLE_VIDEO_EXTRACTOR === '1') {
     return failure('upstream_error');
   }
   if (!isSameOrigin(request)) {

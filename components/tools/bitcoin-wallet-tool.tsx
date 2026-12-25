@@ -6,7 +6,7 @@ import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Select } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
-import { type AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import { broadcastTransactionHex, fetchAddressBalance, fetchAddressUtxos, fetchRecommendedFeeRate, type AddressBalance, type MempoolUtxo, type RecommendedFeeRate } from '@/lib/bitcoin/mempool';
 import { btcToSats, satsToBtc } from '@/lib/bitcoin/fee';
 import { createAndSignSendTransaction, type SignedTransactionResult } from '@/lib/bitcoin/create-send-tx';
@@ -129,7 +129,7 @@ type Ui = {
   mempoolFallbackWarningBody: string;
 };
 
-const uiByLocale: Record<AppLocale, Ui> = {
+const uiByLocale: Localized< Ui> = {
   'pt-br': {
     title: 'Carteira Bitcoin Testnet e Mainnet',
     intro:
@@ -313,7 +313,7 @@ const uiByLocale: Record<AppLocale, Ui> = {
   es: {
     title: 'Wallet Bitcoin para Testnet y Mainnet',
     intro:
-      'Genera o importa wallet BIP39/BIP84, consulta saldo y UTXOs, y envia BTC en navegador usando mempool API.',
+      'Genera o importa wallet BIP39/BIP84, consulta saldo y UTXOs, y envía BTC en navegador usando mempool API.',
     networkLabel: 'Red',
     networkTestnet: 'Testnet (recomendado por defecto)',
     networkMainnet: 'Mainnet',
@@ -322,22 +322,22 @@ const uiByLocale: Record<AppLocale, Ui> = {
     modeImportMnemonic: 'Importar seed',
     modeImportWif: 'Importar WIF',
     generateTitle: 'Generar nueva wallet BIP39',
-    generateDescription: 'Crea mnemonic en ingles y deriva direccion SegWit nativa (BIP84).',
+    generateDescription: 'Crea mnemonic en inglés y deriva dirección SegWit nativa (BIP84).',
     generateButton: 'Generar wallet',
     generatedMnemonicLabel: 'Seed phrase generada',
     importMnemonicTitle: 'Importar desde seed phrase',
-    importMnemonicDescription: 'Pega mnemonic BIP39 en ingles para derivar direccion BIP84.',
+    importMnemonicDescription: 'Pega mnemonic BIP39 en inglés para derivar dirección BIP84.',
     mnemonicInputPlaceholder: 'seed phrase de 12 o 24 palabras...',
     importMnemonicButton: 'Importar seed',
     importWifTitle: 'Importar con private key (WIF)',
     importWifDescription:
-      'Pega WIF de la red seleccionada para reconstruir direccion y enviar.',
+      'Pega WIF de la red seleccionada para reconstruir dirección y enviar.',
     wifInputPlaceholder: 'L1... / K... / c... / 9...',
     importWifButton: 'Importar WIF',
     walletDetailsTitle: 'Datos de la wallet',
-    addressLabel: 'Direccion',
+    addressLabel: 'Dirección',
     publicKeyLabel: 'Clave publica',
-    derivationPathLabel: 'Ruta de derivacion',
+    derivationPathLabel: 'Ruta de derivación',
     showSeed: 'Mostrar seed',
     hideSeed: 'Ocultar seed',
     showWif: 'Mostrar WIF',
@@ -350,41 +350,41 @@ const uiByLocale: Record<AppLocale, Ui> = {
     unconfirmedBalance: 'No confirmado',
     totalBalance: 'Total',
     utxosTitle: 'UTXOs disponibles',
-    utxosEmpty: 'No se encontraron UTXOs para esta direccion.',
+    utxosEmpty: 'No se encontraron UTXOs para esta dirección.',
     utxosCount: (count) => `${count} UTXO(s) cargados`,
     txidLabel: 'TXID',
     amountLabel: 'Valor',
     statusLabel: 'Estado',
     sendTitle: 'Enviar BTC',
-    destinationLabel: 'Direccion destino',
+    destinationLabel: 'Dirección destino',
     destinationPlaceholder: 'bc1... o tb1...',
     amountBtcLabel: 'Valor en BTC',
     amountBtcPlaceholder: '0.0001',
     feeRateLabel: 'Fee rate (sat/vB)',
-    feeRateHint: 'Usa fee mas alta para confirmar mas rapido.',
+    feeRateHint: 'Usa fee más alta para confirmar más rápido.',
     includeUnconfirmedLabel: 'Incluir UTXOs no confirmados',
-    sendButton: 'Crear y enviar transaccion',
+    sendButton: 'Crear y enviar transacción',
     sendingButton: 'Enviando...',
     feeRecommendation: 'Sugerencia de fee (mempool)',
-    feeFast: 'Rapida',
+    feeFast: 'Rápida',
     feeHalfHour: '30 min',
     feeHour: '1 hora',
-    feeMin: 'Minima',
-    txSuccess: 'Transaccion enviada correctamente.',
+    feeMin: 'Mínima',
+    txSuccess: 'Transacción enviada correctamente.',
     txId: 'Txid',
     txFee: 'Fee pagada',
     txInputs: 'Inputs usados',
     txChange: 'Cambio',
     viewOnExplorer: 'Ver en explorer',
-    viewAddressOnExplorer: 'Ver direccion en explorer',
-    testnetFaucetTitle: 'Necesitas BTC de prueba?',
+    viewAddressOnExplorer: 'Ver dirección en explorer',
+    testnetFaucetTitle: '¿Necesitas BTC de prueba?',
     testnetFaucetDescription:
       'Usa un faucet de testnet4 para obtener monedas de prueba y validar envios sin riesgo.',
     openFaucet: 'Abrir faucet testnet4',
     localSecurityNote:
-      'Esta tool funciona en navegador y no guarda seed/WIF en servidor. Aun asi, usa montos pequenos y entorno confiable.',
+      'Esta tool funciona en navegador y no guarda seed/WIF en servidor. Aun así, usa montos pequeños y entorno confiable.',
     mainnetWarning:
-      'Estas en MAINNET. Cualquier envio usa BTC real. Revisa direccion, valor y fee antes de confirmar.',
+      'Estas en MAINNET. Cualquier envío usa BTC real. Revisa dirección, valor y fee antes de confirmar.',
     testnetDefaultHint:
       'La red por defecto es Testnet para pruebas seguras antes de Mainnet.',
     walletMissingHint:
@@ -393,7 +393,7 @@ const uiByLocale: Record<AppLocale, Ui> = {
     networkSwitchHint:
       'Al cambiar red, la wallet se rederiva desde seed o se revalida con WIF.',
     invalidSend:
-      'Completa direccion destino, valor y fee valida antes de enviar.',
+      'Completa dirección destino, valor y fee valida antes de enviar.',
     includeConfirmedOnlyHint:
       'Si no se marca, solo se usaran UTXOs confirmados para seleccionar inputs.',
     mempoolFallbackWarningTitle: 'API mempool.space inestable',
@@ -511,7 +511,7 @@ const truncateTxid = (value: string): string =>
 const testnet4FaucetUrl = 'https://coinfaucet.eu/en/btc-testnet4/';
 
 export function BitcoinWalletTool({ locale = 'pt-br' }: BitcoinWalletToolProps) {
-  const ui = uiByLocale[locale];
+  const ui = pickLocale(uiByLocale, locale);
   const [networkId, setNetworkId] = useState<BitcoinNetworkId>(defaultBitcoinNetworkId);
   const [activeTab, setActiveTab] = useState<TabId>('generate');
   const [mnemonicInput, setMnemonicInput] = useState('');

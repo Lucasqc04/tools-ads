@@ -1,16 +1,14 @@
-import Link from 'next/link';
 import { Container } from '@/components/layout/container';
 import { ToolCatalogExplorer } from '@/components/tools/tool-catalog-explorer';
+import { ToolCard } from '@/components/tools/tool-card';
+import { catalogLabels } from '@/data/i18n/catalog-labels';
+import { newToolIds } from '@/data/new-tools';
 import { getLocalizedToolsCatalog } from '@/data/tools-registry';
-import { getVercelToolPopularity } from '@/lib/analytics/vercel-tool-popularity';
-import { buildLocalePathMap, localizePath } from '@/lib/i18n/config';
+import { getToolPopularity } from '@/data/tool-popularity-snapshot';
+import { buildLocalePathMap, pickLocale } from '@/lib/i18n/config';
 import { getDictionary } from '@/lib/i18n/dictionary';
 import { resolveLocale } from '@/lib/i18n/resolve-locale';
 import { buildLocalizedMetadata } from '@/lib/seo';
-import {
-  type ToolCategoryFilter,
-  type ToolGameFilter,
-} from '@/lib/tools/catalog';
 
 import type { Metadata } from 'next';
 
@@ -19,103 +17,6 @@ type HomePageProps = {
     locale: string;
   }>;
 };
-
-const categoryLabels = {
-  'pt-br': {
-    all: 'Todas as categorias',
-    allShort: 'Categoria',
-    technical: 'Técnicas',
-    gaming: 'Jogos',
-    utility: 'Utilitárias',
-    crypto: 'Cripto',
-    dev: 'Dev',
-    documents: 'Docs e mídia',
-  },
-  en: {
-    all: 'All categories',
-    allShort: 'Category',
-    technical: 'Technical',
-    gaming: 'Gaming',
-    utility: 'Utilities',
-    crypto: 'Crypto',
-    dev: 'Dev',
-    documents: 'Docs/media',
-  },
-  es: {
-    all: 'Todas las categorias',
-    allShort: 'Categoría',
-    technical: 'Técnicas',
-    gaming: 'Juegos',
-    utility: 'Utilidades',
-    crypto: 'Cripto',
-    dev: 'Dev',
-    documents: 'Docs y medios',
-  },
-  zh: {
-    all: '全部分类',
-    allShort: '类别',
-    technical: '技术工具',
-    gaming: '游戏工具',
-    utility: '实用工具',
-    crypto: '加密货币',
-    dev: '开发工具',
-    documents: '文档与媒体',
-  },
-} satisfies Record<string, Record<ToolCategoryFilter, string> & { allShort: string }>;
-
-const gameLabels = {
-  'pt-br': {
-    all: 'Todos os jogos',
-    allShort: 'Jogo',
-    cs2: 'Counter-Strike 2',
-    gta: 'GTA',
-    other: 'Outros jogos',
-  },
-  en: {
-    all: 'All games',
-    allShort: 'Game',
-    cs2: 'Counter-Strike 2',
-    gta: 'GTA',
-    other: 'Other games',
-  },
-  es: {
-    all: 'Todos los juegos',
-    allShort: 'Juego',
-    cs2: 'Counter-Strike 2',
-    gta: 'GTA',
-    other: 'Otros juegos',
-  },
-  zh: {
-    all: '全部游戏',
-    allShort: '游戏',
-    cs2: 'Counter-Strike 2',
-    gta: 'GTA',
-    other: '其他游戏',
-  },
-} satisfies Record<string, Record<ToolGameFilter, string> & { allShort: string }>;
-
-const sectionLabels = {
-  'pt-br': {
-    technical: 'Ferramentas técnicas',
-    gaming: 'Ferramentas para jogos',
-    utility: 'Ferramentas utilitárias',
-  },
-  en: {
-    technical: 'Technical tools',
-    gaming: 'Tools for games',
-    utility: 'Everyday utilities',
-  },
-  es: {
-    technical: 'Herramientas técnicas',
-    gaming: 'Herramientas para juegos',
-    utility: 'Utilidades cotidianas',
-  },
-  zh: {
-    technical: '技术工具',
-    gaming: '游戏工具',
-    utility: '日常实用工具',
-  },
-} satisfies Record<string, { technical: string; gaming: string; utility: string }>;
 
 export async function generateMetadata({
   params,
@@ -141,11 +42,10 @@ export default async function HomePage({
   const dictionary = getDictionary(locale);
 
   const tools = getLocalizedToolsCatalog(locale);
-  const popularity = await getVercelToolPopularity(locale);
+  const popularity = getToolPopularity(locale);
+  const labels = pickLocale(catalogLabels, locale);
+  const newTools = newToolIds.flatMap((id) => tools.find((tool) => tool.id === id) ?? []);
 
-  const labelsCategory = categoryLabels[locale];
-  const labelsGame = gameLabels[locale];
-  const labelsSection = sectionLabels[locale];
 
   return (
     <Container className="py-4 md:py-8">
@@ -163,21 +63,12 @@ export default async function HomePage({
       </div>
 
       <section className="mt-6 md:mt-8" aria-labelledby="catalog-title">
-        <div className="mb-3 flex flex-col gap-1.5 sm:flex-row sm:items-end sm:justify-between md:mb-4">
-          <h2
-            id="catalog-title"
-            className="text-lg font-bold tracking-tight text-slate-900 md:text-xl"
-          >
-            {dictionary.home.catalogTitle}
-          </h2>
-          <Link
-            href={localizePath(locale, '/tools')}
-            className="inline-flex w-fit items-center gap-1 rounded-lg py-1 text-sm font-semibold text-brand-700 transition-colors hover:text-brand-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300"
-          >
-            {dictionary.home.viewAllTools}
-            <span aria-hidden="true">↗</span>
-          </Link>
-        </div>
+        <h2
+          id="catalog-title"
+          className="mb-3 text-lg font-bold tracking-tight text-slate-900 md:mb-4 md:text-xl"
+        >
+          {dictionary.home.catalogTitle}
+        </h2>
 
         <ToolCatalogExplorer
           tools={tools}
@@ -185,9 +76,6 @@ export default async function HomePage({
           initialQuery=""
           initialCategory="all"
           initialGame="all"
-          labelsCategory={labelsCategory}
-          labelsGame={labelsGame}
-          labelsSection={labelsSection}
           searchLabel={dictionary.toolsIndex.searchLabel}
           searchPlaceholder={dictionary.toolsIndex.searchPlaceholder}
           resultsLabel={dictionary.toolsIndex.resultsLabel}
@@ -198,6 +86,17 @@ export default async function HomePage({
           isHome
           sectionHeadingLevel={3}
         />
+      </section>
+
+      <section className="mt-10 md:mt-12" aria-labelledby="new-tools-title">
+        <h2 id="new-tools-title" className="mb-3 text-lg font-bold tracking-tight text-slate-900 md:mb-4 md:text-xl">
+          {labels.newTools}
+        </h2>
+        <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+          {newTools.map((tool) => (
+            <ToolCard key={tool.id} tool={tool} headingLevel={3} />
+          ))}
+        </div>
       </section>
 
       {/* Ads temporariamente desativados

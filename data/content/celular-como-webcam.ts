@@ -1,4 +1,4 @@
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import type { ContentBlock, FaqItem } from '@/types/content';
 
 export type CelularWebcamContent = {
@@ -15,7 +15,7 @@ export type CelularWebcamContent = {
   faq: FaqItem[];
 };
 
-const contentByLocale: Record<AppLocale, CelularWebcamContent> = {
+const contentByLocale: Localized< CelularWebcamContent> = {
   'pt-br': {
     name: 'Celular como Webcam',
     shortDescription: 'Use a câmera do celular no computador pelo navegador, sem instalar aplicativo no telefone.',
@@ -228,4 +228,4 @@ const contentByLocale: Record<AppLocale, CelularWebcamContent> = {
   },
 };
 
-export const getCelularWebcamContent = (locale: AppLocale): CelularWebcamContent => contentByLocale[locale];
+export const getCelularWebcamContent = (locale: AppLocale): CelularWebcamContent => pickLocale(contentByLocale, locale);

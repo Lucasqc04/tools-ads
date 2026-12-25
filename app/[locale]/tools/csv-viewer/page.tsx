@@ -18,7 +18,7 @@ import {
   buildSoftwareApplicationJsonLd,
   buildToolWebPageJsonLd,
 } from '@/lib/json-ld';
-import { buildLocalePathMap, localizePath, type AppLocale } from '@/lib/i18n/config';
+import { buildLocalePathMap, localizePath, type Localized, pickLocale } from '@/lib/i18n/config';
 import { getDictionary } from '@/lib/i18n/dictionary';
 import { resolveLocale } from '@/lib/i18n/resolve-locale';
 import { buildLocalizedMetadata } from '@/lib/seo';
@@ -31,11 +31,11 @@ type CsvViewerPageProps = {
   }>;
 };
 
-const aliasSectionByLocale: Record<AppLocale, { title: string; description: string }> = {
+const aliasSectionByLocale: Localized< { title: string; description: string }> = {
   'pt-br': {
-    title: 'Recomendacoes de buscas relacionadas',
+    title: 'Recomendações de buscas relacionadas',
     description:
-      'Atalhos leves para variacoes de busca sobre CSV sem poluir a interface principal.',
+      'Atalhos leves para variações de busca sobre CSV sem poluir a interface principal.',
   },
   en: {
     title: 'Related CSV search recommendations',
@@ -43,9 +43,9 @@ const aliasSectionByLocale: Record<AppLocale, { title: string; description: stri
       'Light shortcuts for CSV search variations, kept at the bottom to preserve focus on the tool.',
   },
   es: {
-    title: 'Recomendaciones de busqueda relacionadas',
+    title: 'Recomendaciones de búsqueda relacionadas',
     description:
-      'Atajos ligeros para variaciones de busqueda sobre CSV, ubicados al final para mantener enfoque.',
+      'Atajos ligeros para variaciones de búsqueda sobre CSV, ubicados al final para mantener enfoque.',
   },
   zh: {
     title: 'Related CSV search recommendations',
@@ -123,8 +123,8 @@ export default async function CsvViewerPage({ params }: CsvViewerPageProps) {
         toolUi={<CsvViewerTool locale={locale} />}
         afterContentSection={
           <ToolAliasLinks
-            title={aliasSectionByLocale[locale].title}
-            description={aliasSectionByLocale[locale].description}
+            title={pickLocale(aliasSectionByLocale, locale).title}
+            description={pickLocale(aliasSectionByLocale, locale).description}
             links={aliasLinks}
           />
         }

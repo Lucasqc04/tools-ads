@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import { trackEvent, TOOL_ID } from '@/lib/analytics';
 
 // ---------- TYPES ----------
@@ -551,7 +551,7 @@ type UiLabels = {
   glassHint: string;
 };
 
-const labelsByLocale: Record<AppLocale, UiLabels> = {
+const labelsByLocale: Localized< UiLabels> = {
   'pt-br': {
     categories: {
       presets: 'Presets', shadow: 'Sombra', radius: 'Border Radius', gradient: 'Gradiente',
@@ -1009,7 +1009,7 @@ function Toggle({ label, checked, onChange }: Readonly<{ label: string; checked:
 type CssGeneratorToolProps = Readonly<{ locale?: AppLocale; initialCategory?: CategoryId }>;
 
 export function CssGeneratorTool({ locale = 'pt-br', initialCategory = 'presets' }: CssGeneratorToolProps) {
-  const labels = labelsByLocale[locale];
+  const labels = pickLocale(labelsByLocale, locale);
   const [state, setState] = useState<CssState>({ ...DEFAULT_STATE });
   const [category, setCategory] = useState<CategoryId>(initialCategory);
   const [elementType, setElementType] = useState<ElementType>('card');

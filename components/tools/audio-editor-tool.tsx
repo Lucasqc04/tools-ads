@@ -38,7 +38,7 @@ import {
 } from '@/lib/audio-editor';
 import { formatBytes } from '@/lib/file-size';
 import { downloadBlob } from '@/lib/image-conversion';
-import { type AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import { trackEvent, TOOL_ID } from '@/lib/analytics';
 
 type AudioEditorToolProps = Readonly<{
@@ -166,7 +166,7 @@ type AudioEditorUi = {
   splitPartName: (baseName: string, part: number) => string;
 };
 
-const uiByLocale: Record<AppLocale, AudioEditorUi> = {
+const uiByLocale: Localized< AudioEditorUi> = {
   'pt-br': {
     title: 'Editor de áudio e extrator de áudio de vídeo',
     intro:
@@ -337,7 +337,7 @@ const uiByLocale: Record<AppLocale, AudioEditorUi> = {
     remoteUrlLoading: 'Importando URL...',
     remoteUrlInvalid: 'Ingresa una URL http o https valida.',
     remoteUrlUnsupported:
-      'Esta herramienta no descarga videos directamente de YouTube, X/Twitter o Facebook. Obten el archivo con permiso e importalo aqui.',
+      'Esta herramienta no descarga videos directamente de YouTube, X/Twitter o Facebook. Obten el archivo con permiso e importalo aquí.',
     remoteUrlFetchError:
       'No fue posible acceder a esa URL. El servidor puede bloquear CORS, exigir login o no permitir descarga directa.',
     remoteUrlMediaTypeError: 'La URL no parece apuntar a un archivo directo de audio o video.',
@@ -346,7 +346,7 @@ const uiByLocale: Record<AppLocale, AudioEditorUi> = {
     bitrate: 'Calidad',
     splitStreams: 'Intentar separar pistas internas de audio',
     splitStreamsHint:
-      'Usalo cuando el video puede tener voz, microfono, juego o musica en streams separadas.',
+      'Úsalo cuando el video puede tener voz, micrófono, juego o música en streams separadas.',
     importBusy: 'Analizando audio...',
     extractAll: 'Extraer todos los videos',
     extractAudio: 'Extraer audio',
@@ -354,21 +354,21 @@ const uiByLocale: Record<AppLocale, AudioEditorUi> = {
     queueTitle: 'Cola de videos y medios',
     trackListTitle: 'Pistas de audio',
     noTracks: 'Importa audio directo o extrae audio de un video para abrir el editor.',
-    noQueue: 'No hay video esperando extraccion.',
+    noQueue: 'No hay video esperando extracción.',
     sourceLabel: 'Origen',
-    sizeLabel: 'Tamano',
-    durationLabel: 'Duracion',
-    waveformTitle: 'Onda y seleccion',
-    selectionTitle: 'Seleccion actual',
+    sizeLabel: 'Tamaño',
+    durationLabel: 'Duración',
+    waveformTitle: 'Onda y selección',
+    selectionTitle: 'Selección actual',
     start: 'Inicio',
     end: 'Fin',
     cursor: 'Cursor',
-    playSelection: 'Escuchar seleccion',
+    playSelection: 'Escuchar selección',
     playSegment: 'Escuchar clip',
     pause: 'Pausar',
     loop: 'Loop',
     addCut: 'Crear corte',
-    applyCut: 'Aplicar seleccion',
+    applyCut: 'Aplicar selección',
     splitAtCursor: 'Dividir en cursor',
     exportSelected: 'Exportar corte seleccionado',
     exportAll: 'Exportar todos los cortes',
@@ -386,9 +386,9 @@ const uiByLocale: Record<AppLocale, AudioEditorUi> = {
     loadSegment: 'Seleccionar',
     removeSegment: 'Quitar',
     privacyNote:
-      'El corte, preview y exportacion corren en el navegador. Tus archivos no se suben automaticamente a servidor por esta herramienta.',
+      'El corte, preview y exportación corren en el navegador. Tus archivos no se suben automáticamente a servidor por esta herramienta.',
     ffmpegNote:
-      'En el primer uso, FFmpeg puede tardar mas en cargar. Los archivos muy grandes necesitan mas memoria del navegador.',
+      'En el primer uso, FFmpeg puede tardar más en cargar. Los archivos muy grandes necesitan más memoria del navegador.',
     waveformFallback:
       'No fue posible decodificar la onda de este archivo, pero aun puedes usar los tiempos y exportar con FFmpeg.',
     genericImportError: 'No fue posible cargar este audio.',
@@ -1054,7 +1054,7 @@ function WaveformCanvas({
 }
 
 export function AudioEditorTool({ locale = 'pt-br' }: AudioEditorToolProps) {
-  const ui = uiByLocale[locale];
+  const ui = pickLocale(uiByLocale, locale);
   const [selectedUploadFiles, setSelectedUploadFiles] = useState<File[]>([]);
   const [pendingMedia, setPendingMedia] = useState<PendingMediaItem[]>([]);
   const [tracks, setTracks] = useState<AudioTrack[]>([]);
@@ -1380,7 +1380,7 @@ export function AudioEditorTool({ locale = 'pt-br' }: AudioEditorToolProps) {
         ...current,
         status: 'done',
         progressPercent: 100,
-        logs: [...current.logs, ui.createdFromVideo(results.length)].slice(-8),
+        logs: [ui.createdFromVideo(results.length)],
       }));
       trackEvent('tool_completed', { tool: TOOL_ID.audioExtractor, locale, mode: 'extract_audio' });
     } catch (error) {
@@ -2053,7 +2053,8 @@ export function AudioEditorTool({ locale = 'pt-br' }: AudioEditorToolProps) {
                       </p>
                     ) : null}
 
-                    {item.logs.length ? (
+                    {/* Raw ffmpeg output only helps when something went wrong. */}
+                    {(item.status === 'done' || item.status === 'error') && item.logs.length ? (
                       <div className="max-h-24 overflow-auto rounded-md bg-white p-2 text-xs text-slate-500">
                         {item.logs.map((log, index) => (
                           <p key={`${item.id}-log-${index}`} className="break-words">

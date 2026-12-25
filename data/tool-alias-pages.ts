@@ -11,13 +11,14 @@ import {
   getUniversalConversionResolutionBySlug,
 } from '@/data/universal-converter-pages';
 import { invisiblePlatformPages } from '@/data/invisible-platform-pages';
+import { isNewTool } from '@/data/new-tools';
 import { toolAliasKeywordSeeds } from '@/data/tool-alias-keywords';
 import { getLocalizedToolBySlug, toolsRegistry } from '@/data/tools-registry';
-import { localizePath, locales, type AppLocale } from '@/lib/i18n/config';
+import { localizePath, locales, type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import { invisiblePlatforms } from '@/lib/invisible-character';
 import type { UniversalConversionId, UniversalPresetId } from '@/lib/universal-converter';
 
-type LocalizedText = Record<AppLocale, string>;
+type LocalizedText = Localized< string>;
 
 export type ToolAliasPage = {
   slug: string;
@@ -145,6 +146,9 @@ const sanitizeSlug = (value: string): string =>
     .replaceAll(/[^a-z0-9]+/g, '-')
     .replaceAll(/^-+|-+$/g, '');
 
+/** True when the address cannot represent the phrase, as with Chinese text. */
+const hasLostCharacters = (value: string): boolean => /[\u3000-\u9fff\uff00-\uffef]/.test(value);
+
 const normalizePhrase = (value: string): string =>
   value
     .replaceAll(/\s+/g, ' ')
@@ -157,7 +161,7 @@ const dedupe = <T,>(items: T[]): T[] => Array.from(new Set(items));
 
 const pickKeywordForLocale = (
   locale: AppLocale,
-  byLocale: Partial<Record<AppLocale, string>>,
+  byLocale: Partial<Localized< string>>,
   slug: string,
 ): string =>
   byLocale[locale] ??
@@ -170,6 +174,16 @@ const collectToolKeywordSeeds = (toolSlug: string, locale: AppLocale): string[] 
   const localizedTool = getLocalizedToolBySlug(locale, toolSlug);
   if (!localizedTool) {
     return [];
+  }
+
+  // French falls back to the English copy in tools not translated yet; do not mint pages for those.
+  if (locale === 'fr' && localizedTool.intro === getLocalizedToolBySlug('en', toolSlug)?.intro) {
+    return [];
+  }
+
+  // Newer tools only get two pages, each for a search that the main page does not already answer.
+  if (isNewTool(toolSlug)) {
+    return localizedTool.secondaryKeywords.slice(0, 2).map((phrase) => normalizePhrase(phrase));
   }
 
   const customSeeds = toolAliasKeywordSeeds[toolSlug]?.[locale] ?? [];
@@ -332,7 +346,7 @@ const buildToolAliasPages = (): ToolAliasPage[] => {
       return;
     }
 
-    const keywordBucket = new Map<string, Partial<Record<AppLocale, string>>>();
+    const keywordBucket = new Map<string, Partial<Localized< string>>>();
 
     legacyZhToolAliases[tool.slug]?.forEach(({ slug, keyword }) => {
       keywordBucket.set(slug, { zh: keyword });
@@ -343,7 +357,14 @@ const buildToolAliasPages = (): ToolAliasPage[] => {
 
       phrases.forEach((phrase) => {
         const slug = sanitizeSlug(phrase);
-        if (!shouldKeepAliasSlug(slug)) {
+        // A Chinese phrase leaves only its Latin words in the address (/zh/fortnite); those pages mean nothing.
+        if (!shouldKeepAliasSlug(slug) || hasLostCharacters(phrase)) {
+          return;
+        }
+
+        // Do not publish a second page with the tool's own name. Older pages of this kind stay online.
+        const repeatsToolName = slug === sanitizeSlug(getLocalizedToolBySlug(locale, tool.slug)?.name ?? '');
+        if (repeatsToolName && (locale === 'fr' || tool.slug === 'video-downloader')) {
           return;
         }
 
@@ -379,6 +400,10 @@ const buildToolAliasPages = (): ToolAliasPage[] => {
           byLocale.zh ??
           getLocalizedToolBySlug('zh', tool.slug)?.primaryKeyword ??
           pickKeywordForLocale('zh', byLocale, slug),
+        fr:
+          byLocale.fr ??
+          getLocalizedToolBySlug('fr', tool.slug)?.primaryKeyword ??
+          pickKeywordForLocale('fr', byLocale, slug),
       };
 
       const basePage: ToolAliasPage = {
@@ -479,7 +504,7 @@ export const getToolAliasPathByLocale = (
 
 export const getToolAliasLocalePathMap = (
   page: ToolAliasPage,
-): Partial<Record<AppLocale, string>> =>
+): Partial<Localized< string>> =>
   Object.fromEntries(
     page.sourceLocales.map((locale) => [locale, getToolAliasPathByLocale(page, locale)]),
   );
@@ -487,44 +512,50 @@ export const getToolAliasLocalePathMap = (
 export const getLocalizedToolAliasLabel = (
   page: ToolAliasPage,
   locale: AppLocale,
-): string => page.keywordByLocale[locale];
+): string => toDisplayPhrase(pickLocale(page.keywordByLocale, locale));
 
-const aliasIntroByLocale: Record<AppLocale, (keyword: string, toolName: string) => string> = {
-  'pt-br': (keyword, toolName) =>
-    `Versao dedicada para ${keyword}. Use ${toolName} com o mesmo fluxo completo da ferramenta principal, sem cadastro e sem login.`,
-  en: (keyword, toolName) =>
-    `Dedicated variation for ${keyword}. Use ${toolName} with the full workflow from the main tool, with no sign-up and no login.`,
-  es: (keyword, toolName) =>
-    `Variacion dedicada para ${keyword}. Usa ${toolName} con el flujo completo de la herramienta principal, sin registro y sin login.`,
-  zh: (keyword, toolName) =>
-    `专为${keyword}打造的页面。使用${toolName},体验与主工具完全相同的完整流程,无需注册,无需登录。`,
+const DISPLAY_WORDS: Record<string, string> = Object.fromEntries(
+  (
+    'AI API ASCII AVIF BMP BOLT11 CNPJ COD CPF CPS CS2 CSS CSV DNS DPI EMV EXIF FPS GIF GTA HEIC HEX HTML HTTP HTTPS IA ID IP ' +
+    'ISO JPEG JPG JS JSON JWT LNURL MD5 MP3 MP4 OBS OTP PC PDF PNG QA QR RGB ROT13 SEO SHA SHA256 SQL SVG TOTP TXT URL URLs UTC ' +
+    'UTF UUID UUIDs WAV WebM WebP Wi-Fi XML YAML ZIP ZPL 2FA ' +
+    'Android Bitcoin Brasil Bluetooth CapCut Chrome CoinGecko Discord DoH Excel Facebook Figma Fortnite GitHub Google Gmail ' +
+    'Instagram iPhone Java JavaScript Lightning LinkedIn Markdown Minecraft Pix Pinterest Pokemon PowerPoint Python ' +
+    'Reddit Roblox Telegram TikTok Twitch Twitter TypeScript Unicode Unix Valorant VSCode WhatsApp Windows YouTube Zalgo'
+  )
+    .split(' ')
+    .map((word) => [word.toLowerCase(), word]),
+);
+
+/** Search phrases are stored in lower case. Titles need "JWT", "WhatsApp" and a capital first letter. */
+const toDisplayPhrase = (value: string): string => {
+  const phrase = value.replace(/[\p{L}\p{N}][\p{L}\p{N}-]*/gu, (word) =>
+    word === word.toLowerCase() ? (DISPLAY_WORDS[word] ?? word) : word,
+  );
+  return phrase.startsWith('iPhone') ? phrase : phrase.charAt(0).toLocaleUpperCase() + phrase.slice(1);
 };
 
-const aliasSearchIntentByLocale: Record<
-  AppLocale,
-  (keyword: string, toolName: string) => string
-> = {
-  'pt-br': (keyword, toolName) =>
-    `Usuarios buscando ${keyword} e querendo resolver a tarefa direto no ${toolName} com rapidez.`,
-  en: (keyword, toolName) =>
-    `Users searching for ${keyword} and expecting to complete the task quickly with ${toolName}.`,
-  es: (keyword, toolName) =>
-    `Usuarios que buscan ${keyword} y esperan resolver la tarea rapido con ${toolName}.`,
-  zh: (keyword, toolName) => `搜索${keyword}并希望通过${toolName}快速完成任务的用户。`,
+const toComparable = (value: string): string => sanitizeSlug(value).replaceAll('-', '');
+
+const TITLE_LIMIT = 60;
+const DESCRIPTION_LIMIT = 160;
+
+const joinWithinLimit = (first: string, second: string, separator: string, limit: number): string => {
+  const isRepeated =
+    toComparable(first).includes(toComparable(second)) || toComparable(second).startsWith(toComparable(first));
+  const joined = `${first}${separator}${second}`;
+  return isRepeated || joined.length > limit ? first : joined;
 };
 
-const aliasSeoDescriptionByLocale: Record<
-  AppLocale,
-  (keyword: string, toolName: string) => string
-> = {
-  'pt-br': (keyword, toolName) =>
-    `Use ${toolName} para ${keyword} online, gratis, sem cadastro, sem login e com execucao rapida direto no navegador.`,
-  en: (keyword, toolName) =>
-    `Use ${toolName} for ${keyword} online, free, with no sign-up, no login, and fast in-browser execution.`,
-  es: (keyword, toolName) =>
-    `Usa ${toolName} para ${keyword} online, gratis, sin registro, sin login y con ejecucion rapida en el navegador.`,
-  zh: (keyword, toolName) =>
-    `使用${toolName}在线完成${keyword},免费、无需注册、无需登录,直接在浏览器中快速运行。`,
+/** Keeps the phrase and whole sentences of the summary that fit in a search snippet. */
+const joinDescription = (keyword: string, summary: string): string => {
+  const full = `${keyword}: ${summary}`;
+  if (full.length <= DESCRIPTION_LIMIT) return full;
+  if (summary.length <= DESCRIPTION_LIMIT) return summary;
+
+  const cut = summary.slice(0, DESCRIPTION_LIMIT);
+  const sentenceEnd = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('。'));
+  return sentenceEnd > 60 ? cut.slice(0, sentenceEnd + 1) : `${cut.slice(0, cut.lastIndexOf(' '))}…`;
 };
 
 export const getLocalizedToolAliasContent = (
@@ -532,16 +563,18 @@ export const getLocalizedToolAliasContent = (
   locale: AppLocale,
   toolName: string,
 ): LocalizedToolAliasContent => {
-  const keyword = page.keywordByLocale[locale];
+  const keyword = getLocalizedToolAliasLabel(page, locale);
+  const tool = getLocalizedToolBySlug(locale, page.toolSlug);
+  const summary = tool?.shortDescription ?? toolName;
 
   return {
-    title: `${toolName} - ${keyword}`,
-    h1: `${toolName}: ${keyword}`,
-    intro: aliasIntroByLocale[locale](keyword, toolName),
-    seoTitle: `${keyword} | ${toolName}`,
-    seoDescription: aliasSeoDescriptionByLocale[locale](keyword, toolName),
+    title: keyword,
+    h1: keyword,
+    intro: tool?.intro ?? summary,
+    seoTitle: joinWithinLimit(keyword, toolName, ' | ', TITLE_LIMIT),
+    seoDescription: joinDescription(keyword, summary),
     primaryKeyword: keyword,
-    searchIntent: aliasSearchIntentByLocale[locale](keyword, toolName),
+    searchIntent: tool?.searchIntent ?? summary,
   };
 };
 
@@ -554,17 +587,17 @@ export const getRelatedToolAliasPages = (
   const preferredSlugs = (toolAliasKeywordSeeds[toolSlug]?.[locale] ?? []).map(sanitizeSlug);
   const priority = new Map(preferredSlugs.map((slug, index) => [slug, index]));
 
-  return toolAliasPages
-    .filter(
-      (page) =>
-        page.toolSlug === toolSlug &&
-        page.slug !== currentSlug &&
-        page.sourceLocales.includes(locale),
-    )
+  const siblings = toolAliasPages
+    .filter((page) => page.toolSlug === toolSlug && page.sourceLocales.includes(locale))
     .sort((left, right) =>
       (priority.get(left.slug) ?? Number.MAX_SAFE_INTEGER) -
       (priority.get(right.slug) ?? Number.MAX_SAFE_INTEGER),
-    )
+    );
+
+  // Start after the current page and wrap around, so that every sibling is linked from somewhere.
+  const start = siblings.findIndex((page) => page.slug === currentSlug) + 1;
+  return [...siblings.slice(start), ...siblings.slice(0, start)]
+    .filter((page) => page.slug !== currentSlug)
     .slice(0, limit);
 };
 

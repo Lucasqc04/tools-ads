@@ -12,7 +12,7 @@ import {
   universalConversionLandingPages,
 } from '@/data/universal-converter-pages';
 import { trackEvent, TOOL_ID } from '@/lib/analytics';
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import {
   convertBatchLines,
   convertById,
@@ -76,13 +76,13 @@ type UiText = {
   runCaesarAttack: string;
 };
 
-const uiByLocale: Record<AppLocale, UiText> = {
+const uiByLocale: Localized< UiText> = {
   'pt-br': {
     localNotice:
-      'Processamento local no navegador sempre que possivel. Hashes sao irreversiveis e cifras classicas sao educativas.',
+      'Processamento local no navegador sempre que possível. Hashes são irreversíveis e cifras clássicas são educativas.',
     sourceLabel: 'Entrada',
     inputTypeLabel: 'Tipo de entrada',
-    outputTypeLabel: 'Tipo de saida',
+    outputTypeLabel: 'Tipo de saída',
     shiftLabel: 'Deslocamento (Cesar)',
     keyLabel: 'Chave (Vigenere)',
     convert: 'Converter',
@@ -95,7 +95,7 @@ const uiByLocale: Record<AppLocale, UiText> = {
     runBatch: 'Executar lote',
     pipelineMode: 'Pipeline (ids separados por virgula)',
     runPipeline: 'Executar pipeline',
-    detection: 'Deteccao de tipo de entrada',
+    detection: 'Detecção de tipo de entrada',
     result: 'Resultado principal',
     multiResults: 'Resultados multiplos',
     batchResults: 'Resultado em lote',
@@ -105,12 +105,12 @@ const uiByLocale: Record<AppLocale, UiText> = {
     exportCsv: 'Exportar CSV',
     allCategories: 'Todas',
     allPresets: 'Sem preset',
-    dedicatedToolHint: 'Existe ferramenta dedicada para este formato. Use a central para fluxo rapido e comparativo.',
-    outputRoutesTitle: 'Paginas dinamicas da saida escolhida',
+    dedicatedToolHint: 'Existe ferramenta dedicada para este formato. Use a central para fluxo rápido e comparativo.',
+    outputRoutesTitle: 'Páginas dinâmicas da saída escolhida',
     outputRoutesDescription: 'Atalhos prontos para slugs dinamicos desta conversao.',
-    inputRoutesTitle: 'Todas as paginas dinamicas desta entrada',
-    inputRoutesDescription: 'Escolha qualquer variacao predefinida para esta entrada.',
-    invalidPipeline: 'Pipeline invalido. Use ids separados por virgula.',
+    inputRoutesTitle: 'Todas as páginas dinâmicas desta entrada',
+    inputRoutesDescription: 'Escolha qualquer variação predefinida para esta entrada.',
+    invalidPipeline: 'Pipeline inválido. Use ids separados por virgula.',
     lineByLine: 'linha',
     caesarAttack: 'Ataque de Cesar (tentar deslocamentos 1-25)',
     runCaesarAttack: 'Testar deslocamentos',
@@ -155,7 +155,7 @@ const uiByLocale: Record<AppLocale, UiText> = {
   },
   es: {
     localNotice:
-      'Procesamiento local en navegador cuando es posible. Hashes son unidireccionales y cifras clasicas son educativas.',
+      'Procesamiento local en navegador cuando es posible. Hashes son unidireccionales y cifras clásicas son educativas.',
     sourceLabel: 'Entrada',
     inputTypeLabel: 'Tipo de entrada',
     outputTypeLabel: 'Tipo de salida',
@@ -167,11 +167,11 @@ const uiByLocale: Record<AppLocale, UiText> = {
     clear: 'Limpiar',
     applyPreset: 'Aplicar preset',
     runMultiOutput: 'Generar multiples salidas',
-    batchMode: 'Modo lote (una linea por entrada)',
+    batchMode: 'Modo lote (una línea por entrada)',
     runBatch: 'Ejecutar lote',
     pipelineMode: 'Pipeline (ids separados por coma)',
     runPipeline: 'Ejecutar pipeline',
-    detection: 'Deteccion de tipo de entrada',
+    detection: 'Detección de tipo de entrada',
     result: 'Resultado principal',
     multiResults: 'Resultados multiples',
     batchResults: 'Resultado por lote',
@@ -181,12 +181,12 @@ const uiByLocale: Record<AppLocale, UiText> = {
     exportCsv: 'Exportar CSV',
     allCategories: 'Todas',
     allPresets: 'Sin preset',
-    dedicatedToolHint: 'Existe herramienta dedicada para este formato. Usa esta central para flujo rapido y comparativo.',
-    outputRoutesTitle: 'Paginas dinamicas de la salida elegida',
-    outputRoutesDescription: 'Enlaces directos a slugs dinamicos de esta conversion.',
-    inputRoutesTitle: 'Todas las paginas dinamicas de esta entrada',
-    inputRoutesDescription: 'Elige cualquier variacion predefinida para esta entrada.',
-    invalidPipeline: 'Pipeline invalido. Usa ids separados por coma.',
+    dedicatedToolHint: 'Existe herramienta dedicada para este formato. Usa esta central para flujo rápido y comparativo.',
+    outputRoutesTitle: 'Páginas dinámicas de la salida elegida',
+    outputRoutesDescription: 'Enlaces directos a slugs dinámicos de esta conversión.',
+    inputRoutesTitle: 'Todas las páginas dinámicas de esta entrada',
+    inputRoutesDescription: 'Elige cualquier variación predefinida para esta entrada.',
+    invalidPipeline: 'Pipeline inválido. Usa ids separados por coma.',
     lineByLine: 'linea',
     caesarAttack: 'Ataque de Cesar (probar desplazamientos 1-25)',
     runCaesarAttack: 'Probar desplazamientos',
@@ -258,7 +258,7 @@ export function UniversalConverterTool({
   defaultPresetId,
   defaultInput = '',
 }: UniversalConverterToolProps) {
-  const ui = uiByLocale[locale];
+  const ui = pickLocale(uiByLocale, locale);
 
   const defaultFromType =
     getUniversalConversionById(defaultConversionId)?.from ??
@@ -356,7 +356,7 @@ export function UniversalConverterTool({
     () =>
       availableConversions.map((item) => ({
         value: item.id,
-        label: item.labelByLocale[locale],
+        label: pickLocale(item.labelByLocale, locale),
         keywords: item.searchTerms,
       })),
     [availableConversions, locale],
@@ -376,7 +376,7 @@ export function UniversalConverterTool({
 
         options.push({
           value: item,
-          label: preset.labelByLocale[locale],
+          label: pickLocale(preset.labelByLocale, locale),
           keywords: [item],
         });
       }
@@ -407,9 +407,11 @@ export function UniversalConverterTool({
   }, [availableConversions, locale]);
 
   const recommendedDynamicLinks = useMemo(() => {
+    // These landing pages exist only in Portuguese.
+    if (locale !== 'pt-br') return [];
     const source = outputDynamicLinks.length > 0 ? outputDynamicLinks : inputDynamicLinks;
     return source.slice(0, 4);
-  }, [inputDynamicLinks, outputDynamicLinks]);
+  }, [inputDynamicLinks, locale, outputDynamicLinks]);
 
   const detection = useMemo(() => detectInputType(input), [input]);
 
@@ -487,7 +489,7 @@ export function UniversalConverterTool({
     setMultiResults(
       responses.map((item) => ({
         id: item.id,
-        title: getUniversalConversionById(item.id)?.labelByLocale[locale] ?? item.id,
+        title: pickLocale(getUniversalConversionById(item.id)?.labelByLocale, locale) ?? item.id,
         output: item.result.output,
         ok: item.result.ok,
         error: item.result.error,

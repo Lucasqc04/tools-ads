@@ -1,14 +1,15 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Share2 } from 'lucide-react';
+import { ClipboardPaste, Share2 } from 'lucide-react';
+import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { VideoDownloaderMediaGallery } from '@/components/tools/video-downloader-media-gallery';
 import { trackEvent, TOOL_ID } from '@/lib/analytics';
 import { cn } from '@/lib/cn';
-import type { AppLocale } from '@/lib/i18n/config';
+import { type AppLocale, type Localized, pickLocale } from '@/lib/i18n/config';
 import { downloadBlob } from '@/lib/download';
 import { formatBytes } from '@/lib/file-size';
 import {
@@ -22,7 +23,7 @@ import {
   formatDuration,
   probeContentLength,
 } from '@/lib/video-downloader/client';
-import { getPlatformDisplayName, guessPlatformFromText } from '@/lib/video-downloader/platforms';
+import { findUnsupportedPlatform, getPlatformDisplayName, guessPlatformFromText } from '@/lib/video-downloader/platforms';
 import type {
   DownloadableVideoContainer,
   ExtractedMediaItem,
@@ -55,6 +56,12 @@ type Ui = {
   shareFailed: string;
   detected: (name: string) => string;
   unsupportedHint: string;
+  unsupportedNamed: (name: string) => string;
+  retry: string;
+  nextTitle: string;
+  nextGif: string;
+  nextTrim: string;
+  nextCompress: string;
   qualityLabel: string;
   fileFormatLabel: string;
   resolutionLabel: string;
@@ -106,6 +113,12 @@ const en: Ui = {
   linkCopied: 'Link copied so you can share it.',
   shareFailed: 'Could not share the link. You can copy it from the field above.',
   detected: (name) => `Detected: ${name}`,
+  unsupportedNamed: (name) => `${name} links are not supported. This tool works with public X (Twitter) and Pinterest posts, and with direct links to video files.`,
+  retry: 'Try again',
+  nextTitle: 'Do more with this video',
+  nextGif: 'Turn it into a GIF',
+  nextTrim: 'Trim it',
+  nextCompress: 'Make it smaller',
   unsupportedHint: 'Use a public X or Pinterest post link, or a direct link to a video file.',
   qualityLabel: 'Quality',
   fileFormatLabel: 'File format',
@@ -176,6 +189,12 @@ const ptBr: Ui = {
   linkCopied: 'Link copiado para você compartilhar.',
   shareFailed: 'Não foi possível compartilhar o link. Você pode copiá-lo do campo acima.',
   detected: (name) => `Detectado: ${name}`,
+  unsupportedNamed: (name) => `Links do ${name} não funcionam aqui. A ferramenta aceita posts públicos do X (Twitter) e do Pinterest, além de links diretos para arquivos de vídeo.`,
+  retry: 'Tentar de novo',
+  nextTitle: 'Faça mais com este vídeo',
+  nextGif: 'Transformar em GIF',
+  nextTrim: 'Cortar um trecho',
+  nextCompress: 'Diminuir o tamanho',
   unsupportedHint: 'Use um link público do X ou Pinterest, ou um link direto para um arquivo de vídeo.',
   qualityLabel: 'Qualidade',
   fileFormatLabel: 'Formato do arquivo',
@@ -246,6 +265,12 @@ const es: Ui = {
   linkCopied: 'Enlace copiado para compartirlo.',
   shareFailed: 'No se pudo compartir el enlace. Puedes copiarlo del campo anterior.',
   detected: (name) => `Detectado: ${name}`,
+  unsupportedNamed: (name) => `Los enlaces de ${name} no funcionan aquí. La herramienta admite publicaciones públicas de X (Twitter) y Pinterest, y enlaces directos a archivos de video.`,
+  retry: 'Intentar de nuevo',
+  nextTitle: 'Haz más con este video',
+  nextGif: 'Convertirlo en GIF',
+  nextTrim: 'Recortar un fragmento',
+  nextCompress: 'Reducir el tamaño',
   unsupportedHint: 'Usa un enlace público de X o Pinterest, o un enlace directo a un archivo de video.',
   qualityLabel: 'Calidad',
   fileFormatLabel: 'Formato del archivo',
@@ -305,7 +330,159 @@ const es: Ui = {
   },
 };
 
-const uiByLocale: Record<AppLocale, Ui> = { 'pt-br': ptBr, en, es, zh: en };
+const zh: Ui = {
+  inputLabel: '视频或图片链接',
+  defaultPlaceholder: '粘贴 X、Pinterest 或视频文件的链接',
+  paste: '粘贴',
+  analyze: '解析链接',
+  analyzing: '正在解析…',
+  clear: '清除',
+  shareLink: '分享链接',
+  linkCopied: '链接已复制，可以分享了。',
+  shareFailed: '无法分享链接，你可以从上方输入框中复制。',
+  detected: (name) => `已识别：${name}`,
+  unsupportedHint: '请使用公开的 X 或 Pinterest 帖子链接，或视频文件的直链。',
+  unsupportedNamed: (name) => `暂不支持 ${name} 链接。本工具支持公开的 X (Twitter) 和 Pinterest 帖子，以及视频文件直链。`,
+  retry: '重试',
+  nextTitle: '继续处理这个视频',
+  nextGif: '转成 GIF',
+  nextTrim: '剪辑片段',
+  nextCompress: '压缩体积',
+  qualityLabel: '清晰度',
+  fileFormatLabel: '文件格式',
+  resolutionLabel: '分辨率',
+  noAudio: '无声音',
+  estimate: (size) => `≈ ${size}`,
+  exactSize: (size) => `大小：${size}`,
+  download: (container, quality) => `下载 ${container}${quality ? `（${quality}）` : ''}`,
+  downloadSelected: (count) => `下载所选（${count}）`,
+  selectAllVideos: '全选视频',
+  clearSelection: '取消选择',
+  videoNumber: (index) => `视频 ${index}`,
+  imageNumber: (index) => `图片 ${index}`,
+  selectVideo: (index) => `选择视频 ${index}`,
+  preview: '视频预览',
+  downloadingItem: (current, total) => `正在下载第 ${current} 个视频，共 ${total} 个`,
+  downloadedSize: (size) => `已下载文件大小：${size}`,
+  downloadAudio: '提取音频 (MP3)',
+  openMedia: (type) => (type === 'image' ? '打开图片' : '打开视频'),
+  openHint: (type) =>
+    type === 'image'
+      ? '图片会在新标签页中打开。用浏览器菜单或右键保存；在手机上长按图片即可。'
+      : '该平台不允许在页面内下载。视频会在新标签页中打开，可从播放器菜单或右键保存。',
+  imageReady: (format) => `图片已就绪 · ${format}`,
+  downloading: '正在下载',
+  converting: '正在你的设备上转换音频',
+  cancel: '取消',
+  cancelled: '已取消，未保存任何文件。',
+  cancelledPartial: (count) => `已取消。已完成的 ${count} 个视频仍会保留。`,
+  partialDownloadError: (count) => `出错前已保存 ${count} 个视频。`,
+  saved: '完成，文件已保存到你的设备。',
+  by: '作者',
+  duration: '时长',
+  corsBlocked: '浏览器无法直接下载该文件，可能是来源限制或网络中断。请尝试在新标签页中打开。',
+  openFallback: '在新标签页中打开文件',
+  tooLarge: '文件过大，无法在浏览器中下载。',
+  downloadFailed: '下载未完成，请检查网络后重试。',
+  downloadTimeout: '下载时间过长，请检查网络后重试。',
+  mediaLinkExpired: '媒体链接可能已过期，请重新解析帖子。',
+  noAudioTrack: '该视频没有音轨。',
+  notes: {
+    no_cors_open_only: '在新标签页中打开原始文件。',
+    gif_without_audio: 'GIF 动图没有声音。',
+  },
+  errors: {
+    invalid_url: '请粘贴有效的公开帖子链接。',
+    unsupported_platform: '请使用公开的 X 或 Pinterest 链接，或受支持的视频文件直链。',
+    media_unavailable: '帖子不可用，可能是私密、已删除或需要登录。',
+    no_video_found: '该链接中没有可下载的视频。',
+    no_media_found: '该链接中没有找到受支持的公开视频或图片。',
+    rate_limited: '请求过于频繁，请稍等几秒后重试。',
+    timeout: '平台响应超时，请重试。',
+    access_blocked: '平台限制了对该内容的访问。',
+    upstream_error: '平台返回了异常响应，请稍后再试。',
+    bad_request: '请求无效，请刷新页面后重试。',
+    network: '网络连接有问题，请检查后重试。',
+  },
+};
+
+const fr: Ui = {
+  inputLabel: 'Lien de la vidéo ou de l’image',
+  defaultPlaceholder: 'Collez un lien X, Pinterest ou un fichier vidéo',
+  paste: 'Coller',
+  analyze: 'Analyser le lien',
+  analyzing: 'Analyse en cours…',
+  clear: 'Effacer',
+  shareLink: 'Partager le lien',
+  linkCopied: 'Lien copié, vous pouvez le partager.',
+  shareFailed: 'Impossible de partager le lien. Copiez-le depuis le champ ci-dessus.',
+  detected: (name) => `Détecté : ${name}`,
+  unsupportedHint: 'Utilisez le lien d’une publication publique sur X ou Pinterest, ou un lien direct vers un fichier vidéo.',
+  unsupportedNamed: (name) => `Les liens ${name} ne sont pas pris en charge. L’outil accepte les publications publiques de X (Twitter) et Pinterest, ainsi que les liens directs vers un fichier vidéo.`,
+  retry: 'Réessayer',
+  nextTitle: 'Aller plus loin avec cette vidéo',
+  nextGif: 'La convertir en GIF',
+  nextTrim: 'La couper',
+  nextCompress: 'Réduire sa taille',
+  qualityLabel: 'Qualité',
+  fileFormatLabel: 'Format du fichier',
+  resolutionLabel: 'Résolution',
+  noAudio: 'sans son',
+  estimate: (size) => `≈ ${size}`,
+  exactSize: (size) => `Taille : ${size}`,
+  download: (container, quality) => `Télécharger ${container}${quality ? ` (${quality})` : ''}`,
+  downloadSelected: (count) => `Télécharger la sélection (${count})`,
+  selectAllVideos: 'Tout sélectionner',
+  clearSelection: 'Tout désélectionner',
+  videoNumber: (index) => `Vidéo ${index}`,
+  imageNumber: (index) => `Image ${index}`,
+  selectVideo: (index) => `Sélectionner la vidéo ${index}`,
+  preview: 'Aperçu de la vidéo',
+  downloadingItem: (current, total) => `Téléchargement de la vidéo ${current} sur ${total}`,
+  downloadedSize: (size) => `Taille des fichiers téléchargés : ${size}`,
+  downloadAudio: 'Extraire l’audio (MP3)',
+  openMedia: (type) => (type === 'image' ? 'Ouvrir l’image' : 'Ouvrir la vidéo'),
+  openHint: (type) =>
+    type === 'image'
+      ? 'L’image s’ouvre dans un nouvel onglet. Enregistrez-la avec le menu du navigateur ou un clic droit. Sur téléphone, appuyez longuement dessus.'
+      : 'Cette plateforme ne permet pas le téléchargement depuis la page. La vidéo s’ouvre dans un nouvel onglet : enregistrez-la depuis le menu du lecteur ou avec un clic droit.',
+  imageReady: (format) => `Image prête à ouvrir · ${format}`,
+  downloading: 'Téléchargement',
+  converting: 'Conversion de l’audio sur votre appareil',
+  cancel: 'Annuler',
+  cancelled: 'Annulé. Rien n’a été enregistré.',
+  cancelledPartial: (count) => `Annulé. ${count === 1 ? 'La vidéo terminée reste enregistrée.' : `Les ${count} vidéos terminées restent enregistrées.`}`,
+  partialDownloadError: (count) => `${count === 1 ? 'Une vidéo a été enregistrée' : `${count} vidéos ont été enregistrées`} avant cette erreur.`,
+  saved: 'Terminé. Le fichier est enregistré sur votre appareil.',
+  by: 'par',
+  duration: 'Durée',
+  corsBlocked: 'Le navigateur n’a pas pu télécharger ce fichier directement. La source le bloque peut-être, ou la connexion a été coupée. Essayez de l’ouvrir dans un nouvel onglet.',
+  openFallback: 'Ouvrir le fichier dans un nouvel onglet',
+  tooLarge: 'Ce fichier est trop volumineux pour être téléchargé dans le navigateur.',
+  downloadFailed: 'Le téléchargement n’a pas abouti. Vérifiez votre connexion et réessayez.',
+  downloadTimeout: 'Le téléchargement a pris trop de temps. Vérifiez votre connexion et réessayez.',
+  mediaLinkExpired: 'Le lien du média a peut-être expiré. Relancez l’analyse de la publication.',
+  noAudioTrack: 'Aucune piste audio trouvée dans cette vidéo.',
+  notes: {
+    no_cors_open_only: 'Ouvre le fichier d’origine dans un nouvel onglet.',
+    gif_without_audio: 'Les GIF animés n’ont pas de son.',
+  },
+  errors: {
+    invalid_url: 'Collez le lien valide d’une publication publique.',
+    unsupported_platform: 'Utilisez un lien public X ou Pinterest, ou un lien direct vers un fichier vidéo compatible.',
+    media_unavailable: 'La publication est indisponible : privée, supprimée ou réservée aux comptes connectés.',
+    no_video_found: 'Aucune vidéo à télécharger dans ce lien.',
+    no_media_found: 'Aucune vidéo ni image publique compatible dans ce lien.',
+    rate_limited: 'Trop de demandes. Patientez quelques secondes puis réessayez.',
+    timeout: 'La plateforme met trop de temps à répondre. Réessayez.',
+    access_blocked: 'La plateforme a bloqué l’accès à ce contenu.',
+    upstream_error: 'La plateforme a renvoyé une réponse inattendue. Réessayez plus tard.',
+    bad_request: 'Demande invalide. Rechargez la page et réessayez.',
+    network: 'Problème de connexion. Vérifiez votre accès à Internet et réessayez.',
+  },
+};
+
+const uiByLocale: Localized<Ui> = { 'pt-br': ptBr, en, es, zh, fr };
 
 const ANALYZE_TIMEOUT_MS = 20_000;
 const DOWNLOAD_TIMEOUT_MS = 5 * 60_000;
@@ -315,7 +492,7 @@ const progressiveFormats = (item: ExtractedMediaItem): VideoFormat[] =>
   item.formats.filter((format) => format.kind === 'progressive');
 
 export function VideoDownloaderTool({ locale = 'pt-br', platform, placeholder, hint }: VideoDownloaderToolProps) {
-  const ui = uiByLocale[locale];
+  const ui = pickLocale(uiByLocale, locale);
   const [input, setInput] = useState('');
   const [status, setStatus] = useState<Status>('idle');
   const [result, setResult] = useState<ExtractionSuccess | null>(null);
@@ -415,10 +592,20 @@ export function VideoDownloaderTool({ locale = 'pt-br', platform, placeholder, h
     [locale],
   );
 
-  const analyze = useCallback(async () => {
-    const value = input.trim();
+  const analyze = useCallback(async (link: string) => {
+    const value = link.trim();
     if (!value) {
       fail('invalid_url', ui.errors.invalid_url);
+      return;
+    }
+
+    const unsupported = findUnsupportedPlatform(value);
+    if (unsupported) {
+      abortRef.current?.abort();
+      runIdRef.current += 1;
+      setResult(null);
+      setFallbackUrl('');
+      fail(`unsupported_${unsupported.id}`, ui.unsupportedNamed(unsupported.name));
       return;
     }
 
@@ -468,16 +655,25 @@ export function VideoDownloaderTool({ locale = 'pt-br', platform, placeholder, h
     } finally {
       window.clearTimeout(timer);
     }
-  }, [fail, input, locale, ui]);
+  }, [fail, locale, ui]);
+
+  /** A recognised link needs no second click: pasting it is enough to start. */
+  const acceptPastedText = useCallback((text: string) => {
+    const value = text.trim();
+    if (!value) return;
+    setInput(value);
+    if (guessPlatformFromText(value) || findUnsupportedPlatform(value)) void analyze(value);
+  }, [analyze]);
 
   const pasteFromClipboard = useCallback(async () => {
     try {
       const text = await navigator.clipboard.readText();
-      if (text) setInput(text.trim());
+      acceptPastedText(text);
     } catch {
-      // Clipboard access can be denied; the user can still paste manually.
+      // Clipboard access can be denied; the field is focused so the user can paste manually.
+      document.getElementById('video-link')?.focus();
     }
-  }, []);
+  }, [acceptPastedText]);
 
   const shareSourceLink = useCallback(async () => {
     if (!result || !sourceUrl) return;
@@ -605,7 +801,7 @@ export function VideoDownloaderTool({ locale = 'pt-br', platform, placeholder, h
           });
           if (controller.signal.aborted) return;
           const output = outputs[0]?.file;
-          if (!output) throw new Error('No audio output');
+          if (!output) throw new Error('No áudio output');
           downloadBlob(output, buildDownloadFileName({ ...nameParts, quality: undefined }, 'mp3'));
           setDownloadedSize(output.size);
         } else {
@@ -795,6 +991,20 @@ export function VideoDownloaderTool({ locale = 'pt-br', platform, placeholder, h
           {downloadedSize ? <p>{ui.downloadedSize(formatBytes(downloadedSize))}</p> : null}
         </div>
       ) : null}
+      {status === 'done' ? (
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-slate-200 pt-3 text-sm">
+          <span className="text-slate-600">{ui.nextTitle}</span>
+          {([
+            ['video-to-gif', ui.nextGif],
+            ['video-trimmer', ui.nextTrim],
+            ['video-compression', ui.nextCompress],
+          ] as const).map(([slug, label]) => (
+            <Link key={slug} href={`/${locale}/tools/${slug}`} prefetch={false} className="font-semibold text-brand-700 hover:text-brand-900">
+              {label}
+            </Link>
+          ))}
+        </div>
+      ) : null}
     </div>
   ) : null;
 
@@ -817,15 +1027,32 @@ export function VideoDownloaderTool({ locale = 'pt-br', platform, placeholder, h
             placeholder={placeholder ?? ui.defaultPlaceholder}
             onChange={(event) => setInput(event.target.value)}
             onKeyDown={(event) => {
-              if (event.key === 'Enter' && !busy) void analyze();
+              if (event.key === 'Enter' && !busy) void analyze(input);
+            }}
+            onPaste={(event) => {
+              const text = event.clipboardData.getData('text');
+              if (!guessPlatformFromText(text) && !findUnsupportedPlatform(text)) return;
+              event.preventDefault();
+              acceptPastedText(text);
             }}
             className="sm:flex-1"
           />
           <div className="flex gap-2">
-            <Button variant="secondary" onClick={() => void pasteFromClipboard()} disabled={busy} className="flex-1 sm:flex-none">
+            <Button
+              variant={input.trim() ? 'secondary' : 'primary'}
+              onClick={() => void pasteFromClipboard()}
+              disabled={busy}
+              className="flex-1 sm:flex-none"
+            >
+              <ClipboardPaste className="mr-1.5 h-4 w-4" aria-hidden="true" />
               {ui.paste}
             </Button>
-            <Button onClick={() => void analyze()} disabled={busy || !input.trim()} className="flex-1 sm:flex-none">
+            <Button
+              variant={input.trim() ? 'primary' : 'secondary'}
+              onClick={() => void analyze(input)}
+              disabled={busy || !input.trim()}
+              className="flex-1 sm:flex-none"
+            >
               {status === 'analyzing' ? ui.analyzing : ui.analyze}
             </Button>
           </div>
@@ -840,7 +1067,15 @@ export function VideoDownloaderTool({ locale = 'pt-br', platform, placeholder, h
             <span>{ui.unsupportedHint}</span>
           ) : hint ? (
             <span>{hint}</span>
-          ) : null}
+          ) : (
+            <ul className="flex flex-wrap gap-1.5">
+              {(['twitter', 'pinterest', 'direct'] as const).map((id) => (
+                <li key={id} className="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 font-medium text-slate-700">
+                  {getPlatformDisplayName(id, locale)}
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
 
         {status === 'error' && message ? (
@@ -850,6 +1085,10 @@ export function VideoDownloaderTool({ locale = 'pt-br', platform, placeholder, h
               <a href={fallbackUrl} target="_blank" rel="noopener noreferrer" className="font-semibold underline">
                 {ui.openFallback}
               </a>
+            ) : !findUnsupportedPlatform(input) && input.trim() ? (
+              <Button variant="secondary" onClick={() => void analyze(input)} className="h-9">
+                {ui.retry}
+              </Button>
             ) : null}
           </div>
         ) : null}
