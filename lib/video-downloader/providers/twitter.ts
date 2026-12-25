@@ -286,40 +286,81 @@ const LOOKUP_SOURCES: readonly LookupSource[] = [
   { host: 'api.vxtwitter.com', path: (tweetId) => `/Twitter/status/${tweetId}`, toTweet: fromVxTwitter },
 ];
 
-/** Leaves time for the second source inside the overall extraction timeout. */
-const SOURCE_TIMEOUT_MS = 4000;
+/** A post nobody asked for recently takes the first source about 3 s; past this, the second one starts too. */
+export const BACKUP_DELAY_MS = 3500;
 
 const lookUpTweet = async (
   source: LookupSource,
   tweetId: string,
   signal: AbortSignal,
 ): Promise<ProviderExtraction> => {
+  const response = await safeFetchText(new URL(source.path(tweetId), `https://${source.host}`), {
+    signal,
+    isAllowedHost: (hostname) => hostname === source.host,
+    maxBytes: MAX_JSON_BYTES,
+    maxRedirects: 0,
+    accept: 'application/json',
+    userAgent: LOOKUP_USER_AGENT,
+  });
+
+  let data: unknown;
+  try {
+    data = JSON.parse(response.body);
+  } catch {
+    throw new ExtractionError('upstream_error');
+  }
+  return parseTweetMedia(source.toTweet(data as never));
+};
+
+const toExtractionError = (error: unknown): ExtractionError =>
+  error instanceof ExtractionError ? error : new ExtractionError('upstream_error');
+
+/** Asks the first source; the second joins when the first fails or is slow. The first useful answer wins. */
+const lookUpWithBackup = (tweetId: string, signal: AbortSignal): Promise<ProviderExtraction> => {
+  const [primary, backup] = LOOKUP_SOURCES;
   const controller = new AbortController();
   const abort = () => controller.abort();
-  const timer = setTimeout(abort, SOURCE_TIMEOUT_MS);
   signal.addEventListener('abort', abort, { once: true });
 
-  try {
-    const response = await safeFetchText(new URL(source.path(tweetId), `https://${source.host}`), {
-      signal: controller.signal,
-      isAllowedHost: (hostname) => hostname === source.host,
-      maxBytes: MAX_JSON_BYTES,
-      maxRedirects: 0,
-      accept: 'application/json',
-      userAgent: LOOKUP_USER_AGENT,
-    });
+  return new Promise<ProviderExtraction>((resolve, reject) => {
+    let backupStarted = false;
+    let primaryError: ExtractionError | undefined;
+    let backupError: ExtractionError | undefined;
 
-    let data: unknown;
-    try {
-      data = JSON.parse(response.body);
-    } catch {
-      throw new ExtractionError('upstream_error');
-    }
-    return parseTweetMedia(source.toTweet(data as never));
-  } finally {
-    clearTimeout(timer);
+    const fail = () => {
+      if (primaryError?.code === 'no_video_found' || backupError?.code === 'no_video_found') {
+        // The post was read and has no video: the other source would say the same.
+        reject(new ExtractionError('no_video_found'));
+      } else if (primaryError && backupError) {
+        reject(primaryError);
+      }
+    };
+    const startBackup = () => {
+      if (backupStarted) return;
+      backupStarted = true;
+      lookUpTweet(backup, tweetId, controller.signal).then(resolve, (error: unknown) => {
+        backupError = toExtractionError(error);
+        fail();
+      });
+    };
+
+    const timer = setTimeout(startBackup, BACKUP_DELAY_MS);
+    lookUpTweet(primary, tweetId, controller.signal).then(
+      (result) => {
+        clearTimeout(timer);
+        resolve(result);
+      },
+      (error: unknown) => {
+        clearTimeout(timer);
+        primaryError = toExtractionError(error);
+        if (primaryError.code !== 'no_video_found') startBackup();
+        fail();
+      },
+    );
+  }).finally(() => {
     signal.removeEventListener('abort', abort);
-  }
+    controller.abort();
+  });
 };
 
 export const twitterExtractor: VideoExtractor = {
@@ -346,18 +387,6 @@ export const twitterExtractor: VideoExtractor = {
       throw new ExtractionError('invalid_url');
     }
 
-    let firstError: ExtractionError | undefined;
-    for (const source of LOOKUP_SOURCES) {
-      if (signal.aborted) break;
-      try {
-        return { ...(await lookUpTweet(source, tweetId, signal)), sourceUrl: normalized.toString() };
-      } catch (error) {
-        const failure = error instanceof ExtractionError ? error : new ExtractionError('upstream_error');
-        // The post was read and has no video: another source would say the same.
-        if (failure.code === 'no_video_found') throw failure;
-        firstError ??= failure;
-      }
-    }
-    throw firstError ?? new ExtractionError('timeout');
+    return { ...(await lookUpWithBackup(tweetId, signal)), sourceUrl: normalized.toString() };
   },
 };

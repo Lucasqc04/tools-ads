@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ExtractionError } from '../errors';
-import { extractTweetId, fromFxTwitter, fromVxTwitter, parseTweetMedia, twitterExtractor } from '../providers/twitter';
+import { BACKUP_DELAY_MS, extractTweetId, fromFxTwitter, fromVxTwitter, parseTweetMedia, twitterExtractor } from '../providers/twitter';
 import * as safeFetch from '../safe-fetch';
 
 // Internal shape every lookup source is converted to.
@@ -184,6 +184,25 @@ describe('public lookup sources', () => {
     answerWith({ 'api.fxtwitter.com': fxAnswer });
     expect((await extract()).formats[0].quality).toBe('720p');
     expect(spy).toHaveBeenCalledTimes(1);
+  });
+
+  it('starts the second source when the first is slow, and keeps whichever answers first', async () => {
+    vi.useFakeTimers();
+    try {
+      const spy = vi.spyOn(safeFetch, 'safeFetchText').mockImplementation((url) =>
+        url.hostname === 'api.fxtwitter.com'
+          ? new Promise(() => undefined)
+          : Promise.resolve({ status: 200, url, headers: {}, body: JSON.stringify(vxAnswer) }),
+      );
+      const pending = extract();
+      await vi.advanceTimersByTimeAsync(BACKUP_DELAY_MS - 1);
+      expect(spy).toHaveBeenCalledTimes(1);
+      await vi.advanceTimersByTimeAsync(1);
+      expect((await pending).formats[0].quality).toBe('720p');
+      expect(spy).toHaveBeenCalledTimes(2);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('reports a removed post and does not ask twice about a post without video', async () => {

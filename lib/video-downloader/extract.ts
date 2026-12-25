@@ -3,7 +3,7 @@ import { detectPlatform } from './registry';
 import type { ExtractionSuccess, VideoExtractor, VideoFormat } from './types';
 import { parseUserUrl } from './validate-url';
 
-export const EXTRACTION_TIMEOUT_MS = 8000;
+export const EXTRACTION_TIMEOUT_MS = 10000;
 
 const isHttpsOnHost = (value: string | undefined, extractor: VideoExtractor): value is string => {
   if (!value) {
