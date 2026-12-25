@@ -83,23 +83,23 @@ export function ToolPageShell({
     'video-downloader': {
       'pt-br': {
         title: 'Privacidade da mídia',
-        text: 'O link é enviado ao servidor para localizar ou identificar a mídia. O arquivo é obtido diretamente da plataforma ou do endereço de origem, não é armazenado pelo site e não é incluído nos eventos de análise.',
+        text: 'O link é enviado ao servidor para localizar ou identificar a mídia. Nos links do X, o número do post é consultado nos serviços públicos FxTwitter ou vxTwitter. O arquivo é obtido diretamente da plataforma ou do endereço de origem, não é armazenado pelo site e não é incluído nos eventos de análise.',
       },
       en: {
         title: 'Media privacy',
-        text: 'The link is sent to the server to locate or identify media. The file is retrieved directly from the platform or source address, is not stored by the site and is not included in analytics events.',
+        text: 'The link is sent to the server to locate or identify media. For X links, the post number is looked up through the public services FxTwitter or vxTwitter. The file is retrieved directly from the platform or source address, is not stored by the site and is not included in analytics events.',
       },
       es: {
         title: 'Privacidad del contenido',
-        text: 'El enlace se envía al servidor para localizar o identificar el contenido. El archivo se obtiene directamente de la plataforma o dirección de origen, el sitio no lo almacena ni lo incluye en los eventos de análisis.',
+        text: 'El enlace se envía al servidor para localizar o identificar el contenido. En los enlaces de X, el número de la publicación se consulta en los servicios públicos FxTwitter o vxTwitter. El archivo se obtiene directamente de la plataforma o dirección de origen, el sitio no lo almacena ni lo incluye en los eventos de análisis.',
       },
       zh: {
         title: '媒体隐私',
-        text: '链接会发送到服务器，用于查找或识别媒体。文件直接从平台或来源地址获取，网站不会保存，也不会写入统计事件。',
+        text: '链接会发送到服务器，用于查找或识别媒体。对于 X 链接，帖子编号会通过公共服务 FxTwitter 或 vxTwitter 查询。文件直接从平台或来源地址获取，网站不会保存，也不会写入统计事件。',
       },
       fr: {
         title: 'Confidentialité des médias',
-        text: 'Le lien est envoyé au serveur pour localiser ou identifier le média. Le fichier est récupéré directement depuis la plateforme ou l’adresse d’origine ; il n’est ni conservé par le site ni inclus dans les mesures d’audience.',
+        text: 'Le lien est envoyé au serveur pour localiser ou identifier le média. Pour les liens X, le numéro du post est recherché via les services publics FxTwitter ou vxTwitter. Le fichier est récupéré directement depuis la plateforme ou l’adresse d’origine ; il n’est ni conservé par le site ni inclus dans les mesures d’audience.',
       },
     },
     'celular-como-webcam': {

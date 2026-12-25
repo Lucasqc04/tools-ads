@@ -25,6 +25,13 @@ rate-limit.ts    -> per-instance burst + concurrency limit (NOT a global rate li
 4. Add the child page content (`data/content/video-downloader-platforms.ts`) and an entry in
    `data/video-downloader-pages.ts`. Pages and sitemap derive from that list.
 
+## X lookup (changed on 2026-12-25)
+
+`cdn.syndication.twimg.com` now answers `403 Forbidden` unless the request comes from X's own widget. We do not
+imitate the widget. Public posts are looked up through `api.fxtwitter.com`, then `api.vxtwitter.com`. Both are open
+APIs; only the post id is sent. Media still comes straight from `video.twimg.com`. If both stop working, the
+supported alternative is the paid X API (`GET /2/tweets/:id` with `media.fields=variants`).
+
 ## Verified on 2026-10-28 (from a non-Vercel IP)
 
 | Platform  | Result |

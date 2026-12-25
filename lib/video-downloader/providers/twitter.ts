@@ -3,32 +3,32 @@ import { platformHostMatchers } from '../platforms';
 import { safeFetchText } from '../safe-fetch';
 import type { ExtractedMediaItem, ProviderExtraction, VideoExtractor, VideoFormat } from '../types';
 
-const SYNDICATION_HOST = 'cdn.syndication.twimg.com';
 const MAX_JSON_BYTES = 512 * 1024;
+const LOOKUP_USER_AGENT = 'ToolsLucasqc/1.0 (+https://tools.lucasqc.com)';
 
 const STATUS_PATH = /^\/(?:(?:[A-Za-z0-9_]{1,15})|i(?:\/web)?)\/status(?:es)?\/(\d{1,20})(?:\/|$)/;
 
-type SyndicationVariant = {
+type TweetVariant = {
   content_type?: string;
   bitrate?: number;
   url?: string;
 };
 
-type SyndicationMedia = {
+type TweetMedia = {
   type?: 'photo' | 'video' | 'animated_gif' | string;
   media_url_https?: string;
   original_info?: { width?: number; height?: number };
   video_info?: {
     duration_millis?: number;
-    variants?: SyndicationVariant[];
+    variants?: TweetVariant[];
   };
 };
 
-type SyndicationTweet = {
+type TweetPayload = {
   __typename?: string;
   text?: string;
   user?: { name?: string; screen_name?: string };
-  mediaDetails?: SyndicationMedia[];
+  mediaDetails?: TweetMedia[];
 };
 
 export const extractTweetId = (url: URL): string | null => {
@@ -36,20 +36,13 @@ export const extractTweetId = (url: URL): string | null => {
   return match ? match[1] : null;
 };
 
-/**
- * Token the syndication endpoint expects. Mirrors the embed widget's own derivation
- * from the tweet id; it is not a secret or an auth credential.
- */
-export const syndicationToken = (tweetId: string): string =>
-  ((Number(tweetId) / 1e15) * Math.PI).toString(36).replace(/(0+|\.)/g, '');
-
 const cleanTweetText = (text: string | undefined): string => {
   const withoutTrailingLinks = (text ?? '').replace(/(?:\s*https?:\/\/t\.co\/\w+)+\s*$/i, '');
   const collapsed = withoutTrailingLinks.replace(/\s+/g, ' ').trim();
   return collapsed.length > 140 ? `${collapsed.slice(0, 137)}...` : collapsed;
 };
 
-const toVideoFormats = (variants: SyndicationVariant[], isGif: boolean, mediaId: string): VideoFormat[] => {
+const toVideoFormats = (variants: TweetVariant[], isGif: boolean, mediaId: string): VideoFormat[] => {
   const formats: VideoFormat[] = [];
   const seenUrls = new Set<string>();
 
@@ -99,7 +92,7 @@ const toVideoFormats = (variants: SyndicationVariant[], isGif: boolean, mediaId:
   return formats.sort((a, b) => (b.height ?? 0) - (a.height ?? 0));
 };
 
-const mediaKey = (media: SyndicationMedia): string | null => {
+const mediaKey = (media: TweetMedia): string | null => {
   const candidate = media.media_url_https ?? media.video_info?.variants?.find((variant) => variant.content_type === 'video/mp4')?.url;
   if (!candidate) return null;
   try {
@@ -110,7 +103,7 @@ const mediaKey = (media: SyndicationMedia): string | null => {
   }
 };
 
-const toMediaItem = (media: SyndicationMedia, index: number): ExtractedMediaItem | null => {
+const toMediaItem = (media: TweetMedia, index: number): ExtractedMediaItem | null => {
   const id = `media-${index + 1}`;
   if (media.type === 'photo') {
     if (!media.media_url_https) return null;
@@ -150,7 +143,7 @@ const toMediaItem = (media: SyndicationMedia, index: number): ExtractedMediaItem
   };
 };
 
-export const parseTweetMedia = (tweet: SyndicationTweet): ProviderExtraction => {
+export const parseTweetMedia = (tweet: TweetPayload): ProviderExtraction => {
   if (tweet.__typename === 'TweetTombstone') {
     throw new ExtractionError('media_unavailable');
   }
@@ -197,6 +190,138 @@ export const parseTweetMedia = (tweet: SyndicationTweet): ProviderExtraction => 
   };
 };
 
+type FxMedia = {
+  type?: 'photo' | 'video' | 'gif' | string;
+  url?: string;
+  thumbnail_url?: string;
+  duration?: number;
+  width?: number;
+  height?: number;
+  variants?: TweetVariant[];
+};
+
+type FxResponse = {
+  code?: number;
+  tweet?: {
+    text?: string;
+    author?: { name?: string; screen_name?: string };
+    media?: { all?: FxMedia[] };
+  };
+};
+
+/** Shape documented by FxTwitter: https://github.com/FxEmbed/FxEmbed */
+export const fromFxTwitter = (data: FxResponse): TweetPayload => {
+  if (!data.tweet) throw new ExtractionError('media_unavailable');
+
+  const { text, author, media } = data.tweet;
+  return {
+    text,
+    user: { name: author?.name, screen_name: author?.screen_name },
+    mediaDetails: (media?.all ?? []).map((item): TweetMedia => {
+      if (item.type === 'photo') {
+        return {
+          type: 'photo',
+          media_url_https: item.url,
+          original_info: { width: item.width, height: item.height },
+        };
+      }
+      return {
+        type: item.type === 'gif' ? 'animated_gif' : item.type,
+        media_url_https: item.thumbnail_url,
+        video_info: {
+          duration_millis: item.duration ? Math.round(item.duration * 1000) : undefined,
+          variants: item.variants?.length ? item.variants : [{ content_type: 'video/mp4', url: item.url }],
+        },
+      };
+    }),
+  };
+};
+
+type VxMedia = {
+  type?: 'image' | 'video' | 'gif' | string;
+  url?: string;
+  thumbnail_url?: string;
+  duration_millis?: number;
+  size?: { width?: number; height?: number };
+};
+
+type VxResponse = {
+  tweetID?: string;
+  text?: string;
+  user_name?: string;
+  user_screen_name?: string;
+  media_extended?: VxMedia[];
+};
+
+/** Shape documented by vxTwitter: https://github.com/dylanpdx/BetterTwitFix. It lists only the best MP4. */
+export const fromVxTwitter = (data: VxResponse): TweetPayload => {
+  if (!data.tweetID) throw new ExtractionError('media_unavailable');
+
+  return {
+    text: data.text,
+    user: { name: data.user_name, screen_name: data.user_screen_name },
+    mediaDetails: (data.media_extended ?? []).map((item): TweetMedia =>
+      item.type === 'image'
+        ? { type: 'photo', media_url_https: item.url, original_info: item.size }
+        : {
+            type: item.type === 'gif' ? 'animated_gif' : item.type,
+            media_url_https: item.thumbnail_url,
+            video_info: {
+              duration_millis: item.duration_millis,
+              variants: [{ content_type: 'video/mp4', url: item.url }],
+            },
+          },
+    ),
+  };
+};
+
+type LookupSource = { host: string; path: (tweetId: string) => string; toTweet: (data: never) => TweetPayload };
+
+/**
+ * X stopped answering `cdn.syndication.twimg.com` for anything but its own widget (verified 2026-12-25),
+ * so public posts are looked up through open APIs that exist for this. The second covers an outage of the first.
+ */
+const LOOKUP_SOURCES: readonly LookupSource[] = [
+  { host: 'api.fxtwitter.com', path: (tweetId) => `/status/${tweetId}`, toTweet: fromFxTwitter },
+  { host: 'api.vxtwitter.com', path: (tweetId) => `/Twitter/status/${tweetId}`, toTweet: fromVxTwitter },
+];
+
+/** Leaves time for the second source inside the overall extraction timeout. */
+const SOURCE_TIMEOUT_MS = 4000;
+
+const lookUpTweet = async (
+  source: LookupSource,
+  tweetId: string,
+  signal: AbortSignal,
+): Promise<ProviderExtraction> => {
+  const controller = new AbortController();
+  const abort = () => controller.abort();
+  const timer = setTimeout(abort, SOURCE_TIMEOUT_MS);
+  signal.addEventListener('abort', abort, { once: true });
+
+  try {
+    const response = await safeFetchText(new URL(source.path(tweetId), `https://${source.host}`), {
+      signal: controller.signal,
+      isAllowedHost: (hostname) => hostname === source.host,
+      maxBytes: MAX_JSON_BYTES,
+      maxRedirects: 0,
+      accept: 'application/json',
+      userAgent: LOOKUP_USER_AGENT,
+    });
+
+    let data: unknown;
+    try {
+      data = JSON.parse(response.body);
+    } catch {
+      throw new ExtractionError('upstream_error');
+    }
+    return parseTweetMedia(source.toTweet(data as never));
+  } finally {
+    clearTimeout(timer);
+    signal.removeEventListener('abort', abort);
+  }
+};
+
 export const twitterExtractor: VideoExtractor = {
   id: 'twitter',
   name: 'X (Twitter)',
@@ -221,26 +346,18 @@ export const twitterExtractor: VideoExtractor = {
       throw new ExtractionError('invalid_url');
     }
 
-    const endpoint = new URL(`https://${SYNDICATION_HOST}/tweet-result`);
-    endpoint.searchParams.set('id', tweetId);
-    endpoint.searchParams.set('token', syndicationToken(tweetId));
-
-    const response = await safeFetchText(endpoint, {
-      signal,
-      isAllowedHost: (hostname) => hostname === SYNDICATION_HOST,
-      maxBytes: MAX_JSON_BYTES,
-      maxRedirects: 0,
-      accept: 'application/json',
-    });
-
-    let tweet: SyndicationTweet;
-    try {
-      tweet = JSON.parse(response.body) as SyndicationTweet;
-    } catch {
-      // The endpoint answers with an HTML page when it refuses a tweet (deleted, age-restricted, protected).
-      throw new ExtractionError('media_unavailable');
+    let firstError: ExtractionError | undefined;
+    for (const source of LOOKUP_SOURCES) {
+      if (signal.aborted) break;
+      try {
+        return { ...(await lookUpTweet(source, tweetId, signal)), sourceUrl: normalized.toString() };
+      } catch (error) {
+        const failure = error instanceof ExtractionError ? error : new ExtractionError('upstream_error');
+        // The post was read and has no video: another source would say the same.
+        if (failure.code === 'no_video_found') throw failure;
+        firstError ??= failure;
+      }
     }
-
-    return { ...parseTweetMedia(tweet), sourceUrl: normalized.toString() };
+    throw firstError ?? new ExtractionError('timeout');
   },
 };

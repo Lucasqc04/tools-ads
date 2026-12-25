@@ -1,13 +1,9 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ExtractionError } from '../errors';
-import {
-  extractTweetId,
-  parseTweetMedia,
-  syndicationToken,
-  twitterExtractor,
-} from '../providers/twitter';
+import { extractTweetId, fromFxTwitter, fromVxTwitter, parseTweetMedia, twitterExtractor } from '../providers/twitter';
+import * as safeFetch from '../safe-fetch';
 
-// Trimmed copy of the shape returned by cdn.syndication.twimg.com for a public video post.
+// Internal shape every lookup source is converted to.
 const videoTweet = {
   text: 'Splashdown confirmed! https://t.co/abc123',
   user: { name: 'NASA', screen_name: 'NASA' },
@@ -43,10 +39,6 @@ describe('twitter provider', () => {
       'https://x.com/i/status/19',
     );
     expect(() => twitterExtractor.normalize(new URL('https://x.com/NASA'))).toThrow(ExtractionError);
-  });
-
-  it('derives the syndication token for a known id', () => {
-    expect(syndicationToken('1655608985058267139')).toBe('4h8yqhtwly');
   });
 
   it('lists mp4 qualities best-first and keeps HLS as a separate kind', () => {
@@ -119,5 +111,88 @@ describe('twitter provider', () => {
     expect(() => parseTweetMedia({ text: 'text only' })).toThrowError(
       expect.objectContaining({ code: 'no_video_found' }),
     );
+  });
+});
+
+// Trimmed copies of real answers for https://x.com/CaptainAmerica/status/719944021058060289
+const VIDEO = 'https://video.twimg.com/ext_tw_video/717462543795523584/pu';
+const THUMBNAIL = 'https://pbs.twimg.com/ext_tw_video_thumb/717462543795523584/pu/img/a.jpg';
+const fxAnswer = {
+  code: 200,
+  tweet: {
+    text: 'Are you sure you made the right choice?',
+    author: { name: 'Captain America', screen_name: 'CaptainAmerica' },
+    media: {
+      all: [
+        {
+          type: 'video',
+          url: `${VIDEO}/vid/1280x720/b.mp4`,
+          thumbnail_url: THUMBNAIL,
+          duration: 3.17,
+          variants: [
+            { url: `${VIDEO}/pl/a.m3u8`, bitrate: 0, content_type: 'application/x-mpegURL' },
+            { url: `${VIDEO}/vid/320x180/a.mp4`, bitrate: 320000, content_type: 'video/mp4' },
+            { url: `${VIDEO}/vid/1280x720/b.mp4`, bitrate: 2176000, content_type: 'video/mp4' },
+          ],
+        },
+        { type: 'photo', url: 'https://pbs.twimg.com/media/a.jpg', width: 1200, height: 800 },
+      ],
+    },
+  },
+};
+const vxAnswer = {
+  tweetID: '719944021058060289',
+  text: 'Are you sure you made the right choice?',
+  user_name: 'Captain America',
+  user_screen_name: 'CaptainAmerica',
+  media_extended: [
+    { type: 'video', url: `${VIDEO}/vid/1280x720/b.mp4`, thumbnail_url: THUMBNAIL, duration_millis: 3170, size: { width: 1280, height: 720 } },
+  ],
+};
+
+describe('public lookup sources', () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  const answerWith = (answers: Record<string, unknown>) =>
+    vi.spyOn(safeFetch, 'safeFetchText').mockImplementation(async (url) => {
+      const answer = answers[url.hostname];
+      if (answer instanceof Error) throw answer;
+      return { status: 200, url, headers: {}, body: JSON.stringify(answer) };
+    });
+  const extract = () =>
+    twitterExtractor.extract(new URL('https://x.com/i/status/719944021058060289'), new AbortController().signal);
+
+  it('reads every quality, the duration and the photos from FxTwitter', () => {
+    const result = parseTweetMedia(fromFxTwitter(fxAnswer));
+
+    expect(result.author).toBe('Captain America');
+    expect(result.durationSeconds).toBe(3.2);
+    expect(result.formats.filter((format) => format.kind === 'progressive').map((format) => format.quality)).toEqual(['720p', '180p']);
+    expect(result.mediaItems?.map((item) => item.mediaType)).toEqual(['video', 'image']);
+  });
+
+  it('reads the best quality from vxTwitter', () => {
+    expect(parseTweetMedia(fromVxTwitter(vxAnswer)).formats.map((format) => format.quality)).toEqual(['720p']);
+  });
+
+  it('uses the second source only when the first one fails', async () => {
+    const spy = answerWith({ 'api.fxtwitter.com': new ExtractionError('upstream_error'), 'api.vxtwitter.com': vxAnswer });
+    expect((await extract()).formats[0].quality).toBe('720p');
+    expect(spy).toHaveBeenCalledTimes(2);
+
+    spy.mockClear();
+    answerWith({ 'api.fxtwitter.com': fxAnswer });
+    expect((await extract()).formats[0].quality).toBe('720p');
+    expect(spy).toHaveBeenCalledTimes(1);
+  });
+
+  it('reports a removed post and does not ask twice about a post without video', async () => {
+    answerWith({ 'api.fxtwitter.com': new ExtractionError('media_unavailable'), 'api.vxtwitter.com': new ExtractionError('upstream_error') });
+    await expect(extract()).rejects.toMatchObject({ code: 'media_unavailable' });
+
+    const spy = answerWith({ 'api.fxtwitter.com': { code: 200, tweet: { text: 'text only' } } });
+    spy.mockClear();
+    await expect(extract()).rejects.toMatchObject({ code: 'no_video_found' });
+    expect(spy).toHaveBeenCalledTimes(1);
   });
 });

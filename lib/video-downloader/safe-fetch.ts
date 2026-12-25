@@ -19,6 +19,8 @@ export type SafeFetchOptions = {
   redirect?: 'follow' | 'manual';
   maxRedirects?: number;
   accept?: string;
+  /** Public APIs ask clients to identify themselves instead of posing as a browser. */
+  userAgent?: string;
 };
 
 export type SafeFetchResult = {
@@ -110,7 +112,7 @@ const requestOnce = (url: URL, options: SafeFetchOptions): Promise<SafeFetchResu
         method: 'GET',
         lookup: guardedLookup,
         headers: {
-          'User-Agent': USER_AGENT,
+          'User-Agent': options.userAgent ?? USER_AGENT,
           Accept: options.accept ?? '*/*',
           'Accept-Encoding': 'gzip, deflate, br',
           'Accept-Language': 'en-US,en;q=0.9',
@@ -212,7 +214,7 @@ export const requestOnceWithFetch = async (
       redirect: 'manual',
       signal: options.signal,
       headers: {
-        'User-Agent': USER_AGENT,
+        'User-Agent': options.userAgent ?? USER_AGENT,
         Accept: options.accept ?? '*/*',
         'Accept-Language': 'en-US,en;q=0.9',
       },
